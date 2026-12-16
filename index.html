@@ -1307,12 +1307,13 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
 #trophy .solution b {color:#007354;font-weight:700;-webkit-text-stroke:.033em}
 #trophy .solution svg {width:92%;height:clamp(26px,5.2vh,49px);color:#155a98;animation:none}
 #summary #review-line {font-size:clamp(16px,min(4.8vw,3vh),25px);color:#20557b;margin-top:clamp(10px,1.8vh,19px)}
-.links-end {width:100%;gap:12px}
+.links-end {width:100%;gap:12px;align-items:stretch}
 .links-end button {background:#e8f7ff;border:2px solid #b2dffa;border-radius:22px;gap:.45em;
  color:#145584;box-shadow:0 3px #81bfde;min-height:55px;padding:4px;flex:1;transition:transform .18s;
  font-size:clamp(16px,min(3.85vw,2.8vh),23px);line-height:1.1}
 .links-end #summary-village {color:#12654e;background:#e1ffed;border-color:#91e8c1;box-shadow:0 3px #5ec5ab}
 .links-end svg {width:clamp(45px,7.5vh,80px);height:auto}
+.links-end #summary-village svg {width:clamp(55px,9vh,94px)}
 .end-actions {margin-top:0}
 @media(max-width:540px){
  #summary {padding-inline:7px}
@@ -1320,7 +1321,7 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
  #trophy .solution {font-size:clamp(12px,3.75vw,20px)}
  #summary .links-end {gap:8px}
  .links-end button {gap:3px;border-radius:16px;font-size:clamp(15px,4.1vw,20px)}
- .links-end svg {width:clamp(39px,11vw,54px)}
+ .links-end svg,.links-end #summary-village svg {width:clamp(39px,11vw,54px)}
 }
 @media(max-height:520px) and (orientation:landscape){
  #summary {grid-template-columns:1fr;gap:10px;width:min(100%,620px)}
@@ -1334,7 +1335,7 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
  #trophy .solution {font-size:15px}
  #trophy .solution svg {height:31px}
  #summary #review-line {margin-top:7px;font-size:16px}
- .links-end svg {width:39px}
+ .links-end svg,.links-end #summary-village svg {width:39px}
  .links-end button {padding:1px;min-height:48px;font-size:16px}
  .end-actions {gap:12px}
  #summary .end-actions .action {font-size:17px}
@@ -3457,13 +3458,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // tracé ni détail des erreurs n'est sauvegardé. Dépenser une étoile au
   // village ne retire jamais un autocollant à l'enfant.
   const stampInfo={
-    trace:['Je trace','Je suis le tracé','rabbit','le lapin'],
+    trace:['Je trace','Je trace sur les points','rabbit','le lapin'],
     copy:['Je recopie','Je recopie','cat','le chat'],
-    words:['Les mots','J’attache les lettres','fox','le renard'],
+    words:['Les mots','Les mots, j’attache les lettres','fox','le renard'],
     math:['Je calcule','Je calcule','chick','le poussin'],
-    tens:['De 10 en 10','De dix en dix','plume','Plume'],
+    tens:['De 10 en 10','De 10 en 10','plume','Plume'],
     count:['Combien ?','Combien ?','sheep','le mouton'],
-    box:['Fais 10','Fais dix','pup','le chiot']
+    box:['Fais 10','Fais 10','pup','le chiot']
   };
   const stampKeys=Object.keys(stampInfo);
   function loadAlbum(raw){
@@ -3511,7 +3512,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const button=id('stamp-'+key), count=state.preferences.album[key], earned=count===5;
       const [short,title,,name]=stampInfo[key];
       button.classList.toggle('collected',earned);
-      button.setAttribute('aria-label',title+'. '+(earned?'Image gagnée, '+name+'.':count+' sur 5 pour gagner '+name+'.'));
+      button.setAttribute('aria-label',title+(title.endsWith('?')?' ':'. ')+(earned?'Image gagnée, '+name+'.':count+' sur 5 pour gagner '+name+'.'));
       const row=Array.from({length:5},(_,i)=>'<svg viewBox="0 0 50 51" aria-hidden="true" class="'+(count>i?'lit':'unlit')+'"><use href="#star-art"/></svg>').join('');
       button.innerHTML=sticker(key,earned)+'<span class="stamp-name">'+short+'</span><span class="stamp-stars">'+row+'</span>';
     }
@@ -3552,7 +3553,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const stampName=stampInfo[k][3];
     id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rainbow"/></svg>':sticker(k,true);
     id('award-text').textContent=prize?'Arc-en-ciel gagné !':session.newSticker?'Image gagnée !':'Mon carnet';
-    id('summary-album').setAttribute('aria-label','Mon carnet. Image gagnée, '+stampName+'. '+filledCount()+' sur sept.');
+    const awardLabel=prize?'Arc-en-ciel gagné ! Mon carnet.':session.newSticker?'Image gagnée ! Mon carnet.':'Mon carnet.';
+    id('summary-album').setAttribute('aria-label',awardLabel+' '+stampName+'. '+filledCount()+' sur sept.');
     id('summary-village-name').textContent=prize?'Mon coffre':'Village';
     const solutions=session.questions.map(q=>reviewItem(session.kind,q));
     const cards=id('trophy');
