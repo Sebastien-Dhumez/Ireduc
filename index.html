@@ -1,9 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.7 • Étape 8, carnet des réussites et relecture
-  Prochaine étape proposée, ajuster la difficulté du tracé
-  après des essais avec des enfants sur le cahier.
-  Trois ateliers d’écriture, quatre activités mathématiques et le village.
+  Ireduc • Version 0.8 • Je lis, les syllabes et les phrases en images
+  Trois ateliers de lecture, trois d’écriture, quatre de mathématiques et le village.
+  Le carnet possède deux pages indépendantes. Les réussites s’ajoutent au fil des parties.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -107,7 +106,7 @@ main>section,main>#workshops {animation:enter .32s ease-out both}
 .play:before {content:"";position:absolute;top:10%;height:8%;width:13%;left:12%;border-radius:50px;background:#fff7c292;transform:rotate(-7deg);z-index:-1}
 .play svg {width:.74em;height:.84em;filter:drop-shadow(0 3px 0 #ce4a19)}
 .play:active,.route:active {transform:translateY(5px) scale(.978);filter:saturate(1.12)}
-/* Le choix des deux ateliers */
+/* Le choix des trois ateliers */
 .blue {--accent:#1169ae;--paper:#e9fbff;--light:#a2e8ff;--deep:#58acd9}
 .apricot {--accent:#a9441c;--paper:#fff3dc;--light:#ffdf80;--deep:#ee9b51}
 #choose {width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.2vh,36px);padding-bottom:4vh}
@@ -1362,6 +1361,148 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
  #trophy .solution span {word-spacing:-.08em}
 }
 
+/* Atelier de lecture. Les trois portes gardent la même place et la même taille. */
+.lavender {--accent:#55369d;--paper:#f6eeff;--light:#e2caff;--deep:#a385e0}
+#choose .routes {gap:clamp(12px,2.6vw,36px)}
+#choose .route {width:min(28vw,43vh,346px);min-width:0}
+#choose .route span {font-size:clamp(20px,min(3.9vw,5.25vh),44px)}
+#read-levels {margin:clamp(12px,2vh,22px) 0 clamp(16px,2.8vh,32px);gap:clamp(8px,2vw,16px)}
+#read-levels button {font-size:clamp(15px,min(4.4vw,2.55vh),21px);display:flex;align-items:center;justify-content:center;gap:.32em}
+#read-levels b {display:grid;place-items:center;background:#f1eefc;color:#633da3;width:1.55em;height:1.55em;border-radius:50%}
+#read-levels button[aria-pressed=true] {border-color:#9c7ed7;color:var(--accent);box-shadow:0 4px #9270c7;background:#f3eaff}
+#read-levels button[aria-pressed=true] b {color:white;background:#7451bd}
+#read-levels button[aria-pressed=true]:after {background-color:#7451bd}
+#reading .level svg:first-child {width:2.08em;height:2.08em}
+[data-page="reader"] #garden * {animation-play-state:paused}
+#reader {width:min(100%,974px);background:linear-gradient(154deg,#fff 55%,#f6efff);
+ box-shadow:0 6px #b596e9,0 13px #48389222,0 16px 38px #04446f29}
+#reader-title {font-size:clamp(40px,min(11vw,9vh),85px);letter-spacing:.025em;line-height:1.19;
+ color:#22345a;-webkit-text-stroke:.015em;text-wrap:balance}
+#reader[data-kind="sentence"] #reader-title {font-size:clamp(23px,min(4.35vw,5.6vh),46px);letter-spacing:0}
+#reader[data-kind="syllables"] #reader-title {font-size:clamp(25px,min(6vw,4.6vh),44px)}
+#reader-title span:nth-child(odd) {color:#2655a2}
+#reader-title span:nth-child(even) {color:#b03b6f}
+#read-options {width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.1vw,25px);
+ justify-self:center;margin:5px 0 8px;max-width:min(100%,123vh)}
+.read-card,#word-tiles button {position:relative;display:grid;place-items:center;
+ color:#3e337a;background:#edf8ff;border:clamp(3px,.5vw,5px) solid #a1d6f7;
+ box-shadow:0 6px #78b7df,0 12px 15px #47265a12;border-radius:clamp(18px,3.8vmin,36px);
+ transition:transform .18s,filter .18s,opacity .18s}
+.read-card {width:100%;min-width:0;aspect-ratio:1.25;overflow:hidden}
+.read-card>svg {width:82%;height:92%;position:absolute;inset:0;margin:auto}
+.read-card:nth-child(2) {border-color:#fcce91;background:#fff3dc;box-shadow:0 6px #e6a668,0 12px 15px #47265a12}
+.read-card:nth-child(3) {border-color:#bcaaef;background:#f3edff;box-shadow:0 6px #a189df,0 12px 15px #47265a12}
+#reader[data-kind="sentence"] .read-card {aspect-ratio:1.42}
+#reader[data-kind="sentence"] .read-card>svg {width:100%;height:auto}
+#reader .read-card.match {border-color:#12b97d;background:#dcfff1;box-shadow:0 6px #059767}
+#reader .read-card.match:after {content:"";position:absolute;right:4%;bottom:5%;border-radius:100%;
+ width:clamp(24px,5vmin,48px);aspect-ratio:1;border:3px solid white;
+ background:#009d6b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 13L10 17L18 8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+#reader.solved .read-card:not(.match) {opacity:.55;filter:saturate(.6)}
+#reader .retry {border-color:#f6a342;box-shadow:0 5px #de8738;animation:retry .27s}
+#reader .hint {outline:4px solid #ee9d09;outline-offset:3px}
+#reader .hint:focus-visible {outline-color:var(--hit)}
+@media(hover:hover) and (pointer:fine){
+ .read-card:enabled:hover,#word-tiles button:enabled:hover,#album-pages button:hover {transform:translateY(-4px)}
+}
+.read-card:enabled:active,#word-tiles button:enabled:active {transform:translateY(4px) scale(.98)}
+/* Assemblage tactile, au clavier ou à la souris. Les tuiles restent en place. */
+#build-word,#word-strip,#word-parts,#word-tiles {display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,22px)}
+#build-word {flex-direction:column;gap:clamp(7px,1.6vh,20px)}
+#word-picture {width:clamp(108px,min(40vw,22vh),212px);filter:drop-shadow(0 6px 2px #543a7324)}
+#word-picture svg {width:100%;height:auto}
+#word-strip {width:100%}
+#word-parts {gap:clamp(4px,1.1vw,12px);max-width:calc(100% - 78px)}
+#word-parts span,#word-tiles button {font-size:clamp(21px,min(6.7vw,5.4vh),49px);-webkit-text-stroke:.018em}
+#word-parts span {display:grid;place-items:center;border:3px dashed #b5a5db;
+ border-radius:.43em;height:1.6em;min-height:44px;width:2.73em;background:#faf6ff}
+#word-parts .pending {border-color:#8050c5;background:#f2e7ff;box-shadow:inset 0 -4px #e3d3fa}
+#word-parts .put {color:#165589;background:#e5f6ff;border:2px solid #b2d8fa;animation:popstar .24s}
+#word-parts .put:nth-child(even) {color:#a72961;background:#ffeff5;border-color:#ffc5d4}
+#undo-tile {--bar:clamp(48px,6.8vh,60px);background:#eee9ff;color:#56359f;box-shadow:0 3px #beabe7}
+#undo-tile:disabled {opacity:.4}
+#word-tiles {margin:3px 0 8px}
+#word-tiles button {min-width:0;width:3.5em;height:1.85em;min-height:55px;border-radius:.58em;border-width:3px;
+ background:linear-gradient(165deg,#fbf7ff,#eadeff);border-color:#b89ce8;box-shadow:0 5px #9777d1}
+#word-tiles button:disabled {opacity:.35;box-shadow:none;transform:translateY(4px)}
+#word-tiles button.retry {border-color:#efab48;box-shadow:0 5px #e69945}
+#reader-message {text-wrap:balance}
+#album-pages {display:flex;align-items:stretch;justify-content:center;gap:clamp(7px,1.5vw,17px)}
+#album-pages button {display:flex;align-items:center;justify-content:center;background:white;border-radius:1.45em;
+ border:2px solid #b5d5ed;min-height:44px;font-size:clamp(15px,min(4vw,2.4vh),22px);line-height:1.02;
+ color:#335573;padding:.16em .78em .16em .54em;gap:.38em;transition:transform .18s}
+#album-pages svg {width:2em;height:auto}
+#album-main[aria-pressed=true] {border-color:#238fc9;color:white;background:#146fae}
+#album-read[aria-pressed=true] {border-color:#8f65d3;color:white;background:#6c42b7}
+.read-stamp {--tile:#f0e8ff;--edge-color:#bb9ae8;--shadow-color:#b998df;--stamp-ink:#583490}
+#stamp-grid:has(#stamp-readword:not([hidden])) #album-gift {--tile:#fff2cb;--stamp-ink:#7b411d;--edge-color:#efbd62}
+@media(max-height:810px),(max-width:600px){
+ #album-tip {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+@media(max-width:580px) and (orientation:portrait){
+ #choose {gap:2.4vh;padding-bottom:1vh}
+ #choose .routes {gap:clamp(16px,2.7vh,25px)}
+ #choose .route {width:min(91vw,412px);padding:min(1.7vh,17px) 3.2%;gap:5%}
+ #choose .route>svg {width:min(38%,19vh)}
+ #choose .route span {font-size:clamp(24px,min(7.5vw,4.9vh),34px)}
+ #choose .guide {width:min(30vw,17vh)}
+ #read-options {grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.1vh,20px) 12px;max-width:min(100%,54vh)}
+ .read-card {grid-column:span 2;aspect-ratio:1.09}
+ .read-card:last-child {grid-column:2/4}
+ #reader[data-kind="sentence"] #reader-title {font-size:clamp(24px,min(7.2vw,4.1vh),34px)}
+ #reader-title {font-size:clamp(36px,11vw,56px)}
+ #reader #reader-message {font-size:clamp(16px,4.7vw,22px)}
+ #word-picture {width:clamp(96px,min(43vw,23vh),191px)}
+ #word-parts {max-width:calc(100% - 60px)}
+ #word-parts span {font-size:clamp(20px,7vw,36px)}
+ #word-tiles button {font-size:clamp(23px,7.2vw,40px)}
+}
+@media(max-width:375px){
+ #album-pages button {padding:.16em .46em;font-size:14px}
+ #read-levels b {display:none}
+ #reading .level {padding:2px 3%;gap:2.5%;font-size:17px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #read-levels {margin:5px auto 10px;width:74%}
+ #read-levels button {min-height:44px;padding:0}
+ #reading .worktitle svg {width:50px}
+ #reading .level {font-size:15px}
+ #reader {--sp:6px;--pad:8px;max-width:800px}
+ #reader-title,#reader[data-kind="syllables"] #reader-title {font-size:clamp(23px,7.2vh,32px)}
+ #reader[data-kind="sentence"] #reader-title {font-size:clamp(20px,5.5vh,28px)}
+ #reader .feedback {font-size:16px}
+ #read-options {max-width:min(100%,max(385px,calc((100svh - 264px)*3.95)));gap:14px;margin:0 0 5px}
+ #reader.solved:not([data-kind="syllables"]) {grid-template-columns:1fr 1fr;align-items:center}
+ #reader.solved:not([data-kind="syllables"]) :is(.topline,#reader-title,#read-options) {grid-column:1/-1}
+ #reader[data-kind="syllables"] {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:7px 12px}
+ #reader[data-kind="syllables"] .topline {grid-column:1;grid-row:1}
+ #build-word {grid-column:1;grid-row:2/5;gap:6px}
+ #word-picture {width:clamp(74px,calc(100svh - 282px),152px)}
+ #word-parts {max-width:calc(100% - 62px);gap:5px}
+ #word-parts span {font-size:clamp(19px,4vw,30px)}
+ #word-tiles {gap:9px}
+ #word-tiles button {font-size:clamp(22px,3.7vw,32px)}
+ #stamp-grid .stamp .sticker {width:clamp(40px,calc((100svh - 338px) * .5),93px)}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px){
+ #album-pages {flex-direction:column;max-width:96px;align-self:start;gap:4px}
+ #album-pages button {font-size:14px;padding:0 .2em;border-radius:12px}
+ #album-pages svg {display:none}
+ #stamp-grid .stamp-name {font-size:13px}
+ #reader {--pad:6px;--sp:4px}
+ #reader .progress svg {width:22px}
+ #reader.solved:not([data-kind="syllables"]) #reader-title {grid-column:1/-1}
+ #reader.solved:not([data-kind="syllables"]) #reader-message {grid-row:1;grid-column:1/-1;align-self:center;max-width:65%;justify-self:center}
+ #reader.solved:not([data-kind="syllables"]) .topline {grid-row:1}
+ #reader.solved:not([data-kind="syllables"]) #reader-stars {visibility:hidden}
+ #reader.solved:not([data-kind="syllables"]) #reader-done {grid-column:1/-1}
+ #reader.solved:not([data-kind="syllables"]) #read-options {max-width:355px}
+ #reading .worktitle {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #reading .level {min-height:55px}
+ [data-page="reading"] #back {margin-top:11px}
+}
+
+
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
 @keyframes drift {0%,100%{transform:translate(0,-5px) rotate(3deg)}50%{transform:translate(-8px,12px) rotate(-6deg)}}
@@ -1996,6 +2137,761 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <path d="M0-57Q12-66 23-53Q37-57 43-41Q58-37 55-22Q67-12 57 0Q67 12 54 23Q57 39 42 43Q36 58 22 54Q12 67 0 57Q-12 67-22 54Q-37 58-43 42Q-57 37-54 21Q-67 12-57 0Q-67-12-54-22Q-57-37-43-42Q-37-57-22-54Q-12-66 0-57Z" fill="#ffd443" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
  <circle r="49" fill="#fff3ac" stroke="#e69428" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
 </g>
+<g id="read-play"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></g>
+<!-- Objets du jeu de lecture, dans un carré de 120 unités. -->
+<linearGradient id="ro8-steel" x2=".28" y2="1">
+ <stop stop-color="#fff"/><stop offset=".46" stop-color="#c5e1f3"/><stop offset="1" stop-color="#8299bb"/>
+</linearGradient>
+<linearGradient id="ro8-ink" x2=".23" y2="1">
+ <stop stop-color="#516186"/><stop offset=".5" stop-color="#2a3c62"/><stop offset="1" stop-color="#18243e"/>
+</linearGradient>
+<linearGradient id="ro8-red" x2=".22" y2="1">
+ <stop stop-color="#ff8988"/><stop offset=".52" stop-color="#fe4857"/><stop offset="1" stop-color="#db224e"/>
+</linearGradient>
+<linearGradient id="ro8-aqua" x2=".21" y2="1">
+ <stop stop-color="#93f8fb"/><stop offset=".5" stop-color="#24cbf3"/><stop offset="1" stop-color="#2582e0"/>
+</linearGradient>
+<radialGradient id="ro8-gold" cx=".35" cy=".18" r=".87">
+ <stop stop-color="#fffb9a"/><stop offset=".52" stop-color="#ffe242"/><stop offset=".88" stop-color="#ffb827"/><stop offset="1" stop-color="#ff8c1b"/>
+</radialGradient>
+<linearGradient id="ro8-wood" x2="0" y2="1">
+ <stop stop-color="#ffd690"/><stop offset=".44" stop-color="#ffae51"/><stop offset="1" stop-color="#cd6134"/>
+</linearGradient>
+<linearGradient id="ro8-snow" x2=".35" y2="1">
+ <stop stop-color="#fff"/><stop offset=".65" stop-color="#fffdf3"/><stop offset="1" stop-color="#e4daf5"/>
+</linearGradient>
+<g id="ro8-shadow">
+ <ellipse cx="60" cy="106" rx="43" ry="5" fill="#466187" opacity=".14"/>
+</g>
+<path id="ro8-star" d="M0-10L3-4L10-3L5 2L6 9L0 6L-6 9L-5 2L-10-3L-3-4Z" fill="url(#ro8-gold)" stroke="#ff9c21" stroke-width="1.5" stroke-linejoin="round"/>
+<g id="ro8-wheel">
+ <circle r="20" stroke="#1b2b4d" stroke-width="5.8" fill="none"/>
+ <circle r="20.7" stroke="#465b7b" stroke-width="2.1" fill="none"/>
+ <circle r="17" stroke="#8eb3d1" stroke-width="1.7" fill="none"/>
+ <path d="M-17 0H17M0-17V17M-12-12L12 12M-12 12L12-12" fill="none" stroke="#8eb3d1" stroke-width="1.45"/>
+</g>
+<g id="read-velo" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="60" cy="98" rx="53" ry="4" fill="#466187" opacity=".14"/>
+ <use href="#ro8-wheel" x="26" y="75"/><use href="#ro8-wheel" x="94" y="75"/>
+ <path d="M36 36L40 48M82 42L78 25Q77 21 73 21H69" stroke="#4a6984" stroke-width="5.5" fill="none"/>
+ <path d="M36 36L40 48M82 42L78 25Q77 21 73 21H69" stroke="#d7efff" stroke-width="2.5" fill="none"/>
+ <path d="M55 75L26 75L40 47L82 39L85 49L55 75L37 40M85 49L94 75" stroke="#b62942" stroke-width="7" fill="none"/>
+ <path d="M55 75L26 75L40 47L82 39L85 49L55 75L37 40M85 49L94 75" stroke="#ff4052" stroke-width="4" fill="none"/>
+ <path d="M44 45L78 38.5M59 69L81 50M29 70L38 52" stroke="#ffb8a2" stroke-width="1.5" fill="none"/>
+ <path d="M26 70L54 66A9 9 0 1 1 54 84L26 80A5 5 0 0 1 26 70Z" fill="#627ba3" stroke="#354464" stroke-width="1.6"/>
+ <path d="M31 74L44 72" stroke="#bad9ee" stroke-width="2.7"/>
+ <g stroke="#314566" stroke-width="1.8" fill="url(#ro8-steel)">
+  <circle cx="55" cy="75" r="7"/><circle cx="26" cy="75" r="3.1"/><circle cx="94" cy="75" r="4.3"/>
+ </g>
+ <path d="M55 75L60 86M57 86H66" stroke="#213551" stroke-width="4" fill="none"/>
+ <path d="M57 86H66" stroke="#ffb929" stroke-width="2"/>
+ <path d="M29 31Q39 32 46 32C53 32 53 38 47 38Q38 38 32 40C24 43 21 30 29 31Z" fill="url(#ro8-ink)" stroke="#213551" stroke-width="1.7"/>
+ <path d="M29 33.5L40 34" stroke="#a3bdd8" stroke-width="1.6"/>
+ <path d="M67 21H76" stroke="#253451" stroke-width="7"/>
+ <path d="M67 20H75" stroke="#7685a4" stroke-width="2"/>
+ <path d="M81 30Q83 25 89 26L90 35Q84 36 81 33Z" fill="url(#ro8-gold)" stroke="#b47125" stroke-width="1.6"/>
+</g>
+<g id="ro8-tire">
+ <circle r="19.3" fill="url(#ro8-ink)" stroke="#172643" stroke-width="2.7"/>
+ <path d="M-15-8Q-9-19 3-17M8-15L11-13" stroke="#889fc4" stroke-width="2.3" fill="none"/>
+ <circle r="12" fill="#7084a9" stroke="#162b47" stroke-width="1.5"/>
+ <path d="M-10-5L10 5M0-11V11M-10 5L10-5" stroke="#b6d6ef" stroke-width="4.3"/>
+ <circle r="5.5" fill="url(#ro8-steel)" stroke="#354362" stroke-width="2"/>
+</g>
+<g id="read-moto" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="59" cy="99" rx="54" ry="4.5" fill="#466187" opacity=".14"/>
+ <use href="#ro8-tire" x="25" y="78"/><use href="#ro8-tire" x="95" y="78"/>
+ <path d="M95 78L74 34M25 78L59 75L37 52" fill="none" stroke="#283955" stroke-width="9"/>
+ <path d="M95 78L74 34M25 78L59 75L37 52" fill="none" stroke="url(#ro8-steel)" stroke-width="5"/>
+ <path d="M74 34L88 63" stroke="#ffb523" stroke-width="5"/>
+ <path d="M14 56Q22 48 36 57L44 63L49 79L67 81L78 60L71 44L28 43L12 38Z" stroke="#233f69" stroke-width="2" fill="#314769"/>
+ <path d="M45 55L64 58L70 68L65 77L45 75L39 66Z" fill="url(#ro8-steel)" stroke="#233453" stroke-width="2"/>
+ <path d="M51 62L69 66M51 66L69 70M53 70L66 73" stroke="#203452" stroke-width="2.3"/>
+ <circle cx="47" cy="69" r="8.5" fill="url(#ro8-steel)" stroke="#293b58" stroke-width="2.2"/>
+ <circle cx="47" cy="69" r="3.5" fill="#53769f"/>
+ <path d="M69 68Q78 86 55 84L25 75" fill="none" stroke="#273d58" stroke-width="7"/>
+ <path d="M69 68Q78 86 55 84L25 75" fill="none" stroke="#a9c7dc" stroke-width="3.5"/>
+ <path d="M9 65L40 73L38 84L8 76Z" fill="url(#ro8-steel)" stroke="#233b5a" stroke-width="2"/>
+ <path d="M16 69L34 74" stroke="#fff" stroke-width="1.8"/>
+ <path d="M72 41L68 22H60M61 22H68" fill="none" stroke="#213453" stroke-width="5.2"/>
+ <path d="M77 40Q80 28 72 16Q89 18 98 38" fill="url(#ro8-aqua)" stroke="#1a558d" stroke-width="2"/>
+ <path d="M79 21Q84 23 87 27" stroke="white" stroke-width="2.7"/>
+ <path d="M8 36L34 39L51 47L45 59L29 54L9 50Z" fill="url(#ro8-aqua)" stroke="#135795" stroke-width="2"/>
+ <path d="M12 43L33 47L37 52L11 47Z" fill="#fff"/>
+ <path d="M53 50L41 49Q36 48 33 44L17 39C10 38 10 31 16 31L31 33Q35 33 40 38L58 41Z" fill="url(#ro8-ink)" stroke="#1a2c46" stroke-width="2"/>
+ <path d="M17 33L29 35" stroke="#9ebad3" stroke-width="2"/>
+ <path d="M45 47C46 36 58 30 72 36Q84 30 95 33L103 43L99 50L79 48L72 58L53 54Z" fill="url(#ro8-aqua)" stroke="#135795" stroke-width="2.4"/>
+ <path d="M51 42Q57 36 65 38M79 36L88 35" fill="none" stroke="#eeffff" stroke-width="3"/>
+ <path d="M56 52L67 42L66 47L77 44L65 55Z" fill="#feeb43"/>
+ <path d="M90 39L102 41L100 49L94 47Z" stroke="#9f6323" stroke-width="1.5" fill="url(#ro8-gold)"/>
+ <path d="M76 61C87 48 105 53 112 61Q102 57 88 61L78 66Z" fill="url(#ro8-aqua)" stroke="#135795" stroke-width="2.2"/>
+ <rect x="5" y="43" width="7" height="9" rx="3" fill="#ff5436" stroke="#a92e31" stroke-width="1.8"/>
+</g>
+<g id="ro8-arm" stroke="#1b5b97" stroke-width="2">
+ <path d="M37 69L22 77L18 62" fill="none" stroke="#164978" stroke-width="12"/>
+ <path d="M37 69L22 77L18 62" fill="none" stroke="#cddff8" stroke-width="8"/>
+ <circle cx="22" cy="76" r="6" fill="url(#ro8-aqua)"/>
+ <path d="M11 45C-1 48 3 68 18 65C31 62 29 44 20 43L20 52Q17 58 13 54Z" fill="url(#ro8-aqua)"/>
+</g>
+<g id="read-robot" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#ro8-shadow" y="2"/>
+ <use href="#ro8-arm"/>
+ <use href="#ro8-arm" transform="translate(120 0) scale(-1 1) rotate(-63 37 69)"/>
+ <g stroke="#175890" stroke-width="2.4">
+  <path d="M44 87V101M76 87V101" fill="none" stroke="#325476" stroke-width="12"/>
+  <path d="M44 87V101M76 87V101" fill="none" stroke="#a9c5e1" stroke-width="7"/>
+  <path d="M35 108Q29 107 33 101Q36 96 48 97Q54 97 54 106Q54 109 35 108M85 108Q91 107 87 101Q84 96 72 97Q66 97 66 106Q66 109 85 108Z" fill="url(#ro8-aqua)"/>
+  <rect x="34" y="58" width="52" height="34" rx="11" fill="url(#ro8-aqua)"/>
+  <rect x="41" y="64" width="38" height="22" rx="6" fill="url(#ro8-snow)"/>
+  <path d="M60 82C38 70 57 64 60 72C64 64 81 70 60 82Z" fill="url(#ro8-red)" stroke="#ca3056" stroke-width="1.5"/>
+  <path d="M60 22V10" stroke="#41587a" stroke-width="5"/>
+  <circle cx="60" cy="10" r="6.8" fill="url(#ro8-red)" stroke="#bc2550"/>
+  <circle cx="58" cy="8" r="2" fill="#fff" stroke="none"/>
+  <rect x="18" y="32" width="84" height="18" rx="7" fill="url(#ro8-gold)" stroke="#c57520"/>
+  <rect x="25" y="18" width="70" height="45" rx="15" fill="url(#ro8-aqua)"/>
+  <path d="M32 26Q34 22 42 22H58" stroke="#f4ffff" fill="none" stroke-width="3.5"/>
+  <rect x="31" y="26" width="58" height="30" rx="11" fill="url(#ro8-ink)" stroke="#bcfaff"/>
+ </g>
+ <g fill="#78f8ff">
+  <ellipse cx="46" cy="40" rx="4.3" ry="6"/><ellipse cx="74" cy="40" rx="4.3" ry="6"/>
+  <path d="M55 45Q60 52 65 45" stroke="#78f8ff" fill="none" stroke-width="2.6"/>
+ </g>
+ <path d="M44 37H46M72 37H74" stroke="#fff" stroke-width="2.7"/>
+ <path d="M39 47H43M77 47H81" stroke="#ff93ac" stroke-width="4"/>
+</g>
+<circle id="ro8-pip" r="5.3" fill="url(#ro8-ink)" stroke="#101c33" stroke-width="1.3"/>
+<g id="read-domino">
+ <use href="#ro8-shadow" transform="translate(20 1) scale(.66 1)"/>
+ <g transform="rotate(29 60 60)">
+  <rect x="34" y="11" width="54" height="101" rx="9" stroke="#4a5276" stroke-width="2.4" fill="url(#ro8-steel)"/>
+  <rect x="31" y="8" width="54" height="101" rx="9" stroke="#62638b" stroke-width="2.6" fill="url(#ro8-snow)"/>
+  <path d="M32 58H84L87 61" stroke="#616381" stroke-width="3.3" fill="none"/>
+  <path d="M37 43V18Q37 13 42 13H72" stroke="#fff" fill="none" stroke-linecap="round" stroke-width="3"/>
+  <g transform="translate(58 33)">
+   <use href="#ro8-pip" x="-13" y="-12"/><use href="#ro8-pip" x="13" y="12"/>
+  </g>
+  <g transform="translate(58 83)">
+   <use href="#ro8-pip" x="-13" y="-12"/><use href="#ro8-pip" x="13" y="12"/><use href="#ro8-pip"/>
+   <use href="#ro8-pip" x="13" y="-12"/><use href="#ro8-pip" x="-13" y="12"/>
+  </g>
+ </g>
+</g>
+<g id="read-de" stroke-linejoin="round">
+ <use href="#ro8-shadow" y="1"/>
+ <path d="M20 28L53 12Q60 9 67 12L100 28Q107 31 107 38V80Q107 87 101 90L68 108Q60 112 52 108L19 90Q13 87 13 80V38Q13 31 20 28Z" fill="url(#ro8-snow)" stroke="#4a6295" stroke-width="3"/>
+ <path d="M60 54L104 32L106 39V80Q106 87 100 89L67 107Q63 109 60 109Z" fill="#b9cdf3"/>
+ <path d="M61 54L17 32L54 13Q60 10 66 13L103 32Z" fill="white"/>
+ <path d="M17 33L60 55L103 33M60 55V108" stroke="#7692bf" stroke-width="2.3" fill="none"/>
+ <g transform="matrix(.96 .48 -.96 .48 60 32)"><use href="#ro8-pip" transform="scale(1.43)"/></g>
+ <g transform="matrix(1 .53 0 1.15 37 69)">
+  <use href="#ro8-pip" x="-11" y="-12"/><use href="#ro8-pip" x="11" y="12"/><use href="#ro8-pip"/>
+ </g>
+ <g transform="matrix(1 -.53 0 1.15 83 69)">
+  <use href="#ro8-pip" x="11" y="-12"/><use href="#ro8-pip" x="-11" y="12"/>
+ </g>
+</g>
+<g id="read-lit" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="62" cy="100" rx="51" ry="6" fill="#466187" opacity=".14"/>
+ <g stroke="#984928" stroke-width="2.1">
+  <path d="M11 29Q23 3 51 18L51 48L11 66Z" fill="url(#ro8-wood)"/>
+  <path d="M10 31Q25 12 48 20" fill="none" stroke="#ffdf91" stroke-width="3"/>
+  <rect x="44" y="14" width="9" height="45" rx="4" fill="url(#ro8-wood)"/>
+  <circle cx="48.5" cy="14" r="5.9" fill="url(#ro8-wood)"/>
+  <path d="M9 49L51 34L111 68L68 91L9 64Z" fill="#b25633"/>
+  <path d="M9 57L68 87V100L9 70Z" fill="url(#ro8-wood)"/>
+ </g>
+ <path d="M13 44L45 31Q50 29 56 33L110 61L110 77L69 96L12 62Q9 58 9 50Z" fill="url(#ro8-snow)" stroke="#746992" stroke-width="2"/>
+ <path d="M15 46Q14 36 42 28Q48 25 61 36Q59 46 32 53Q25 55 15 46Z" stroke="#9081aa" stroke-width="2" fill="url(#ro8-snow)"/>
+ <path d="M20 43Q24 38 39 33" stroke="#fff" stroke-width="4" fill="none"/>
+ <path d="M24 53L64 36L110 60L69 83L69 99L24 74Z" fill="url(#ro8-aqua)" stroke="#12578f" stroke-width="2"/>
+ <path d="M25 54L69 79V96L25 73Z" fill="#087bd9"/>
+ <path d="M21 53Q21 50 26 48L55 36Q64 32 72 39L32 57L31 76Q27 77 21 71Z" fill="#96f4ff" stroke="#138dcb" stroke-width="1.8"/>
+ <path d="M26 51L61 37" stroke="#fff" stroke-width="2.4"/>
+ <use href="#ro8-star" transform="translate(68 58) scale(1 .67) rotate(12)"/>
+ <use href="#ro8-star" transform="translate(84 59) scale(.42 .3)"/>
+ <path d="M37 60L59 73" fill="none" stroke="#72e4fc" stroke-width="2.6" stroke-dasharray="4.5 4"/>
+ <g stroke="#984928" stroke-width="2.1" fill="url(#ro8-wood)">
+  <path d="M68 76L110 58V79L68 99Z"/>
+  <path d="M74 81L104 67" stroke="#ffdb8d" stroke-width="3"/>
+  <rect x="5" y="28" width="10" height="54" rx="4"/>
+  <rect x="63" y="73" width="10" height="35" rx="4"/>
+  <rect x="104" y="56" width="10" height="35" rx="4"/>
+  <circle cx="10" cy="29" r="6.3"/><circle cx="68" cy="74" r="6.3"/><circle cx="109" cy="57" r="6.3"/>
+ </g>
+</g>
+<g id="read-sac" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#ro8-shadow" y="3"/>
+ <path d="M47 24Q47 5 61 8Q75 8 74 25" stroke="#1b457d" fill="none" stroke-width="9"/>
+ <path d="M47 24Q47 5 61 8Q75 8 74 25" stroke="#27b5ee" fill="none" stroke-width="4"/>
+ <path d="M32 29Q23 19 16 31Q6 48 16 94H108Q115 46 103 29Q99 21 87 27" fill="url(#ro8-aqua)" stroke="#184c85" stroke-width="2.6"/>
+ <path d="M21 57Q19 17 60 17Q99 17 99 57V93Q99 107 83 107H37Q21 107 21 93Z" fill="url(#ro8-red)" stroke="#94264d" stroke-width="2.7"/>
+ <path d="M22 64Q23 28 59 28Q96 28 98 64" fill="none" stroke="#9e3256" stroke-width="4"/>
+ <path d="M23 63Q23 28 59 28Q96 28 98 63" fill="none" stroke="#ffe0bc" stroke-width="2.2" stroke-dasharray="2.5 3.5"/>
+ <path d="M39 25Q49 19 63 21" fill="none" stroke="#ffd1a7" stroke-width="3.5"/>
+ <path d="M28 66L30 49L36 51L36 65Z" fill="url(#ro8-gold)" stroke="#a2393c" stroke-width="2"/>
+ <g stroke="#225690" stroke-width="2.2">
+  <path d="M10 69H27L25 101L16 100Q10 100 10 92Z" fill="url(#ro8-aqua)"/>
+  <path d="M93 69H110V92Q110 100 104 100L95 101Z" fill="url(#ro8-aqua)"/>
+  <rect x="27" y="65" width="66" height="38" rx="10" fill="url(#ro8-aqua)"/>
+  <path d="M27 75Q26 63 37 63H83Q94 63 93 75Q85 81 60 81Q35 81 27 75Z" fill="#67e5fd"/>
+  <path d="M34 69H86" stroke="#c5fbff" stroke-width="2.5"/>
+  <path d="M36 93Q60 98 84 93" fill="none" stroke="#e0fbff" stroke-width="1.7" stroke-dasharray="2.5 3.7"/>
+  <rect x="54" y="74" width="12" height="13" rx="3" fill="url(#ro8-gold)"/>
+ </g>
+ <circle cx="60" cy="47" r="13.4" fill="#fffae8" stroke="#bb3952" stroke-width="2.2"/>
+ <use href="#ro8-star" x="60" y="47"/>
+</g>
+<linearGradient id="ro8-pink" x2=".22" y2="1">
+ <stop stop-color="#ff7193"/><stop offset=".46" stop-color="#ffa1c4"/><stop offset="1" stop-color="#fa447c"/>
+</linearGradient>
+<g id="read-jupe" stroke="#bb2962" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M31 19Q60 13 89 19L91 35Q95 56 114 87Q105 97 95 93Q88 104 76 100Q60 111 44 100Q29 104 23 93Q13 97 6 87Q25 54 29 35Z" fill="url(#ro8-pink)"/>
+ <path d="M39 33L17 91L23 92Q31 77 39 33M51 34Q45 73 35 99L44 99Q50 60 51 34M69 34Q75 73 85 99L76 99Q70 60 69 34M81 33L103 91L95 92Q87 77 81 33" stroke="none" fill="#d42e68"/>
+ <path d="M39 39Q34 69 23 93M51 37Q48 81 44 100M69 37Q72 81 76 100M81 39Q86 69 95 93" fill="none" stroke-width="1.8"/>
+ <path d="M59 44V89M43 45L33 86M77 45L87 86M26 50L13 81M94 50L107 81" stroke="#ffe1f6" opacity=".58" stroke-width="3"/>
+ <path d="M12 85Q16 88 23 86Q30 94 45 93Q60 100 75 93Q90 94 95 86Q104 88 108 85" stroke="#fff3db" stroke-width="3.3" fill="none"/>
+ <path d="M32 16Q60 19 88 16Q91 16 91 19L93 32Q61 38 27 32L29 19Q29 16 32 16Z" fill="url(#ro8-red)"/>
+ <path d="M34 20Q51 22 66 21" fill="none" stroke="#ffd4cc" stroke-width="3"/>
+ <path d="M75 26C62 18 61 25 62 32Q62 39 75 31C89 39 90 30 88 24Q87 20 75 26Z" fill="url(#ro8-gold)" stroke="#ce651c" stroke-width="1.7"/>
+ <circle cx="75" cy="28" r="5" fill="#ffb31e" stroke="#ce651c" stroke-width="1.7"/>
+</g>
+<g id="ro8-glint">
+ <path d="M0-12Q2-2 9 0Q2 2 0 12Q-2 2-9 0Q-2-2 0-12Z" fill="#fff67c" stroke="#ffa729" stroke-width="2"/>
+</g>
+<g id="read-lune" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M64 9C-1 5-13 100 52 108Q85 113 105 85Q110 77 100 80C53 90 31 37 66 16Q73 10 64 9Z" fill="url(#ro8-gold)" stroke="#ed8822" stroke-width="2.8"/>
+ <path d="M31 25Q40 16 54 15M20 41L24 34" stroke="#fffed3" stroke-width="5" fill="none"/>
+ <path d="M20 64Q25 70 30 64M40 64Q45 70 50 64" fill="none" stroke="#5b3760" stroke-width="3.2"/>
+ <path d="M32 75Q36 81 41 75" stroke="#854450" stroke-width="2.5" fill="none"/>
+ <ellipse cx="20" cy="73" rx="6" ry="3.8" fill="#ff9297"/><ellipse cx="53" cy="75" rx="6" ry="3.8" fill="#ff9297"/>
+ <g fill="#e37132" opacity=".33">
+  <circle cx="60" cy="96" r="5"/><circle cx="71" cy="92" r="2.7"/><circle cx="68" cy="99" r="1.8"/>
+  <circle cx="36" cy="36" r="4"/><circle cx="29" cy="43" r="2.5"/>
+ </g>
+ <use href="#ro8-glint" x="74" y="28"/><use href="#ro8-glint" transform="translate(95 49) scale(1.37)"/>
+ <use href="#ro8-glint" transform="translate(74 60) scale(.61)"/>
+ <circle cx="105" cy="24" r="3" fill="#ffb42b"/>
+</g>
+
+  <!-- Images du carnet de lecture. Repère commun de 120 sur 120. -->
+  <radialGradient id="rn8-pearl" cx=".35" cy=".2" r=".86">
+   <stop stop-color="#fff"/><stop offset=".58" stop-color="#fffdfb"/><stop offset=".85" stop-color="#eee8ff"/><stop offset="1" stop-color="#cdc7ed"/>
+  </radialGradient>
+  <radialGradient id="rn8-ink" cx=".32" cy=".12" r=".88">
+   <stop stop-color="#576585"/><stop offset=".55" stop-color="#374667"/><stop offset="1" stop-color="#1b2643"/>
+  </radialGradient>
+  <radialGradient id="rn8-pink" cx=".4" cy=".72" r=".76">
+   <stop stop-color="#ffd1bd"/><stop offset=".72" stop-color="#ff8898"/><stop offset="1" stop-color="#ed6689"/>
+  </radialGradient>
+  <linearGradient id="rn8-gold" x2=".28" y2="1">
+   <stop stop-color="#fff27a"/><stop offset=".47" stop-color="#ffc22a"/><stop offset="1" stop-color="#ff8310"/>
+  </linearGradient>
+  <linearGradient id="rn8-eye-color" x2=".08" y2="1">
+   <stop stop-color="#11182f"/><stop offset=".6" stop-color="#19284c"/><stop offset="1" stop-color="#4273a8"/>
+  </linearGradient>
+  <g id="rn8-eye" stroke="none">
+   <ellipse rx="6.9" ry="8.5" fill="#fffffc"/>
+   <ellipse rx="5.95" ry="7.63" fill="url(#rn8-eye-color)"/>
+   <circle cx="-1.85" cy="-2.7" r="2.66" fill="#fff"/><circle cx="2.9" cy="1.2" r="1.36" fill="#c6faff"/>
+   <path d="M-3.4 4.5Q0 6.7 2.7 4.9Q.2 8.5-3.4 4.5" fill="#8bdcff"/>
+  </g>
+  <g id="rn8-cheek" stroke="none">
+   <ellipse rx="5.3" ry="2.96" fill="#ff8799"/>
+   <path d="M-3-.6L-2 .62M-.75-.68L.45 .52" fill="none" stroke="#ffe2d9" stroke-width="1.13" stroke-linecap="round"/>
+  </g>
+  <ellipse id="rn8-shadow" cx="60" cy="108.6" rx="43" ry="5.4" fill="#5c4a8f" opacity=".14" stroke="none"/>
+  <g id="read-lama" stroke="#9683ab" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#rn8-shadow"/>
+   <g transform="translate(0 21) scale(1 .81)">
+   <path d="M37 78L38 102Q34 110 49 107L52 79M78 80L77 102Q74 109 88 107L90 77" fill="#c5b9e2"/>
+   <path d="M95 58Q104 56 106 48Q114 49 112 56Q116 66 101 69" fill="url(#rn8-pearl)"/>
+   <path d="M26 23L24 57Q15 60 20 69Q12 78 24 83Q24 92 32 91L33 103Q28 111 42 110L45 92Q51 96 58 92Q67 96 77 91Q84 95 89 92L90 103Q85 111 100 110L101 87Q110 84 106 75Q112 65 102 62Q102 54 90 55Q86 49 77 54Q71 50 62 55L47 55L48 23Z" fill="url(#rn8-pearl)"/>
+   <path d="M32 103Q24 113 42 110L43 104ZM90 103Q80 113 100 110V104Z" fill="#644077" stroke="#644077"/>
+   <path d="M41 25L42 61Q41 65 37 67Q46 69 44 76L51 75L47 54L48 25Z" fill="#ccc1eb" stroke="none"/>
+   <path d="M27 81Q30 84 36 81M63 84Q66 87 70 84M90 64Q94 62 96 66M92 89Q98 88 98 83" fill="none" stroke="#d4c2ed"/>
+   <path d="M49 73L48 80M59 74V81M71 74V81M83 74V80" stroke="#ec5275" stroke-width="4"/>
+   <path d="M47 54Q63 50 85 53L86 74Q68 80 46 74Z" fill="#18c6cf" stroke="#177d9b"/>
+   <path d="M48 59H84L84 71Q68 75 48 71Z" fill="#ffc731" stroke="none"/>
+   <path d="M49 65L56 60L63 65L56 70ZM67 65L74 60L81 65L74 70Z" fill="#fa6078" stroke="none"/>
+   </g>
+   <g transform="translate(4 1) scale(.93 .92)">
+   <path d="M18 23C10 17 14 5 18 5Q21 5 22 10Q25 12 27 19M41 18Q44 7 52 4C56 2 58 7 56 17L50 28" fill="url(#rn8-pearl)"/>
+   <path d="M18 12L23 22L19 21ZM47 19L53 10L50 23" fill="url(#rn8-pink)" stroke="none"/>
+   <path d="M12 30Q11 19 24 17Q26 10 34 14Q41 9 44 17Q55 17 55 27Q62 34 55 41Q55 49 42 50Q26 57 16 48Q5 48 8 38Q4 33 12 30Z" fill="url(#rn8-pearl)"/>
+   <path d="M24 19Q20 26 29 24Q35 28 40 22M50 32Q53 37 50 39" fill="none" stroke="#d2c4ec" stroke-width="1.65"/>
+   <use href="#rn8-eye" transform="translate(18 33) scale(.66)"/><use href="#rn8-eye" transform="translate(41 33) scale(.66)"/>
+   <use href="#rn8-cheek" transform="translate(14 40) scale(.72)"/><use href="#rn8-cheek" transform="translate(46 40) scale(.72)"/>
+   <ellipse cx="29" cy="42" rx="10" ry="7.8" fill="#ffdcc8" stroke="none"/>
+   <path d="M25 38Q29 36 33 38Q33 40 29 42Q25 41 25 38" fill="#513851" stroke="none"/>
+   <path d="M29 41V43Q25 46 24 43M29 43Q33 46 34 43" fill="none" stroke="#663e58" stroke-width="1.5"/>
+   </g>
+  </g>
+  <g id="read-panda" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" stroke="#24304f">
+   <use href="#rn8-shadow"/>
+   <ellipse cx="60" cy="81" rx="35" ry="28" fill="url(#rn8-ink)"/>
+   <ellipse cx="60" cy="89" rx="24" ry="19" fill="url(#rn8-pearl)" stroke="none"/>
+   <path d="M28 66Q11 80 25 93Q39 104 44 92Q49 87 39 71M94 65Q109 83 92 94Q75 101 75 88Q77 76 81 72" fill="url(#rn8-ink)"/>
+   <g id="rn8-paw" transform="translate(32 98) rotate(-32)">
+    <ellipse rx="12.2" ry="15.3" fill="url(#rn8-ink)"/>
+    <ellipse cy="3.2" rx="5.8" ry="4.85" fill="#ffa1ad" stroke="none"/>
+    <path d="M-5-4v-1M-.3-7v-1M4.6-5v-1" stroke="#ffa1ad" stroke-width="3.5"/>
+   </g>
+   <use href="#rn8-paw" transform="translate(120 0) scale(-1 1)"/>
+   <g transform="rotate(-4 60 43)">
+    <circle cx="28" cy="22" r="15.8" fill="url(#rn8-ink)"/><circle cx="92" cy="22" r="15.8" fill="url(#rn8-ink)"/>
+    <path d="M18 20Q20 12 29 12M84 17Q90 9 98 16" stroke="#8596b2" stroke-width="3.3" fill="none"/>
+    <path d="M13 51C13 30 31 12 59 12C88 12 107 30 107 51C107 72 87 79 60 79C31 79 13 70 13 51Z" fill="url(#rn8-pearl)" stroke="#8582ab"/>
+    <ellipse cx="35" cy="48" transform="rotate(32 35 48)" rx="12.5" ry="17.4" fill="url(#rn8-ink)" stroke="none"/>
+    <ellipse cx="85" cy="48" transform="rotate(-32 85 48)" rx="12.5" ry="17.4" fill="url(#rn8-ink)" stroke="none"/>
+    <use href="#rn8-eye" x="38" y="46"/><use href="#rn8-eye" x="82" y="46"/>
+    <use href="#rn8-cheek" x="31" y="62"/><use href="#rn8-cheek" x="89" y="62"/>
+    <path d="M54 57Q60 54 66 57Q66 61 60 62Q54 61 54 57Z" fill="#212844" stroke="none"/>
+    <path d="M54 65Q60 62 66 65Q60 76 54 65Z" fill="#fa7a91" stroke-width="1.3"/>
+    <path d="M52 63Q55 67 60 62Q65 67 68 63" fill="none" stroke-width="2"/>
+   </g>
+  </g>
+  <radialGradient id="rn8-fog" cx=".32" cy=".15" r=".88">
+   <stop stop-color="#dde7f4"/><stop offset=".52" stop-color="#b3c2db"/><stop offset=".83" stop-color="#97a4c6"/><stop offset="1" stop-color="#7a88ad"/>
+  </radialGradient>
+  <linearGradient id="rn8-leaf" x2=".2" y2="1">
+   <stop stop-color="#b7f639"/><stop offset=".55" stop-color="#52c840"/><stop offset="1" stop-color="#10865a"/>
+  </linearGradient>
+  <g id="read-koala" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" stroke="#596c99">
+   <use href="#rn8-shadow"/>
+   <path d="M33 73C25 88 32 108 59 108C85 108 94 93 86 72Z" fill="url(#rn8-fog)"/>
+   <ellipse cx="61" cy="92" rx="18" ry="15" fill="url(#rn8-pearl)" stroke="none"/>
+   <path d="M34 71Q15 84 32 93Q43 95 45 80M83 72Q103 88 86 94Q77 95 74 79" fill="url(#rn8-fog)"/>
+   <g id="rn8-koala-ear">
+    <path d="M46 35C51 20 34 8 23 10Q11 10 11 18L6 18L8 24Q-1 35 12 47L9 51Q24 56 37 51Z" fill="url(#rn8-fog)"/>
+    <path d="M12 31Q12 17 27 18Q45 21 38 41Q15 57 12 31Z" fill="url(#rn8-pink)" stroke="#a580a1" stroke-width="1.6"/>
+    <path d="M10 31Q12 25 18 26L14 30L19 36L12 36L15 41L22 40L22 49Q8 49 10 31" fill="#e1e4fd" stroke="none"/>
+   </g>
+   <use href="#rn8-koala-ear" transform="translate(120 0) scale(-1 1)"/>
+   <path d="M23 51C23 32 39 19 53 19Q49 12 55 13L62 17Q70 10 68 19Q96 22 97 51Q104 82 60 82Q17 82 23 51Z" fill="url(#rn8-fog)"/>
+   <path d="M33 39Q38 28 50 27" stroke="#e1eaff" stroke-width="4" fill="none"/>
+   <path d="M34 65Q41 58 48 61Q56 55 60 55Q68 55 74 61Q86 59 87 69Q83 81 59 80Q33 79 34 65" fill="url(#rn8-pearl)" stroke="none"/>
+   <use href="#rn8-eye" x="39" y="50"/><use href="#rn8-eye" x="81" y="50"/>
+   <use href="#rn8-cheek" x="32" y="61"/><use href="#rn8-cheek" x="88" y="61"/>
+   <path d="M50 56Q50 42 60 42Q70 42 70 56Q70 64 60 64Q50 64 50 56Z" fill="url(#rn8-ink)" stroke="#3a4058"/>
+   <path d="M54 51Q56 46 60 46" fill="none" stroke="#8a9ab8" stroke-width="3.1"/>
+   <path d="M54 67Q60 73 66 67" stroke="#3e405a" fill="none"/>
+   <path d="M20 97Q20 86 35 91Q49 99 42 109Q25 116 20 97ZM100 97Q100 86 85 91Q71 99 78 109Q95 116 100 97Z" fill="url(#rn8-fog)"/>
+   <path d="M26 96L28 93M32 97L34 94M94 96L92 93M88 97L86 94" stroke="#fff" stroke-width="2.7"/>
+   <path d="M49 104Q60 94 75 90" fill="none" stroke="#358452" stroke-width="3.6"/>
+   <path d="M56 98Q39 92 43 79Q61 82 56 98ZM60 95Q58 76 76 74Q74 90 60 95ZM63 95Q79 80 91 89Q82 103 63 95Z" fill="url(#rn8-leaf)" stroke="#308958" stroke-width="1.65"/>
+  </g>
+  <radialGradient id="rn8-bark" cx=".35" cy=".2" r=".86">
+   <stop stop-color="#f8a853"/><stop offset=".46" stop-color="#df7a37"/><stop offset="1" stop-color="#a5412d"/>
+  </radialGradient>
+  <g id="read-hibou" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" stroke="#883b2a">
+   <use href="#rn8-shadow"/>
+   <path d="M37 95Q30 100 30 108Q30 113 37 110Q42 115 45 110Q53 112 52 106L49 95M83 95Q90 100 90 108Q90 113 83 110Q78 115 75 110Q67 112 68 106L71 95" fill="url(#rn8-gold)"/>
+   <path d="M37 105L37 109M44 105L45 109M83 105V109M76 105L75 109" stroke-width="1.7" fill="none"/>
+   <path d="M18 45Q14 17 20 4Q29 19 43 21Q60 16 77 21Q91 19 100 4Q105 25 102 45C109 81 90 103 60 103C29 103 11 80 18 45Z" fill="url(#rn8-bark)"/>
+   <path d="M26 54Q26 102 60 102Q94 102 94 54Z" fill="#ffdb8d" stroke="none"/>
+   <path d="M42 77L47 82L52 77M68 77L73 82L78 77M55 89L60 94L65 89" fill="none" stroke="#eda255" stroke-width="3.8"/>
+   <path d="M20 53Q3 59 6 90Q6 95 14 90Q12 103 24 95Q28 100 34 85Q36 67 20 53ZM100 53Q117 59 114 90Q114 95 106 90Q108 103 96 95Q92 100 86 85Q84 67 100 53Z" fill="url(#rn8-bark)"/>
+   <path d="M17 72L14 83M25 77L22 87M103 72L106 83M95 77L98 87" stroke="#ffb553" stroke-width="3.7"/>
+   <g id="rn8-owl-eye">
+    <circle cx="36.8" cy="48" r="23.8" fill="url(#rn8-pearl)"/>
+    <circle cx="37" cy="48" r="16.9" fill="url(#rn8-gold)" stroke="#d37219" stroke-width="1.7"/>
+    <circle cx="37" cy="48" r="12.7" fill="url(#rn8-eye-color)" stroke="none"/>
+    <circle cx="33.1" cy="43.3" r="5.1" fill="#fff" stroke="none"/><circle cx="42" cy="48" r="2.1" fill="#f3fdfa" stroke="none"/>
+    <path d="M29 52Q37 58 45 52Q38 64 29 52Z" fill="#5286c2" stroke="none"/>
+   </g>
+   <use href="#rn8-owl-eye" transform="translate(120 0) scale(-1 1)"/>
+   <path d="M8 11Q16 22 36 22Q53 22 60 35Q67 22 84 22Q104 22 112 11Q109 25 94 28Q73 25 60 47Q47 25 26 28Q10 26 8 11Z" fill="url(#rn8-bark)"/>
+   <path d="M51 62Q60 53 69 62L60 75Z" fill="url(#rn8-gold)" stroke="#c05221" stroke-width="1.9"/>
+   <use href="#rn8-cheek" x="27" y="64"/><use href="#rn8-cheek" x="93" y="64"/>
+  </g>
+  <radialGradient id="rn8-pond" cx=".24" cy=".15" r=".87">
+   <stop stop-color="#e4ff91"/><stop offset=".6" stop-color="#8fdf51"/><stop offset="1" stop-color="#39b35c"/>
+  </radialGradient>
+  <radialGradient id="rn8-shell" cx=".33" cy=".12" r=".95">
+   <stop stop-color="#83e482"/><stop offset=".58" stop-color="#25b668"/><stop offset="1" stop-color="#067458"/>
+  </radialGradient>
+  <g id="read-tortue" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" stroke="#247350">
+   <use href="#rn8-shadow" transform="translate(0 -8)"/>
+   <path d="M23 67Q12 77 4 72Q7 82 24 84M44 81L56 83L55 96Q43 102 41 94ZM71 81L83 76L95 92Q92 101 80 97Z" fill="#48ac59"/>
+   <path d="M38 81Q38 95 32 102Q17 104 17 96L26 80M56 79L61 99Q68 108 78 100L75 82" fill="url(#rn8-pond)"/>
+   <path d="M68 66Q88 62 91 41C95 22 115 32 115 52Q115 72 92 72Q89 87 73 87Z" fill="url(#rn8-pond)"/>
+   <ellipse cx="92" cy="47" rx="23.4" ry="23.7" fill="url(#rn8-pond)" stroke="none"/>
+   <path d="M66 54C63 30 78 22 92 22Q114 22 115 52" fill="url(#rn8-pond)"/>
+   <path d="M75 36Q79 28 90 28" stroke="#f3ffd1" stroke-width="4" fill="none"/>
+   <use href="#rn8-eye" x="88" y="45"/><use href="#rn8-eye" transform="translate(109 45) scale(.71 .84)"/>
+   <use href="#rn8-cheek" x="85" y="56"/>
+   <path d="M93 57Q100 61 107 56Q101 71 93 57Z" fill="#ff8f91" stroke="#31594e" stroke-width="1.65"/>
+   <path d="M99 50L99 51M103 50L103 51" stroke="#519642" stroke-width="1.7"/>
+   <path d="M16 73Q20 91 52 91Q78 91 84 72Z" fill="url(#rn8-gold)" stroke="#ae7626"/>
+   <path d="M40 82L38 87M62 82L63 88" stroke="#d3882a"/>
+   <path d="M12 73Q10 30 47 30Q77 30 84 73Z" fill="url(#rn8-shell)"/>
+   <path d="M33 53L40 40L56 40L65 53L58 65L40 65ZM40 40L37 32M55 40L58 33M33 53L17 51M65 53L77 50M40 65L34 74M58 65L64 74" fill="url(#rn8-leaf)" stroke="#127452" stroke-width="2.9"/>
+   <path d="M22 46Q26 39 34 37M43 44H50" stroke="#c4ff97" stroke-width="3" fill="none"/>
+   <path d="M13 68Q44 77 83 67Q91 66 88 75Q46 87 11 76Q6 69 13 68Z" fill="url(#rn8-pond)"/>
+   <path d="M69 99L69 101M74 98L74 100M22 98L21 99M26 99L25 101" stroke="#e5ffbd" stroke-width="2.6"/>
+  </g>
+  <radialGradient id="rn8-red" cx=".31" cy=".2" r=".82">
+   <stop stop-color="#ffac59"/><stop offset=".38" stop-color="#ff5c34"/><stop offset=".73" stop-color="#ff393e"/><stop offset=".94" stop-color="#df1641"/><stop offset="1" stop-color="#f7375c"/>
+  </radialGradient>
+  <g id="read-tomate" stroke-linecap="round" stroke-linejoin="round">
+   <use href="#rn8-shadow" transform="translate(0 1)"/>
+   <path d="M12 62C12 36 31 24 59 31C86 22 110 37 110 63C110 93 87 109 61 109C31 109 12 89 12 62Z" fill="url(#rn8-red)" stroke="#c5283b" stroke-width="2.6"/>
+   <path d="M30 34Q45 26 92 32Q84 37 68 42Q79 47 77 58Q65 55 59 46Q47 52 40 56Q37 43 50 42Z" fill="#cb313a" opacity=".58"/>
+   <path d="M24 58Q25 51 31 47" fill="none" stroke="#ffd99e" stroke-width="7.5"/>
+   <ellipse cx="22" cy="68" rx="2.6" ry="3.4" fill="#ffca98"/>
+   <path d="M71 101Q91 96 99 77" stroke="#ff7485" stroke-width="4.3" fill="none"/>
+   <path d="M54 32Q48 23 32 19Q50 13 60 30Q56 16 63 8Q71 7 70 13Q64 17 64 28Q75 16 89 20Q79 24 72 32Q88 30 96 40Q86 39 65 37Q74 42 74 52Q60 44 59 39Q50 46 41 50Q42 42 50 37Q36 39 23 38Q33 30 54 32Z" fill="url(#rn8-leaf)" stroke="#227b38" stroke-width="2.35"/>
+   <path d="M64 13Q61 17 62 22M48 33L38 34M76 34L83 35" fill="none" stroke="#cbfb66" stroke-width="2"/>
+  </g>
+  <radialGradient id="rn8-spring" cx=".5" cy=".29" r=".76">
+   <stop stop-color="#f3ff8b"/><stop offset=".58" stop-color="#b1ed34"/><stop offset="1" stop-color="#44b84b"/>
+  </radialGradient>
+  <g id="read-salade" stroke-linecap="round" stroke-linejoin="round" stroke="#278d45" stroke-width="2.3">
+   <use href="#rn8-shadow" transform="translate(0 -2)"/>
+   <path d="M25 67C5 61 10 45 12 41Q6 29 21 29Q22 13 39 21Q43 8 55 15Q64 2 76 16Q92 6 94 24Q107 19 107 34Q118 37 112 50Q118 75 84 78Z" fill="url(#rn8-leaf)"/>
+   <path d="M32 68Q22 55 27 46Q17 31 39 29Q45 18 58 22Q64 11 76 25Q93 21 99 40Q94 62 76 73Z" fill="url(#rn8-spring)"/>
+   <path d="M32 69Q28 43 41 44Q37 30 55 36Q59 23 71 29Q83 25 86 43Q66 76 32 69Z" fill="url(#rn8-leaf)"/>
+   <path d="M32 57Q41 43 57 47Q66 32 75 44Q88 30 97 44Q112 41 108 57Q119 64 109 73Q101 106 54 106L28 79Z" fill="url(#rn8-spring)"/>
+   <path d="M60 99Q56 72 69 70Q63 52 84 58Q91 47 102 57Q122 55 112 76Q116 92 101 93Q93 107 61 106Z" fill="url(#rn8-leaf)"/>
+   <path d="M67 101Q91 88 102 64M85 88L84 71M95 77L105 73" fill="none" stroke="#d4f67b" stroke-width="3.1"/>
+   <path d="M15 75Q-1 67 11 54Q3 40 22 40Q31 32 41 46Q58 45 56 60Q74 63 77 81Q84 102 66 108Q44 112 22 97Q9 92 15 75Z" fill="url(#rn8-pond)"/>
+   <path d="M8 81Q3 59 22 63Q20 52 34 56Q48 50 50 66Q66 54 68 75Q79 80 74 97Q75 109 59 109Q34 110 17 95Q6 95 8 81Z" fill="url(#rn8-leaf)"/>
+   <path d="M66 103Q45 96 24 74M38 86L20 83M53 96L44 70M59 99L60 79" fill="none" stroke="#d2f77b" stroke-width="3.4"/>
+   <path d="M14 73Q14 66 22 68M28 66Q27 60 34 61M92 62Q96 58 100 61M47 29L52 27" stroke="#e9ff99" fill="none" stroke-width="3.7"/>
+  </g>
+  <radialGradient id="rn8-yellow" cx=".32" cy=".29" r=".78">
+   <stop stop-color="#fffba9"/><stop offset=".48" stop-color="#ffeb50"/><stop offset=".82" stop-color="#ffce1d"/><stop offset="1" stop-color="#ffa616"/>
+  </radialGradient>
+  <g id="read-banane" stroke-linejoin="round" stroke-linecap="round">
+   <use href="#rn8-shadow" transform="translate(8 -7) scale(.9 1)"/>
+   <path d="M88 10L100 12L99 31Q110 36 109 50C101 99 51 115 10 92Q5 90 8 84C64 81 72 59 79 38Q81 32 88 30Z" fill="url(#rn8-yellow)" stroke="#ce7d13" stroke-width="2.6"/>
+   <path d="M89 29L89 11L99 12L97 31L102 36Q93 33 83 36Z" fill="#bdd936"/>
+   <path d="M7 84L15 83L12 93L8 92ZM87 9Q93 5 102 10L102 15L88 14Z" fill="#88522b" stroke="#77482a" stroke-width="2.1"/>
+   <path d="M95 36Q89 81 24 89" stroke="#fff9a6" stroke-width="5" fill="none"/>
+   <path d="M107 48Q94 97 27 96" fill="none" stroke="#ef9a0a" stroke-width="2.8"/>
+   <path d="M90 25L91 19M89 39L87 45" stroke="#fffddb" stroke-width="3" fill="none"/>
+   <path d="M102 43L102 44M99 48L99 49M72 89L73 88M78 84L78 85" stroke="#cd7317" stroke-width="2.6"/>
+  </g>
+  <radialGradient id="rn8-kiwigreen">
+   <stop stop-color="#fcffa2"/><stop offset=".54" stop-color="#d5ef50"/><stop offset=".86" stop-color="#a9d524"/><stop offset="1" stop-color="#5aab40"/>
+  </radialGradient>
+  <linearGradient id="rn8-skin" x2=".95" y2=".5">
+   <stop stop-color="#ffd188"/><stop offset=".5" stop-color="#bc662e"/><stop offset="1" stop-color="#984926"/>
+  </linearGradient>
+  <g id="rn8-seeds" stroke-linecap="round">
+   <path d="M0-12V-33M3-11L7-34M7-11L15-31M10-10L22-25" stroke="#fcffb1" stroke-width="2" fill="none" opacity=".8"/>
+   <path d="M2-22L2-18M7-24L6-21M10-20L9-17M15-19L13-16" stroke="#533227" stroke-width="3.2" fill="none"/>
+  </g>
+  <g id="read-kiwi">
+   <use href="#rn8-shadow" transform="translate(0 -1)"/>
+   <g transform="rotate(-32 60 60)">
+    <path d="M10 58C15 9 105 0 109 52C113 92 94 106 58 106C26 106 6 92 10 58Z" fill="url(#rn8-skin)" stroke="#784024" stroke-width="2.6"/>
+    <path d="M14 74L16 76M19 80L20 84M25 87L23 89M31 94L30 90M37 97L36 94M44 99L45 96M52 97L52 100M60 100L61 97M70 97L71 99M76 94L76 96M84 92L85 94M92 87L93 89M97 83L98 85M103 76L104 78" stroke="#f8a052" stroke-width="2.3" stroke-linecap="round"/>
+    <ellipse cx="60" cy="51" rx="49" ry="40.6" fill="url(#rn8-kiwigreen)" stroke="#95552c" stroke-width="3.9"/>
+    <ellipse cx="60" cy="51" rx="46" ry="37.5" fill="none" stroke="#e9f853" stroke-width="1.7"/>
+    <g transform="translate(60 51) scale(1.21 .95)">
+     <use href="#rn8-seeds"/><use href="#rn8-seeds" transform="rotate(45)"/><use href="#rn8-seeds" transform="rotate(90)"/><use href="#rn8-seeds" transform="rotate(135)"/>
+     <use href="#rn8-seeds" transform="rotate(180)"/><use href="#rn8-seeds" transform="rotate(225)"/><use href="#rn8-seeds" transform="rotate(270)"/><use href="#rn8-seeds" transform="rotate(315)"/>
+     <ellipse rx="12.8" ry="13.8" fill="#fffedd"/><ellipse cx="-3" cy="-2" rx="7" ry="9" fill="#fff" opacity=".64"/>
+    </g>
+    <path d="M29 31Q35 24 48 21M21 42L23 39" stroke="#fcffcd" stroke-width="4" fill="none" stroke-linecap="round"/>
+   </g>
+  </g>
+
+   <!-- Petits décors des phrases. Chaque animal mesure 96 unités, sans raccourci de perspective. -->
+   <linearGradient id="read-wall" x2="0" y2="1">
+    <stop stop-color="#b6e4ff"/><stop offset="1" stop-color="#edfaff"/>
+   </linearGradient>
+   <linearGradient id="read-floor" x2="0" y2="1">
+    <stop stop-color="#f8cc8d"/><stop offset="1" stop-color="#ffeac1"/>
+   </linearGradient>
+   <linearGradient id="read-green" x2="0" y2="1">
+    <stop stop-color="#94d45d"/><stop offset="1" stop-color="#e3f99a"/>
+   </linearGradient>
+   <linearGradient id="read-board" x2=".12" y2="1">
+    <stop stop-color="#ffcd69"/><stop offset=".45" stop-color="#ff9a25"/><stop offset="1" stop-color="#f57920"/>
+   </linearGradient>
+   <linearGradient id="read-steel">
+    <stop stop-color="#304783"/><stop offset=".4" stop-color="#5a8ebe"/><stop offset="1" stop-color="#102c57"/>
+   </linearGradient>
+   <linearGradient id="read-leg">
+    <stop stop-color="#a0492b"/><stop offset=".35" stop-color="#ec8741"/><stop offset="1" stop-color="#9d4527"/>
+   </linearGradient>
+   <g id="read-room" stroke-linejoin="round">
+    <rect width="300" height="144" fill="url(#read-wall)"/>
+    <path d="M12 0V140M38 0V140M64 0V140M90 0V140M116 0V140M142 0V140M168 0V140M194 0V140M220 0V140M246 0V140M272 0V140M298 0V140" stroke="#fff" stroke-width="12" opacity=".19"/>
+    <path d="M0 143H300V210H0Z" fill="url(#read-floor)"/>
+    <path d="M0 166H300M0 198H300M44 145L-2 209M114 146L102 210M185 146L197 210M257 146L296 210" stroke="#eaaf6b" stroke-width="1.7" opacity=".59"/>
+    <path d="M0 137H300" stroke="#b3d2ee" stroke-width="15"/>
+    <path d="M0 136H300" stroke="#fff" stroke-width="11"/>
+    <path d="M0 81H59L246 210H117Z" fill="#ffffec" opacity=".31"/>
+    <g stroke-linecap="round">
+     <rect x="-24" y="-19" width="79" height="95" rx="6" fill="#76d9fa" stroke="#a2c9e6" stroke-width="14"/>
+     <path d="M0 56Q9 33 21 55Q33 40 47 58V70H0Z" fill="#6fc79c"/>
+     <path d="M0 66Q32 47 49 69V77H0Z" fill="#afda73"/>
+     <path d="M17 0V72M0 36H53" stroke="#fff" stroke-width="6"/>
+     <rect x="-24" y="-19" width="79" height="95" rx="6" fill="none" stroke="#fff" stroke-width="10"/>
+     <path d="M0 79H61" stroke="#8eb5cc" stroke-width="10"/><path d="M0 77H61" stroke="#fffde9" stroke-width="9"/>
+    </g>
+    <g transform="translate(256 38) rotate(6)">
+     <path d="M-14-14L0-28L14-14" fill="none" stroke="#85bbcd" stroke-width="2"/>
+     <rect x="-24" y="-21" width="48" height="45" rx="5" fill="#96c7dd"/>
+     <rect x="-24" y="-23" width="48" height="44" rx="5" fill="#fffdf4" stroke="#99b7d0" stroke-width="1.7"/>
+     <rect x="-18" y="-17" width="36" height="32" rx="2" fill="#afeaf4"/>
+     <circle cx="7" cy="-7" r="6" fill="#ffdb72"/>
+     <path d="M-18 6Q-10-10 2 4Q13-1 18 7V14H-18Z" fill="#90db91"/>
+    </g>
+   </g>
+   <g id="read-table-leg" stroke="#893724" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M-10 98H10L8 167Q8 173 5 174Q13 188 3 189H-3Q-13 188-5 174Q-8 173-8 167Z" fill="url(#read-leg)"/>
+    <path d="M-10 112H10V123H-10Z" fill="#cc642e"/>
+    <path d="M-4 129L-3.5 165M-5 117H3" fill="none" stroke="#ffc275" stroke-width="2" stroke-linecap="round"/>
+   </g>
+   <g id="read-table" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cy="187" rx="93" ry="9" fill="#9d5a41" opacity=".19"/>
+    <use href="#read-table-leg" x="-76"/><use href="#read-table-leg" x="76"/>
+    <rect x="-87" y="95" width="174" height="13" rx="5" fill="#ac4429" stroke="#903c22" stroke-width="2.6"/>
+    <path d="M-84 83H84L94 93H-94Z" fill="#ffad98" stroke="#be4057" stroke-width="2.6"/>
+    <path d="M-94 92H94V103Q81 116 71 103Q59 116 47 103Q35 116 23 103Q11 116 0 103Q-11 116-23 103Q-35 116-47 103Q-59 116-71 103Q-81 116-94 103Z" fill="#ef4d69" stroke="#b83052" stroke-width="2.8"/>
+    <path d="M-82 85V106M-59 85V106M-35 85V106M-12 85V106M12 85V106M35 85V106M59 85V106M82 85V106" stroke="#fffde8" stroke-width="9.5" stroke-linecap="butt" opacity=".55"/>
+    <path d="M-91 96H91" stroke="#fff0db" stroke-width="5" opacity=".62"/>
+   </g>
+
+   <g id="read-bloom">
+    <path d="M-2 13Q-8 7-14 10Q-9 17-2 13M1 11Q2 4 11 4Q10 10 1 11" fill="#51a766"/>
+    <path d="M0 13V0" fill="none" stroke="#55ad64" stroke-width="2"/>
+    <circle cx="-4.8" cy="-2" r="4.3" fill="#fff"/><circle cx="4.8" cy="-2" r="4.3" fill="#fff"/>
+    <circle cy="-6" r="4.3" fill="#fff"/><circle cx="-3.3" cy="3.3" r="4.3" fill="#fff"/>
+    <circle cx="3.3" cy="3.3" r="4.3" fill="#fff"/><circle r="3.6" fill="#ffb430"/>
+   </g>
+   <g id="read-park">
+    <rect width="300" height="156" fill="url(#read-wall)"/>
+    <path d="M0 42V12Q10 8 20 18Q44-8 59 20Q80 13 83 32Q102 40 75 42Z" fill="#fff"/>
+    <circle cx="260" cy="28" r="20" fill="#ffe484"/>
+    <path d="M222 51Q217 37 232 38Q241 19 256 33Q273 26 279 43Q294 40 300 54H219Z" fill="#fffffa" opacity=".9"/>
+    <path d="M0 104Q52 20 170 100Q247 46 300 74V151H0Z" fill="#8ad8ae"/>
+    <path d="M0 80Q16 65 34 85Q65 64 77 103Q96 84 125 105Q151 96 177 115Q205 92 226 109Q240 70 269 93Q282 76 300 83V156H0Z" fill="#62bf83"/>
+    <path d="M0 127Q13 106 40 119Q69 100 97 120Q130 109 158 130Q180 117 208 137Q238 107 258 115Q291 100 300 111V159H0Z" fill="#8cd955"/>
+    <path d="M0 137Q168 148 300 136V210H0Z" fill="url(#read-green)"/>
+    <path d="M13 144Q8 131 15 135L19 142Q23 127 26 133L23 144M280 86Q281 82 286 85Q282 92 280 86M95 198Q87 186 90 185Q93 184 97 194Q99 183 103 186Q108 189 98 198M279 207Q284 197 289 199Q290 202 279 207" fill="#66ba63"/>
+    <path d="M4 175Q10 170 15 175M231 195Q235 190 242 195M54 196L60 192L68 196" stroke="#ffffc2" stroke-width="3" stroke-linejoin="round" fill="none" opacity=".9"/>
+    <use href="#read-bloom" transform="translate(20 187) scale(.92)"/>
+    <use href="#read-bloom" transform="translate(38 181) scale(.57)"/>
+    <use href="#read-bloom" transform="translate(284 123) scale(.86)"/>
+    <use href="#read-bloom" transform="translate(266 132) scale(.6)"/>
+   </g>
+   <g id="read-seat-side" stroke="#193864" stroke-linejoin="round" stroke-width="3">
+    <rect x="-7" y="20" width="14" height="165" rx="5" fill="url(#read-steel)"/>
+    <path d="M-12 181H12L14 189H-14Z" fill="#244774"/>
+   </g>
+   <g id="read-slat">
+    <rect x="-90" y="-11" width="180" height="22" rx="7" fill="url(#read-board)" stroke="#ae4c23" stroke-width="2.7"/>
+    <path d="M-81-6H81" stroke="#ffdf91" stroke-width="3"/>
+    <circle cx="-72" cy="1" r="3.4" fill="#ad5026"/><circle cx="72" cy="1" r="3.4" fill="#ad5026"/>
+   </g>
+   <g id="read-seat" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cy="187" rx="94" ry="9" fill="#22663d" opacity=".2"/>
+    <use href="#read-seat-side" x="-72"/><use href="#read-seat-side" x="72"/>
+    <use href="#read-slat" y="35"/><use href="#read-slat" y="63"/>
+    <path d="M-80 81H80L93 94V99Q93 104 86 104H-86Q-93 104-93 99V94Z" fill="#ca531f" stroke="#8d3e1f" stroke-width="3"/>
+    <path d="M-80 81H80L93 95H-93Z" fill="url(#read-board)" stroke="#ae4c23" stroke-width="2.5"/>
+    <path d="M-89 92H89M-83 86H83" stroke="#ffd166" stroke-width="2"/>
+    <path d="M-77 66H-89Q-95 66-95 73V90H-86V76H-77ZM77 66H89Q95 66 95 73V90H86V76H77Z" fill="#345383" stroke="#193864" stroke-width="3"/>
+   </g>
+   <linearGradient id="read-paper" x2="0" y2="1">
+    <stop stop-color="#ffe4db"/><stop offset="1" stop-color="#fff5c6"/>
+   </linearGradient>
+   <linearGradient id="read-kraft" x2="0" y2="1">
+    <stop stop-color="#ffc36d"/><stop offset="1" stop-color="#db8c43"/>
+   </linearGradient>
+   <g id="read-nursery">
+    <rect width="300" height="160" fill="url(#read-paper)"/>
+    <path d="M0 148H300V210H0Z" fill="#9adbd7"/>
+    <path d="M0 142H300" stroke-width="15" stroke="#e8bf9c"/>
+    <path d="M0 141H300" stroke-width="10" stroke="#fffdf3"/>
+    <g fill="#e9b88c" opacity=".37">
+     <circle cx="23" cy="68" r="4"/><circle cx="97" cy="68" r="4"/><circle cx="169" cy="68" r="4"/><circle cx="243" cy="68" r="4"/>
+     <circle cx="60" cy="45" r="4"/><circle cx="133" cy="45" r="4"/><circle cx="207" cy="45" r="4"/><circle cx="280" cy="45" r="4"/>
+     <circle cx="60" cy="91" r="4"/><circle cx="133" cy="91" r="4"/><circle cx="207" cy="91" r="4"/><circle cx="280" cy="91" r="4"/>
+    </g>
+    <path transform="translate(0 -10)" d="M0 5Q159 45 300 4" fill="none" stroke="#bb8567" stroke-width="2.6"/>
+    <g transform="translate(0 -10)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+     <path d="M12 9L34 14L18 33Z" fill="#fa8490" stroke="#fa8490"/>
+     <path d="M51 18L74 21L59 41Z" fill="#45bccc" stroke="#45bccc"/>
+     <path d="M92 23L114 25L101 46Z" fill="#ffb02c" stroke="#ffb02c"/>
+     <path d="M137 26H160L149 47Z" fill="#f88595" stroke="#f88595"/>
+     <path d="M180 25L203 23L194 46Z" fill="#43beab" stroke="#43beab"/>
+     <path d="M224 21L246 17L239 41Z" fill="#ffbf35" stroke="#ffbf35"/>
+     <path d="M266 14L288 8L283 33Z" fill="#f58390" stroke="#f58390"/>
+    </g>
+    <ellipse cx="149" cy="183" rx="162" ry="25" fill="#fff5e0" opacity=".64"/>
+    <ellipse cx="149" cy="183" rx="149" ry="20" stroke="#fffbeb" stroke-width="2" fill="none"/>
+   </g>
+   <g id="read-carton" stroke="#a96029" stroke-width="3" stroke-linejoin="round">
+    <ellipse cy="184" rx="83" ry="10" fill="#a76b43" stroke="none" opacity=".23"/>
+    <path d="M-65 115L-54 74H54L65 115Z" fill="#9a5125"/>
+    <path d="M-55 74L-65 110L-95 88L-80 62ZM55 74L65 110L95 88L80 62Z" fill="#ffca7e"/>
+    <path d="M-65 110L-54 74V110ZM65 110L54 74V110Z" fill="#e7a14b" stroke="none"/>
+    <path d="M-51 78H52" stroke="#7f441e" opacity=".77"/>
+   </g>
+   <g id="read-flap" stroke="#a96029" stroke-width="3" stroke-linejoin="round">
+    <path d="M-65 110H65V180Q65 185 60 185H-60Q-65 185-65 180Z" fill="url(#read-kraft)"/>
+    <path d="M-10 110H10V182H-10Z" fill="#ffe393" stroke="none"/>
+    <path d="M-63 116H63V142H-63Z" fill="#ae6136" opacity=".44" stroke="none"/>
+    <path d="M-65 110H65L78 135H-78Z" fill="#ffd89a"/>
+    <path d="M-11 112H11L15 133H-15Z" fill="#fff0bd" stroke="none"/>
+    <path d="M-63 111H63" stroke="#ffe8b1" stroke-width="2"/>
+    <g transform="translate(-39 158) rotate(-8)" stroke="none">
+     <rect x="-15" y="-13" width="30" height="26" rx="5" fill="#fff9df"/>
+     <path d="M-6 7V-7M-10-2L-6-7L-2-2M6 7V-7M2-2L6-7L10-2" stroke="#a46031" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </g>
+   </g>
+
+<!-- Le livre qui s'ouvre sur le château. -->
+<linearGradient id="rb8-gold" x2=".28" y2="1">
+ <stop stop-color="#fff990"/><stop offset=".44" stop-color="#ffdc29"/><stop offset="1" stop-color="#ff960e"/>
+</linearGradient>
+<linearGradient id="rb8-blue" x2=".07" y2="1">
+ <stop stop-color="#68eeff"/><stop offset=".46" stop-color="#31c6f4"/><stop offset="1" stop-color="#1284d5"/>
+</linearGradient>
+<linearGradient id="rb8-purple" x2=".15" y2="1">
+ <stop stop-color="#d18cff"/><stop offset=".4" stop-color="#aa5fee"/><stop offset="1" stop-color="#7039c9"/>
+</linearGradient>
+<linearGradient id="rb8-rose" x2=".26" y2="1">
+ <stop stop-color="#ffa494"/><stop offset=".37" stop-color="#ff7397"/><stop offset="1" stop-color="#e93368"/>
+</linearGradient>
+<linearGradient id="rb8-paper" x2="0" y2="1">
+ <stop stop-color="#fff"/><stop offset=".51" stop-color="#fff8d8"/><stop offset="1" stop-color="#ffd38d"/>
+</linearGradient>
+<linearGradient id="rb8-page">
+ <stop stop-color="#fff5cb"/><stop offset=".26" stop-color="#fffef8"/><stop offset=".69" stop-color="#fffbe7"/><stop offset=".95" stop-color="#ffd699"/><stop offset="1" stop-color="#f8ac80"/>
+</linearGradient>
+<linearGradient id="rb8-stone">
+ <stop stop-color="#ffbf9b"/><stop offset=".19" stop-color="#fff8df"/><stop offset=".61" stop-color="#ffefd7"/><stop offset=".87" stop-color="#ffccaa"/><stop offset="1" stop-color="#f7988a"/>
+</linearGradient>
+<g id="rb8-spark" stroke-linejoin="round">
+ <path d="M0-15Q3-2 12 0Q3 2 0 15Q-2 3-12 0Q-3-2 0-15Z" fill="url(#rb8-gold)" stroke="#f59c18" stroke-width="1.8"/>
+ <path d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z" fill="#ffffcd"/>
+</g>
+<g id="rb8-leaf">
+ <path d="M0 0Q-14-13-14-24Q-2-26 0 0Z" fill="#6fd959" stroke="#159c65" stroke-width="2.1"/>
+</g>
+<g id="rb8-daisy" stroke="#ee5577" stroke-width="1.8">
+ <path d="M-5-4C-8-16 8-16 5-4C18-4 14 10 5 5C11 15-6 18-4 6C-13 13-21-3-5-4Z" fill="#ff86ad"/>
+ <circle r="4.8" fill="#ffe346" stroke="#ff842c"/>
+ <circle cx="-1" cy="-1.7" r="1.8" stroke="none" fill="#fffabb"/>
+</g>
+<g id="rb8-open">
+ <path d="M118 106Q83 81 29 89L9 119Q5 127 14 128Q72 125 107 136Q118 143 129 136Q163 125 222 128Q231 126 227 119L207 89Q154 81 118 106" stroke="#5c319e" stroke-width="3.1" fill="url(#rb8-purple)"/>
+ <path d="M16 123Q66 119 110 131Q118 136 126 131Q177 119 220 123" stroke="#eb99ff" fill="none" stroke-width="2.4"/>
+</g>
+<g id="rb8-sheet">
+ <path d="M118 100Q77 77 32 88L18 120Q78 116 118 131" fill="url(#rb8-paper)" stroke="#be655c" stroke-width="2"/>
+ <path d="M23 116Q74 111 111 126" fill="none" stroke="#e9a95e" stroke-width="2"/>
+ <path d="M118 100Q79 74 37 81L23 113Q80 108 118 128" fill="url(#rb8-paper)" stroke="#cf8561" stroke-width="2.2"/>
+ <path d="M118 97Q82 68 42 76L27 108C56 103 85 105 118 125Z" fill="url(#rb8-page)" stroke="#d69474" stroke-width="2"/>
+ <path d="M44 79Q81 73 109 96" stroke="#fff" stroke-width="3" fill="none"/>
+ <path d="M45 93Q54 91 62 92M42 100Q70 97 92 106" stroke="#ffe0a2" stroke-width="2.4" fill="none"/>
+</g>
+<g id="rb8-tower" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M-14-5Q0-8 14-5V34Q0 39-14 34Z" fill="url(#rb8-stone)" stroke="#c76e68" stroke-width="2.4"/>
+ <path d="M-13 7Q0 10 13 7V0H-13Z" fill="#ed967f"/>
+ <path d="M-5 25V17A5 5 0 0 1 5 17V25Z" fill="#7658cb" stroke="#88427a" stroke-width="1.9"/>
+ <path d="M-2.5 19Q-2.6 15 1 15" fill="none" stroke="#7eeaff" stroke-width="2.3"/>
+ <path d="M-12 28H-7M6 31H11M8 11H11" stroke="#f0ac87" stroke-width="2.4"/>
+ <path d="M-17 0Q-5-13-2-28Q0-33 2-28Q5-14 17 0Q20 4 15 5Q0 8-15 5Q-20 4-17 0" fill="url(#rb8-rose)" stroke="#b23169" stroke-width="2.5"/>
+ <path d="M0-21Q-1-9-6 1L-14 1Q-5-9 0-21" fill="#ffc2be"/>
+ <path d="M4-14Q7-5 14 1H7Z" fill="#cf205a" opacity=".8"/>
+ <circle cy="-29.5" r="3.5" fill="#ffe762" stroke="#f88a20" stroke-width="1.6"/>
+</g>
+<g id="reading-art" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="118" cy="161" rx="98" ry="9.5" fill="#643681" opacity=".24"/>
+ <!-- Deux reliures et leurs signets. -->
+ <g transform="rotate(-2 118 148)">
+  <path d="M40 143H198Q206 143 206 153Q206 163 198 163H40Z" fill="url(#rb8-blue)" stroke="#225cae" stroke-width="3"/>
+  <path d="M45 147H184Q179 153 184 159H45Z" fill="url(#rb8-paper)" stroke="#225cae" stroke-width="2"/>
+  <path d="M46 153H131M151 153H172" stroke="#f1ae70" stroke-width="1.8"/>
+  <path d="M40 143V163M188 147H198Q201 147 201 151" stroke="#bafcff" stroke-width="2.5" fill="none"/>
+  <path d="M71 153H86L83 170L77 165L68 170Z" fill="#ff5981" stroke="#cb3664" stroke-width="2"/>
+ </g>
+ <g transform="rotate(1 118 133)">
+  <path d="M34 123H195V144H34Q26 144 26 133Q26 123 34 123Z" fill="url(#rb8-rose)" stroke="#ad3268" stroke-width="3"/>
+  <path d="M49 127H190V140H49Q54 133 49 127" fill="url(#rb8-paper)" stroke="#ae365c" stroke-width="2"/>
+  <path d="M59 134H79M137 134H186" stroke="#eead76" stroke-width="1.8"/>
+  <path d="M32 133Q32 127 40 127M195 127V136" stroke="#ffc2c4" fill="none" stroke-width="3"/>
+  <path d="M153 134H167L171 153L161 148L155 153Z" fill="#ffca31" stroke="#eb721e" stroke-width="1.8"/>
+ </g>
+ <use href="#rb8-open"/>
+ <use href="#rb8-sheet"/><use href="#rb8-sheet" transform="translate(236) scale(-1 1)"/>
+ <ellipse cx="118" cy="104" rx="66" ry="7" fill="#ea955a" opacity=".33"/>
+ <path d="M54 102Q52 92 64 92Q64 81 78 87Q116 77 157 85Q169 79 170 91Q189 90 181 102Q119 114 54 102" fill="#98e86d" stroke="#42b97a" stroke-width="2"/>
+ <!-- Le donjon et sa bannière. -->
+ <path d="M118 26V5" stroke="#a34858" stroke-width="3"/>
+ <path d="M119 6Q129 0 139 6Q145 9 151 6Q145 17 135 15Q124 11 119 16Z" fill="url(#rb8-rose)" stroke="#c0386b" stroke-width="1.9"/>
+ <path d="M123 8Q129 5 135 8" stroke="#ffc8bf" stroke-width="2.5" fill="none"/>
+ <path d="M94 51Q118 47 142 51L141 88H95Z" stroke="#b06a74" stroke-width="2.6" fill="url(#rb8-stone)"/>
+ <path d="M95 51L141 51V60Q118 67 95 60Z" fill="#f3a295"/>
+ <path d="M89 51Q108 35 115 18Q118 13 121 18Q130 38 147 51Q151 55 145 56Q118 61 91 56Q85 55 89 51" fill="url(#rb8-purple)" stroke="#6336a6" stroke-width="3"/>
+ <path d="M95 52Q110 36 117 21Q112 41 106 53" fill="#ebbfff"/>
+ <path d="M120 24Q128 42 141 52L134 53" fill="#7741bc"/>
+ <path d="M102 39Q117 43 134 39" stroke="#ffcc5d" stroke-width="2.4" fill="none"/>
+ <circle cx="118" cy="17" r="4" fill="url(#rb8-gold)" stroke="#dc7d12" stroke-width="1.7"/>
+ <circle cx="118" cy="68" r="7" fill="#63daff" stroke="#99517a" stroke-width="2.1"/>
+ <path d="M118 62V74M112 68H124" stroke="#fff6bd" stroke-width="2"/>
+ <path d="M98 68H103M132 64H137" stroke="#f2ad93" stroke-width="2.8"/>
+ <path d="M86 74H100V80H108V77H128V80H136V74H150V102Q118 108 86 102Z" fill="url(#rb8-paper)" stroke="#cb7768" stroke-width="2.5"/>
+ <path d="M92 88H101M135 93H143M98 96H103M133 85H143" stroke="#f4ad8c" stroke-width="3"/>
+ <use href="#rb8-tower" x="80" y="65"/>
+ <use href="#rb8-tower" x="156" y="65"/>
+ <path d="M105 105V95C105 77 131 77 131 95V105Z" fill="url(#rb8-purple)" stroke="#a6496e" stroke-width="2.4"/>
+ <path d="M109 103V95Q109 86 118 86Q127 86 127 95V103" fill="#874ec8" stroke="#fbc659" stroke-width="2"/>
+ <path d="M118 87V104" stroke="#5d3397" stroke-width="1.8"/>
+ <circle cx="114" cy="97" r="1.8" fill="#ffec6e"/><circle cx="122" cy="97" r="1.8" fill="#ffec6e"/>
+ <path d="M108 105Q112 112 118 120Q126 112 128 105" fill="#ffc354"/>
+ <use href="#rb8-spark" transform="translate(30 55) rotate(-12)"/>
+ <use href="#rb8-spark" transform="translate(61 22) scale(.8)"/>
+ <use href="#rb8-spark" transform="translate(193 36) rotate(8) scale(1.15)"/>
+ <use href="#rb8-spark" transform="translate(218 68) scale(.62)"/>
+ <g fill="#ffc942"><circle cx="13" cy="79" r="3.6"/><circle cx="45" cy="32" r="2.2"/><circle cx="169" cy="21" r="3.4"/><circle cx="197" cy="64" r="3.5"/></g>
+</g>
+<!-- Petite boîte à livres du village. -->
+<linearGradient id="rb8-honey" x2=".22" y2="1">
+ <stop stop-color="#ffe9a3"/><stop offset=".47" stop-color="#ffbf4f"/><stop offset="1" stop-color="#f17a29"/>
+</linearGradient>
+<linearGradient id="rb8-shadow" x2="0" y2="1">
+ <stop stop-color="#54244e"/><stop offset="1" stop-color="#a44d53"/>
+</linearGradient>
+<g id="v-library" stroke-linecap="round" stroke-linejoin="round">
+ <rect x="50" y="61" width="21" height="46" rx="3" fill="url(#rb8-honey)" stroke="#874336" stroke-width="2.4"/>
+ <path d="M51 92L70 96V76H51Z" fill="#b85d2a"/>
+ <path d="M56 96V102" stroke="#ffdb6c" stroke-width="3"/>
+ <path d="M15 42L60 10L104 41V78Q104 82 100 82H20Q15 82 15 78Z" fill="url(#rb8-honey)" stroke="#aa5037" stroke-width="2.5"/>
+ <path d="M16 49L60 20L103 49V33L60 11L16 38" fill="#dd6b34"/>
+ <path d="M11 39L57 9Q60 7 63 9L109 39" stroke="#5444b1" stroke-width="14" fill="none"/>
+ <path d="M11 38L57 8Q60 6 63 8L109 38" stroke="url(#rb8-purple)" stroke-width="10" fill="none"/>
+ <path d="M11 36L58 5Q60 4 63 6L94 26" stroke="#fbe4ff" stroke-width="3" fill="none"/>
+ <path d="M43 32V23Q53 21 60 26Q67 21 77 23V32Q67 31 60 36Q52 32 43 32Z" fill="#ffffdf" stroke="#b75b3c" stroke-width="1.8"/>
+ <path d="M60 26V34" stroke="#f6ad67" stroke-width="2"/>
+ <rect x="22" y="38" width="76" height="38" rx="5" fill="url(#rb8-shadow)" stroke="#ad4937" stroke-width="2.3"/>
+ <g stroke-width="1.6">
+  <rect x="25" y="43" width="13" height="32" rx="2.8" fill="url(#rb8-rose)" stroke="#a13865"/>
+  <rect x="38" y="49" width="11" height="26" rx="2.3" fill="url(#rb8-gold)" stroke="#c36525"/>
+  <rect x="49" y="42" width="13" height="33" rx="2.6" fill="url(#rb8-blue)" stroke="#345faf"/>
+  <path d="M66 74L62 49Q62 47 64 47L72 45Q75 45 75 47L80 72Q80 74 77 74Z" fill="#78da6b" stroke="#0a8067"/>
+  <rect x="80" y="44" width="15" height="31" rx="2.8" fill="url(#rb8-purple)" stroke="#59369b"/>
+ </g>
+ <path d="M28 49H35M29 69H34M41 54H46M52 48H59M52 52H59M66 53L73 52M83 51H92M83 69H92" fill="none" stroke="#fffdda" stroke-width="2.5"/>
+ <path d="M31.5 55V62M55 59V65M71 59L72 65" stroke="#fff" opacity=".58" stroke-width="2.6"/>
+ <path d="M16 51V72M102 47V55" stroke="#ffe494" stroke-width="2.1"/>
+ <rect x="11" y="75" width="98" height="10" rx="4" fill="url(#rb8-honey)" stroke="#a34c3b" stroke-width="2.6"/>
+ <path d="M15 78H77M84 78H98" fill="none" stroke="#ffefb6" stroke-width="3"/>
+ <use href="#rb8-leaf" transform="translate(48 106) rotate(-37) scale(1.05)"/>
+ <use href="#rb8-leaf" transform="translate(52 106) rotate(25) scale(.8)"/>
+ <use href="#rb8-leaf" transform="translate(65 107) rotate(34) scale(-.87 .87)"/>
+ <use href="#rb8-daisy" transform="translate(38 98) scale(.72)"/>
+ <use href="#rb8-daisy" transform="translate(86 100) scale(.58)"/>
+</g>
+
 <g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
  <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
  <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
@@ -2536,6 +3432,64 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <path d="M19 26Q25 16 38 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
  </g>
 </defs></svg>
+   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+     <radialGradient id="ct-pink" cx=".35" cy=".2" r=".8">
+      <stop stop-color="#ffb5d3"/><stop offset=".56" stop-color="#fc5e92"/><stop offset="1" stop-color="#e22476"/>
+     </radialGradient>
+     <linearGradient id="ct-blue" x2=".45" y2="1">
+      <stop stop-color="#6ce2fb"/><stop offset=".52" stop-color="#348bea"/><stop offset="1" stop-color="#6950db"/>
+     </linearGradient>
+     <linearGradient id="ct-orange" x2=".12" y2="1">
+      <stop stop-color="#ffcf4f"/><stop offset=".6" stop-color="#ff8723"/><stop offset="1" stop-color="#fb5130"/>
+     </linearGradient>
+     <g id="ct-apple"><use href="#apple" transform="translate(0 10) scale(1.22)"/></g>
+     <g id="ct-flower">
+      <path d="M-12-24C-13-45 14-45 13-24C31-35 45-12 26-2C49 5 35 32 17 20C24 43-8 47-9 24C-26 43-43 18-25 8C-48 5-40-23-20-15Q-23-22-12-24Z" fill="url(#ct-pink)" stroke="#ca255a" stroke-width="2.5"/>
+      <path d="M-5-27Q-4-31 1-31M-29-4L-27-6" fill="none" stroke="#fff1ee" stroke-width="4" stroke-linecap="round"/>
+      <circle r="16" fill="#ffef82"/><circle cy="1" r="13" fill="#ffb623"/>
+      <ellipse cx="-4" cy="-4" rx="6" ry="3" fill="#ffffcd" transform="rotate(-16)"/>
+     </g>
+     <g id="ct-ladybug" stroke-linecap="round">
+      <path d="M-12-18Q-11-34-21-35M12-18Q11-34 21-35M-34-5H34M-35 13L0 6L35 13M-26 29L0 9L26 29" fill="none" stroke="#283453" stroke-width="4"/>
+      <circle cy="-17" r="18" fill="#243754"/>
+      <circle cx="-7" cy="-22" r="5.8" fill="#fff"/><circle cx="7" cy="-22" r="5.8" fill="#fff"/>
+      <circle cx="-6" cy="-21" r="3" fill="#152342"/><circle cx="6" cy="-21" r="3" fill="#152342"/>
+      <ellipse cy="9" rx="29" ry="27" fill="url(#apple-red)" stroke="#802646" stroke-width="3"/>
+      <path d="M0-15V33" fill="none" stroke="#5b2943" stroke-width="3"/>
+      <g fill="#273553"><circle cx="-15" cy="3" r="7"/><circle cx="15" cy="3" r="7"/>
+       <circle cx="-11" cy="21" r="5.5"/><circle cx="11" cy="21" r="5.5"/></g>
+      <path d="M-20-4L-16-8" fill="none" stroke="#ffe0cc" stroke-width="4"/>
+     </g>
+     <g id="ct-fish" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-18 2Q-47-33-41-8L-38 1Q-50 37-17 6M-5-14Q-2-36 21-27L20-10M-2 17Q-1 35 15 28L18 17" fill="#ff9234" stroke="#db6126" stroke-width="3"/>
+      <path d="M-28 1Q-15-23 10-22Q35-22 41 2Q33 22 9 23Q-16 24-28 1" stroke="#d35a2a" stroke-width="3" fill="url(#ct-orange)"/>
+      <path d="M3-20Q-6 2 3 21L12 21Q3 1 11-21M-17-10Q-21-3-18 11L-12 15Q-15 0-10-15" fill="#fffbea"/>
+      <circle cx="22" cy="-5" r="9" fill="#fff"/><circle cx="24" cy="-5" r="6" fill="#123255"/><circle cx="25" cy="-7" r="2" fill="#fff"/>
+      <path d="M26 8Q31 13 35 6" fill="none" stroke="#672e41" stroke-width="2.5"/>
+     </g>
+     <g id="ct-butterfly">
+      <g id="ct-forewing">
+       <path d="M0 10Q-7-32-31-30C-46-29-42-5-24 3C-45 19-16 49 0 10Z" fill="url(#ct-blue)" stroke="#3556b3" stroke-width="3"/>
+       <path d="M-8-2Q-19-24-30-21Q-35-9-8-2" fill="#b9feff"/>
+       <circle cx="-18" cy="16" r="6" fill="#fff0a1"/>
+      </g>
+      <use href="#ct-forewing" transform="scale(-1 1)"/>
+      <path d="M0-9Q-2-28-11-32M0-9Q2-28 11-32" fill="none" stroke="#1b3860" stroke-linecap="round" stroke-width="3.5"/>
+      <ellipse cy="5" ry="19" rx="6" fill="#1c3660"/><circle cy="-10" r="7" fill="#1c3660"/>
+     </g>
+     <g id="ct-basket" stroke-linejoin="round">
+      <ellipse cy="95" rx="122" ry="9" fill="#b06924" opacity=".22"/>
+      <path d="M-85-7C-76-125 76-125 85-7" fill="none" stroke="#aa5632" stroke-width="17"/>
+      <path d="M-85-10C-76-129 76-129 85-10" fill="none" stroke="#ffba58" stroke-width="11"/>
+      <ellipse cy="-6" rx="122" ry="26" fill="#a24b2a" stroke="#da7330" stroke-width="9"/>
+      <path d="M-121-3Q0 42 121-3L97 73Q89 106-89 84L-99 73Z" fill="#ffbe54" stroke="#ab5727" stroke-width="5"/>
+      <path d="M-113 19Q0 56 113 19M-103 52Q0 77 103 52M-60 13L-49 87M0 20V92M60 13L49 87" stroke="#e37c30" stroke-width="9" fill="none"/>
+      <path d="M-120-5Q0 41 120-5" fill="none" stroke="#a9572b" stroke-width="23" stroke-linecap="round"/>
+      <path d="M-120-7Q0 39 120-7" fill="none" stroke="#ffcf61" stroke-width="15" stroke-linecap="round"/>
+     </g>
+    </defs>
+   </svg>
 <header aria-label="Commandes du jeu">
  <div class="tools">
    <button id="home" class="round tool" type="button" aria-label="Accueil" title="Accueil" hidden>
@@ -2654,6 +3608,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <svg viewBox="0 0 236 175" aria-hidden="true"><use href="#book"/></svg>
        <span>J’écris</span>
      </button>
+     <button id="open-reading" class="route lavender" type="button">
+       <svg viewBox="0 0 236 175" aria-hidden="true"><use href="#reading-art"/></svg>
+       <span>Je lis</span>
+     </button>
      <button id="open-counting" class="route apricot" type="button">
        <svg viewBox="0 0 236 175" aria-hidden="true"><use href="#abacus"/></svg>
        <span>Je compte</span>
@@ -2671,6 +3629,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <button class="level" id="open-trace" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M8 47C68 12 32-8 22 22C15 45 38 58 51 35" fill="none" stroke="#1b7ed2" stroke-width="5.5" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="8" cy="47" r="5" fill="#16ad70"/></svg>Je suis le tracé<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-copy" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><use href="#pencil" transform="translate(30 30) rotate(34) scale(.36)"/></svg>Je recopie<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-words" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M4 47C52-1 22-4 16 24C9 55 27 51 41 35C58 12 23 25 36 43Q44 53 56 39" stroke="#2274bc" fill="none" stroke-width="4" stroke-linecap="round"/></svg>J’attache les lettres<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
+     </div>
+   </section>
+   <section id="reading" class="lavender" aria-labelledby="reading-title" hidden>
+     <div class="worktitle">
+       <svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg>
+       <h2 tabindex="-1" id="reading-title">Je lis</h2>
+     </div>
+     <div class="switches" id="read-levels" role="group" aria-label="Niveau de lecture">
+       <button id="read-level-1" type="button" aria-pressed="true"><b>1</b> Je débute</button>
+       <button id="read-level-2" type="button" aria-pressed="false"><b>2</b> Je progresse</button>
+     </div>
+     <div class="activities">
+       <button class="level" id="open-readword" type="button">
+         <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#read-panda"/></svg>Je lis un mot
+         <svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+       </button>
+       <button class="level" id="open-syllables" type="button">
+         <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#read-robot"/></svg>Les syllabes
+         <svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+       </button>
+       <button class="level" id="open-sentence" type="button">
+         <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#read-hibou"/></svg>Je lis une phrase
+         <svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+       </button>
      </div>
    </section>
    <section id="counting" class="apricot" aria-labelledby="counting-title" hidden>
@@ -2755,6 +3737,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="finish" id="trace-done" hidden><button type="button" id="trace-next" class="action go"><span id="trace-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button></div>
  </section>
 
+ <section id="reader" class="board exercise lavender" hidden aria-labelledby="reader-title">
+   <div class="topline">
+     <button id="reader-back" class="round tool" type="button" aria-label="Retour à Je lis"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="reader-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-reader" class="assist" type="button" aria-label="Aide à la lecture">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+   </div>
+   <h2 tabindex="-1" id="reader-title"></h2>
+   <div id="read-options" role="group" aria-label="Choisis une image">
+     <button id="read-option-0" class="read-card" type="button"></button>
+     <button id="read-option-1" class="read-card" type="button"></button>
+     <button id="read-option-2" class="read-card" type="button"></button>
+   </div>
+   <div id="build-word" hidden>
+     <div id="word-picture" role="img"></div>
+     <div id="word-strip">
+       <div id="word-parts" role="group" aria-label="Mot en cours"></div>
+       <button id="undo-tile" type="button" class="round tool" aria-label="Retirer la dernière syllabe" disabled>
+         <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M12 5L4 13L12 21M5 13H19C30 13 32 27 16 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+       </button>
+     </div>
+   </div>
+   <p class="feedback" role="status" id="reader-message"></p>
+   <div id="word-tiles" role="group" aria-label="Syllabes à choisir" hidden></div>
+   <div class="finish" id="reader-done" hidden>
+     <button id="reader-next" type="button" class="action go"><span id="reader-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
  <section id="album" class="board" aria-labelledby="album-title" hidden>
    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="album-top">
@@ -2763,6 +3777,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#seal-art" transform="translate(60 60) scale(.92)"/><use href="#star-art" transform="translate(25 23) scale(1.4)"/></svg>
        <span id="sticker-count">0 / 7</span>
      </div>
+   </div>
+   <div id="album-pages" role="group" aria-label="Pages du carnet">
+     <button id="album-main" type="button" aria-pressed="true" aria-label="Écriture et calcul"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg>Écriture &amp; calcul</button>
+     <button id="album-read" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg>Je lis</button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -2773,8 +3791,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp" id="stamp-tens"></button>
      <button type="button" class="stamp" id="stamp-count"></button>
      <button type="button" class="stamp" id="stamp-box"></button>
+     <button type="button" class="stamp read-stamp" id="stamp-readword" hidden></button>
+     <button type="button" class="stamp read-stamp" id="stamp-syllables" hidden></button>
+     <button type="button" class="stamp read-stamp" id="stamp-sentence" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
-       <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rainbow"/></svg>
+       <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
        <span id="gift-caption">7 images</span>
      </button>
@@ -3030,64 +4051,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  </section>
 
  <section id="count" class="board exercise" hidden aria-labelledby="count-title">
-   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-     <radialGradient id="ct-pink" cx=".35" cy=".2" r=".8">
-      <stop stop-color="#ffb5d3"/><stop offset=".56" stop-color="#fc5e92"/><stop offset="1" stop-color="#e22476"/>
-     </radialGradient>
-     <linearGradient id="ct-blue" x2=".45" y2="1">
-      <stop stop-color="#6ce2fb"/><stop offset=".52" stop-color="#348bea"/><stop offset="1" stop-color="#6950db"/>
-     </linearGradient>
-     <linearGradient id="ct-orange" x2=".12" y2="1">
-      <stop stop-color="#ffcf4f"/><stop offset=".6" stop-color="#ff8723"/><stop offset="1" stop-color="#fb5130"/>
-     </linearGradient>
-     <g id="ct-apple"><use href="#apple" transform="translate(0 10) scale(1.22)"/></g>
-     <g id="ct-flower">
-      <path d="M-12-24C-13-45 14-45 13-24C31-35 45-12 26-2C49 5 35 32 17 20C24 43-8 47-9 24C-26 43-43 18-25 8C-48 5-40-23-20-15Q-23-22-12-24Z" fill="url(#ct-pink)" stroke="#ca255a" stroke-width="2.5"/>
-      <path d="M-5-27Q-4-31 1-31M-29-4L-27-6" fill="none" stroke="#fff1ee" stroke-width="4" stroke-linecap="round"/>
-      <circle r="16" fill="#ffef82"/><circle cy="1" r="13" fill="#ffb623"/>
-      <ellipse cx="-4" cy="-4" rx="6" ry="3" fill="#ffffcd" transform="rotate(-16)"/>
-     </g>
-     <g id="ct-ladybug" stroke-linecap="round">
-      <path d="M-12-18Q-11-34-21-35M12-18Q11-34 21-35M-34-5H34M-35 13L0 6L35 13M-26 29L0 9L26 29" fill="none" stroke="#283453" stroke-width="4"/>
-      <circle cy="-17" r="18" fill="#243754"/>
-      <circle cx="-7" cy="-22" r="5.8" fill="#fff"/><circle cx="7" cy="-22" r="5.8" fill="#fff"/>
-      <circle cx="-6" cy="-21" r="3" fill="#152342"/><circle cx="6" cy="-21" r="3" fill="#152342"/>
-      <ellipse cy="9" rx="29" ry="27" fill="url(#apple-red)" stroke="#802646" stroke-width="3"/>
-      <path d="M0-15V33" fill="none" stroke="#5b2943" stroke-width="3"/>
-      <g fill="#273553"><circle cx="-15" cy="3" r="7"/><circle cx="15" cy="3" r="7"/>
-       <circle cx="-11" cy="21" r="5.5"/><circle cx="11" cy="21" r="5.5"/></g>
-      <path d="M-20-4L-16-8" fill="none" stroke="#ffe0cc" stroke-width="4"/>
-     </g>
-     <g id="ct-fish" stroke-linejoin="round" stroke-linecap="round">
-      <path d="M-18 2Q-47-33-41-8L-38 1Q-50 37-17 6M-5-14Q-2-36 21-27L20-10M-2 17Q-1 35 15 28L18 17" fill="#ff9234" stroke="#db6126" stroke-width="3"/>
-      <path d="M-28 1Q-15-23 10-22Q35-22 41 2Q33 22 9 23Q-16 24-28 1" stroke="#d35a2a" stroke-width="3" fill="url(#ct-orange)"/>
-      <path d="M3-20Q-6 2 3 21L12 21Q3 1 11-21M-17-10Q-21-3-18 11L-12 15Q-15 0-10-15" fill="#fffbea"/>
-      <circle cx="22" cy="-5" r="9" fill="#fff"/><circle cx="24" cy="-5" r="6" fill="#123255"/><circle cx="25" cy="-7" r="2" fill="#fff"/>
-      <path d="M26 8Q31 13 35 6" fill="none" stroke="#672e41" stroke-width="2.5"/>
-     </g>
-     <g id="ct-butterfly">
-      <g id="ct-forewing">
-       <path d="M0 10Q-7-32-31-30C-46-29-42-5-24 3C-45 19-16 49 0 10Z" fill="url(#ct-blue)" stroke="#3556b3" stroke-width="3"/>
-       <path d="M-8-2Q-19-24-30-21Q-35-9-8-2" fill="#b9feff"/>
-       <circle cx="-18" cy="16" r="6" fill="#fff0a1"/>
-      </g>
-      <use href="#ct-forewing" transform="scale(-1 1)"/>
-      <path d="M0-9Q-2-28-11-32M0-9Q2-28 11-32" fill="none" stroke="#1b3860" stroke-linecap="round" stroke-width="3.5"/>
-      <ellipse cy="5" ry="19" rx="6" fill="#1c3660"/><circle cy="-10" r="7" fill="#1c3660"/>
-     </g>
-     <g id="ct-basket" stroke-linejoin="round">
-      <ellipse cy="95" rx="122" ry="9" fill="#b06924" opacity=".22"/>
-      <path d="M-85-7C-76-125 76-125 85-7" fill="none" stroke="#aa5632" stroke-width="17"/>
-      <path d="M-85-10C-76-129 76-129 85-10" fill="none" stroke="#ffba58" stroke-width="11"/>
-      <ellipse cy="-6" rx="122" ry="26" fill="#a24b2a" stroke="#da7330" stroke-width="9"/>
-      <path d="M-121-3Q0 42 121-3L97 73Q89 106-89 84L-99 73Z" fill="#ffbe54" stroke="#ab5727" stroke-width="5"/>
-      <path d="M-113 19Q0 56 113 19M-103 52Q0 77 103 52M-60 13L-49 87M0 20V92M60 13L49 87" stroke="#e37c30" stroke-width="9" fill="none"/>
-      <path d="M-120-5Q0 41 120-5" fill="none" stroke="#a9572b" stroke-width="23" stroke-linecap="round"/>
-      <path d="M-120-7Q0 39 120-7" fill="none" stroke="#ffcf61" stroke-width="15" stroke-linecap="round"/>
-     </g>
-    </defs>
-   </svg>
+
    <div class="topline">
      <button id="count-back" class="round tool" type="button" aria-label="Choisir une autre limite"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
      <div id="count-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
@@ -3405,14 +4369,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Les phrases destinées à l’oral sont indépendantes des libellés visuels.
   const screens = {
-    album: { title:'album-title',say:'Mon carnet. Touche un animal pour jouer.' },
+    album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
-    choose: { title: 'choice-title', say: 'Tu veux écrire ou compter ?' },
+    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ?' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Par quel mot veux-tu commencer ? Tu peux aussi choisir Mélange.' },
     counting: { title:'counting-title',say:'Tu veux calculer, sauter de dix en dix, compter les images ou remplir la boîte de dix ?' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
+    reading: { title:'reading-title',say:'Choisis un jeu. Lis un mot, assemble des syllabes ou lis une phrase.' },
+    reader: { title:'reader-title',say:'' },
     count: { title:'count-title',say:'Compte les images.' },
     box: { title:'box-title',say:'Complète la boîte de dix.' },
     tens: { title:'tens-title',say:'Compte de dix en dix avec Plume. Appuie sur plus dix pour avancer.' },
@@ -3435,7 +4401,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     chick:['Poussin',2,'pets'],rabbit:['Lapin',4,'pets'],
     cat:['Chat',4,'pets'],pup:['Chiot',5,'pets'],
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
-    balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift']
+    balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -3464,9 +4430,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     math:['Je calcule','Je calcule','chick','le poussin'],
     tens:['De 10 en 10','De 10 en 10','plume','Plume'],
     count:['Combien ?','Combien ?','sheep','le mouton'],
-    box:['Fais 10','Fais 10','pup','le chiot']
+    box:['Fais 10','Fais 10','pup','le chiot'],
+    readword:['Un mot','Je lis un mot','panda','le panda'],
+    syllables:['Syllabes','Les syllabes','robot','le robot'],
+    sentence:['Une phrase','Je lis une phrase','hibou','le hibou']
   };
   const stampKeys=Object.keys(stampInfo);
+  const readKeys=['readword','syllables','sentence'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k));
+  const groupFor=k=>readKeys.includes(k)?readKeys:classicKeys;
+  const giftFor=k=>readKeys.includes(k)?'library':'rainbow';
+  const giftText=gift=>gift==='library'?'Boîte à livres gagnée !':'Arc-en-ciel gagné !';
+  const giftAudio=gift=>gift==='library'?'Ta boîte à livres est dans le coffre du village !':'Ton arc-en-ciel est dans le coffre du village !';
+  let albumReading=false;
   function loadAlbum(raw){
     const album={};
     for(const k of stampKeys){
@@ -3475,8 +4451,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     return album;
   }
-  function filledCount(){
-    return stampKeys.filter(k=>state.preferences.album[k]===5).length;
+  function filledCount(keys=classicKeys){
+    return keys.filter(k=>state.preferences.album[k]===5).length;
   }
   function rememberWin(){
     const {album,village}=state.preferences, k=session.stamp;
@@ -3486,9 +4462,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     session.newSticker=true;
     // Un seul passage de 4 à 5. On ajoute le cadeau avant l'enregistrement
     // du défi, y compris si l'enfant quitte avant la fin de la série.
-    if(filledCount()===stampKeys.length && !village.box.rainbow && !village.slots.includes('rainbow')){
-      village.box.rainbow=1;
-      session.prize=true;
+    const keys=groupFor(k), gift=giftFor(k);
+    if(filledCount(keys)===keys.length && !village.box[gift] && !village.slots.includes(gift)){
+      village.box[gift]=1;
+      session.prize=gift;
     }
   }
 
@@ -3496,7 +4473,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const picture=stampInfo[key][2];
     const animal=picture==='plume'?
       '<use href="#plume" transform="translate(2 19) scale(.29)"/>':
-      '<use href="#v-'+picture+'" transform="translate(7 5) scale(.89)"/>';
+      '<use href="#'+(readKeys.includes(key)?'read-':'v-')+picture+'" transform="translate(7 5) scale(.89)"/>';
     const outline=earned?
       '<use href="#seal-art" transform="translate(60 60) scale(.95)"/>':
       '<circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity=".44" stroke-width="2.5" stroke-dasharray="4.3 5.6" fill="white" fill-opacity=".72"/>';
@@ -3505,28 +4482,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return '<svg class="sticker" aria-hidden="true" viewBox="0 0 120 120">'+outline+animal+tick+'</svg>';
   }
   function renderAlbum(){
-    const n=filledCount(), gift=id('album-gift'), full=n===stampKeys.length;
-    id('sticker-count').textContent=n+' / '+stampKeys.length;
-    id('sticker-total').setAttribute('aria-label',n+(n>1?' images':' image')+' sur sept');
+    const keys=albumReading?readKeys:classicKeys, prize=giftFor(keys[0]);
+    const n=filledCount(keys), gift=id('album-gift'), full=n===keys.length;
+    const total=albumReading?'trois':'sept';
+    id('sticker-count').textContent=n+' / '+keys.length;
+    id('sticker-total').setAttribute('aria-label',n+(n>1?' images':' image')+' sur '+total);
+    id('album-read').setAttribute('aria-pressed',String(albumReading));
+    id('album-main').setAttribute('aria-pressed',String(!albumReading));
     for(const key of stampKeys){
       const button=id('stamp-'+key), count=state.preferences.album[key], earned=count===5;
+      button.hidden=!keys.includes(key);
+      if(button.hidden)continue;
       const [short,title,,name]=stampInfo[key];
       button.classList.toggle('collected',earned);
       button.setAttribute('aria-label',title+(title.endsWith('?')?' ':'. ')+(earned?'Image gagnée, '+name+'.':count+' sur 5 pour gagner '+name+'.'));
       const row=Array.from({length:5},(_,i)=>'<svg viewBox="0 0 50 51" aria-hidden="true" class="'+(count>i?'lit':'unlit')+'"><use href="#star-art"/></svg>').join('');
       button.innerHTML=sticker(key,earned)+'<span class="stamp-name">'+short+'</span><span class="stamp-stars">'+row+'</span>';
     }
-    const inBox=!!state.preferences.village.box.rainbow;
+    const inBox=!!state.preferences.village.box[prize];
+    const what=albumReading?'une boîte à livres':'un arc-en-ciel';
+    const mine=albumReading?'ma boîte à livres':'mon arc-en-ciel';
     gift.disabled=!full;
-    id('album-tip').textContent=full?'Les 7 images sont à toi !':'5 étoiles par activité = 1 image';
-    id('gift-name').textContent=full?'Au village !':'Arc-en-ciel';
-    id('gift-caption').textContent=!full?'7 images':inBox?'Dans le coffre':'Au jardin';
-    gift.setAttribute('aria-label',!full?'Sept images pour gagner l’arc-en-ciel.':inBox?
-      'Voir mon arc-en-ciel dans le coffre du village.':'Voir mon arc-en-ciel au village.');
+    id('gift-picture').setAttribute('href','#v-'+prize);
+    id('album-tip').textContent=full?'Les '+keys.length+' images sont à toi !':'5 étoiles par activité = 1 image';
+    id('gift-name').textContent=full?'Au village !':collection[prize][0];
+    id('gift-caption').textContent=!full?keys.length+' images':inBox?'Dans le coffre':'Au jardin';
+    gift.setAttribute('aria-label',!full?keys.length+' images pour gagner '+what+'.':
+      'Voir '+mine+(inBox?' dans le coffre du village.':' au village.'));
     id('album-save').hidden=!temporary;
-    return full?'Ton carnet est complet ! '+(inBox?'Ton arc-en-ciel est dans le coffre du village.':'Ton arc-en-ciel décore le village.'):
+    return full?'Tu as toutes les images de cette page ! '+(inBox?giftAudio(prize):
+      (albumReading?'Ta boîte à livres':'Ton arc-en-ciel')+' décore le village.'):
       (n ? 'Tu as '+(n===1?'une image':words[n]+' images')+'. ':'')+
-      'Touche un animal. Gagne cinq étoiles dans son activité pour avoir son image. Avec les sept images, tu gagneras un arc-en-ciel pour ton village !';
+      'Touche un dessin. Gagne cinq étoiles dans son activité pour avoir son image. Avec les '+total+' images, tu gagneras '+what+' pour ton village !';
   }
 
   // Bilan à écouter. Les cinq cartes viennent de la série jouée. Relire une
@@ -3540,6 +4527,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='reader')return reader.review(q);
     if(kind==='count')return countingGame.review(q);
     const box=kind==='box';
     const a=box?q.fixed:q.a, b=box?10-a:q.b, c=box?10:q.answer;
@@ -3551,10 +4539,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function renderSummary(){
     const prize=session.prize, k=session.stamp;
     const stampName=stampInfo[k][3];
-    id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rainbow"/></svg>':sticker(k,true);
-    id('award-text').textContent=prize?'Arc-en-ciel gagné !':session.newSticker?'Image gagnée !':'Mon carnet';
-    const awardLabel=prize?'Arc-en-ciel gagné ! Mon carnet.':session.newSticker?'Image gagnée ! Mon carnet.':'Mon carnet.';
-    id('summary-album').setAttribute('aria-label',awardLabel+' '+stampName+'. '+filledCount()+' sur sept.');
+    id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-'+prize+'"/></svg>':sticker(k,true);
+    id('award-text').textContent=prize?giftText(prize):session.newSticker?'Image gagnée !':'Mon carnet';
+    const awardLabel=prize?giftText(prize)+' Mon carnet.':session.newSticker?'Image gagnée ! Mon carnet.':'Mon carnet.';
+    id('summary-album').setAttribute('aria-label',awardLabel+' '+stampName+'. '+filledCount(groupFor(k))+' sur '+groupFor(k).length+'.');
     id('summary-village-name').textContent=prize?'Mon coffre':'Village';
     const solutions=session.questions.map(q=>reviewItem(session.kind,q));
     const cards=id('trophy');
@@ -3579,7 +4567,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       cards.append(b);
     });
     id('review-line').textContent='Touche une étoile pour revoir.';
-    const reward=prize?'Tu as les sept images ! Ton arc-en-ciel est dans le coffre du village.':
+    const reward=prize?giftAudio(prize):
       session.newSticker?'Tu gagnes une image pour ton carnet. Voici '+stampName+' !':'Touche une étoile pour revoir ta réponse.';
     return roundOver()+' '+reward;
   }
@@ -3588,7 +4576,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -3600,6 +4588,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (typeof data.slow === 'boolean') defaults.slow = data.slow;
       if (['plus','minus','mix'].includes(data.operation)) defaults.operation = data.operation;
       if ([10,20].includes(data.mathLimit)) defaults.mathLimit = data.mathLimit;
+      if ([1,2].includes(data.readLevel)) defaults.readLevel=data.readLevel;
       if ([1,2,3].includes(data.writingLevel)) defaults.writingLevel = data.writingLevel;
       if ([10,20,59,100].includes(data.countLimit)) defaults.countLimit = data.countLimit;
     } catch { temporary=true; }
@@ -3679,7 +4668,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -3819,7 +4808,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const {sound, stars} = state.preferences;
     id('home').hidden = first;
     id('open-album').hidden=!first;
-    id('open-album').classList.toggle('filled',first && !!state.preferences.village.box.rainbow);
+    id('open-album').classList.toggle('filled',first && !!(state.preferences.village.box.rainbow||state.preferences.village.box.library));
     id('voice-open').hidden = !first;
     id('repeat').hidden = first;
     id('sound').setAttribute('aria-pressed', String(sound));
@@ -5684,6 +6673,243 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // explicite. La réécoute et les changements de taille ne tirent rien.
   // Le village est entièrement local. Le panier, la sélection et les
   // mouvements en cours sont provisoires. Seuls les gestes terminés sont sauvés.
+  // Le même animal garde sa taille sur les trois images. Le volet avant du
+  // carton passe devant ses pattes uniquement quand il est à l'intérieur.
+  function readingScene(animal, place, where) {
+    const pet=['cat','rabbit','chick','pup','fox'].includes(animal)?animal:'cat';
+    const beside=where==='beside', box=place==='box', bench=place==='bench';
+    const sky=box?'nursery':bench?'park':'room';
+    const x=beside?103:150;
+    const px=beside?248:150;
+    const py=beside?190:box?132:where==='on'?89:194;
+    const surface=box?'carton':bench?'seat':'table';
+    const friend='<use href="#v-'+pet+'" transform="translate('+(px-48)+' '+(py-86.4)+') scale(.8)"/>';
+    const shade='<ellipse cx="'+px+'" cy="'+py+'" rx="33" ry="5" fill="#57364c" opacity=".21"/>';
+    const object='<use href="#read-'+surface+'" x="'+x+'"/>';
+    const layers='<use href="#read-'+sky+'"/>'+object+(box && !beside?'':shade)+friend+
+      (box?'<use href="#read-flap" x="'+x+'"/>':'');
+    return '<svg aria-hidden="true" focusable="false" viewBox="0 0 300 210" overflow="hidden">'+layers+'</svg>';
+  }
+
+  // Lecture. Le lexique associe un dessin à un découpage écrit. On fait
+  // prononcer le mot entier pour ne pas déformer les sons ou le e final.
+  function createReader(){
+    const bank=[
+      ['dé','read-de'],['sac','read-sac'],['lit','read-lit'],['chat','v-cat'],
+      ['vé-lo','read-velo'],['mo-to','read-moto'],['la-ma','read-lama'],['ro-bot','read-robot'],
+      ['lu-ne','read-lune'],['ju-pe','read-jupe'],['do-mi-no','read-domino'],['to-ma-te','read-tomate'],
+      ['sa-la-de','read-salade'],['ba-na-ne','read-banane'],
+      ['pan-da','read-panda'],['ko-a-la','read-koala'],['hi-bou','read-hibou'],['tor-tue','read-tortue'],
+      ['ki-wi','read-kiwi'],['la-pin','v-rabbit'],['re-nard','v-fox'],['mou-ton','v-sheep'],
+      ['pous-sin','v-chick'],['chien','v-pup'],['pois-son','ct-fish'],['pom-me','ct-apple'],
+      ['pa-pil-lon','ct-butterfly'],['fleur','ct-flower']
+    ].map(([word,icon],i)=>{
+      const parts=word.split('-');
+      return {text:parts.join(''),parts,icon,level:i<14?1:2};
+    });
+    const animals={cat:'Le chat',rabbit:'Le lapin',chick:'Le poussin',pup:'Le chien',fox:'Le renard'};
+    const landmarks={table:['la table','de la table'],bench:['le banc','du banc'],box:['le carton','du carton']};
+    const positions={on:'sur',under:'sous',in:'dans',beside:'à côté'};
+    const scenes=[];
+    for(const [animal,subject] of Object.entries(animals)){
+      for(const [place,names] of Object.entries(landmarks)){
+        for(const where of place==='box'?['in','beside']:['on','under','beside']){
+          const parts=[subject+' est ',positions[where]+' ',names[where==='beside'?1:0]+'.'];
+          const level=['fox','pup'].includes(animal)||where==='beside'?2:1;
+          scenes.push({animal,place,where,parts,level,text:parts.join('')});
+        }
+      }
+    }
+    function imageOf(item){
+      if(item.animal)return readingScene(item.animal,item.place,item.where);
+      const center=item.icon.startsWith('ct-')?'translate(60 60) scale(1.23)':'translate(0 0)';
+      return '<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#'+item.icon+'" transform="'+center+'"/></svg>';
+    }
+    const last={};
+    function round(stamp, random=Math.random, level=state.preferences.readLevel){
+      const sentence=stamp==='sentence', build=stamp==='syllables';
+      const pool=(sentence?scenes:bank).filter(w=>w.level<=level&&(!build||w.parts.length>1));
+      const draw=items=>shuffle(items,random);
+      const mix=draw(pool.filter(w=>w.text!==last[stamp]));
+      // Installer les premiers repères avant les mots de trois syllabes.
+      let targets;
+      if(!sentence){
+        const harder=w=>level===2?w.level===2:w.parts.length===3;
+        const easy=mix.filter(w=>!harder(w)), hard=mix.filter(harder);
+        targets=level===1?[...easy.slice(0,3),...hard.slice(0,2)]:draw([...easy.slice(0,1),...hard.slice(0,4)]);
+      }else{
+        // Chaque série contient des positions différentes, y compris « dans ».
+        const first=Object.keys(positions).slice(0,level===1?3:4).map(p=>mix.find(w=>w.where===p));
+        targets=draw([...first,...mix.filter(w=>!first.includes(w)).slice(0,5-first.length)]);
+      }
+      const slots=draw([0,1,2,...draw([0,1,2]).slice(0,2)]);
+      return targets.map((item,i)=>{
+        if(build){
+          // Répartir aussi les débuts de mots sur les trois touches. La suite
+          // ne doit jamais pouvoir se lire telle quelle de gauche à droite.
+          const rest=item.parts.slice(1);
+          if(rest.length===1){
+            const extras=pool.flatMap(w=>w.parts).filter(p=>!item.parts.includes(p));
+            rest.push(extras[Math.floor(random()*extras.length)]);
+          }
+          const tiles=slots[i]===0?rest.reverse():draw(rest);
+          tiles.splice(slots[i],0,item.parts[0]);
+          return {...item,tiles};
+        }
+        let choices;
+        if(sentence){
+          // Un piège de position et un autre de sujet. Les trois scènes
+          // gardent le même meuble pour obliger à lire le mot de lieu.
+          const samePlace=draw(scenes.filter(s=>s.place===item.place&&s!==item));
+          const otherWhere=samePlace.filter(s=>s.animal===item.animal);
+          const wrong=level===1?otherWhere.find(s=>s.where!=='beside')||otherWhere[0]:otherWhere[0];
+          const other=samePlace.find(s=>s.where===item.where&&s.animal!==item.animal&&s.level<=level);
+          choices=[wrong,level===2&&otherWhere.length>1&&i%2===0?otherWhere[1]:other];
+        }else{
+          choices=draw(pool.filter(w=>w!==item)).slice(0,2);
+        }
+        choices=draw(choices);
+        choices.splice(slots[i],0,item);
+        return {...item,choices,answer:slots[i]};
+      });
+    }
+    const board=id('reader'), message=id('reader-message'), title=id('reader-title');
+    const cards=[0,1,2].map(n=>id('read-option-'+n)), assist=id('help-reader');
+    const tray=id('word-tiles'), undo=id('undo-tile');
+    let placed=[],buttons=[],hints=0;
+    const prompts={
+      readword:rotation(['Lis le mot. Touche son image.','Quel dessin va avec ce mot ?','Cherche l’image qui correspond au mot.','Lis, puis choisis le bon dessin.']),
+      sentence:rotation(['Lis la phrase. Trouve la bonne image.','Où est l’animal ? Lis bien la phrase.','Quelle scène raconte cette phrase ?','Lis puis touche la bonne image.']),
+      syllables:rotation(['Avec les syllabes, écris le mot ', 'Touche les syllabes dans l’ordre pour écrire ', 'À toi de former le mot ', 'Assemble les syllabes du mot '])
+    };
+    const again=rotation(['Essaie encore.','Prends ton temps.','Regarde bien.','Presque !']);
+    const active=()=>state.page==='reader'&&state.phase==='playing';
+    function levels(){
+      for(const n of [1,2])id('read-level-'+n).setAttribute('aria-pressed',String(n===state.preferences.readLevel));
+    }
+    function strip(q){
+      id('word-parts').innerHTML=q.parts.map((p,i)=>
+        '<span class="'+(i<placed.length?'put':i===placed.length?'pending':'')+'">'+
+        (i<placed.length?p:'')+'</span>').join('');
+      undo.disabled=placed.length===0||!active();
+      buttons.forEach((b,i)=>{
+        b.disabled=placed.includes(i)||!active();
+        b.classList.remove('retry','hint');
+      });
+    }
+    function say(text){spoken=text;narrator.read(text)}
+    function prepare(q){
+      const k=session.stamp, build=k==='syllables';
+      last[k]=q.text;
+      board.dataset.kind=k;
+      board.classList.remove('solved');
+      assist.disabled=false;
+      assist.classList.remove('suggest');
+      assist.setAttribute('aria-label',build?'Aide pour former le mot':k==='sentence'?'Aide, écouter la phrase':'Aide, écouter le mot');
+      title.textContent=build?'Forme le mot':q.text;
+      title.setAttribute('aria-label',title.textContent);
+      id('read-options').hidden=build;
+      id('build-word').hidden=tray.hidden=!build;
+      tray.replaceChildren();
+      buttons=[];placed=[];hints=0;
+      const prompt=prompts[k]();
+      if(build){
+        id('word-picture').innerHTML=imageOf(q);
+        id('word-picture').setAttribute('aria-label',q.text);
+        buttons=q.tiles.map((p,i)=>{
+          const b=document.createElement('button');
+          b.type='button';b.id='tile-'+i;b.textContent=p;
+          b.addEventListener('click',()=>{if(active()&&q===state.challenge&&!b.disabled)place(q,i)});
+          tray.append(b);
+          return b;
+        });
+        strip(q);
+        message.textContent='Touche les syllabes dans l’ordre.';
+        return prompt+q.text+'.';
+      }
+      cards.forEach((b,i)=>{
+        b.disabled=false;
+        b.classList.remove('hint','retry','match');
+        b.innerHTML=imageOf(q.choices[i]);
+        b.setAttribute('aria-label',q.choices[i].text);
+      });
+      message.textContent='Choisis la bonne image.';
+      return prompt;
+    }
+    function help(){
+      if(!active())return;
+      const q=state.challenge;
+      assist.classList.remove('suggest');
+      if(session.stamp==='syllables'){
+        const b=buttons[q.tiles.indexOf(q.parts[placed.length])];
+        b.classList.add('hint');
+        message.textContent='Cherche « '+b.textContent+' ».';
+        say('Le mot est '+q.text+'. Regarde la syllabe entourée.');
+      }else{
+        title.innerHTML=q.parts.map(p=>'<span>'+p+'</span>').join('');
+        hints++;
+        if(hints>=2||state.attempts>=2){
+          cards[q.answer].classList.add('hint');
+          message.textContent='Regarde l’image entourée.';
+        }else message.textContent=q.animal?'Regarde où se trouve l’animal.':'Relis le mot.';
+        say(q.text);
+      }
+    }
+    function miss(b,tip){
+      ++state.attempts;
+      b.classList.add('retry');
+      message.textContent=tip;
+      assist.classList.add('suggest');
+      say(again()+' '+tip);
+    }
+    function place(q,i){
+      buttons.forEach(b=>b.classList.remove('retry'));
+      if(q.tiles[i]!==q.parts[placed.length]){
+        miss(buttons[i],placed.length?'Quelle syllabe vient après ?':'Comment commence le mot ?');
+        return;
+      }
+      placed.push(i);
+      strip(q);
+      assist.classList.remove('suggest');
+      if(placed.length===q.parts.length)win();
+      else message.textContent='Et ensuite ?';
+    }
+    undo.addEventListener('click',()=>{
+      if(!active()||session.stamp!=='syllables'||!placed.length)return;
+      placed.pop();strip(state.challenge);
+      message.textContent='À toi de jouer !';
+    });
+    cards.forEach((b,i)=>b.addEventListener('click',()=>{
+      if(!active()||session.stamp==='syllables')return;
+      const q=state.challenge;
+      cards.forEach(c=>c.classList.remove('retry'));
+      if(i===q.answer){win();return}
+      const tip=!q.animal?'Relis le mot doucement.':q.animal!==q.choices[i].animal?
+        'De quel animal parle la phrase ?':'Où est l’animal ?';
+      miss(b,tip);
+    }));
+    assist.addEventListener('click',help);
+    function complete(q){
+      board.classList.add('solved');
+      assist.disabled=undo.disabled=tray.hidden=true;
+      assist.classList.remove('suggest');
+      if(session.stamp==='syllables'){
+        buttons.forEach(b=>b.disabled=true);
+        title.textContent=q.text;
+        title.setAttribute('aria-label',q.text);
+      }else{
+        cards.forEach((b,i)=>{
+          b.disabled=true;b.classList.remove('retry','hint');
+          b.classList.toggle('match',i===q.answer);
+        });
+      }
+      return q.animal?q.text:'Le mot est '+q.text+'.';
+    }
+    function review(q){return [imageOf(q),q.text,q.animal?q.text:'Le mot est '+q.text+'.']}
+    return {round,levels,prepare,complete,review};
+  }
+  const reader=createReader();
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -6232,14 +7458,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.phase='menu';
     state.activity=null;state.challenge=null;state.attempts=0;
     document.body.dataset.page=next;
-    id('workshops').hidden=next!=='writing' && next!=='counting';
+    id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
+    if(next==='reading')reader.levels();
     for (const name of Object.keys(screens)) id(name).hidden=next!==name;
     if (next==='setup')renderOptions();
     if (next==='countSetup')renderCountLimit();
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count'].includes(next) || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader'].includes(next) || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -6252,14 +7479,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     window.scrollTo(0,0);
   }
-  function startRound(kind){
+  function startRound(kind,activity=kind){
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='reader' ? reader.round(activity)
       : kind==='tens' ? pond.round()
       : kind==='count' ? countingGame.round(prefs.countLimit)
       : kind==='box' ? tenBox.round() : letterRound();
-    const stamp=kind==='tracing' ? stampKeys[prefs.writingLevel-1] : kind;
+    const stamp=kind==='tracing' ? stampKeys[prefs.writingLevel-1] : activity;
     session={kind,questions,index:0,earned:0,stamp,newSticker:false,prize:false};
     show(kind);
   }
@@ -6273,7 +7501,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='count'){
+    if(session.kind==='reader'){
+      spoken=reader.prepare(q);
+    } else if(session.kind==='count'){
       spoken=countingGame.prepare(q);
     } else if(session.kind==='box'){
       spoken=tenBox.prepare(q);
@@ -6338,7 +7568,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='count'){
+    if(session.kind==='reader'){
+      spoken=cheer+' '+reader.complete(q);
+    } else if(session.kind==='count'){
       spoken=cheer+' '+countingGame.complete(q);
     } else if(session.kind==='box'){
       spoken=cheer+' '+tenBox.complete(q);
@@ -6364,9 +7596,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const feedback=id(prefix+'-message');
     if(session.newSticker && !hadSticker){
       if(session.earned<5){
-        spoken+=session.prize?' Ton arc-en-ciel est dans le coffre du village !':' Tu gagnes une image pour ton carnet !';
+        spoken+=session.prize?' '+giftAudio(session.prize):' Tu gagnes une image pour ton carnet !';
       }
-      feedback.textContent=session.prize?'Arc-en-ciel gagné !':'Une image pour toi !';
+      feedback.textContent=session.prize?giftText(session.prize):'Une image pour toi !';
     } else feedback.textContent=cheer;
     feedback.classList.add('positive');
     paintProgress(prefix);
@@ -6423,25 +7655,38 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     tell('trace-message',result.hint || 'Pars du point vert.');
   }
 
-  const links={'open-village':'village','v-play':'choose','v-earn':'choose',play:'choose','open-writing':'writing','open-counting':'counting',back:'choose',home:'welcome',
+  const links={'open-village':'village','v-play':'choose','v-earn':'choose',play:'choose','open-writing':'writing','open-reading':'reading','reader-back':'reading','open-counting':'counting',back:'choose',home:'welcome',
     'open-math':'setup','setup-back':'counting','math-back':'setup','choose-again':'choose',
     'word-back':'writing','open-count':'countSetup','count-setup-back':'counting','count-back':'countSetup','box-back':'counting',
     'letters-back':'writing','open-tens':'tens'};
   const click=(button,handler)=>id(button).addEventListener('click',handler);
   for(const [button,page] of Object.entries(links)) click(button,()=>show(page));
-  click('open-album',()=>show('album'));
-  click('summary-album',()=>show('album'));
+  click('open-album',()=>{albumReading=false;show('album')});
+  click('summary-album',()=>{albumReading=readKeys.includes(session?.stamp);show('album')});
+  for(const page of ['main','read'])click('album-'+page,()=>{
+    if(state.page!=='album')return;
+    albumReading=page==='read';
+    spoken=renderAlbum();narrator.read(spoken);
+  });
   function visitGarden(withGift){
     show('village');
-    if(withGift && state.preferences.village.box.rainbow)id('v-box').click();
+    if(withGift && state.preferences.village.box[withGift])id('v-box').click();
   }
   click('summary-village',()=>visitGarden(session?.prize));
-  click('album-gift',()=>visitGarden(true));
+  click('album-gift',()=>visitGarden(albumReading?'library':'rainbow'));
   for (const k of stampKeys)click('stamp-'+k,()=>{
     if(state.page==='album')id('open-'+k).click();
   });
   for (const mode of Object.keys(labels)) click('mode-'+mode,()=>updateOptions(mode,state.preferences.mathLimit));
   for (const limit of [10,20])click('limit-'+limit,()=>updateOptions(state.preferences.operation,limit));
+  for(const stamp of readKeys)click('open-'+stamp,()=>startRound('reader',stamp));
+  click('reader-next',()=>advance('reader'));
+  for(const level of [1,2])click('read-level-'+level,()=>{
+    state.preferences.readLevel=level;
+    reader.levels();savePreferences();
+    spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
+    narrator.read(spoken);
+  });
   click('start-math',()=>startRound('math'));
   click('open-trace',()=>chooseLevel(1));
   click('open-copy',()=>chooseLevel(2));
@@ -6497,7 +7742,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     tracing.demo();
   });
   click('validate',validateTrace);
-  click('again',()=>{ if(state.page==='summary' && session)startRound(session.kind); });
+  click('again',()=>{ if(state.page==='summary' && session)startRound(session.kind,session.stamp); });
   click('sound',toggleVoice);
   click('repeat',()=>{
     if(!state.preferences.sound)toggleVoice();
@@ -6518,7 +7763,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
-      box:'counting',count:'countSetup',countSetup:'counting'};
+      reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
   });
   renderHeader();
