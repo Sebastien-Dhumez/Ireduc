@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.12 • L’horloge de la gare
-  Trois ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché.
-  Les cinq pages du carnet se complètent indépendamment. Les euros sont fictifs.
+  Ireduc • Version 0.13 • Les histoires de Plume
+  Trois ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
+  Les six pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -2094,23 +2094,23 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
 .time-pony {animation:time-ride 2.4s ease-in-out infinite alternate}
 .time-pony-alt {animation-delay:-2.4s}
 @keyframes time-ride {from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-#clockMenu {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
-#clockMenu .topline {grid-template-columns:auto minmax(0,1fr) auto}
-#clockMenu h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
-#clockMenu .rail-logo {width:clamp(50px,8.5vh,80px)}
-#clock-levels button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
-#clockMenu .activities {gap:clamp(11px,1.9vh,22px)}
-#clockMenu .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
+:is(#clockMenu,#storyMenu) {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
+:is(#clockMenu,#storyMenu) .topline {grid-template-columns:auto minmax(0,1fr) auto}
+:is(#clockMenu,#storyMenu) h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
+:is(#clockMenu,#storyMenu) :is(.rail-logo,.tale-cover) {width:clamp(50px,8.5vh,80px)}
+:is(#clock-levels,#story-levels) button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
+:is(#clockMenu,#storyMenu) .activities {gap:clamp(11px,1.9vh,22px)}
+:is(#clockMenu,#storyMenu) .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
  box-shadow:0 4px var(--shade);transition:transform .16s;min-height:clamp(58px,9.85vh,102px);-webkit-text-stroke:.025em}
-#clockMenu .level svg:first-child {width:2.25em;height:2.25em}
-#clockMenu .level .launch {color:var(--ink-tone);opacity:.85}
+:is(#clockMenu,#storyMenu) .level svg:first-child {width:2.25em;height:2.25em}
+:is(#clockMenu,#storyMenu) .level .launch {color:var(--ink-tone);opacity:.85}
 #open-telltime {--ink-tone:#13507c;--wash:#d9f4ff;--rim:#83c9ec;--shade:#6ab5df}
 #open-settime {--ink-tone:#82430d;--wash:#fff0bd;--rim:#ffbf62;--shade:#e59835}
 #open-departure {--ink-tone:#0a6655;--wash:#cdf8e8;--rim:#72d7b4;--shade:#53ba9b}
 #clock-free {--ink-tone:#613e98;--wash:#ece0ff;--rim:#c5a6fa;--shade:#ad8adc}
-#clockMenu .level:active {transform:translateY(3px)}
+:is(#clockMenu,#storyMenu) .level:active {transform:translateY(3px)}
 @media(hover:hover){
- #clockMenu .level:hover:not(:active) {transform:translateY(-3px)}
+ :is(#clockMenu,#storyMenu) .level:hover:not(:active) {transform:translateY(-3px)}
 }
 #clock {
  --sp:clamp(10px,1.5vh,18px);--pad:clamp(10px,2.25vmin,25px);
@@ -2172,35 +2172,35 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #album-pages button {flex:1;min-width:0;max-width:none;min-height:48px;padding:2px}
  #album-pages svg {display:block;width:clamp(32px,7vw,44px);height:36px}
  #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- #clockMenu .level {padding:4px 3%;gap:3%}
- #clockMenu .level .launch {width:1.16em;height:1.16em}
- #clockMenu .rail-logo {width:50px}
- #clockMenu .level svg:first-child {width:2.08em;height:2.08em}
+ :is(#clockMenu,#storyMenu) .level {padding:4px 3%;gap:3%}
+ :is(#clockMenu,#storyMenu) .level .launch {width:1.16em;height:1.16em}
+ :is(#clockMenu,#storyMenu) :is(.rail-logo,.tale-cover) {width:50px}
+ :is(#clockMenu,#storyMenu) .level svg:first-child {width:2.08em;height:2.08em}
 }
 @media(max-width:480px){
- #clockMenu .level {font-size:clamp(17px,5vw,22px)}
- #clockMenu h2 {font-size:clamp(20px,5.25vw,24px)}
+ :is(#clockMenu,#storyMenu) .level {font-size:clamp(17px,5vw,22px)}
+ :is(#clockMenu,#storyMenu) h2 {font-size:clamp(20px,5.25vw,24px)}
  #clock {--pad:8px;--sp:11px;border-width:4px}
  #clock-answers button {width:32%;border-width:2px}
  #clock.platforms #clock-answers {padding:0 2px}
  #clock.platforms #clock-answers button {padding:.45em 0;gap:.5em}
- #clock-levels {gap:8px}
- #clock-levels button {font-size:clamp(15px,4.55vw,19px)}
+ :is(#clock-levels,#story-levels) {gap:8px}
+ :is(#clock-levels,#story-levels) button {font-size:clamp(15px,4.55vw,19px)}
  #v-edit.at-station {gap:6px}
  #v-edit.at-station .action {padding:0 .45em;gap:.28em;font-size:clamp(16px,4.45vw,20px)}
 }
 @media(max-width:375px){
  #v-edit.at-station .action svg {display:none}
- #clockMenu .rail-logo {display:none}
- #clockMenu .topline {grid-template-columns:48px 1fr}
- #clockMenu h2 {justify-self:center}
+ :is(#clockMenu,#storyMenu) :is(.rail-logo,.tale-cover) {display:none}
+ :is(#clockMenu,#storyMenu) .topline {grid-template-columns:48px 1fr}
+ :is(#clockMenu,#storyMenu) h2 {justify-self:center}
 }
 @media(min-height:521px) and (max-height:680px){
- #clock,#clockMenu {--sp:8px;--pad:8px}
+ #clock,:is(#clockMenu,#storyMenu) {--sp:8px;--pad:8px}
  #clock {--size:clamp(164px,min(65vw,calc(100svh - 367px)),273px)}
- #clockMenu .activities {gap:11px}
- #clockMenu .level {font-size:18px;min-height:52px}
- #clockMenu .level svg:first-child {height:1.85em;width:1.85em}
+ :is(#clockMenu,#storyMenu) .activities {gap:11px}
+ :is(#clockMenu,#storyMenu) .level {font-size:18px;min-height:52px}
+ :is(#clockMenu,#storyMenu) .level svg:first-child {height:1.85em;width:1.85em}
  #clock-title {font-size:clamp(20px,3.8vh,25px)}
  #clock-controls {gap:10px}
  #clock-live {font-size:21px}
@@ -2215,15 +2215,15 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #workshops #counting .activities {gap:8px 10px}
  #counting #open-train {justify-content:flex-start;gap:7px;padding:3px 25px 3px 4px}
  #counting #open-train svg:first-child,#counting #open-clock svg:first-child {width:1.7em;height:1.7em}
- #clockMenu {--sp:10px;--pad:7px;max-width:765px}
- #clockMenu .rail-logo {width:48px}
- #clockMenu h2 {font-size:24px}
- #clock-levels button {min-height:46px;padding:0;font-size:18px}
- #clockMenu .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- #clockMenu .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
+ :is(#clockMenu,#storyMenu) {--sp:10px;--pad:7px;max-width:765px}
+ :is(#clockMenu,#storyMenu) :is(.rail-logo,.tale-cover) {width:48px}
+ :is(#clockMenu,#storyMenu) h2 {font-size:24px}
+ :is(#clock-levels,#story-levels) button {min-height:46px;padding:0;font-size:18px}
+ :is(#clockMenu,#storyMenu) .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ :is(#clockMenu,#storyMenu) .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
   padding:4px 2px 6px;font-size:clamp(15px,2.32vw,20px);min-height:clamp(75px,24.5vh,105px)}
- #clockMenu .level svg:first-child {height:2.21em;width:2.21em}
- #clockMenu .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
+ :is(#clockMenu,#storyMenu) .level svg:first-child {height:2.21em;width:2.21em}
+ :is(#clockMenu,#storyMenu) .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
  #clock {--sp:7px;--pad:7px;--size:clamp(128px,calc(100svh - 192px),318px);padding-bottom:12px;
   max-width:872px;grid-template-columns:minmax(0,1.6fr) minmax(191px,1fr);column-gap:13px}
  #clock .topline {grid-area:1/1}
@@ -2245,8 +2245,8 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #clock.platforms #clock-answers svg {width:min(100%,calc(var(--size) * .69))}
 }
 @media(orientation:landscape) and (max-height:386px){
- #clockMenu,#clock {--pad:5px;--sp:4px;padding-bottom:10px}
- #clockMenu .activities {margin-top:5px}
+ :is(#clockMenu,#storyMenu),#clock {--pad:5px;--sp:4px;padding-bottom:10px}
+ :is(#clockMenu,#storyMenu) .activities {margin-top:5px}
  #clock {column-gap:10px}
  #clock .topline {gap:3px}
  #clock .progress svg {width:clamp(19px,4.4vw,24px)}
@@ -2263,6 +2263,256 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #album-pages svg {display:block;width:32px;height:32px}
  #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
+
+/* Les histoires de Plume, de la lecture à la manipulation. */
+#choose #open-stories {
+ --accent:#96335d;--light:#ffc2cb;--paper:#fff1e9;--deep:#df7798;
+ flex-direction:row;align-items:center;justify-content:center;gap:clamp(10px,2.1vw,25px);
+ width:min(86%,595px);padding:3px 4%;min-height:62px;border-radius:clamp(22px,4.6vh,44px)
+}
+#choose #open-stories span {font-size:clamp(22px,min(3.2vw,4.4vh),37px);letter-spacing:-.02em}
+#choose #open-stories svg:first-child {width:clamp(56px,9.3vh,100px)}
+#choose #open-stories .launch {width:clamp(28px,4.8vh,46px);color:#bf4674}
+#choose {gap:clamp(18px,3.8vh,42px);padding-bottom:1vh}
+#storyMenu {--accent:#88405b;background:linear-gradient(155deg,#fff 48%,#ffeff1);box-shadow:0 6px #ee9bb7,0 13px #753e5329,0 14px 32px #18476833}
+#storyMenu #story-menu-title {font-size:clamp(22px,min(4.64vw,4.08vh),35px)}
+#open-join {--ink-tone:#834414;--wash:#fff0c1;--rim:#ffbf65;--shade:#e59835}
+#open-leave {--ink-tone:#923363;--wash:#ffdce9;--rim:#f7a0c4;--shade:#e4779d}
+#open-missing {--ink-tone:#0b6756;--wash:#d2f9ef;--rim:#6ed4b4;--shade:#50b394}
+#open-mix {--ink-tone:#57478c;--wash:#e6e2ff;--rim:#b7aaf1;--shade:#a191dc}
+#album-stories[aria-pressed=true] {border-color:#f492b6;background:#ae3467;color:white}
+.story-stamp {--tile:#fff0f2;--edge-color:#fea4bc;--shadow-color:#f398b2;--stamp-ink:#93284c}
+#stamp-grid:has(#stamp-join:not([hidden])) #album-gift {--tile:#f0ffda;--stamp-ink:#276938;--edge-color:#92ca76}
+#album-pages {gap:clamp(5px,.72vw,10px)}
+#album-pages button {padding:.18em .34em;gap:.22em;font-size:clamp(15px,2vw,18px)}
+#album-pages svg {width:1.75em}
+#v-tree-stories svg {width:1.55em;height:1.55em}
+.tale-flag {transform-origin:71px 12px;animation:tale-wind 1.65s ease-in-out infinite alternate}
+@keyframes tale-wind {from{transform:skewY(-7deg) scaleX(.85)}to{transform:skewY(5deg) scaleX(1)}}
+
+#story {
+ --scene:clamp(188px,min(37vh,44vw),358px);
+ --sp:clamp(10px,1.58vh,18px);--pad:clamp(11px,2.2vmin,26px);
+ width:min(100%,938px);align-items:center;background:linear-gradient(155deg,white 55%,#f3fff0);
+ box-shadow:0 6px #67cf9c,0 13px #224d4021,0 15px 34px #04446f29;padding-bottom:calc(var(--pad) + 10px)
+}
+#story-lines {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,1.4vw,16px)}
+#story-lines button {
+ position:relative;display:flex;align-items:center;justify-content:center;gap:.34em;line-height:1.18;
+ min-height:clamp(49px,7.2vh,74px);border-radius:clamp(14px,2.35vh,24px);padding:.25em .36em;
+ font-size:clamp(18px,min(2.6vw,3vh),26px);color:#184e7c;background:#e4f6ff;
+ border:2px solid #a6d9fc;box-shadow:0 2px #98cfee
+}
+#story-lines #story-second {background:#fff1d2;color:#854017;border-color:#ffd180;box-shadow:0 2px #f4bf72}
+#story-lines button:active,#story-replay:active {transform:translateY(2px)}
+#story-lines svg {width:1.03em;height:1.03em;opacity:.73}
+.tale-number {-webkit-text-stroke:.035em;font-size:1.12em}
+#story-lines .spoken-word {color:#553205;background:#ffe45c;border-radius:.2em;box-shadow:0 0 0 3px #ffe45c}
+#story-stage {position:relative;isolation:isolate;width:100%;height:var(--scene);background:#d7ffc3;border-radius:clamp(18px,3.5vmin,33px);
+ box-shadow:0 3px #8ccf8e;overflow:hidden;user-select:none;-webkit-user-select:none}
+#story-stage .story-scenery {position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#story-replay {
+ position:absolute;z-index:3;top:8px;left:8px;display:grid;place-items:center;
+ width:clamp(46px,6.45vh,60px);aspect-ratio:1;border:3px solid white;color:#12658a;background:#f3fdff;
+ border-radius:50%;box-shadow:0 3px 0 #77bada,0 4px 8px #214a5540
+}
+#story-replay svg {width:68%}
+#story-replay:focus-visible {outline-offset:1px}
+#story-field {
+ --diameter:clamp(75px,15vh,143px);
+ position:absolute;inset:26% 10% 3%;display:grid;
+ grid-template-columns:repeat(var(--across),minmax(0,1fr));grid-template-rows:repeat(var(--high),minmax(0,1fr));
+ margin-inline:auto;max-width:calc(var(--across) * var(--diameter));gap:2px;
+}
+#story-field.tale-many {max-width:none;grid-template-columns:repeat(var(--wide),minmax(0,1fr));grid-template-rows:repeat(var(--rows),minmax(0,1fr));left:6.5%;right:6.5%}
+.tale-pet {
+ position:relative;min-width:0;min-height:0;display:grid;place-items:center;
+ -webkit-touch-callout:none;isolation:isolate;border-radius:24%
+}
+.tale-pet svg {position:absolute;inset:2% 1%;width:98%;height:96%;overflow:visible;filter:drop-shadow(0 2px 1px #23541c38)}
+.tale-pet:focus-visible {outline:3px solid #194a83;outline-offset:-1px}
+#story-field button:active svg {transform:scale(.9)}
+.tale-pet.vacant b,.tale-pet.supplied b,.tale-pet.numbered b {display:grid;place-items:center;line-height:1;font-weight:700}
+.tale-pet.vacant b {
+ position:absolute;inset:9%;border:3px dashed #478746;border-radius:36%;background:#fdffe4b3;
+ color:#256736;font-size:clamp(21px,4.45vh,44px)
+}
+.tale-pet.supplied b,.tale-pet.numbered b {
+ position:absolute;z-index:1;right:4%;bottom:3%;width:1.48em;height:1.48em;border-radius:100%;
+ font-size:clamp(17px,3.3vmin,29px);color:#fff;background:#1169b0;
+ border:2px solid #fff;box-shadow:0 2px 2px #34406050;text-shadow:0 1px #244875
+}
+.tale-pet.supplied b {background:#ae4a05}
+.tale-pet.numbered svg {filter:drop-shadow(0 0 3px white) saturate(.62)}
+.tale-pet.arriving svg,.tale-pet.supplied svg {filter:drop-shadow(0 0 2px #fff) drop-shadow(0 1px 3px #ef9d15)}
+.tale-pet.departing {pointer-events:none;opacity:0}
+#story-empty {position:absolute;top:57%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;
+ background:#fffce3ef;color:#376a31;border-radius:80px;padding:.42em .86em;font-size:clamp(17px,3.5vh,32px);box-shadow:0 3px #5986385c}
+.tale-replay .tale-pet.arriving {animation:tale-join .85s calc(.78s + var(--delay)) cubic-bezier(.22,.62,.48,1) both}
+.tale-replay .tale-pet.departing {animation:tale-leave .95s calc(.92s + var(--delay)) ease-in-out both}
+.tale-replay #story-empty {animation:tale-appear .4s 2.2s ease-out both}
+@keyframes tale-join {
+ 0% {transform:translate(calc(160% * var(--side)),-28%) scale(.48);opacity:0}
+ 55% {transform:translate(calc(40% * var(--side)),-18%) scale(.95);opacity:1}
+ 85% {transform:translateY(3%) scale(1.05,.95)}
+ 100% {transform:none;opacity:1}
+}
+@keyframes tale-leave {
+ 0% {transform:none;opacity:1}
+ 20% {transform:translateY(-13%)}
+ 40% {transform:translateY(1%)}
+ 100% {transform:translate(calc(155% * var(--side)),-52%) scale(.44);opacity:0}
+}
+@keyframes tale-appear {from{opacity:0}to{opacity:1}}
+@media(hover:hover){
+ #story-field button:hover svg {scale:1.06}
+ #story-field .vacant:hover b {background:white}
+ #story-lines button:hover,#story-replay:hover {filter:brightness(.97)}
+}
+#story-title {line-height:1.15;font-size:clamp(23px,min(6.6vw,4.5vh),43px);color:#174e77}
+#story.solved #story-title {color:#057352;font-size:clamp(27px,min(8.6vw,5.25vh),48px)}
+#story-message {font-size:clamp(17px,min(4.55vw,2.8vh),26px);line-height:1.1;min-height:1.22em}
+#story-answers {gap:clamp(14px,2.5vw,25px);margin:0}
+#story-answers button {height:clamp(52px,8.7vh,84px);font-size:clamp(30px,min(9vw,5.6vh),51px)}
+#story-manip,.story-stepper {display:flex;align-items:center;justify-content:center;gap:clamp(12px,3.7vw,34px)}
+.story-stepper {gap:clamp(6px,1vw,15px)}
+#story-manip .action {height:clamp(50px,8.4vh,74px);font-size:clamp(19px,min(4.7vw,3.6vh),31px)}
+#story-manip .story-stepper button {padding:0;aspect-ratio:1;min-width:48px;
+ font-size:clamp(29px,5.3vh,49px);color:#164d7f;background:linear-gradient(white,#deefff);
+ border:2px solid #9ed5f6;box-shadow:0 4px #72bae5;border-radius:30%}
+#story-manip .story-stepper button:disabled {opacity:.46}
+#story-total {display:block;min-width:1.62em;font-size:clamp(26px,min(7.7vw,4.9vh),43px);
+ color:#914414;background:#ffedc7;border-radius:.41em;line-height:1.36;font-variant-numeric:tabular-nums}
+#story-check {padding:0 1em}
+#story-done .action {font-size:clamp(20px,min(5.2vw,3.55vh),32px)}
+
+@media(min-height:521px) and (max-width:900px),(orientation:portrait){
+ #choose .routes {gap:clamp(16px,2.45vh,27px) clamp(12px,3vw,24px)}
+ #choose {gap:clamp(17px,2.85vh,30px);padding-bottom:0}
+ #choose .routes .route {padding:clamp(7px,1.55vh,20px) 2px;gap:clamp(4px,.9vh,10px)}
+ #choose .routes .route>svg {width:min(78%,19vh)}
+ #choose #open-stories {width:min(100%,75vh,720px);gap:clamp(7px,2.65vw,20px);padding:3px 2.4%;min-height:56px}
+ #choose #open-stories svg:first-child {width:clamp(44px,min(16vw,9vh),90px)}
+ #choose #open-stories .launch {width:clamp(24px,6.2vw,40px)}
+ #choose #open-stories span {font-size:clamp(18px,min(5.35vw,4.1vh),35px)}
+}
+@media(min-height:521px) and (max-height:700px){
+ #choose .guide {width:min(26vw,13.4vh)}
+ #choose .bubble {font-size:min(6.5vw,4.9vh)}
+ #choose .routes .route>svg {width:min(73%,17.5vh)}
+ #choose .routes .route {padding:6px 3px;gap:3px}
+ #choose .routes .route span {font-size:clamp(19px,min(5.8vw,4.2vh),31px)}
+ #choose {gap:17px}
+ #story {--pad:8px;--sp:8px;--scene:clamp(180px,calc(100svh - 388px),263px)}
+ #story-lines button {font-size:17px;min-height:45px;padding:3px 6px}
+ #story-title {font-size:clamp(21px,4.1vh,28px)}
+ #story-message {font-size:17px}
+}
+@media(max-width:850px){
+ #album-pages button {font-size:clamp(14px,2vw,17px)}
+ #album-pages svg {width:1.6em}
+ #story-lines button {font-size:clamp(16px,2.5vw,21px)}
+}
+@media(max-width:745px){
+ #album-pages {gap:4px}
+ #album-pages button {flex:1;max-width:none;min-height:46px;padding:2px}
+ #album-pages svg {display:block;width:clamp(27px,7vw,40px);height:34px}
+ #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-width:720px) and (min-height:521px){
+ #story {--scene:clamp(208px,min(36.5vh,69vw),329px);--sp:clamp(9px,1.55vh,15px);--pad:clamp(8px,2.4vw,14px)}
+ #story-lines {grid-template-columns:1fr;gap:7px}
+ #story-lines button {font-size:clamp(17px,4.66vw,22px);min-height:clamp(43px,6vh,55px);padding:4px 30px}
+ #story-lines svg {position:absolute;left:10px}
+ #story-field,#story-field.tale-many {inset:24% 2.5% 2.5%;grid-template-columns:repeat(var(--across),minmax(0,1fr));grid-template-rows:repeat(var(--high),minmax(0,1fr))}
+ #story-replay {top:5px;left:5px;width:44px}
+ #story-stage .story-scenery {width:122%;left:-11%}
+ #story-answers button {width:28%}
+ #story-check {padding:0 .78em}
+ .tale-pet.supplied b,.tale-pet.numbered b {right:0;bottom:0;font-size:clamp(15px,3.6vw,21px)}
+ #story-field.tale-many .vacant b {inset:4%;border-width:2px}
+}
+@media(max-width:720px) and (max-height:680px) and (min-height:521px){
+ #story {--scene:clamp(182px,calc(100svh - 399px),271px);--sp:8px;--pad:7px}
+ #story-lines {gap:6px}
+ #story-lines button {font-size:17px;min-height:40px;padding:2px 18px}
+ #story-lines svg {left:6px;width:16px}
+ #story-title {font-size:21px}
+ #story-manip .action {height:48px}
+ #story-answers button {height:49px}
+ #story-field.tale-many {top:21%;bottom:1%}
+ #story-stage:has(.tale-many) {height:max(211px,var(--scene))}
+}
+@media(max-width:480px){
+ #storyMenu #story-menu-title {font-size:clamp(20px,5.5vw,24px)}
+ #v-edit.at-station .action {padding:0 .36em;font-size:clamp(15px,4.3vw,20px)}
+ #v-edit.at-station #v-tree-stories svg {display:none}
+}
+@media(max-width:380px){
+ #storyMenu .level {gap:2%;padding:4px 2.3%}
+ #storyMenu .level .launch {width:1.1em;height:1.1em}
+ #story-manip {gap:10px}
+ #story-check {padding:0 .7em}
+ #story-check svg {display:none}
+ #story-menu-title {font-size:19px}
+ #story-lines button {font-size:16px}
+ #choose #open-stories {gap:5px}
+ #choose #open-stories span {font-size:17px}
+ #story-title {font-size:20px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #choose .intro {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #choose {gap:17px;padding-bottom:0}
+ #choose #open-stories {width:min(80%,485px);min-height:48px;gap:13px;border-width:4px;padding:2px 10px;border-radius:23px}
+ #choose #open-stories span {font-size:clamp(18px,5.8vh,27px)}
+ #choose #open-stories svg:first-child {width:clamp(39px,12.1vh,59px)}
+ #choose #open-stories .launch {width:25px}
+ #story {--pad:7px;--sp:7px;--scene:clamp(154px,calc(100svh - 169px),338px);
+  grid-template-columns:minmax(0,1.34fr) minmax(226px,1fr);column-gap:13px;padding-bottom:12px}
+ #story .topline {grid-area:1/1;gap:4px}
+ #story-title,#story.solved #story-title {grid-area:1/2;font-size:clamp(17px,3.1vw,25px)}
+ #story-stage {grid-area:2/1/5/2;height:100%;min-height:var(--scene)}
+ #story-lines {grid-area:2/2;grid-template-columns:1fr;gap:6px}
+ #story-lines button {position:relative;font-size:clamp(15px,2.26vw,20px);min-height:clamp(36px,10.6vh,48px);padding:2px 17px}
+ #story-lines svg {position:absolute;left:5px;width:15px}
+ #story-message {grid-area:3/2;font-size:clamp(15px,2.32vw,20px)}
+ #story-manip,#story-done,#story-answers {grid-area:4/2;gap:9px}
+ #story-answers button {font-size:clamp(23px,6.4vh,31px);min-height:44px;height:clamp(44px,13.1vh,60px);width:30%}
+ #story-manip .action,#story-done .action {font-size:clamp(16px,2.6vw,20px);height:clamp(44px,12vh,56px);min-height:44px}
+ #story-manip .story-stepper button {font-size:28px;min-width:43px}
+ #story-total {font-size:23px}
+ #story-check {padding:0 .43em}
+ #story-check svg {display:none}
+ .story-stepper {gap:4px}
+ #story-replay {top:4px;left:4px;width:43px}
+ #story-field,#story-field.tale-many {inset:24% 3% 3%}
+ #story-field.tale-many {grid-template-columns:repeat(var(--across),minmax(0,1fr));grid-template-rows:repeat(var(--high),minmax(0,1fr))}
+ #story-field.tale-many .vacant b {inset:3%;border-width:2px}
+ .tale-pet.supplied b,.tale-pet.numbered b {font-size:14px;right:0;bottom:0}
+}
+@media(orientation:landscape) and (max-height:386px){
+ #story {--sp:4px;--pad:5px;column-gap:9px;padding-bottom:10px}
+ #story .progress svg {width:clamp(18px,4vw,23px)}
+ #story-field.tale-many {inset:20% 5% 1% 4%;row-gap:0}
+ #story-stage:has(.tale-many) {min-height:max(181px,var(--scene))}
+ #story-field.tale-many {left:9%}
+ #story-lines button {font-size:15px}
+ #story-menu-title {font-size:21px}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px){
+ #album-pages {grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #album-pages #album-main {grid-column:auto}
+ #album-pages button {padding:0;min-height:39px;border-radius:13px}
+ #album-pages svg {display:block;width:32px;height:32px}
+ #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+/* Le toucher reçoit aussi un retour visuel quand la voix est coupée. */
+#story-lines .sentence-selected {animation:tale-sentence 1.15s ease-out}
+@keyframes tale-sentence {15%,52%{box-shadow:0 0 0 3px currentColor}100%{box-shadow:0 0 0 0 transparent}}
+#story[data-kind="missing"] .tale-replay .tale-pet:not(.supplied,.vacant) svg {
+ animation:tale-pop .45s var(--delay) ease-out both
+}
+@keyframes tale-pop {from{transform:translateY(-13%) scale(.76);opacity:.2}to{transform:none;opacity:1}}
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
@@ -4914,6 +5164,476 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <use href="#timegift-spark" transform="translate(98 16) scale(.66)"/>
 </g>
 
+<g id="tale-listen" fill="currentColor">
+ <path d="M3 11H9L16 5Q18 3 18 7V25Q18 29 16 27L9 21H3Z"/>
+ <path d="M22 11Q26 16 22 21M26 7Q34 16 26 25" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+</g>
+<!-- La cabane des histoires. -->
+<g id="v-treehouse" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talegift-crown" x1=".32" y1="0" x2=".6" y2="1">
+   <stop stop-color="#b9f455"/><stop offset=".42" stop-color="#66d750"/><stop offset="1" stop-color="#119868"/>
+  </linearGradient>
+  <linearGradient id="talegift-trunk" x1="0" y1=".5" x2="1" y2=".5">
+   <stop stop-color="#99512c"/><stop offset=".48" stop-color="#d47a35"/><stop offset="1" stop-color="#853f2b"/>
+  </linearGradient>
+  <linearGradient id="talegift-planks" x2="0" y2="1">
+   <stop stop-color="#ffed95"/><stop offset="1" stop-color="#ffb448"/>
+  </linearGradient>
+  <linearGradient id="talegift-roof" x2=".1" y2="1">
+   <stop stop-color="#ffb547"/><stop offset=".39" stop-color="#ff6d43"/><stop offset="1" stop-color="#e73348"/>
+  </linearGradient>
+  <linearGradient id="talegift-door" x2=".18" y2="1">
+   <stop stop-color="#77fffa"/><stop offset=".48" stop-color="#23d8d8"/><stop offset="1" stop-color="#0c91b4"/>
+  </linearGradient>
+  <g id="talegift-daisy">
+   <path d="M-1.6-2A2 2 0 0 1 1.8-2A2 2 0 0 1 3 .9A2 2 0 0 1 .2 3A2 2 0 0 1-3 1A2 2 0 0 1-1.6-2Z" fill="#ffffdd"/>
+   <circle r="1.6" fill="#ffae23"/>
+  </g>
+ </defs>
+ <ellipse cx="62" cy="111" rx="43" ry="5.6" fill="#096748" opacity=".27"/>
+ <path d="M38 109Q56 99 50 86L21 63L31 54L59 73L89 51L100 61L78 80Q68 98 88 109Q79 113 69 109Q63 115 56 110Q47 113 38 109Z" fill="url(#talegift-trunk)" stroke="#743925" stroke-width="2.8"/>
+ <path d="M59 83Q60 97 55 102M66 92Q64 100 69 106" stroke="#92502e" stroke-width="2.4" fill="none"/>
+ <path d="M56 84Q57 94 52 99M62 105L62 101" stroke="#ffb553" stroke-width="2.4" fill="none"/>
+ <path d="M21 71C6 70 0 54 9 44C3 33 11 19 25 19C31 4 53 4 60 17Q76 8 87 20C105 14 116 30 110 43C123 53 116 70 104 70Q100 86 83 79Q69 88 57 77Q41 87 33 78Q25 80 21 71Z" fill="url(#talegift-crown)" stroke="#176547" stroke-width="3"/>
+ <path d="M7 56Q12 65 21 58Q21 65 31 64L92 62Q98 67 104 59Q109 62 116 53Q115 67 103 69Q100 82 83 78L68 76L36 76L27 76L21 69Q10 68 7 56Z" fill="#00835f" opacity=".66"/>
+ <path d="M14 37Q13 24 29 24Q35 8 49 14M93 25Q101 24 104 32" fill="none" stroke="#deff8b" stroke-width="4.4"/>
+ <path d="M16 45Q10 45 12 53Q17 52 16 45M22 30Q17 30 18 37Q25 37 22 30M49 18Q44 13 40 20Q47 23 49 18M106 52Q98 53 101 59Q107 60 106 52" fill="#b9f568"/>
+ <use href="#talegift-daisy" x="30" y="24"/><use href="#talegift-daisy" x="15" y="58"/><use href="#talegift-daisy" x="107" y="41"/>
+ <path d="M70 31V6" fill="none" stroke="#713228" stroke-width="5"/>
+ <path d="M69.5 31V6" fill="none" stroke="#ffce72" stroke-width="2.2"/>
+ <g class="tale-flag">
+  <path d="M71 6Q78 2 86 6Q91 8 99 5L94 12L99 18Q92 21 85 18Q78 15 71 19Z" fill="url(#talegift-roof)" stroke="#9e3042" stroke-width="2.2"/>
+  <path d="M75 8Q79 6 84 8" stroke="#ffdc8a" stroke-width="2.1" fill="none"/>
+  <path d="M81 8L84 12L81 15L78 12Z" fill="#fffaab"/>
+ </g>
+ <circle cx="70" cy="5.6" r="3" fill="#ffda59" stroke="#944827" stroke-width="1.8"/>
+ <path d="M29 48L47 30L91 42V74H29Z" fill="url(#talegift-planks)" stroke="#713829" stroke-width="2.6"/>
+ <path d="M64 46H90V73H64Z" fill="#f49637"/>
+ <path d="M30 53H90M30 61H90M30 69H90" stroke="#ca682b" stroke-width="1.7" fill="none"/>
+ <path d="M33 55H42M32 63H37M34 71H37M61 55H64" stroke="#fff195" stroke-width="1.6"/>
+ <path d="M63 45V73" stroke="#964321" stroke-width="2.8"/>
+ <path d="M30 55L47 39L62 55H90V48H63L47 31L30 49Z" fill="#bb552a" opacity=".5"/>
+ <path d="M46 26H79Q82 26 84 29L99 46Q101 50 96 51H65L46 31Z" fill="url(#talegift-roof)" stroke="#843136" stroke-width="2.6"/>
+ <path d="M58 34H87M66 42H93M62 27L68 34M78 35L83 42M73 43L77 49" stroke="#c13e37" stroke-width="1.9" fill="none"/>
+ <path d="M52 29H78" stroke="#ffdd8a" stroke-width="2.7"/>
+ <path d="M23 45L43 25Q47 21 51 25L71 45Q76 51 68 52L47 33L26 52Q19 51 23 45Z" fill="url(#talegift-roof)" stroke="#873236" stroke-width="2.7"/>
+ <path d="M26 45L45 27Q47 25 49 27L56 34" stroke="#ffd690" stroke-width="2.3" fill="none"/>
+ <circle cx="47" cy="44" r="4.4" fill="#51e9ef" stroke="#82392c" stroke-width="2"/>
+ <path d="M38 74V60A9.2 9.2 0 0 1 56.4 60V74Z" fill="url(#talegift-door)" stroke="#653135" stroke-width="2.5"/>
+ <path d="M41.5 64V60Q42 55 47 54" fill="none" stroke="#defff5" stroke-width="2.5"/>
+ <circle cx="52" cy="65" r="2" fill="#ffdf4f" stroke="#8c4621" stroke-width="1"/>
+ <rect x="69" y="55" width="16" height="13" rx="2.2" fill="#52d9fc" stroke="#763528" stroke-width="2.3"/>
+ <path d="M77 56V67M70 61.5H84" stroke="#fff7ca" stroke-width="2"/>
+ <path d="M69 68H85" stroke="#74412d" stroke-width="3.5"/>
+ <path d="M23 66V75M34 66V75M61 66V75M71 66V75M82 66V75M94 66V75M20 65H35M60 65H97" stroke="#733724" stroke-width="4.7"/>
+ <path d="M20 64H35M60 64H97" stroke="#ffc965" stroke-width="2"/>
+ <rect x="18" y="73" width="82" height="7.5" rx="3" fill="#df873b" stroke="#703224" stroke-width="2.6"/>
+ <path d="M22 75.5H95" stroke="#ffcf72" stroke-width="2"/>
+ <path d="M74 107Q76 94 86 98Q89 88 98 92Q104 95 102 101Q110 100 109 108Q94 114 74 107Z" fill="url(#talegift-crown)" stroke="#247149" stroke-width="2.2"/>
+ <use href="#talegift-daisy" x="94" y="98"/><use href="#talegift-daisy" transform="translate(85 104) scale(.69)"/>
+ <path d="M36 87H54M32 96H50M28 105H46M41 78L24 114M58 78L41 114" fill="none" stroke="#733426" stroke-width="6.1"/>
+ <path d="M36 87H54M32 96H50M28 105H46M41 78L24 114M58 78L41 114" fill="none" stroke="#ffd179" stroke-width="2.85"/>
+</g>
+<!-- Livre de contes en relief. -->
+<g id="tale-book" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talegift-cover" x2=".35" y2="1">
+   <stop stop-color="#ae7cff"/><stop offset="1" stop-color="#6046c6"/>
+  </linearGradient>
+  <linearGradient id="talegift-paper" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset=".7" stop-color="#fff8d8"/><stop offset="1" stop-color="#ffdaa3"/>
+  </linearGradient>
+  <linearGradient id="talegift-leaves" x2=".3" y2="1">
+   <stop stop-color="#ccfe73"/><stop offset=".45" stop-color="#61dd64"/><stop offset="1" stop-color="#18a47b"/>
+  </linearGradient>
+  <linearGradient id="talegift-red" x2=".1" y2="1">
+   <stop stop-color="#ffa556"/><stop offset=".45" stop-color="#ff684d"/><stop offset="1" stop-color="#df2e56"/>
+  </linearGradient>
+  <linearGradient id="talegift-starshine" x2=".3" y2="1">
+   <stop stop-color="#fff88b"/><stop offset="1" stop-color="#ffb300"/>
+  </linearGradient>
+  <g id="talegift-star">
+   <path d="M0-12L4-4L13-3L6 3L8 12L0 8L-8 12L-6 3L-13-3L-4-4Z" fill="url(#talegift-starshine)" stroke="#cd731a" stroke-width="2.1"/>
+   <path d="M-7-1L-2-2L0-6" fill="none" stroke="#fffddd" stroke-width="2.7"/>
+  </g>
+  <path id="talegift-glint" d="M0-8Q1-1 6 0Q1 1 0 8Q-1 1-6 0Q-1-1 0-8Z" fill="#fff496" stroke="#ffac23" stroke-width="2.2"/>
+ </defs>
+ <path d="M6 48Q40 43 60 60Q86 46 114 48L117 98Q116 101 113 101Q86 98 70 106Q60 117 50 106Q28 98 7 101Q3 101 3 98Z" fill="url(#talegift-cover)" stroke="#43266e" stroke-width="3.1"/>
+ <path d="M7 83L9 47Q37 45 60 55Q88 41 111 47L113 95Q81 92 60 105Q33 92 7 95Z" fill="#ffdb9a" stroke="#6b3b56" stroke-width="2.2"/>
+ <path d="M10 91Q36 89 56 99M64 99Q88 88 110 91" stroke="#ca8565" stroke-width="1.75" fill="none"/>
+ <path d="M7 86L9 43Q38 38 60 54Q82 38 111 43L113 86Q88 82 60 97Q36 83 7 86Z" fill="url(#talegift-paper)" stroke="#6b3b56" stroke-width="2.3"/>
+ <path d="M51 50Q57 52 60 55L69 50L65 93L60 96L55 93Z" fill="#ffcf90" opacity=".62"/>
+ <path d="M60 55V95" stroke="#d89568" stroke-width="1.9"/>
+ <path d="M14 79Q33 77 48 84M74 84Q88 77 106 79" fill="none" stroke="#db9f79" stroke-width="2"/>
+ <path d="M80 91Q86 89 93 89V115L86 110L80 116Z" fill="url(#talegift-red)" stroke="#99294d" stroke-width="2.4"/>
+ <path d="M83 94V108" stroke="#ffc378" stroke-width="1.8"/>
+ <path d="M15 73Q20 61 29 66L41 65Q51 64 54 77Q32 72 15 73Z" fill="#7ad956" stroke="#1b9268" stroke-width="2"/>
+ <path d="M26 70Q36 60 27 42L40 40Q35 59 44 71Z" fill="#d77c39" stroke="#773943" stroke-width="2.4"/>
+ <path d="M32 67L34 57" fill="none" stroke="#ffbb5c" stroke-width="2.3"/>
+ <path d="M19 54C6 51 7 35 17 31Q15 20 24 18C33 7 49 14 48 26C62 30 61 45 52 49Q47 58 38 54Q27 61 19 54Z" fill="url(#talegift-leaves)" stroke="#206654" stroke-width="2.8"/>
+ <path d="M15 38Q17 33 22 33Q20 25 27 22Q32 16 39 19" fill="none" stroke="#edffad" stroke-width="3.8"/>
+ <path d="M19 44Q14 42 13 47Q18 49 19 44M40 26Q47 27 42 33Q38 32 40 26" fill="#199657"/>
+ <circle cx="31" cy="35" r="4.8" fill="#ff5752" stroke="#b23135" stroke-width="1.7"/>
+ <circle cx="45" cy="44" r="3.8" fill="#ffcd29" stroke="#d97518" stroke-width="1.5"/>
+ <circle cx="23" cy="48" r="3.4" fill="#ffda33" stroke="#d97518" stroke-width="1.5"/>
+ <path d="M68 76Q66 67 74 66L98 64Q105 61 109 73Q92 71 68 76Z" fill="#60d770" stroke="#14885b" stroke-width="2.1"/>
+ <path d="M78 51H95Q95 57 99 66Q101 74 88 74Q72 74 74 66Q78 56 78 51Z" fill="#fff0bd" stroke="#78333c" stroke-width="2.3"/>
+ <path d="M77 57L96 56" stroke="#e9b880" stroke-width="3.5"/>
+ <path d="M63 49Q70 28 86 28Q103 27 111 48Q114 58 88 56Q60 60 63 49Z" fill="url(#talegift-red)" stroke="#922847" stroke-width="2.9"/>
+ <path d="M69 46Q75 34 85 33" stroke="#ffcf95" stroke-width="3" fill="none"/>
+ <g fill="#fffbea">
+  <circle cx="85" cy="41" r="5.5"/><circle cx="72.5" cy="50" r="3.4"/><circle cx="101" cy="46.4" r="4.1"/>
+ </g>
+ <g fill="#482638"><ellipse cx="81" cy="63" rx="1.8" ry="2.7"/><ellipse cx="92" cy="63" rx="1.8" ry="2.7"/></g>
+ <path d="M84 67Q86.5 71 89 67" stroke="#552e36" stroke-width="1.8" fill="none"/>
+ <path d="M78 67H80M93 67H95" stroke="#ff988b" stroke-width="2.5"/>
+ <use href="#talegift-star" transform="translate(65 16) rotate(12)"/>
+ <use href="#talegift-glint" x="102" y="19"/>
+ <use href="#talegift-glint" transform="translate(11 19) scale(.68)"/>
+ <use href="#talegift-glint" transform="translate(61 37) scale(.54)"/>
+</g>
+
+<g id="tale-meadow" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <clipPath id="taleview-frame"><rect width="900" height="360"/></clipPath>
+  <linearGradient id="taleview-sky" x2="0" y2="1">
+   <stop stop-color="#7fd8ff"/><stop offset=".58" stop-color="#b5ecff"/><stop offset="1" stop-color="#fffad6"/>
+  </linearGradient>
+  <radialGradient id="taleview-light" cx=".49" cy=".29" r=".72">
+   <stop stop-color="#edfac7"/><stop offset=".6" stop-color="#d5f5c2"/><stop offset="1" stop-color="#a1e2af"/>
+  </radialGradient>
+  <linearGradient id="taleview-crown" x2=".28" y2="1">
+   <stop stop-color="#d6f26e"/><stop offset=".6" stop-color="#74d273"/><stop offset="1" stop-color="#47b878"/>
+  </linearGradient>
+  <linearGradient id="taleview-trunk" x1="0" y1="0" x2="1" y2=".1">
+   <stop stop-color="#935b4b"/><stop offset=".52" stop-color="#cf8553"/><stop offset="1" stop-color="#f6af65"/>
+  </linearGradient>
+  <linearGradient id="taleview-scarlet" x2=".15" y2="1">
+   <stop stop-color="#ffab61"/><stop offset=".5" stop-color="#ff6a52"/><stop offset="1" stop-color="#dc454f"/>
+  </linearGradient>
+  <g id="taleview-cloud">
+   <path d="M2 0Q-1-12 15-10C18-27 44-27 50-13Q65-19 71-7Q84-7 84 0Z" fill="#fffdf3"/>
+   <rect y="-3" width="87" height="6" rx="3" fill="#fff"/>
+  </g>
+  <g id="taleview-fir">
+   <path d="M0 0V-15" stroke="#688f76" stroke-width="4"/>
+   <path d="M-14-6L-7-17H-11L-5-27H-9L0-44L9-27H5L11-17H7L14-6Z" fill="currentColor"/>
+   <path d="M0-44L9-27H5L11-17H7L14-6H-7Q3-10 0-44" fill="#0b806f" opacity=".23"/>
+  </g>
+  <g id="taleview-bush">
+   <path d="M-47 0Q-51-20-32-19Q-32-42-9-33Q3-57 22-35Q42-37 37-19Q56-15 47 0Z" fill="#279c76"/>
+   <path d="M-47 0Q-45-24-25-14Q-21-35-5-24Q9-49 26-23Q42-22 44 0Z" fill="url(#taleview-crown)"/>
+   <path d="M-8-4Q-23-20-3-11Q-2-26 5-11Q22-27 10-5" fill="#36a673"/>
+   <path d="M12-28L16-26M-19-17L-16-18" fill="none" stroke="#daff87" stroke-width="4"/>
+  </g>
+  <g id="taleview-daisy">
+   <path d="M0-7V7M-7-2L7 2M-5 5L5-5" stroke="currentColor" stroke-width="7.5"/>
+   <circle r="4" fill="#ffb132"/><circle cy="-1" cx="-1" r="2.2" fill="#fff17c"/>
+  </g>
+  <g id="taleview-tuft">
+   <path d="M-11 0Q-29-24-3-9Q-6-40 5-11Q25-27 13 0Z" fill="currentColor"/>
+  </g>
+  <g id="taleview-mush">
+   <ellipse rx="23" ry="4" fill="#1f845a" opacity=".35"/>
+   <path d="M-6-23Q-18 3-1 0Q17 2 6-23" fill="#fff8d5" stroke="#ac6241" stroke-width="2.5"/>
+   <ellipse cy="-20" rx="19" ry="5" fill="#fbad75"/>
+   <path d="M-21-22Q-16-45 0-45Q15-45 21-22Q23-15 15-17Q-1-20-15-17Q-23-14-21-22Z" fill="url(#taleview-scarlet)" stroke="#b7404a" stroke-width="2.5"/>
+   <circle cy="-34" cx="-5" r="5" fill="#fff4e7"/><circle cy="-26" cx="11" r="3" fill="#fff4e7"/><circle cy="-24" cx="-13" r="2.6" fill="#fff4e7"/>
+  </g>
+  <g id="taleview-oak">
+   <ellipse cx="22" cy="213" rx="81" ry="14" fill="#288561" opacity=".22"/>
+   <path d="M-24 0H44Q28 40 43 70Q63 70 84 26L90 32Q84 65 47 90C53 134 34 174 76 208Q49 209 38 199Q38 212 43 217Q25 214 18 204Q0 216-26 214Q4 186-6 129L-24 106Z" fill="url(#taleview-trunk)" stroke="#814d41" stroke-width="4"/>
+   <path d="M-7 51Q31 82 43 110Q38 81 70 65L86 21Z" fill="#774043" opacity=".35"/>
+   <path d="M33 87Q41 108 33 129M37 139Q31 168 48 195M13 166Q19 182 14 198" fill="none" stroke="#97523e" stroke-width="4"/>
+   <path d="M43 138Q39 171 54 193M22 173L24 187M38 61L38 44" fill="none" stroke="#ffbf77" stroke-width="3.5"/>
+   <path d="M-20-15H136Q152 16 117 20Q124 44 97 50Q89 76 59 58Q41 76 16 60Q-25 79-20 53Z" fill="#239772" stroke="#18816f" stroke-width="3"/>
+   <path d="M-20-15H113C140 1 124 30 98 27Q86 53 62 43Q38 66 13 42Q-12 52-20 39Z" fill="url(#taleview-crown)"/>
+   <path d="M-11-3Q21 39 48 19Q76 40 91 12Q118 19 118-10Z" fill="#b6eb65"/>
+   <g fill="#e2ff91">
+    <ellipse cx="54" cy="9" rx="8" ry="4" transform="rotate(32 54 9)"/><ellipse cx="68" cy="14" rx="5" ry="3"/>
+    <ellipse cx="97" cy="21" rx="5" ry="2.7" transform="rotate(-27 97 21)"/>
+   </g>
+   <path d="M27 44Q31 51 39 47Q35 40 27 44M35 44Q32 37 41 36Q43 42 35 44" fill="#2f9d70"/>
+   <use href="#taleview-bush" transform="translate(4 222) scale(1.13 1.24)"/>
+   <use href="#taleview-bush" transform="translate(68 216) scale(.8 .9)"/>
+   <use href="#taleview-tuft" transform="translate(51 224) scale(.85)" color="#51bc68"/>
+  </g>
+ </defs>
+ <g clip-path="url(#taleview-frame)">
+ <!-- Au loin, le soleil se lève derrière les sapins. -->
+ <path d="M0 0H900V103H0Z" fill="url(#taleview-sky)"/>
+ <circle cx="605" cy="40" r="60" fill="#fffde1" opacity=".28"/>
+ <circle cx="605" cy="40" r="41" fill="#fffce8" opacity=".64"/>
+ <circle cx="605" cy="40" r="30" fill="#ffea78" stroke="#fff4b0" stroke-width="4"/>
+ <use href="#taleview-cloud" transform="translate(162 35) scale(.97)"/>
+ <use href="#taleview-cloud" transform="translate(318 19) scale(.59)"/>
+ <use href="#taleview-cloud" transform="translate(537 45) scale(.67)"/>
+ <use href="#taleview-cloud" transform="translate(687 27) scale(.88)"/>
+ <path d="M0 77Q94 4 216 55Q308 12 390 58Q465 13 532 49Q601 83 665 48Q722 8 786 45L900 36V102H0Z" fill="#9cdbcf"/>
+ <path d="M0 72Q64 20 148 53T320 57C396 25 437 74 525 60S616 48 676 60Q784 12 900 46V108H0Z" fill="#71cdb0"/>
+ <path d="M0 87Q88 41 209 74Q252 87 349 65Q413 48 488 73Q557 80 620 60Q710 42 900 81V112H0Z" fill="#b5ed87"/>
+ <g color="#51b588">
+  <use href="#taleview-fir" transform="translate(126 93) scale(1.44)"/>
+  <use href="#taleview-fir" transform="translate(152 93) scale(.94)"/>
+  <use href="#taleview-fir" transform="translate(258 85) scale(.64)"/>
+  <use href="#taleview-fir" transform="translate(277 85) scale(.97)"/>
+  <use href="#taleview-fir" transform="translate(367 85) scale(.55)"/>
+  <use href="#taleview-fir" transform="translate(512 86) scale(.75)"/>
+  <use href="#taleview-fir" transform="translate(493 87) scale(.44)"/>
+  <use href="#taleview-fir" transform="translate(710 87) scale(.78)"/>
+  <use href="#taleview-fir" transform="translate(774 90) scale(1.38)"/>
+  <use href="#taleview-fir" transform="translate(801 93) scale(1.64)"/>
+ </g>
+ <path d="M0 102Q99 54 216 78T389 76Q432 64 494 77T653 83Q768 59 900 95V131H0Z" fill="#81d87b"/>
+ <path d="M0 104Q155 82 300 92T560 93Q706 77 900 95V360H0Z" fill="url(#taleview-light)"/>
+ <path d="M0 110Q106 87 286 99Q90 99 0 145ZM546 98Q797 79 900 105V140Q808 95 546 98" fill="#ffffbf" opacity=".52"/>
+ <path d="M0 149Q176 161 310 114Q213 161 0 171ZM900 249Q748 201 559 235Q762 214 900 272ZM0 324Q238 264 376 292T656 310Q566 337 361 301Q224 274 0 352Z" fill="#fffed8" opacity=".16"/>
+ <g color="#65c778" opacity=".47">
+  <use href="#taleview-tuft" transform="translate(171 105) scale(.38)"/>
+  <use href="#taleview-tuft" transform="translate(400 102) scale(.32)"/>
+  <use href="#taleview-tuft" transform="translate(727 101) scale(.32)"/>
+  <use href="#taleview-tuft" transform="translate(98 148) scale(.54)"/>
+  <use href="#taleview-tuft" transform="translate(795 179) scale(.52)"/>
+  <use href="#taleview-tuft" transform="translate(91 253) scale(.69)"/>
+  <use href="#taleview-tuft" transform="translate(820 264) scale(.82)"/>
+  <use href="#taleview-tuft" transform="translate(254 359) scale(.54)"/>
+  <use href="#taleview-tuft" transform="translate(624 361) scale(.6)"/>
+ </g>
+ <g fill="none" stroke="#fffcea" opacity=".69" stroke-width="3">
+  <path d="M304 98H324M344 99H347M583 99H594M109 182H114M784 259H791M797 259H805M187 351H207M543 356H553"/>
+ </g>
+ <use href="#taleview-bush" transform="translate(49 104) scale(1.62 1.21)"/>
+ <use href="#taleview-bush" transform="translate(844 105) scale(1.56 1.1)"/>
+ <use href="#taleview-oak"/>
+ <use href="#taleview-oak" transform="translate(900 0) scale(-1.06 1.05)"/>
+ <!-- La cabane sur la branche et son échelle de corde. -->
+ <g fill="none" stroke="#844b36" stroke-width="4">
+  <path d="M70 91Q78 168 48 234M92 91Q100 163 70 234"/>
+  <path d="M68 127H97M66 142H96M64 157H93M61 172H91M57 187H86M52 202H81M47 217H75" stroke-width="7"/>
+  <path d="M68 126H97M66 141H96M64 156H93M61 171H91M57 186H86M52 201H81M47 216H75" stroke-width="3.5" stroke="#ffbd69"/>
+ </g>
+ <path d="M24 50L59 19L95 50V103H24Z" fill="#ffcc72" stroke="#89472b" stroke-width="3"/>
+ <path d="M27 60L59 30L93 59V65L59 42L27 69Z" fill="#e58848"/>
+ <path d="M27 73H91M27 87H91" stroke="#e49a56" stroke-width="2"/>
+ <path d="M36 101V78a13 13 0 0 1 26 0V101Z" stroke="#a75432" stroke-width="3" fill="#0aa7ab"/>
+ <path d="M45 70V96M54 70V96" stroke="#38d4c6" stroke-width="2"/>
+ <circle cx="55" cy="85" r="3" fill="#ffea7e"/>
+ <circle cx="78" cy="74" r="10" stroke="#a75432" stroke-width="3" fill="#84e8f9"/>
+ <path d="M78 66V82M70 74H86" stroke="#fff4ce" stroke-width="2.6"/>
+ <path d="M16 48Q35 30 53 14Q60 8 65 14L104 49Q111 57 99 61L60 30L22 61Q8 59 16 48Z" fill="url(#taleview-scarlet)" stroke="#a83842" stroke-width="3.5"/>
+ <path d="M21 49L52 22Q60 14 66 22L82 36" fill="none" stroke="#ffc37c" stroke-width="3.4"/>
+ <rect x="14" y="98" width="93" height="11" rx="5" fill="#df8546" stroke="#92462b" stroke-width="3.6"/>
+ <path d="M20 101H99" stroke="#ffdc84" stroke-width="3.6"/>
+ <!-- Une lanterne en étoile pend à la branche de droite. -->
+ <path d="M802 40Q806 61 812 74" fill="none" stroke="#7d6642" stroke-width="3"/>
+ <circle cx="814" cy="96" r="28" fill="#fff49e" opacity=".36"/>
+ <path d="M814 74L821 87L836 89L825 100L828 115L814 108L801 115L803 100L792 89L807 87Z" fill="#ffce46" stroke="#ca741e" stroke-width="3.3"/>
+ <path d="M800 92L810 91L814 83" fill="none" stroke="#fff7bf" stroke-width="3"/>
+ <g color="#fff4fa">
+  <use href="#taleview-daisy" transform="translate(864 212) scale(.81)"/>
+  <use href="#taleview-daisy" transform="translate(834 203) scale(.59)"/>
+  <use href="#taleview-daisy" transform="translate(874 197) scale(.7)"/>
+ </g>
+ <!-- Le centre de la clairière reste libre pour les personnages à compter. -->
+ <path d="M0 292Q54 310 111 360H0ZM900 310Q856 300 739 360H900Z" fill="#68cb84"/>
+ <use href="#taleview-bush" transform="translate(18 358) scale(1.6 1.7)"/>
+ <use href="#taleview-bush" transform="translate(892 358) scale(1.7 2.2)"/>
+ <use href="#taleview-mush" transform="translate(75 333) rotate(9) scale(1.15)"/>
+ <use href="#taleview-mush" transform="translate(46 341) rotate(-17) scale(.67)"/>
+ <use href="#taleview-mush" transform="translate(818 321) rotate(-14) scale(.94)"/>
+ <g color="#fffef0">
+  <use href="#taleview-daisy" x="17" y="317"/>
+  <use href="#taleview-daisy" x="103" y="343"/>
+  <use href="#taleview-daisy" x="860" y="303"/>
+  <use href="#taleview-daisy" x="831" y="337"/>
+ </g>
+ <g color="#ff6693">
+  <use href="#taleview-daisy" transform="translate(803 333) scale(1.1)"/>
+  <use href="#taleview-daisy" transform="translate(881 320) scale(1.3)"/>
+  <use href="#taleview-daisy" transform="translate(853 332) scale(.8)"/>
+  <use href="#taleview-daisy" transform="translate(28 345) scale(.78)"/>
+ </g>
+ <use href="#taleview-tuft" transform="translate(135 364) scale(1.17)" color="#48ba75"/>
+ <use href="#taleview-tuft" transform="translate(774 364) scale(1.13)" color="#48ba75"/>
+ </g>
+</g>
+
+<g id="tale-hedgehog" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talecrit-chestnut" x2=".15" y2="1"><stop stop-color="#f6af61"/><stop offset=".37" stop-color="#bc6537"/><stop offset=".81" stop-color="#853f31"/><stop offset="1" stop-color="#703039"/></linearGradient>
+  <radialGradient id="talecrit-custard" cx=".46" cy=".28" r=".78"><stop stop-color="#ffffef"/><stop offset=".58" stop-color="#ffedc3"/><stop offset="1" stop-color="#ffb267"/></radialGradient>
+  <g id="talecrit-hedgehog-eye" stroke="none"><ellipse rx="6.8" ry="8.5" fill="#192b50"/><path d="M-5 2Q0 5 5 2C4 9-4 9-5 2" fill="#2c5e87"/><circle cx="-2.2" cy="-3.3" r="2.85" fill="white"/><circle cx="2.4" cy="3" r="1.25" fill="#b9f5ff"/></g>
+ </defs>
+ <g stroke="#713743" stroke-width="3">
+  <path d="M15 90Q4 84 5 74L12 75Q3 64 4 52L13 55Q7 42 13 32L20 38Q17 23 25 15L31 24Q35 13 44 8L47 18Q54 7 64 5L65 14Q76 7 86 13L84 21Q97 17 102 24L99 34Q107 35 113 43L105 49Q114 52 116 64L108 65Q117 74 114 81L107 82Q107 92 99 97L95 94Q88 104 73 105H42Q27 103 20 94L15 96Z" fill="url(#talecrit-chestnut)"/>
+  <path d="M9 74L16 79Q18 89 29 94L28 88Q44 101 68 98Q95 94 105 81Q104 95 81 101L40 102L21 94L16 92Z" stroke="none" fill="#783735"/>
+  <path d="M38 85Q25 108 49 112Q69 117 84 104L81 85Z" fill="url(#talecrit-custard)"/>
+  <path d="M44 103C35 89 18 98 23 109Q26 115 41 114Q50 113 44 103ZM75 104C79 93 98 95 95 108Q93 115 79 114Q70 114 75 104Z" fill="#ce7857"/>
+  <path d="M31 108L30 112M37 108L37 112M80 109L80 112M87 108L87 112" fill="none" stroke="#98473a" stroke-width="2.2"/>
+  <path d="M21 45C9 31 33 23 36 39L31 48ZM79 41C82 21 107 29 96 48L85 51Z" fill="#ee965f"/>
+  <path d="M24 43C17 34 31 31 31 40M84 40C85 30 100 33 92 44" fill="#b65c53" stroke="none"/>
+  <path d="M18 72C18 51 24 37 39 36Q52 35 58 47C68 28 93 33 98 56C105 81 92 96 64 98C37 101 16 92 18 72Z" fill="url(#talecrit-custard)"/>
+ </g>
+ <path d="M24 58Q27 43 39 42M44 43L47 44" stroke="#fffdf3" stroke-width="4" fill="none"/>
+ <path d="M36 29L39 23L41 27M52 32L55 24L60 30M65 27L70 20L72 25M9 60L15 65M15 44L18 48M106 57L109 60M106 70L108 73" fill="none" stroke="#ffd076" stroke-width="3"/>
+ <ellipse cx="58.5" cy="78" rx="22.5" ry="15" fill="#fffdf1"/>
+ <path d="M33 53Q38 49 42 52M73 52Q79 49 83 53" fill="none" stroke="#ae603c" stroke-width="2.6"/>
+ <use href="#talecrit-hedgehog-eye" x="38.5" y="64"/>
+ <use href="#talecrit-hedgehog-eye" x="77.5" y="64"/>
+ <ellipse cx="30" cy="75" rx="7.5" ry="4.3" fill="#ff9284"/>
+ <ellipse cx="86" cy="75" rx="7.5" ry="4.3" fill="#ff9284"/>
+ <path d="M50 79Q58 78 67 79Q65 88 58 88Q51 88 50 79Z" fill="#ff7290" stroke="#793343" stroke-width="2.3"/>
+ <path d="M49 78Q54 82 58 77Q62 82 67 78" fill="none" stroke="#673040" stroke-width="2.5"/>
+ <path d="M50 70C49 63 67 63 66 70Q65 76 58 77Q51 76 50 70Z" fill="#362442"/>
+ <ellipse cx="55" cy="68.5" rx="2.8" ry="1.65" fill="#ffffeb"/>
+ <path d="M28 92C34 89 46 92 45 100C43 109 26 103 28 92ZM89 92C82 89 71 92 72 100C74 109 91 103 89 92Z" fill="#ffce91" stroke="#914636" stroke-width="2.6"/>
+</g>
+<g id="tale-butterfly" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talecrit-mauve" x2=".28" y2="1"><stop stop-color="#ff9bd0"/><stop offset=".45" stop-color="#ff359f"/><stop offset="1" stop-color="#b425c8"/></linearGradient>
+  <linearGradient id="talecrit-iris" x2=".25" y2="1"><stop stop-color="#fd45b3"/><stop offset="1" stop-color="#9933d2"/></linearGradient>
+  <linearGradient id="talecrit-lagoon" x2=".12" y2="1"><stop stop-color="#f8ffff"/><stop offset=".38" stop-color="#b1fff2"/><stop offset="1" stop-color="#34bdf6"/></linearGradient>
+  <g id="talecrit-wing">
+   <path d="M52 65C38 53 4 66 12 95Q16 108 30 107Q33 115 42 112Q55 108 56 74Z" fill="url(#talecrit-iris)" stroke="#65256f" stroke-width="3.2"/>
+   <path d="M45 77Q20 71 19 89Q18 99 30 99Q42 99 45 77Z" fill="#ffabe1"/>
+   <path d="M38 81Q24 79 24 89Q24 96 33 91Z" fill="#ffda50"/>
+   <path d="M37 106Q43 107 45 100" fill="none" stroke="#ffe0ff" stroke-width="3"/>
+   <path d="M49 72Q7 80 7 57Q1 52 5 38C2 4 37 15 53 46L57 62Z" fill="url(#talecrit-mauve)" stroke="#732066" stroke-width="3.4"/>
+   <path d="M37 54C23 56 10 41 16 31C20 24 34 31 37 54Z" fill="#ffdd50"/>
+   <path d="M32 49Q17 44 20 35Q26 32 32 49Z" fill="#fff5a8"/>
+   <path d="M11 33Q13 19 27 25" stroke="#ffe8fb" stroke-width="3.5" fill="none"/>
+   <circle cx="23" cy="60" r="5.5" fill="#fff9ce"/>
+   <circle cx="12" cy="51" r="3" fill="white"/>
+  </g>
+  <g id="talecrit-butterfly-eye" stroke="none"><ellipse rx="6.8" ry="8.5" fill="#192b50"/><path d="M-5 2Q0 5 5 2C4 9-4 9-5 2" fill="#2c5e87"/><circle cx="-2.2" cy="-3.3" r="2.85" fill="white"/><circle cx="2.4" cy="3" r="1.25" fill="#b9f5ff"/></g>
+ </defs>
+ <use href="#talecrit-wing"/>
+ <use href="#talecrit-wing" transform="translate(120 0) scale(-1 1)"/>
+ <g stroke="#452274" stroke-width="3">
+  <path d="M56 37Q56 16 42 13M64 37Q64 16 78 13" fill="none" stroke-width="3.7"/>
+  <circle cx="41" cy="12" r="5.6" fill="#ffae2c"/>
+  <circle cx="79" cy="12" r="5.6" fill="#ffae2c"/>
+  <path d="M49 73C45 119 74 119 71 73Z" fill="url(#talecrit-lagoon)"/>
+  <path d="M52 87Q60 90 68 87M54 95Q60 97 66 95" stroke="#3b87bf" stroke-width="3" fill="none"/>
+  <path d="M31 57Q31 31 60 31Q89 31 89 57Q89 79 60 79Q31 79 31 57Z" fill="url(#talecrit-lagoon)"/>
+ </g>
+ <path d="M39 45Q45 36 57 36M39 11L40 10M77 11L78 10" stroke="white" opacity=".86" fill="none" stroke-width="3.5"/>
+ <ellipse cx="60" cy="64" rx="20" ry="12.2" fill="#d9fff6"/>
+ <path d="M42 54L39 51M78 54L81 51" stroke="#222044" stroke-width="2.6"/>
+ <use href="#talecrit-butterfly-eye" x="47" y="55"/>
+ <use href="#talecrit-butterfly-eye" x="73" y="55"/>
+ <ellipse cx="41" cy="65" rx="5.5" ry="3.8" fill="#ff7c91"/>
+ <ellipse cx="79" cy="65" rx="5.5" ry="3.8" fill="#ff7c91"/>
+ <path d="M53.8 63Q60 66 66.2 63C66 74 54 74 53.8 63Z" fill="#f35f8c" stroke="#452050" stroke-width="2.5"/>
+</g>
+<g id="tale-snail" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talecrit-leaf" x2=".12" y2="1"><stop stop-color="#b5fff1"/><stop offset=".49" stop-color="#47edc3"/><stop offset="1" stop-color="#14b3ba"/></linearGradient>
+  <linearGradient id="talecrit-orange" x2=".06" y2="1"><stop stop-color="#ffce46"/><stop offset=".43" stop-color="#ff9223"/><stop offset="1" stop-color="#ec6523"/></linearGradient>
+  <g id="talecrit-snail-eye" stroke="none"><ellipse rx="6.8" ry="8.5" fill="#192b50"/><path d="M-5 2Q0 5 5 2C4 9-4 9-5 2" fill="#2c5e87"/><circle cx="-2.2" cy="-3.3" r="2.85" fill="white"/><circle cx="2.4" cy="3" r="1.25" fill="#b9f5ff"/></g>
+ </defs>
+ <path d="M37 69C44 94 98 85 109 88Q121 91 113 101C100 116 47 118 26 104Q12 95 14 74Z" fill="url(#talecrit-leaf)" stroke="#155266" stroke-width="3.1"/>
+ <path d="M31 94Q44 111 108 103Q104 112 57 112Q32 109 25 101Z" fill="#fff3ab"/>
+ <path d="M46 83C26 49 41 16 76 16C107 16 121 48 110 75Q102 95 76 96Q57 97 46 83Z" fill="url(#talecrit-orange)" stroke="#92343b" stroke-width="3.4"/>
+ <path d="M91 23C108 32 119 58 100 79Q78 101 49 79Q65 105 99 88Q122 72 109 42Q104 28 91 23Z" fill="#d84e2a" opacity=".8"/>
+ <path d="M48 51C50 26 90 18 98 47C107 82 62 91 59 64C57 47 81 39 85 55Q87 64 77 63" fill="none" stroke="#d64c25" stroke-width="8.1"/>
+ <path d="M48 49C50 24 90 16 98 45C107 80 62 89 59 62C57 45 81 37 85 53Q87 62 77 61" fill="none" stroke="#fff299" stroke-width="4.3"/>
+ <path d="M55 27Q66 20 77 21M84 22L86 23" stroke="white" opacity=".85" stroke-width="3.6" fill="none"/>
+ <path d="M23 51Q24 29 13 22M41 49Q41 29 54 16" stroke="#155266" stroke-width="6.4" fill="none"/>
+ <path d="M23 51Q24 29 13 22M41 49Q41 29 54 16" stroke="#45cebb" stroke-width="2.5" fill="none"/>
+ <g stroke="#155266" stroke-width="3">
+  <circle cx="12" cy="21" r="7.4" fill="url(#talecrit-leaf)"/>
+  <circle cx="54" cy="14" r="7.4" fill="url(#talecrit-leaf)"/>
+  <path d="M5 68C4 48 15 38 32 38C51 37 65 48 65 65Q65 89 35 90Q6 91 5 68Z" fill="url(#talecrit-leaf)"/>
+ </g>
+ <path d="M13 53Q18 44 31 44M10 19L11 18M52 12L53 11" stroke="white" stroke-width="3.6" opacity=".82" fill="none"/>
+ <ellipse cx="34" cy="75" rx="22.5" ry="12.2" fill="#edfff2"/>
+ <use href="#talecrit-snail-eye" x="20" y="62.4"/>
+ <use href="#talecrit-snail-eye" x="47" y="62.4"/>
+ <ellipse cx="15.3" cy="73" rx="5.6" ry="3.8" fill="#ff7c91"/>
+ <ellipse cx="51.6" cy="73" rx="5.6" ry="3.8" fill="#ff7c91"/>
+ <path d="M26.8 71Q33.5 74 40 71C40 83 27 83 26.8 71Z" fill="#ff7696" stroke="#382c4b" stroke-width="2.5"/>
+ <circle cx="49" cy="97" r="3.5" fill="#b0fff1"/><circle cx="59" cy="100" r="2.5" fill="#b0fff1"/>
+</g>
+<g id="tale-squirrel" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="talecrit-auburn" x2=".28" y2="1"><stop stop-color="#ffb533"/><stop offset=".42" stop-color="#ff7a23"/><stop offset=".83" stop-color="#ef4e20"/><stop offset="1" stop-color="#d03726"/></linearGradient>
+  <g id="talecrit-squirrel-eye" stroke="none"><ellipse rx="6.8" ry="8.5" fill="#192b50"/><path d="M-5 2Q0 5 5 2C4 9-4 9-5 2" fill="#2c5e87"/><circle cx="-2.2" cy="-3.3" r="2.85" fill="white"/><circle cx="2.4" cy="3" r="1.25" fill="#b9f5ff"/></g>
+ </defs>
+ <g stroke="#963331" stroke-width="3">
+  <path d="M56 96Q87 81 80 46C75 30 88 17 102 24Q114 29 112 46L115 43C122 87 101 109 68 108Z" fill="url(#talecrit-auburn)"/>
+  <path d="M79 101Q106 87 103 58C94 66 83 61 84 47C85 35 101 35 100 44Q98 52 92 47" fill="none" stroke="#dc4f20" stroke-width="5"/>
+  <path d="M85 34Q90 26 98 28Q110 31 107 45" fill="none" stroke="#ffe294" stroke-width="4"/>
+  <path d="M25 67C12 88 19 111 49 111Q88 115 79 89Q74 73 60 66Z" fill="url(#talecrit-auburn)"/>
+  <ellipse cx="46" cy="93.5" rx="18" ry="15" fill="#ffebba" stroke="none"/>
+  <path d="M38 104C32 96 14 98 14 108Q14 115 29 115Q45 115 38 104ZM60 106C65 96 85 98 84 109Q82 115 66 115Q53 115 60 106Z" fill="url(#talecrit-auburn)"/>
+  <path d="M22 109V113M28 109V113M67 109V113M73 109V113" stroke="#c44322" stroke-width="2"/>
+ </g>
+ <g transform="rotate(-4 46 49)">
+  <g stroke="#942e2b" stroke-width="3" fill="url(#talecrit-auburn)">
+   <path d="M14 37Q8 23 14 9L18 15L22 7Q34 16 34 31ZM61 27Q68 11 80 9L81 17L85 14Q87 30 78 39Z"/>
+   <path d="M20 31Q16 23 20 18Q27 21 29 28ZM68 29Q72 20 78 18Q81 26 75 33Z" fill="#ffb788" stroke="none"/>
+   <path d="M8 53C8 34 23 22 38 23L35 17L45 21L50 17L53 23Q83 24 85 50L90 48L87 58L91 56C89 73 69 83 47 83Q11 83 4 60L9 60L4 51Z"/>
+  </g>
+  <path d="M8 57Q31 54 43 63Q60 52 86 55L83 61L88 60Q77 83 43 81Q13 78 7 63L13 64Z" fill="#ffedc8"/>
+  <path d="M24 37Q29 33 34 36M54 35Q60 32 64 36" fill="none" stroke="#ae3921" stroke-width="2.7"/>
+  <path d="M18 38Q21 30 35 27" fill="none" stroke="#ffda79" stroke-width="3.8"/>
+  <use href="#talecrit-squirrel-eye" x="27" y="48.5"/>
+  <use href="#talecrit-squirrel-eye" x="60" y="48.5"/>
+  <ellipse cx="19" cy="61" rx="7.5" ry="4.3" fill="#ff8d81"/>
+  <ellipse cx="69" cy="61" rx="7.5" ry="4.3" fill="#ff8d81"/>
+  <path d="M36 63Q43 67 52 63Q50 73 44 73Q38 73 36 63Z" fill="#ff7194" stroke="#862d32" stroke-width="2.2"/>
+  <path d="M40 65L41 69H47L48 65Z" fill="#fff"/>
+  <path d="M34 62Q39 66 44 61Q48 66 53 62" fill="none" stroke="#713239" stroke-width="2.5"/>
+  <path d="M38 56Q38 52 44 52Q50 52 50 56Q49 60 44 61Q39 60 38 56Z" fill="#45233a"/>
+  <ellipse cx="42" cy="54.7" rx="2.1" ry="1.15" fill="#fff"/>
+ </g>
+ <g transform="rotate(12 46 92)" stroke="#733131" stroke-width="2.2">
+  <path d="M36 91Q36 103 46 107Q56 103 56 91Z" fill="#f3a332"/>
+  <path d="M47 86Q47 82 50 80" fill="none" stroke-width="3"/>
+  <path d="M33 92Q35 84 46 84Q57 84 59 92Q48 96 33 92Z" fill="#a95432"/>
+  <path d="M42 97L44 100" stroke="#ffe29a" stroke-width="3"/>
+ </g>
+ <path d="M24 85C28 82 38 87 38 93C38 102 21 97 24 85ZM69 86C65 81 53 88 54 94C56 103 73 97 69 86Z" fill="#ffae49" stroke="#a43c27" stroke-width="2.6"/>
+</g>
+<g id="tale-bunny" transform="translate(2.5 0)" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <radialGradient id="talecrit-snow" cx=".43" cy=".27" r=".83"><stop stop-color="#fff"/><stop offset=".55" stop-color="#fffdfd"/><stop offset=".8" stop-color="#eeeaff"/><stop offset="1" stop-color="#c5b2ed"/></radialGradient>
+  <linearGradient id="talecrit-candy" x2="0" y2="1"><stop stop-color="#ff7192"/><stop offset="1" stop-color="#ffb5ce"/></linearGradient>
+  <linearGradient id="talecrit-bow" x2="0" y2="1"><stop stop-color="#ff9abb"/><stop offset="1" stop-color="#ff3367"/></linearGradient>
+  <g id="talecrit-bunny-eye" stroke="none"><ellipse rx="6.8" ry="8.5" fill="#192b50"/><path d="M-5 2Q0 5 5 2C4 9-4 9-5 2" fill="#2c5e87"/><circle cx="-2.2" cy="-3.3" r="2.85" fill="white"/><circle cx="2.4" cy="3" r="1.25" fill="#b9f5ff"/></g>
+ </defs>
+ <g fill="url(#talecrit-snow)" stroke="#785898" stroke-width="2.9">
+  <path d="M75 99C74 85 87 81 94 87C103 85 108 97 103 102Q99 112 83 105Z"/>
+  <path d="M37 69C21 83 23 111 57 112Q93 111 78 79L71 67Z"/>
+  <path d="M37 100C31 96 16 100 19 109Q21 116 38 115Q51 114 37 100ZM66 107C67 97 85 96 88 107Q90 116 74 115Q62 115 66 107Z"/>
+  <path d="M27 109L28 113M33 109L34 113M74 109L74 113M80 109L80 113" stroke="#dea3c7" stroke-width="2"/>
+ </g>
+ <g transform="rotate(4 56 60)">
+  <g stroke="#785898" stroke-width="2.9" fill="url(#talecrit-snow)">
+   <path d="M27 50Q17 40 22 22C4 40 3 19 17 11C34 2 44 24 46 41Z"/>
+   <path d="M62 43Q66 3 84 3C102 3 95 31 80 46Z"/>
+   <path d="M32 44Q24 35 29 20Q35 18 40 42ZM68 40Q74 9 84 10Q95 13 77 44Z" fill="url(#talecrit-candy)" stroke="none"/>
+   <path d="M13 68C12 46 26 33 46 33L42 27Q50 25 55 31Q60 25 65 27L62 32C85 35 98 49 97 68C96 85 75 91 54 91C34 91 14 84 13 68Z"/>
+  </g>
+  <path d="M18 45Q23 34 32 30" fill="none" stroke="#fff" stroke-width="2.4" transform="translate(9 11)"/>
+  <ellipse cx="54" cy="72" rx="22.5" ry="15" fill="#fffffd"/>
+  <path d="M31 51Q35 47 41 50M67 50Q72 47 78 51" fill="none" stroke="#a484bc" stroke-width="2.6"/>
+  <use href="#talecrit-bunny-eye" x="35.5" y="61"/>
+  <use href="#talecrit-bunny-eye" x="72.5" y="61"/>
+  <ellipse cx="25.2" cy="72" rx="7.5" ry="4.3" fill="#ff94b3"/>
+  <ellipse cx="83" cy="72" rx="7.5" ry="4.3" fill="#ff94b3"/>
+  <path d="M46 73Q54 77 62 73Q61 82 54 82Q47 82 46 73Z" fill="#ff7290" stroke="#89375b" stroke-width="2.3"/>
+  <path d="M45 72Q50 76 54 70Q58 76 63 72" fill="none" stroke="#67304c" stroke-width="2.5"/>
+  <path d="M48.5 66Q49 63 54 63Q60 63 59.5 66Q59 69 54 71Q49 69 48.5 66Z" fill="#ee577e"/>
+  <path d="M81 36C76 24 68 20 65 28Q62 34 67 40Q69 44 81 38Q95 49 97 43Q102 31 95 29Q89 27 81 36Z" fill="url(#talecrit-bow)" stroke="#ad3766" stroke-width="2.3"/>
+  <path d="M72 33L78 36M89 36L85 37" stroke="#ce276c" stroke-width="2.7"/>
+  <circle cx="81" cy="37" r="5.6" fill="#ffda50" stroke="#b53a5b" stroke-width="2.3"/>
+ </g>
+ <path d="M28 86C35 89 47 89 46 97C44 106 26 101 28 86ZM81 90C77 90 61 91 62 98C64 108 83 102 81 90Z" fill="#fdf9ff" stroke="#9268a3" stroke-width="2.8"/>
+</g>
+
 <g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
  <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
  <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
@@ -5643,6 +6363,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <span>Le marché</span>
      </button>
    </div>
+   <button id="open-stories" type="button" class="route">
+     <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg>
+     <span>Les histoires de Plume</span>
+     <svg aria-hidden="true" class="launch" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+   </button>
  </section>
  <div id="workshops" hidden>
    <section id="writing" class="blue" aria-labelledby="write-title" hidden>
@@ -5813,6 +6538,89 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </div>
  </section>
  <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
+ <!-- Histoires mathématiques. Chaque ligne peut se réécouter seule. -->
+ <section id="storyMenu" class="board" aria-labelledby="story-menu-title" hidden>
+   <div class="topline">
+     <button id="story-menu-back" type="button" class="tool round" aria-label="Retour aux activités">
+       <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg>
+     </button>
+     <h2 tabindex="-1" id="story-menu-title">Les histoires de Plume</h2>
+     <svg class="tale-cover" aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg>
+   </div>
+   <div class="switches" id="story-levels" role="group" aria-label="Jusqu’où compter">
+     <button id="story-limit-10" type="button" aria-pressed="true">Jusqu’à 10</button>
+     <button id="story-limit-20" type="button" aria-pressed="false">Jusqu’à 20</button>
+   </div>
+   <div class="activities">
+     <button class="level" type="button" id="open-join">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-hedgehog"/></svg>
+         Tous ensemble
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-leave">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-butterfly"/></svg>
+         Ils s’en vont
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-missing">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-snail"/></svg>
+         Qui manque ?
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-mix">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-squirrel"/></svg>
+         Histoires surprises
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+   </div>
+ </section>
+ <section id="story" class="board exercise" aria-labelledby="story-title" hidden>
+   <div class="topline">
+     <button id="story-back" class="tool round" type="button" aria-label="Retour aux histoires">
+       <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg>
+     </button>
+     <div id="story-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-story" class="assist" type="button" aria-label="Un indice pour cette histoire">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+   </div>
+   <div id="story-lines">
+     <button id="story-first" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#tale-listen"/></svg><span></span></button>
+     <button id="story-second" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#tale-listen"/></svg><span></span></button>
+   </div>
+   <div id="story-stage">
+     <svg class="story-scenery" aria-hidden="true" viewBox="0 0 900 360" preserveAspectRatio="none"><use href="#tale-meadow"/></svg>
+     <button id="story-replay" type="button" aria-label="Rejouer et écouter toute l’histoire">
+       <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M6 13a13 13 0 1 1 0 11M5 5v9h9"/><path d="M16 13v11l8-5.5z" fill="currentColor" stroke-width="2"/>
+       </svg>
+     </button>
+     <div id="story-field" role="group" aria-label="Les animaux de la clairière"></div>
+     <div id="story-empty" hidden>Plus personne !</div>
+   </div>
+   <h2 id="story-title" tabindex="-1">Combien en tout ?</h2>
+   <p role="status" id="story-message" class="feedback"></p>
+   <div class="answers" id="story-answers" role="group" aria-label="Choisis la réponse">
+     <button type="button" id="story-answer-0"></button>
+     <button type="button" id="story-answer-1"></button>
+     <button type="button" id="story-answer-2"></button>
+   </div>
+   <div id="story-manip" hidden>
+     <div class="story-stepper" role="group" aria-label="Animaux ajoutés">
+       <button class="action" id="story-sub" type="button" aria-label="Retirer un animal">−</button>
+       <output id="story-total" aria-label="Animaux ajoutés">0</output>
+       <button class="action" id="story-add" type="button" aria-label="Ajouter un animal">+</button>
+     </div>
+     <button id="story-check" class="action go" type="button"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L13 25 28 7"/></svg>Valider</button>
+   </div>
+   <div id="story-done" class="finish" hidden>
+     <button class="action go" type="button" id="story-next"><span id="story-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+
  <section id="clockMenu" class="board railway" aria-labelledby="clock-menu-title" hidden>
    <div class="topline">
      <button id="clock-menu-back" class="tool round" type="button" aria-label="Retour au calcul">
@@ -6080,6 +6888,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="album-market" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg><span>Marché</span></button>
      <button id="album-train" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 140 140"><use href="#rail-engine"/></svg><span>Train</span></button>
      <button id="album-clock" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#rail-clock"/></svg><span>Heure</span></button>
+     <button id="album-stories" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg><span>Histoires</span></button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -6102,6 +6911,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp clock-stamp" id="stamp-telltime" hidden></button>
      <button type="button" class="stamp clock-stamp" id="stamp-settime" hidden></button>
      <button type="button" class="stamp clock-stamp" id="stamp-departure" hidden></button>
+     <button type="button" class="stamp story-stamp" id="stamp-join" hidden></button>
+     <button type="button" class="stamp story-stamp" id="stamp-leave" hidden></button>
+     <button type="button" class="stamp story-stamp" id="stamp-missing" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -6689,6 +7501,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="v-cancel" class="action soft" type="button">Annuler</button>
     <span id="v-choice"></span>
     <button id="v-station-clock" class="action go" type="button" aria-label="Jouer avec l’horloge de la gare" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#rail-clock"/></svg>Heure</button>
+    <button id="v-tree-stories" class="action go" type="button" aria-label="Les histoires de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-book"/></svg>Histoires</button>
     <button id="v-store" class="action soft" type="button" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#vh-chest"/></svg>Ranger</button>
     <button id="v-confirm" class="action go" type="button" hidden>Poser</button>
    </div>
@@ -6729,12 +7542,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
-    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché !' },
+    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché ou écouter les histoires de Plume !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
     counting: { title:'counting-title',say:'Choisis ton activité. On peut compter, calculer, prendre le train ou lire l’heure !' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
     reading: { title:'reading-title',say:'Choisis un jeu. Lis un mot, assemble des syllabes ou lis une phrase.' },
+    storyMenu: {title:'story-menu-title',say:'Les histoires de Plume ! Choisis jusqu’où compter. Puis choisis une histoire.'},
+    story: {title:'story-title',say:''},
     clockMenu: {title:'clock-menu-title',say:'L’horloge de la gare ! Choisis les heures piles ou les demi-heures. Tu peux aussi jouer avec l’horloge libre.'},
     clock: {title:'clock-title',say:''},
     trainMenu: {title:'train-menu-title',say:'Le train des nombres ! Choisis jusqu’où compter. Puis choisis un jeu.'},
@@ -6766,7 +7581,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
     balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift'],
     pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
-    station:['Gare',0,'gift'],carousel:['Manège',0,'gift']
+    station:['Gare',0,'gift'],carousel:['Manège',0,'gift'],treehouse:['Cabane',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -6938,7 +7753,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     compare:['Je compare','Je compare','clock','l’horloge'],
     telltime:['Je lis l’heure','Je lis l’heure','watch','la montre'],
     settime:['Je règle','Je règle l’heure','bell','la cloche'],
-    departure:['Le quai','Je trouve le quai','whistle','le sifflet']
+    departure:['Le quai','Je trouve le quai','whistle','le sifflet'],
+    join:['Ensemble','Tous ensemble','hedgehog','le hérisson'],
+    leave:['Au revoir','Ils s’en vont','butterfly','le papillon'],
+    missing:['Qui manque ?','Qui manque ?','snail','l’escargot']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
@@ -6946,7 +7764,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const trainKeys=['decode','compose','compare'];
   const trainLimits=[20,59,99];
   const clockKeys=['telltime','settime','departure'];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k));
+  const storyKeys=['join','leave','missing'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k)&&!storyKeys.includes(k));
   // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
   // conserve ses images et les objectifs en cours, même au premier lancement.
   const albums={
@@ -6957,7 +7776,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     market:{keys:marketKeys,art:'goods-',gift:'market',what:'un étal de marché',mine:'mon étal',
       label:'Étal gagné !',title:'Ton étal du marché'},
     train:{keys:trainKeys,art:'rail-',gift:'station',what:'une gare',mine:'ma gare',label:'Gare gagnée !',title:'Ta gare'},
-    clock:{keys:clockKeys,art:'time-',gift:'carousel',what:'un manège',mine:'mon manège',label:'Manège gagné !',title:'Ton manège'}
+    clock:{keys:clockKeys,art:'time-',gift:'carousel',what:'un manège',mine:'mon manège',label:'Manège gagné !',title:'Ton manège'},
+    stories:{keys:storyKeys,art:'tale-',gift:'treehouse',what:'une cabane',mine:'ma cabane',label:'Cabane gagnée !',title:'Ta cabane'}
   };
   const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
   const groupFor=k=>albums[pageFor(k)].keys;
@@ -6979,11 +7799,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return keys.filter(k=>state.preferences.album[k]===5).length;
   }
   function rememberWin(){
-    const {album,village}=state.preferences, k=session.stamp;
+    const {album,village}=state.preferences;
+    const k=session.kind==='story'?state.challenge.type:session.stamp;
     if(album[k]===5)return;
     ++album[k];
     if(album[k]!==5)return;
     session.newSticker=true;
+    session.lastSticker=k;
     // Un seul passage de 4 à 5. On ajoute le cadeau avant l'enregistrement
     // du défi, y compris si l'enfant quitte avant la fin de la série.
     const keys=groupFor(k), gift=giftFor(k);
@@ -7048,6 +7870,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='story')return tales.review(q);
     if(kind==='clock')return clock.review(q);
     if(kind==='train')return train.review(q);
     if(kind==='market')return market.review(q);
@@ -7061,9 +7884,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       words[a]+(add?' plus ':' moins ')+words[b]+' égale '+words[c]+'.'];
   }
   function renderSummary(){
-    const prize=session.prize, k=session.stamp;
-    const stampName=stampInfo[k][3];
-    id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-'+prize+'"/></svg>':sticker(k,true);
+    const prize=session.prize, mixed=session.stamp==='mix';
+    const k=session.lastSticker||(mixed?session.questions[0].type:session.stamp);
+    const stampName=mixed&&!session.newSticker?'Les histoires de Plume':stampInfo[k][3];
+    id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-'+prize+'"/></svg>':
+      mixed&&!session.newSticker?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg>':sticker(k,true);
     id('award-text').textContent=prize?giftText(prize):session.newSticker?'Image gagnée !':'Mon carnet';
     const awardLabel=prize?giftText(prize)+' Mon carnet.':session.newSticker?'Image gagnée ! Mon carnet.':'Mon carnet.';
     id('summary-album').setAttribute('aria-label',awardLabel+' '+stampName+'. '+filledCount(groupFor(k))+' sur '+groupFor(k).length+'.');
@@ -7100,7 +7925,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -7111,10 +7936,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       defaults.album=loadAlbum(data.album);
       if(trainLimits.includes(data.trainLimit))defaults.trainLimit=data.trainLimit;
       if([1,2].includes(data.clockLevel))defaults.clockLevel=data.clockLevel;
+      if([10,20].includes(data.storyLimit))defaults.storyLimit=data.storyLimit;
       // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
       // déjà remportés si le coffre était incomplet, sans toucher au solde.
       const {slots,box}=defaults.village;
-      for(const {gift,keys} of [albums.train,albums.clock]){
+      for(const {gift,keys} of [albums.train,albums.clock,albums.stories]){
         const index=slots.indexOf(gift);
         if(index!==-1){
           delete box[gift];
@@ -7195,6 +8021,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         voices.find(v=>v.localService || !offline());
     }
     function talking(value) {
+      if(!value&&state.page==='story')tales.unmark();
       id('sound').classList.toggle('speaking',value);
       document.body.classList.toggle('talking',value);
     }
@@ -7208,7 +8035,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -7260,6 +8087,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             if(preview && dialog.hasAttribute('open') && v)info.textContent=(secondTry?'Voix de secours · ':'')+v.name;
             talking(true);
             timer=setTimeout(()=>{if(current===phrase)stop();},24000);
+          };
+          if(state.page==='story')phrase.onboundary=e=>{
+            if(current===phrase&&e.name!=='sentence')tales.follow(text,e.charIndex);
           };
           phrase.onend=()=>finish(false);
           phrase.onerror=e=>finish(!['canceled','interrupted'].includes(e.error));
@@ -10580,6 +11410,324 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const clock=createClock();
 
+  // Les histoires de Plume. Une seule question détermine les phrases,
+  // les quantités dessinées, les manipulations et la correction orale.
+  function createTales(){
+    const game=id('story'),stage=id('story-stage'),field=id('story-field'),lamp=id('help-story');
+    const title=id('story-title'),tip=id('story-message'),total=id('story-total');
+    const lines=[id('story-first'),id('story-second')];
+    const answers=[0,1,2].map(i=>id('story-answer-'+i));
+    const animals={
+      hedgehog:['hérisson','marche','marchent','rentre','rentrent'],
+      butterfly:['papillon','butine','butinent','s’en va','s’en vont'],
+      snail:['escargot','avance','avancent','part','partent'],
+      squirrel:['écureuil','joue','jouent','part','partent'],
+      bunny:['lapin','saute','sautent','repart','repartent']
+    };
+    const queries={join:'Combien en tout ?',leave:'Combien en reste-t-il ?',missing:'Combien en manque-t-il ?'};
+    const playing=()=>state.page==='story'&&state.phase==='playing';
+    const voice=text=>{spoken=text;narrator.read(text);};
+    const animalName=(q,n)=>animals[q.animal][0]+(n>1?'s':'');
+    const picture=q=>'<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-'+q.animal+'"/></svg>';
+    const maximum=()=>state.preferences.storyLimit;
+    let marked=[],added=[],guide=false,phrases=[],activeWord=null;
+    function levels(){
+      for(const limit of [10,20])id('story-limit-'+limit).setAttribute('aria-pressed',String(maximum()===limit));
+    }
+
+    // Varier les cinq familles d'animaux et les nombres sans boucle de
+    // retirage. Le niveau 20 contient toujours des passages au-delà de dix.
+    function round(mode,random=Math.random,limit=maximum()){
+      const range=(lo,hi)=>Array.from({length:hi-lo+1},(_,i)=>lo+i);
+      const pick=pool=>pool[Math.floor(random()*pool.length)];
+      const friends=shuffle(Object.keys(animals),random);
+      const types=mode==='mix'?shuffle([...storyKeys,...shuffle(storyKeys,random).slice(0,2)],random):Array(5).fill(mode);
+      const sizes=limit===10?[...shuffle(range(2,7),random).slice(0,3),...shuffle(range(8,10),random).slice(0,2)]:
+        [pick(range(5,9)),...shuffle(range(10,14),random).slice(0,2),...shuffle(range(15,20),random).slice(0,2)];
+      const used=new Set();
+      return sizes.map((n,i)=>{
+        const type=types[i],animal=friends[i],part=shuffle(range(1,n-1),random);
+        // Une soustraction peut aussi laisser une clairière vide.
+        if(type==='leave'&&random()<.22&&!used.has(0))part.unshift(n);
+        const first=type==='join'?part[0]:part.find(v=>!used.has(n-v))||part[0];
+        const a=type==='leave'?n:first;
+        const b=type==='leave'?first:type==='join'?n-first:n;
+        const answer=type==='leave'?a-b:type==='join'?a+b:b-a;
+        const q={type,animal,a,b,answer};
+        used.add(answer);
+        if(type!=='missing'){
+          const near=shuffle([answer-1,answer+1,answer+2,answer-2],random);
+          const pool=[...new Set([...near,a,b,Math.abs(a-b)].filter(v=>v>=0&&v<=limit&&v!==answer))];
+          const other=pick(pool.slice(1));
+          q.choices=shuffle([answer,pool[0],other],random);
+        }
+        return q;
+      });
+    }
+    function sentences(q){
+      const {a,b,type}=q,[,one,many,out,leave]=animals[q.animal];
+      if(type==='missing')return ['Plume attend '+b+' '+animalName(q,b)+'.',a+(a===1?' est là.':' sont là.')];
+      return [a+' '+animalName(q,a)+' '+(a===1?one:many)+'.',
+        type==='join'?b+(b===1?' autre arrive.':' autres arrivent.'):b+' '+(b===1?out:leave)+'.'];
+    }
+    function equation(q,solved){
+      const result=solved?q.answer:'?';
+      return q.type==='missing'?q.a+' + '+result+' = '+q.b:
+        q.a+(q.type==='join'?' + ':' − ')+q.b+' = '+result;
+    }
+    function explain(q){
+      const {type,a,b,answer:n}=q;
+      if(type==='missing')return words[a]+' plus '+words[n]+', ça fait '+words[b]+'. Il manquait '+words[n]+' '+animalName(q,n)+'.';
+      const how=type==='join'?' plus ':' moins ';
+      return words[a]+how+words[b]+', ça fait '+words[n]+'. '+
+        (!n?'Tous les animaux sont partis !':(type==='join'?'En tout, il y a ':'Il reste ')+words[n]+' '+animalName(q,n)+'.');
+    }
+
+    // Les moteurs qui fournissent les événements « boundary » permettent
+    // de suivre le texte mot à mot, même si « 14 » se prononce « quatorze ».
+    function script(q){
+      return sentences(q).map((text,index)=>{
+        const line=lines[index],body=line.querySelector('span'),segments=[];
+        let audio='';
+        line.classList.remove('sentence-selected');
+        body.replaceChildren();
+        for(const token of text.split(' ')){
+          const node=document.createElement('span');
+          const sound=token.replace(/^\d+/,n=>words[Number(n)]);
+          if(audio){body.append(' ');audio+=' ';}
+          segments.push({node,start:audio.length,end:audio.length+sound.length});
+          audio+=sound;
+          node.className=/^\d/.test(token)?'tale-number':'tale-word';
+          node.textContent=token;
+          body.append(node);
+        }
+        line.setAttribute('aria-label','Écouter. '+audio);
+        return {audio,segments};
+      });
+    }
+    function unmark(){
+      if(activeWord)activeWord.classList.remove('spoken-word');
+      activeWord=null;
+    }
+    function follow(text,index){
+      unmark();
+      if(!playing())return;
+      for(const phrase of phrases){
+        const position=text.indexOf(phrase.audio);
+        if(position<0)continue;
+        const at=index-position;
+        const segment=phrase.segments.find(t=>at>=t.start&&at<t.end);
+        if(segment){activeWord=segment.node;activeWord.classList.add('spoken-word');break;}
+      }
+    }
+    const instruction=q=>phrases.map(p=>p.audio).join(' ')+' '+queries[q.type];
+    const tapHint=q=>q.type==='missing'?(guide?'Touche les places vides.':'Ajoute les animaux.') :
+      q.answer===0?'Regarde la clairière.':'Touche pour compter.';
+    const showHint=q=>{tip.textContent=equation(q,false);};
+    function note(q){
+      if(game.classList.contains('with-help'))showHint(q);
+      else tip.textContent=tapHint(q);
+    }
+
+    // On garde exactement une case par animal. Un départ est un élément
+    // décoratif pendant l'animation et ne peut pas être compté par erreur.
+    function redraw(q,animate=false){
+      const fill=q.type==='missing',done=state.phase==='won';
+      const start=q.a,visible=fill?start+added.length:q.answer;
+      const slots=fill?Math.max(start,guide?q.b:0,...added.map(i=>i+1)):
+        q.type==='leave'&&animate?start:visible;
+      // Pendant le comptage, les animaux qui restent ne changent pas de place.
+      const count=Math.max(1,q.type==='leave'&&!done?start:slots);
+      field.classList.toggle('tale-many',count>10);
+      field.style.setProperty('--across',Math.min(5,count));
+      field.style.setProperty('--high',Math.ceil(count/5));
+      field.style.setProperty('--wide',Math.min(10,count));
+      field.style.setProperty('--rows',Math.ceil(count/10));
+      id('story-empty').hidden=!!visible;
+      stage.classList.remove('tale-replay');
+      if(animate){void stage.offsetWidth;stage.classList.add('tale-replay');}
+      field.replaceChildren();
+      for(let i=0;i<slots;i++){
+        const initial=i<start,leaving=q.type==='leave'&&i>=visible;
+        const extra=fill&&!initial&&added.includes(i),empty=fill&&!initial&&!extra;
+        const fixed=done||leaving||(fill&&initial);
+        const item=document.createElement(fixed?'span':'button');
+        const result=marked.indexOf(i);
+        item.className='tale-pet'+(empty?' vacant':extra?' supplied':leaving?' departing':
+          !initial&&q.type==='join'?' arriving':'')+(result>=0?' numbered':'');
+        item.style.setProperty('--delay',Math.min(330,Math.abs(i-(leaving?visible:start))*55)+'ms');
+        item.style.setProperty('--side',i%2?'1':'-1');
+        if(!empty)item.innerHTML=picture(q);
+        if(leaving)item.setAttribute('aria-hidden','true');
+        else if(fixed){
+          item.setAttribute('role','img');
+          item.setAttribute('aria-label',animalName(q,1));
+        }else{
+          item.type='button';
+          item.id='story-pet-'+i;
+          item.setAttribute('aria-label',fill?(extra?'Retirer cet animal':'Ajouter un animal ici'):
+            animalName(q,1)+' '+(i+1)+(result>=0?', compté en position '+(result+1):', à compter'));
+          if(!fill)item.setAttribute('aria-pressed',String(result>=0));
+          if(result>=0||empty||extra){
+            const badge=document.createElement('b');
+            badge.textContent=empty||extra?'+':String(result+1);
+            item.append(badge);
+          }
+          item.addEventListener('click',()=>{
+            if(!playing()||state.challenge!==q)return;
+            if(fill)adjust(extra?-1:1,i);
+            else countPet(q,i);
+          });
+        }
+        field.append(item);
+      }
+      if(fill){
+        total.textContent=String(added.length);
+        id('story-sub').disabled=!added.length;
+        id('story-add').disabled=visible>=maximum();
+      }
+    }
+    function restoreFocus(){
+      const last=document.activeElement;
+      return last&&field.contains(last)?last.id:'';
+    }
+    function update(q){
+      const focus=restoreFocus();
+      redraw(q);
+      if(focus)(id(focus)||id('story-add')).focus({preventScroll:true});
+    }
+    function countPet(q,i){
+      const pos=marked.indexOf(i);
+      if(pos===-1)marked.push(i);else marked.splice(pos,1);
+      update(q);
+      if(marked.length){
+        tip.textContent=marked.length+' '+animalName(q,marked.length);
+        voice(words[marked.length]+'.');
+      }else{
+        note(q);
+        voice(instruction(q));
+      }
+    }
+    function adjust(step,index){
+      if(!playing()||state.challenge.type!=='missing')return;
+      const q=state.challenge;
+      if(step>0){
+        if(q.a+added.length>=maximum())return;
+        if(index===undefined){index=q.a;while(added.includes(index))index++;}
+        if(added.includes(index)||index<q.a||index>=maximum())return;
+        added.push(index);
+      }else{
+        if(!added.length)return;
+        const pos=index===undefined?added.length-1:added.indexOf(index);
+        if(pos<0)return;
+        const [removed]=added.splice(pos,1);
+        // Les surplus occupent d'abord les places libérées dans le groupe.
+        // Sans gabarit, garder un groupe continu après chaque retrait.
+        const end=guide?q.b:q.a+added.length;
+        let outside=-1;
+        for(let i=0;i<added.length;i++){
+          if(added[i]>=end&&(outside<0||added[i]>added[outside]))outside=i;
+        }
+        if(outside!==-1&&added[outside]>removed)added[outside]=removed;
+      }
+      update(q);
+      lamp.classList.remove('suggest');
+      tip.textContent=q.a+' + '+added.length+' = '+(q.a+added.length);
+      spoken=instruction(q)+' Tu as ajouté '+words[added.length]+' '+animalName(q,added.length)+'.';
+    }
+    function prepare(q){
+      marked=[];added=[];guide=maximum()===10;
+      unmark();
+      game.classList.remove('solved','with-help');
+      game.dataset.kind=q.type;
+      title.textContent=queries[q.type];
+      phrases=script(q);
+      lamp.disabled=false;
+      lamp.classList.remove('suggest');
+      id('story-replay').hidden=false;
+      id('story-answers').hidden=q.type==='missing';
+      id('story-manip').hidden=q.type!=='missing';
+      if(q.choices)answers.forEach((b,i)=>{
+        b.textContent=String(q.choices[i]);
+        b.classList.remove('retry');
+      });
+      redraw(q,true);
+      note(q);
+      return instruction(q);
+    }
+    function replay(){
+      if(!playing())return;
+      const q=state.challenge;
+      marked=[];
+      redraw(q,true);
+      note(q);
+      voice(instruction(q));
+    }
+    function help(){
+      if(!playing())return;
+      const q=state.challenge;
+      guide=true;
+      game.classList.add('with-help');
+      lamp.classList.remove('suggest');
+      redraw(q);
+      showHint(q);
+      if(q.type==='missing'){
+        voice('Plume en attend '+words[q.b]+'. Il y en avait déjà '+words[q.a]+'. '+
+          (added.length>q.answer?'Tu en as ajouté trop. Retire les animaux en trop avec le bouton moins.':
+            added.length===q.answer?'Toutes les places sont prises. Tu peux valider.':'Touche une place vide pour ajouter un animal.'));
+      }else if(!q.answer)voice('Tous les animaux sont partis. Quel nombre veut dire qu’il n’en reste aucun ?');
+      else voice((q.type==='join'?'Les deux groupes sont réunis. ':'Certains sont partis. ')+
+        'Touche une fois chaque animal encore dans la clairière pour le compter.');
+    }
+    function check(i){
+      if(!playing())return;
+      const q=state.challenge,fill=q.type==='missing';
+      if(fill!==(i===undefined))return;
+      const value=fill?added.length:q.choices[i];
+      if(value===q.answer){win();return;}
+      state.attempts++;
+      if(state.attempts>=2)lamp.classList.add('suggest');
+      if(fill){
+        const less=value<q.answer;
+        tip.textContent=less?'Il en manque encore.':'Il y en a trop.';
+        voice(tip.textContent+' Il y en a '+words[q.a+value]+'. Plume en attend '+words[q.b]+'.');
+      }else{
+        answers.forEach((b,j)=>b.classList.toggle('retry',i===j));
+        tip.textContent=!q.answer?'Ils sont tous partis.':q.type==='join'?'Compte les deux groupes.':'Compte ceux qui restent.';
+        voice(tip.textContent+' Tu peux rejouer l’histoire.');
+      }
+    }
+    function complete(q){
+      unmark();
+      lamp.disabled=true;
+      lamp.classList.remove('suggest');
+      game.classList.add('solved');
+      id('story-replay').hidden=true;
+      id('story-answers').hidden=true;
+      id('story-manip').hidden=true;
+      if(q.type==='missing')added=Array.from({length:q.answer},(_,i)=>q.a+i);
+      title.textContent=equation(q,true);
+      redraw(q);
+      return explain(q);
+    }
+    function review(q){return [picture(q),equation(q,true),explain(q)];}
+    lines.forEach((line,i)=>line.addEventListener('click',()=>{
+      if(state.page!=='story'||!phrases.length)return;
+      line.classList.remove('sentence-selected');
+      void line.offsetWidth;
+      line.classList.add('sentence-selected');
+      voice(phrases[i].audio);
+    }));
+    id('story-add').addEventListener('click',()=>adjust(1));
+    id('story-sub').addEventListener('click',()=>adjust(-1));
+    id('story-check').addEventListener('click',()=>check());
+    id('story-replay').addEventListener('click',replay);
+    lamp.addEventListener('click',help);
+    answers.forEach((b,i)=>b.addEventListener('click',()=>check(i)));
+    return {levels,round,prepare,complete,review,unmark,follow};
+  }
+  const tales=createTales();
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -10677,8 +11825,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('v-store').hidden=!moving;
       const station=moving&&edit.key==='station';
       id('v-station-clock').hidden=!station;
-      id('v-choice').hidden=station;
-      id('v-edit').classList.toggle('at-station',station);
+      const cabin=moving&&edit.key==='treehouse';
+      id('v-tree-stories').hidden=!cabin;
+      id('v-choice').hidden=station||cabin;
+      id('v-edit').classList.toggle('at-station',station||cabin);
       id('v-confirm').hidden=!preview;
       id('v-confirm').disabled=!preview || edit.target===null;
       if(edit){
@@ -10713,7 +11863,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function editHint(){
       if(!edit)return;
-      const text=edit.type==='move'&&edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':edit.type==='move'?'Touche une autre place.':edit.target===null?'Choisis une place.':'Appuie sur Poser.';
+      const text=edit.type==='move'?
+        (edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':
+         edit.key==='treehouse'?'Déplace la cabane ou écoute une histoire.':'Touche une autre place.'):
+        edit.target===null?'Choisis une place.':'Appuie sur Poser.';
       message(text,true,true);
     }
     function close(refocus=true){
@@ -11117,6 +12270,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
     if(state.page==='village')village.leave();
+    if(state.page==='story')tales.unmark();
     if(state.page==='clock')clock.leave();
     if(state.page==='tracing' && tracing)tracing.stop();
     if(state.page==='math')orchard.reset();
@@ -11131,6 +12285,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
     if(next==='letters'||next==='wordPicker')showNotebook();
+    if(next==='storyMenu')tales.levels();
     if(next==='clockMenu')clock.levels();
     if(next==='trainMenu')train.levels();
     if(next==='marketMenu')market.levels();
@@ -11141,7 +12296,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader','market','train'].includes(next) || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market','train','story'].includes(next) || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -11160,6 +12315,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='story' ? tales.round(activity)
       : kind==='clock' ? clock.round(activity)
       : kind==='train' ? train.round(activity)
       : kind==='market' ? market.round(activity)
@@ -11181,7 +12337,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='clock'){
+    if(session.kind==='story'){
+      spoken=tales.prepare(q);
+    } else if(session.kind==='clock'){
       spoken=clock.prepare(q);
     } else if(session.kind==='train'){
       spoken=train.prepare(q);
@@ -11247,7 +12405,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.phase='won';
     session.earned++;
     state.preferences.stars++;
-    const hadSticker=session.newSticker, priorGift=session.prize;
+    const priorSticker=session.lastSticker, priorGift=session.prize;
     rememberWin();
     const albumGift=priorGift!==session.prize?session.prize:null;
     if(session.kind==='tracing')saveModel();
@@ -11257,7 +12415,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='clock'){
+    if(session.kind==='story'){
+      spoken=cheer+' '+tales.complete(q);
+    } else if(session.kind==='clock'){
       spoken=cheer+' '+clock.complete(q);
     } else if(session.kind==='train'){
       spoken=cheer+' '+train.complete(q);
@@ -11294,7 +12454,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const both=albumGift&&albumGift!==session.prize;
       feedback.textContent=both?'Deux cadeaux gagnés !':giftText(session.prize);
       spoken+=' '+(both?'Deux cadeaux dans ton coffre ! '+giftAudio(albumGift)+' ':'')+giftAudio(session.prize);
-    }else if(session.newSticker && !hadSticker){
+    }else if(session.lastSticker!==priorSticker){
       if(session.earned<5)spoken+=' Tu gagnes une image pour ton carnet !';
       feedback.textContent='Une image pour toi !';
     }else feedback.textContent=cheer;
@@ -11360,7 +12520,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const click=(button,handler)=>id(button).addEventListener('click',handler);
   for(const [button,page] of Object.entries(links)) click(button,()=>show(page));
   click('open-album',()=>{albumPage='main';show('album')});
-  click('summary-album',()=>{albumPage=pageFor(session?.stamp)||'main';show('album')});
+  click('summary-album',()=>{albumPage=session?.stamp==='mix'?'stories':pageFor(session?.stamp)||'main';show('album')});
   for(const page of Object.keys(albums))click('album-'+page,()=>{
     if(state.page!=='album')return;
     albumPage=page;
@@ -11383,6 +12543,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.preferences.readLevel=level;
     reader.levels();savePreferences();
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
+    narrator.read(spoken);
+  });
+  let storyOrigin='choose';
+  function rememberStoryOrigin(origin){
+    storyOrigin=origin;
+    id('story-menu-back').setAttribute('aria-label','Retour '+({album:'au carnet',village:'au village',choose:'aux activités'})[origin]);
+  }
+  click('open-stories',()=>{rememberStoryOrigin('choose');show('storyMenu');});
+  click('v-tree-stories',()=>{rememberStoryOrigin('village');show('storyMenu');});
+  click('story-menu-back',()=>show(storyOrigin));
+  click('story-back',()=>show('storyMenu'));
+  for(const stamp of [...storyKeys,'mix'])click('open-'+stamp,()=>{
+    if(state.page==='album')rememberStoryOrigin('album');
+    startRound('story',stamp);
+  });
+  click('story-next',()=>advance('story'));
+  for(const limit of [10,20])click('story-limit-'+limit,()=>{
+    state.preferences.storyLimit=limit;
+    tales.levels();savePreferences();
+    spoken='Jusqu’à '+words[limit]+'. Choisis une histoire.';
     narrator.read(spoken);
   });
   let clockOrigin='counting';
@@ -11529,6 +12709,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      story:'storyMenu',storyMenu:storyOrigin,
       clock:'clockMenu',clockMenu:clockOrigin,
       train:'trainMenu',trainMenu:trainOrigin,
       market:'marketMenu',marketMenu:marketOrigin,reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
