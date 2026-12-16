@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.10 • Le cahier de Plume, 26 lettres et 20 mots
-  Trois ateliers de lecture, trois d’écriture, quatre de mathématiques et trois au marché.
-  Les trois pages du carnet se complètent indépendamment. Les euros sont fictifs.
+  Ireduc • Version 0.11 • Le train des nombres
+  Trois ateliers de lecture, trois d’écriture, sept de mathématiques et trois au marché.
+  Les quatre pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -1814,6 +1814,262 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
  #letter-grid {row-gap:8px}
  #word-grid button {height:63px}
  #tracing.word .progress svg {width:clamp(18px,4.1vw,25px)}
+}
+
+/* Le train des nombres. Les paquets de dix sont toujours bleus, les
+   unités orange. La disposition des colis distingue aussi les deux. */
+#workshops #open-train:enabled {
+ --light:#c9f3ff;--paper:#eefbff;--deep:#6bbfe8;--accent:#155d90;
+ grid-column:1/-1
+}
+#open-train svg:first-child {width:2.12em;height:2.12em}
+body[data-page="counting"] #workshops {padding-bottom:0}
+#counting .activities {gap:clamp(11px,1.55vh,16px)}
+#counting .level {min-height:clamp(52px,8vh,83px)}
+#counting .worktitle svg {width:clamp(56px,9vh,94px)}
+#counting .soon {margin:clamp(5px,1.15vh,14px) 0}
+#album-train[aria-pressed=true] {border-color:#f47f5f;background:#c64338;color:white}
+.train-stamp {--tile:#fff0e8;--edge-color:#ffa387;--shadow-color:#ef957e;--stamp-ink:#97381e}
+#stamp-grid:has(#stamp-compare:not([hidden])) #album-gift {--tile:#fff2cb;--stamp-ink:#7b411d;--edge-color:#efbd62}
+#album-pages {gap:clamp(6px,1.1vw,12px)}
+#album-pages button {padding:.16em .47em;gap:.32em;min-width:0}
+.railway {--accent:#155882;background:linear-gradient(154deg,#fff 54%,#e0f7ff)}
+#trainMenu {width:min(100%,609px);--sp:clamp(14px,2.7vh,26px)}
+#trainMenu .topline {grid-template-columns:1fr minmax(0,auto) 1fr}
+#trainMenu h2 {font-size:clamp(22px,min(5.1vw,4.35vh),37px);line-height:1.04}
+#trainMenu .rail-logo {width:clamp(50px,9.3vh,89px)}
+#trainMenu .activities {gap:clamp(13px,2.1vh,23px)}
+#trainMenu .level {color:#13507c;background:linear-gradient(140deg,#d9f4ff,#f6fcff);border-color:#83c9ec;
+ box-shadow:0 4px #6ab5df;transition:transform .16s;min-height:clamp(65px,10.8vh,108px);-webkit-text-stroke:.025em}
+#trainMenu .level svg:first-child {width:2.26em;height:2.26em}
+#trainMenu .level .launch {color:#2486be}
+#trainMenu #open-compose {color:#88420f;background:linear-gradient(140deg,#ffedb9,#fff6e2);border-color:#ffbe5e;box-shadow:0 4px #e59835}
+#open-compose .launch {color:#dd7116}
+#trainMenu #open-compare {color:#0a6655;background:linear-gradient(140deg,#d0f9e9,#f2fffc);border-color:#72d7b4;box-shadow:0 4px #53ba9b}
+#open-compare .launch {color:#0b966d}
+#train-limits:before {content:"Jusqu’à";color:#2e5779;font-size:clamp(17px,2.7vh,25px)}
+#train-limits button {font-size:clamp(22px,3.8vh,38px);padding:.16em 0;min-height:clamp(48px,7.5vh,72px)}
+#train-limits button[aria-pressed=true]:after {font-size:16px}
+#trainMenu .level:active,#train-load button:enabled:active {transform:translateY(3px)}
+body[data-page="train"] #garden * {animation-play-state:paused}
+body[data-page="train"] #garden:after {background:#f9fff55e}
+#train {--sp:clamp(9px,1.52vh,16px);--pad:clamp(12px,2.4vmin,26px);
+ width:min(100%,884px);padding-bottom:calc(var(--pad) + 10px);align-items:center}
+#train-title {color:#174f7a;line-height:1.14;font-size:clamp(24px,min(6.7vw,4.55vh),43px)}
+#train-pair,#train-order {display:flex;align-items:center;justify-content:center;gap:.4em}
+#train-goal,#train-sign,#train-first,#train-second {font-size:1.23em;padding:.03em .39em;font-weight:700;
+ border-radius:.4em;display:inline-block;min-width:1.65em;font-variant-numeric:tabular-nums}
+#train-first,#train-goal,#train-a .rail-tag {background:#e2f5ff;color:#115697}
+#train-second,#train-b .rail-tag {background:#ffeee2;color:#a1391e}
+#train-sign {background:#fff7d7;outline:2px dashed #e2a235;color:#975500}
+#train.solved #train-sign {outline:0;background:#c7f7e2;color:#05734f}
+#train-stage {width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(6px,1.3vh,14px)}
+.rail-scene {height:clamp(142px,min(36vh,55vw),288px);position:relative;overflow:hidden;
+ background:#b9ecfc;border-radius:clamp(15px,3vmin,32px);box-shadow:0 3px #72bbd3}
+.rail-hills,.rail-track {position:absolute;inset:0;width:100%;height:100%}
+.rail-track {top:auto;bottom:16.27%;left:1.7%;width:96.6%;height:65%}
+.rail-stock {width:100%;height:100%;overflow:visible}
+.rail-arrival {animation:rail-in .56s cubic-bezier(.15,.64,.26,1) both}
+.rail-before {opacity:0;animation:rail-before .81s both}
+.rail-after {animation:rail-after .81s both}
+@keyframes rail-before {0%,53% {opacity:1} 85%,100% {opacity:0}}
+@keyframes rail-after {0%,50% {opacity:0} 85% {opacity:1;transform:translateY(-7px)} 100% {opacity:1;transform:none}}
+.rail-drop {animation:rail-drop .35s ease-out both}
+@keyframes rail-in {from {transform:translateX(33%);opacity:.28} to {transform:none;opacity:1}}
+@keyframes rail-drop {from {transform:translateY(-42px);opacity:.45} 68% {transform:translateY(1px)} to {transform:none;opacity:1}}
+.rail-tag,.rail-break {position:absolute;top:5%;left:2%;padding:.08em .53em;line-height:1.12;
+ border:2px solid white;box-shadow:0 2px 3px #0e548744;border-radius:24px;
+ font-size:clamp(19px,3.1vh,29px);-webkit-text-stroke:.025em;white-space:nowrap}
+.rail-break {left:50%;transform:translateX(-50%);background:#fffffff5;color:#16486e}
+.rail-break b {font-weight:700;color:#1161a8}
+.rail-break b+b {color:#a95906}
+#train[data-kind="compose"] .rail-scene {height:clamp(124px,min(30vh,49vw),252px)}
+#train[data-kind="compare"] .rail-scene {height:clamp(106px,min(21vh,38vw),192px)}
+#train[data-kind="compare"] .rail-track {height:57%}
+#train[data-kind="compare"] .rail-tag,#train[data-kind="compare"] .rail-break {font-size:clamp(17px,2.9vh,25px)}
+#train.solved .rail-track,#train .rail-scene:has(.rail-break:not([hidden])) .rail-track {height:54%}
+#train[data-kind="compare"] .rail-scene:has(.rail-break:not([hidden])) .rail-track {height:50%}
+#train-legend {display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.5vw,25px)}
+#train-legend span {display:flex;align-items:center;justify-content:center;gap:.3em;
+ width:clamp(101px,28%,178px);font-size:clamp(22px,3.6vh,32px);border-radius:16px;height:clamp(51px,7.7vh,78px)}
+.rail-blue {--rail-surface:#e3f4ff;--rail-text:#135d99;--rail-key:#2080c5;--rail-shadow:#10548a;--rail-light:#9dd6f4}
+.rail-gold {--rail-surface:#fff1cf;--rail-text:#8c4605;--rail-key:#ec8316;--rail-shadow:#b65203;--rail-light:#ffc552}
+.rail-blue,.rail-gold {background:var(--rail-surface);color:var(--rail-text)}
+#train-legend .rail-blue svg {height:87%;width:auto}
+#train-legend .rail-gold svg {width:1.38em;height:auto}
+#train-message {font-size:clamp(17px,min(5vw,3.1vh),28px);line-height:1.1}
+#train-load {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vh,22px);
+ width:min(100%,644px);justify-self:center}
+#train-load .rail-blue,#train-load .rail-gold {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:clamp(6px,1vw,12px);padding:7px clamp(8px,1.4vw,16px) 14px;border:2px solid var(--rail-light);
+ border-radius:clamp(16px,2.7vh,28px)}
+#train-ones,#train-tens {grid-column:1/-1;font-size:clamp(17px,min(4.5vw,2.9vh),25px)}
+#train-load button {transition:transform .12s}
+#train-load button:disabled {opacity:.44}
+#train-load .rail-blue button,#train-load .rail-gold button {background:#fff;color:var(--rail-text);box-shadow:0 4px var(--rail-light);
+ font-size:clamp(22px,min(6vw,4.5vh),38px);height:clamp(50px,8vh,76px);border-radius:clamp(13px,2vh,20px);-webkit-text-stroke:.035em}
+#train-load #train-add-ten,#train-load #train-add-one {background:var(--rail-key);color:white;box-shadow:0 4px var(--rail-shadow);text-shadow:0 1px 2px #1f406362}
+#train-actions {display:flex;grid-column:1/-1;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px)}
+#train-actions .action {height:clamp(50px,7.8vh,70px)}
+#train-load .rail-advice {outline:4px solid #12a374;outline-offset:2px}
+#train-load .rail-advice:focus-visible {outline-color:var(--hit)}
+#train-done {min-height:var(--key)}
+#train .answers button {height:clamp(54px,9.6vh,90px)}
+#train[data-kind="compare"] .answers button {font-size:clamp(37px,6.8vh,59px);line-height:1}
+@media(hover:hover) and (pointer:fine) {
+ #trainMenu .level:hover,#train-load button:enabled:hover {transform:translateY(-3px)}
+}
+/* Les boutons restent utilisables au doigt en portrait comme en paysage. */
+@media(max-width:720px){
+ #album-pages button {padding:.18em .31em;font-size:clamp(14px,2.7vw,16px)}
+ #album-pages svg {width:1.55em}
+ #trainMenu .topline {grid-template-columns:48px minmax(0,1fr) 54px}
+ #trainMenu .rail-logo {width:54px}
+ #trainMenu .level {padding:4px 3%;gap:3%}
+ #trainMenu .level .launch {width:1.16em;height:1.16em}
+ #trainMenu .level svg:first-child {width:2.06em;height:2.06em}
+ #train {--pad:clamp(9px,2.7vw,16px)}
+ #train-actions .action {font-size:clamp(17px,5vw,25px);padding:0 .72em}
+ #train-load {column-gap:9px}
+}
+@media(max-width:500px){
+ #album-pages button {padding:0 .32em;font-size:clamp(13px,3.54vw,16px);min-height:48px}
+ #album-pages svg {display:none}
+ #album-pages {gap:4px}
+ #album-main {flex:1}
+ #album-read {max-width:3.9em}
+ #train-load .rail-blue,#train-load .rail-gold {padding:5px 5px 10px;gap:6px}
+ #train-tens,#train-ones {font-size:clamp(16px,4.35vw,22px)}
+ #trainMenu h2 {font-size:clamp(21px,5.6vw,27px)}
+ #counting .level {font-size:clamp(17px,5.05vw,23px)}
+ #open-train {padding:3px 3%;gap:2.7%}
+ #train[data-kind="compare"] .rail-scene {height:clamp(111px,min(22vh,38vw),179px)}
+ .rail-hills {width:145%;left:-22.5%}
+}
+@media(max-width:364px){
+ #trainMenu .level {font-size:16px}
+ #trainMenu .level .launch {width:18px;height:18px}
+ #trainMenu .level svg:first-child {width:1.9em;height:1.9em}
+ #train-limits:before {font-size:15px}
+ #train-load .rail-blue button,#train-load .rail-gold button {font-size:20px}
+ #train-load {column-gap:7px}
+ #train-actions .action {padding:0 .6em}
+ #train .progress {gap:2px}
+ #train .progress svg {width:21px}
+}
+@media(min-height:681px) and (max-height:820px){
+ #train {--sp:9px;--pad:13px}
+ #train .rail-scene {height:min(33vh,53vw)}
+ #train[data-kind="compose"] .rail-scene {height:min(28vh,49vw)}
+ #train[data-kind="compare"] .rail-scene {height:min(20vh,38vw)}
+}
+@media(min-height:521px) and (max-height:680px){
+ #workshops #counting {padding:9px 11px 15px}
+ #counting .worktitle svg {width:52px}
+ #counting .worktitle h2 {font-size:28px}
+ #counting .level {min-height:48px;font-size:18px}
+ #counting .activities {gap:10px}
+ #counting .soon {display:none}
+ #counting .worktitle {margin-bottom:8px}
+ body[data-page="counting"] #back {margin-top:13px}
+ #train {--pad:9px;--sp:8px}
+ #train-title {font-size:23px}
+ #train .rail-scene {height:clamp(134px,calc(100svh - 419px),211px)}
+ #train[data-kind="compose"] .rail-scene {height:clamp(98px,calc(100svh - 463px),178px)}
+ #train[data-kind="compare"] .rail-scene {height:clamp(83px,calc((100svh - 375px) / 2),148px)}
+ #train-load .rail-blue,#train-load .rail-gold {gap:5px;padding:4px 5px 9px}
+ #train-ones,#train-tens,#train-message {font-size:16px}
+ #train-load {row-gap:10px}
+ #train .rail-break,#train[data-kind="compare"] .rail-break,#train[data-kind="compare"] .rail-tag {font-size:16px;top:3px;border-width:1px}
+ #train-load .rail-blue button,#train-load .rail-gold button,#train-actions .action {height:48px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #workshops #counting .activities {gap:10px}
+ #counting .level {min-height:48px}
+ #counting .worktitle svg {width:44px}
+ #counting #open-train {justify-content:center;gap:10px;padding:2px 6px}
+ #counting #open-train svg:first-child {width:2.3em;height:2.3em}
+ #trainMenu {max-width:682px;--sp:10px;--pad:8px}
+ #trainMenu .topline {grid-template-columns:48px 1fr 54px}
+ #trainMenu .rail-logo {width:52px}
+ #trainMenu h2 {font-size:26px}
+ #trainMenu .activities {display:flex;gap:10px}
+ #trainMenu .level {font-size:clamp(15px,2.5vw,18px);min-height:76px;justify-content:center;position:relative;
+ flex-direction:column;padding:4px;gap:2px}
+ #trainMenu .level svg:first-child {width:2.33em;height:2.33em}
+ #trainMenu .level .launch {position:absolute;right:5px;top:4px;width:16px;height:16px}
+ #train-limits {width:78%;justify-self:center}
+ #train-limits button {font-size:21px}
+ #train {--pad:8px;--sp:7px;column-gap:14px;max-width:902px;padding-bottom:12px;
+ grid-template-columns:minmax(0,1fr) clamp(191px,32vw,264px);
+ grid-template-rows:48px minmax(0,1fr) auto;height:clamp(230px,calc(100svh - 94px),413px)}
+ #train .topline {grid-column:1;grid-row:1;grid-template-columns:48px 1fr 48px;gap:2px}
+ #train .progress {gap:2px}
+ #train .progress svg {width:clamp(19px,4vw,27px)}
+ #train-title {grid-column:2;grid-row:1;font-size:clamp(17px,3.25vw,24px)}
+ #train-order,#train-pair {gap:.22em}
+ #train-stage {grid-column:1;grid-row:2;height:100%;gap:5px;grid-auto-rows:minmax(0,1fr)}
+ #train[data-kind] .rail-scene {height:100%;border-radius:14px}
+ #train-message {grid-column:1;grid-row:3;font-size:clamp(15px,2.5vw,20px)}
+ #train-legend {grid-column:2;grid-row:2;gap:7px;align-self:start;margin-top:8px}
+ #train-legend span {font-size:19px;width:46%;height:clamp(51px,17vh,78px)}
+ #train-load,#train-answers,#train-done {grid-column:2;grid-row:2/4}
+ #train-answers {gap:7px;margin:0;width:100%;align-items:center}
+ #train .answers button {flex:1;height:clamp(51px,15vh,71px);font-size:clamp(25px,4.8vw,33px);border-radius:16px}
+ #train[data-kind="decode"] .answers {align-self:end;margin-bottom:clamp(6px,5vh,32px)}
+ #train[data-kind="compare"] .answers {flex-direction:column;gap:10px}
+ #train[data-kind="compare"] .answers button {width:76%;min-height:48px;font-size:clamp(30px,8vh,38px)}
+ #train[data-kind="compare"] .rail-tag,#train[data-kind="compare"] .rail-break,.rail-break {
+  top:3px;font-size:clamp(14px,3.7vh,18px);border-width:1px}
+ #train[data-kind="compare"] .rail-tag {left:4px}
+ #train-load {grid-template-columns:minmax(0,1fr);gap:10px}
+ #train-load .rail-blue,#train-load .rail-gold {grid-template-columns:1.27fr minmax(48px,1fr) minmax(48px,1fr);
+  align-items:center;gap:6px;padding:3px 5px 7px;border-radius:16px}
+ #train-load .rail-blue button,#train-load .rail-gold button {height:clamp(48px,12vh,60px);font-size:21px;border-radius:11px}
+ #train-ones,#train-tens {grid-column:1;font-size:clamp(14px,2.32vw,18px);line-height:1.06}
+ #train-actions {gap:9px}
+ #train-actions .action {height:48px;font-size:17px;padding:0 .7em;flex:1}
+ #train-actions .action svg {display:none}
+ #train-next {font-size:clamp(16px,2.7vw,20px)}
+ .rail-hills {width:100%;left:0}
+}
+@media(orientation:landscape) and (max-height:386px){
+ #train {--pad:5px;--sp:4px;column-gap:10px;padding-bottom:9px}
+ #train-load {gap:9px}
+ #train-load .rail-blue,#train-load .rail-gold {padding:0 4px 2px;border-width:0}
+ #train[data-kind="compare"] .rail-track {height:60%}
+ #train[data-kind="compare"] .rail-scene:has(.rail-break:not([hidden])) .rail-track {height:46%}
+ #train[data-kind="compare"] .answers {flex-direction:row;gap:7px}
+ #train[data-kind="compare"] .answers button {height:59px;font-size:32px}
+ #train[data-kind="decode"] .answers {margin-bottom:6px}
+ #train-legend {margin-top:7px}
+ body[data-page="counting"] #workshops {position:relative}
+ #workshops #counting {padding:4px 9px 12px}
+ #counting .worktitle {justify-content:flex-start;padding-left:9px}
+ #counting .worktitle svg {width:41px}
+ #counting .worktitle h2 {font-size:23px}
+ #counting .level {font-size:16px}
+ body[data-page="counting"] #back {position:absolute;right:11px;top:-2px;min-width:110px;
+  height:48px;font-size:16px;margin:0}
+ #workshops #counting .activities {gap:8px 10px}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px){
+ #album {grid-template-columns:87px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ #album .album-top {grid-column:1;grid-row:1;align-self:center;gap:1px}
+ #album-pages {grid-column:1;grid-row:2/4;max-width:100%;align-self:center;gap:4px}
+ #stamp-grid {grid-column:2;grid-row:1/4;align-self:center}
+ #album-pages button {padding:0;min-height:38px;font-size:13px}
+ #album-tip {display:none}
+ #album-save {position:absolute;bottom:-24px}
+}
+@media(orientation:landscape) and (max-width:515px) and (max-height:520px){
+ #train {grid-template-columns:minmax(0,1fr) 174px}
+ #train .progress svg {width:16px}
+ #train .progress {gap:1px}
+ #train-load .rail-blue,#train-load .rail-gold {gap:4px;padding-left:1px;padding-right:2px}
+ #train-ones,#train-tens {font-size:13px}
+ #train-load .rail-blue button,#train-load .rail-gold button {font-size:18px}
+ #train-next {font-size:15px}
 }
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
@@ -3720,6 +3976,355 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <rect x="39" y="102" width="42" height="6" rx="2" stroke="#84494b" stroke-width="2.2" fill="#ffeed2"/>
 </g>
 
+<!-- Le train des nombres. Les mêmes cellules servent à constituer et à lire une dizaine. -->
+<linearGradient id="rail-cherry" x2="0" y2="1">
+ <stop stop-color="#ff9881"/><stop offset=".29" stop-color="#ff565d"/><stop offset=".74" stop-color="#f42e55"/><stop offset="1" stop-color="#bd2453"/>
+</linearGradient>
+<linearGradient id="rail-brass" x2=".14" y2="1">
+ <stop stop-color="#ffffba"/><stop offset=".32" stop-color="#ffdc39"/><stop offset=".7" stop-color="#ffac13"/><stop offset="1" stop-color="#f37319"/>
+</linearGradient>
+<linearGradient id="rail-petrol" x2="0" y2="1">
+ <stop stop-color="#54dbea"/><stop offset=".28" stop-color="#0698c0"/><stop offset=".75" stop-color="#03649c"/><stop offset="1" stop-color="#18457c"/>
+</linearGradient>
+<linearGradient id="rail-blue" x2=".2" y2="1">
+ <stop stop-color="#75dbff"/><stop offset=".4" stop-color="#30afff"/><stop offset=".9" stop-color="#267bee"/><stop offset="1" stop-color="#2652c6"/>
+</linearGradient>
+<g id="rail-wheel" stroke-linecap="round">
+ <circle r="23" fill="#172f54"/>
+ <path d="M-19 0a19 19 0 0 1 38 0" fill="none" stroke="#95d7ef" stroke-width="4"/>
+ <circle r="17.3" fill="#2b5990" stroke="#478bb4" stroke-width="2.6"/>
+ <path d="M0-15v30M-15 0h30M-10.6-10.6l21.2 21.2M-10.6 10.6l21.2-21.2" stroke="#fb5164" stroke-width="4"/>
+ <circle r="15.3" fill="none" stroke="url(#rail-cherry)" stroke-width="4.3"/>
+ <circle r="7" fill="url(#rail-brass)" stroke="#922948" stroke-width="1.6"/>
+ <circle cx="-1" cy="-1" r="2.8" fill="#fff3a7"/>
+</g>
+<g id="rail-engine" stroke-linecap="round" stroke-linejoin="round">
+ <!-- Le panache et la cheminée. -->
+ <g fill="#fff" stroke="#8ad2e9" stroke-width="1.6">
+  <path d="M33 18c-6-4-1-12 5-10C40 .2 51 1 53 7c7-3 11 8 3 10H43c-4 0-5 5-9 5-2 0-3-2-1-4Z"/>
+  <ellipse cx="70" cy="8" rx="5.6" ry="4.2"/>
+ </g>
+ <path d="M44 13h11" stroke="#daf3fc" stroke-width="3"/>
+ <g stroke="#203b64" stroke-width="3">
+  <path d="M25 62V48l-6-16h26l-6 16v14Z" fill="url(#rail-cherry)"/>
+  <rect x="15" y="25" width="34" height="10" rx="5" fill="url(#rail-petrol)"/>
+  <rect x="22" y="44" width="20" height="6.8" rx="3.4" fill="url(#rail-brass)" stroke-width="2"/>
+  <path d="M52 61V50a9 9 0 0 1 18 0v11Z" fill="url(#rail-brass)"/>
+  <path d="M18 98V72q0-15 16-15h51v41Z" fill="url(#rail-petrol)"/>
+  <path d="M19 97h64v-8H19" fill="#10396c" stroke="none" opacity=".58"/>
+  <path d="M21 98H15Q9 84 14 67q2-6 8-7h4v38Z" fill="url(#rail-cherry)"/>
+  <path d="M38 58h9v39h-9ZM64 58h9v39h-9Z" fill="url(#rail-brass)" stroke-width="1.8"/>
+  <path d="M7 67h5q5 0 5 5v8q0 5-5 5H7Z" fill="url(#rail-brass)" stroke-width="2.5"/>
+  <rect x="3" y="67" width="7" height="18" rx="3.5" fill="#fff5a2" stroke-width="2"/>
+  <!-- Cabine et grande visière. -->
+  <path d="M79 101V30h49v71Z" fill="url(#rail-cherry)"/>
+  <path d="M80.5 31h46v10l-46-2ZM119 40h7.5v58H119Z" fill="#a71d4d" stroke="none" opacity=".36"/>
+  <path d="M73 33Q66 33 70 27C75 13 130 13 137 27Q140 33 134 33Z" fill="url(#rail-petrol)"/>
+  <rect x="86" y="40" width="35" height="30" rx="10" fill="#acefff" stroke-width="2.6"/>
+ </g>
+ <path fill="none" d="M77 26Q91 18 119 22M20 29h15M31 63h3M52 63h7M29 40l.8 2M29 53v1M56 48l2-2" stroke="#fff" stroke-width="3" opacity=".84"/>
+ <!-- Plume regarde par la fenêtre. -->
+ <path d="M92 68Q87 56 99 53Q94 45 102 50Q105 41 107 50Q114 46 110 53Q119 56 115 68Z" fill="#22c6e7" stroke="#0a84be" stroke-width="1.4"/>
+ <path d="M93 68Q91 55 103 61Q115 55 114 68Z" fill="#fff"/>
+ <g fill="#15375d"><ellipse cx="98" cy="60" rx="2.25" ry="3"/><ellipse cx="108" cy="60" rx="2.25" ry="3"/></g>
+ <path d="M97 59h.2M107 59h.2" stroke="white" stroke-width="1.6"/>
+ <path d="M100 64q3-4 6 0l-3 2.8Z" fill="#ffb400" stroke="#eb7523" stroke-width=".8"/>
+ <path d="M87 71h33" stroke="#aa2843" stroke-width="6"/><path d="M87 70h33" stroke="#ffdf4a" stroke-width="4"/>
+ <path d="M88 84h31" stroke="#ffb727" stroke-width="4.5"/>
+ <path d="M103 74l3.6 6.3 7 1-5 5.2 1.2 7.2-6.8-3.5-6.8 3.5 1.2-7.2-5-5.2 7-1Z" stroke="#a51f45" stroke-width="2" fill="url(#rail-brass)"/>
+ <path d="m97 83 4-.8 2-3.6" stroke="#ffffc2" stroke-width="2" fill="none"/>
+ <!-- Châssis, roues à rayons et bielle. -->
+ <path d="M19 101H140v5H19ZM29 101h87l-7 19H30Z" fill="#193659"/>
+ <path d="M21 102 2 123h27l4-21Z" stroke="#213757" stroke-width="3" fill="url(#rail-cherry)"/>
+ <path d="m23 109-7 9m14-9-5 9" stroke="#ffc638" stroke-width="3.2"/>
+ <rect x="8" y="96" width="124" height="12" rx="5" fill="url(#rail-cherry)" stroke="#203b64" stroke-width="3"/>
+ <path d="M14 100h111" stroke="#ffae7a" stroke-width="2.7"/>
+ <use href="#rail-wheel" transform="translate(46 118.6) scale(.8)"/>
+ <use href="#rail-wheel" x="94" y="114"/>
+ <path d="M47 125l48-2" stroke="#1b314f" stroke-width="8"/>
+ <path d="M47 125l48-2" stroke="#d3eefb" stroke-width="5"/>
+ <path d="M47 125h.1M95 123h.1" stroke="#4a7597" stroke-width="3"/>
+</g>
+<!-- Deux colonnes et cinq rangs. Les cases jaunes occupent les mêmes emplacements que les bleues. -->
+<g id="rail-parcel">
+ <rect x="1.65" y="1.55" width="25.7" height="16.4" rx="3.5" fill="url(#rail-blue)" stroke="#1857a8" stroke-width="1.9"/>
+ <path d="M11 2.1h7v8l-3.5-1.6L11 10Z" fill="#d5faff"/>
+ <path d="M5 4.7H9" stroke="#d5faff" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+<g id="rail-unit">
+ <rect x="1.65" y="1.55" width="25.7" height="16.4" rx="3.5" fill="url(#rail-brass)" stroke="#b85113" stroke-width="1.9"/>
+ <path d="M11 2.1h7v8l-3.5-1.6L11 10Z" fill="#fffbed"/>
+ <path d="M5 4.7H9" stroke="#fffbed" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+<g id="rail-frame">
+ <path d="M0 101H72v5H0Z" fill="#193659"/>
+ <rect x="7" y="107" width="58" height="13" rx="5" fill="#1e456f"/>
+ <rect x="3" y="99.75" width="66" height="13.5" rx="4" stroke="#1a3b65" stroke-width="2.5"/>
+ <path d="M8 103H64" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".66"/>
+ <use href="#rail-wheel" transform="translate(18 125.5) scale(.5)"/>
+ <use href="#rail-wheel" transform="translate(54 125.5) scale(.5)"/>
+</g>
+<g id="rail-bogie"><use href="#rail-frame" fill="url(#rail-blue)"/></g>
+<g id="rail-unit-bogie"><use href="#rail-frame" fill="url(#rail-brass)"/></g>
+<g id="rail-car">
+ <use href="#rail-bogie"/>
+ <use href="#rail-parcel" x="7" y="79"/><use href="#rail-parcel" x="36" y="79"/>
+ <use href="#rail-parcel" x="7" y="59.5"/><use href="#rail-parcel" x="36" y="59.5"/>
+ <use href="#rail-parcel" x="7" y="40"/><use href="#rail-parcel" x="36" y="40"/>
+ <use href="#rail-parcel" x="7" y="20.5"/><use href="#rail-parcel" x="36" y="20.5"/>
+ <use href="#rail-parcel" x="7" y="1"/><use href="#rail-parcel" x="36" y="1"/>
+</g>
+
+<g id="rail-packed">
+ <use href="#rail-unit-bogie"/>
+ <use href="#rail-unit" x="7" y="79"/><use href="#rail-unit" x="36" y="79"/>
+ <use href="#rail-unit" x="7" y="59.5"/><use href="#rail-unit" x="36" y="59.5"/>
+ <use href="#rail-unit" x="7" y="40"/><use href="#rail-unit" x="36" y="40"/>
+ <use href="#rail-unit" x="7" y="20.5"/><use href="#rail-unit" x="36" y="20.5"/>
+ <use href="#rail-unit" x="7" y="1"/><use href="#rail-unit" x="36" y="1"/>
+</g>
+
+<g id="rail-hills" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="railscene-sky" x2="0" y2="1">
+   <stop stop-color="#83dcff"/><stop offset=".54" stop-color="#c5f3fd"/><stop offset="1" stop-color="#fffcdc"/>
+  </linearGradient>
+  <linearGradient id="railscene-pasture" x2="0" y2="1">
+   <stop stop-color="#d3f483"/><stop offset="1" stop-color="#92d775"/>
+  </linearGradient>
+  <linearGradient id="railscene-lawn" x2=".01" y2="1">
+   <stop stop-color="#bdec67"/><stop offset="1" stop-color="#75cd69"/>
+  </linearGradient>
+  <g id="railscene-cloud">
+   <path d="M12 38C-7 38-1 16 17 20Q25 7 38 14C51-9 85-1 85 19Q99 13 106 26C126 24 126 38 114 38Z" fill="#ecfbff"/>
+   <path d="M2 32Q1 19 18 21Q26 8 38 15C53-8 84-1 85 20Q99 14 106 27Q94 26 87 30Q65 15 46 28Q33 22 23 30Q11 27 2 32" fill="#fff"/>
+  </g>
+  <g id="railscene-fir">
+   <path d="M-3-26H3L4 0H-4Z" fill="#ae8965"/>
+   <path d="M-20-10Q-25-11-21-18L-12-34Q-20-32-17-40L-8-56Q-15-55-11-62L-3-79Q0-84 3-79L12-61Q15-56 9-56L18-39Q21-33 13-34L23-17Q26-11 20-10Q2-6-20-10" fill="#38b090"/>
+   <path d="M-20-13Q-24-14-20-19L-12-34Q-20-32-17-40L-8-56Q-15-55-11-62L-3-79Q0-84 3-79L6-72L-1-52L6-54L-5-31L4-34L-10-12Z" fill="#68cd8f"/>
+   <path d="M-9-61L-3-74M-13-40L-9-48M-17-19L-13-26" fill="none" stroke="#adf29b" stroke-width="3"/>
+  </g>
+  <g id="railscene-home">
+   <path d="M0 0V-24L17-42H48L63-23V0Z" fill="#ffe2a2"/>
+   <path d="M0 0V-24L17-42L34-24V0" fill="#fff7cf"/>
+   <path d="M47-38V-47H54V-28" fill="#e4976c"/>
+   <path d="M17-44H50L67-23H34Z" fill="#ef8771"/>
+   <path d="M-3-23L17-44H50M17-44L34-23" fill="none" stroke="#d86b63" stroke-width="4"/>
+   <path d="M12 0V-12Q17-17 22-12V0" fill="#ba7d5f"/>
+   <path d="M40-16H47V-7H40ZM52-16H59V-7H52Z" fill="#78afb8" stroke="#fff4c0" stroke-width="1.5"/>
+   <circle cx="17" cy="-24" r="4" fill="#7fbfce"/>
+  </g>
+  <g id="railscene-hedge">
+   <path d="M0 0Q-2-15 13-13Q24-40 44-25Q53-42 73-25Q98-40 101-21Q117-23 120-7L124 0Z" fill="#5bc388"/>
+   <path d="M1-7Q13-13 22-10Q35-24 47-18Q57-29 74-23Q95-31 99-21Q96-38 73-25Q53-42 44-25Q24-40 13-13Q3-14 1-7" fill="#94e48b"/>
+  </g>
+  <g id="railscene-fence">
+   <path d="M0-19H133M0-8H133" stroke="#cc9965" stroke-width="6"/>
+   <path d="M0-21H133M0-10H133" stroke="#ffe0a6" stroke-width="4"/>
+   <path d="M17-1V-27M58-1V-27M99-1V-27M137-1V-27" stroke="#bc8857" stroke-width="9"/>
+   <path d="M16-3V-28M57-3V-28M98-3V-28M136-3V-28" stroke="#ffdc97" stroke-width="7"/>
+   <path d="M14-7V-28M55-7V-28M96-7V-28M134-7V-28" stroke="#fff4cc" stroke-width="2.8"/>
+  </g>
+  <g id="railscene-bloom">
+   <path d="M0 0V-9M-2 0L-7-4M2 0L7-5" fill="none" stroke="#43ab5c" stroke-width="3.5"/>
+   <path d="M0-13V-6M-3.5-9.5H3.5" stroke-width="5.6" stroke="white"/>
+   <circle cy="-9.5" r="2.4" fill="#ffb823"/>
+  </g>
+  <path id="railscene-sprig" d="M-7 0L-11-7Q-5-7-3-3L-2-11Q3-10 3-5L10-8L6 0Z"/>
+ </defs>
+ <path d="M0 0H900V171H0Z" fill="url(#railscene-sky)"/>
+ <circle cx="190" cy="50" r="44" fill="#ffffec" opacity=".19"/><circle cx="190" cy="50" r="34" fill="#fff9c9" opacity=".39"/>
+ <circle cx="190" cy="50" r="24" fill="#fff4a8"/>
+ <use href="#railscene-cloud" transform="translate(63 30) scale(1.19)"/>
+ <use href="#railscene-cloud" transform="translate(290 20) scale(.58)"/>
+ <use href="#railscene-cloud" transform="translate(475 51) scale(.78)" opacity=".8"/>
+ <use href="#railscene-cloud" transform="translate(650 15) scale(1.1)"/>
+ <use href="#railscene-cloud" transform="translate(810 55) scale(.66)"/>
+ <path d="M0 96Q42 56 93 98Q123 74 154 102Q223 83 274 113Q358 97 382 121Q404 94 447 122Q504 102 538 111Q570 83 613 101Q660 69 721 104Q756 91 769 105Q826 78 900 106V163H0Z" fill="#f3fff5"/>
+ <path d="M0 107Q116 43 281 141Q376 98 483 134C600 111 624 85 719 113Q830 64 900 94V185H0Z" fill="#9adfd5"/>
+ <path d="M0 113Q63 102 127 129C230 70 332 131 396 141Q532 104 623 137Q728 75 807 133Q857 127 900 133V181H0Z" fill="#86d8bc"/>
+ <g opacity=".74">
+  <use href="#railscene-fir" transform="translate(682 133) scale(.36)"/>
+  <use href="#railscene-fir" transform="translate(699 132) scale(.55)"/>
+  <use href="#railscene-fir" transform="translate(716 129) scale(.4)"/>
+  <use href="#railscene-home" transform="translate(773 128) scale(.61)"/>
+  <use href="#railscene-home" transform="translate(726 127) scale(.77)"/>
+  <use href="#railscene-hedge" transform="translate(746 138) scale(.72 .49)"/>
+ </g>
+ <path d="M0 152C160 126 268 138 390 156Q577 178 692 133Q819 99 900 156V214H0Z" fill="#b3e889"/>
+ <path d="M0 125Q72 109 211 148C422 203 548 140 676 160Q808 175 900 133V216H0Z" fill="url(#railscene-pasture)"/>
+ <path d="M758 120Q640 137 715 155Q791 166 766 193H729Q770 170 693 159Q611 141 758 120" fill="#fff3b2" opacity=".8"/>
+ <path d="M47 164Q99 142 184 169M564 177Q475 157 404 174M810 144Q859 120 900 129V145Z" fill="#effba5" opacity=".55"/>
+ <use href="#railscene-fir" transform="translate(112 163) scale(.74)"/>
+ <use href="#railscene-fir" transform="translate(84 164) scale(.58)"/>
+ <use href="#railscene-fir" transform="translate(35 175) scale(1.35)"/>
+ <use href="#railscene-fir" transform="translate(65 181) scale(.96)"/>
+ <use href="#railscene-fir" transform="translate(823 172) scale(.89)"/>
+ <use href="#railscene-fir" transform="translate(863 167) scale(1.1)"/>
+ <use href="#railscene-hedge" transform="translate(0 185) scale(1.18 .91)"/>
+ <use href="#railscene-hedge" transform="translate(108 187) scale(.9 .59)"/>
+ <use href="#railscene-hedge" transform="translate(775 186)"/>
+ <path d="M0 175Q61 164 160 185C278 164 376 183 461 188Q568 166 732 182Q818 160 900 169V252H0Z" fill="url(#railscene-lawn)"/>
+ <use href="#railscene-fence" transform="translate(1 200)"/>
+ <use href="#railscene-fence" transform="translate(899 197) scale(-1 1)"/>
+ <g fill="#72ca62">
+  <use href="#railscene-sprig" x="30" y="199"/><use href="#railscene-sprig" x="134" y="203"/>
+  <use href="#railscene-sprig" x="168" y="195"/><use href="#railscene-sprig" x="830" y="200"/>
+  <use href="#railscene-sprig" x="743" y="194"/><use href="#railscene-sprig" x="881" y="196"/>
+ </g>
+ <path d="M0 208H900V228H0Z" fill="#d2bb8a"/>
+ <path d="M0 213H900V225H0Z" fill="#ad9e7b"/>
+ <path d="M0 229H900" stroke="#83b94f" stroke-width="3"/>
+ <g stroke-linecap="butt">
+  <path d="M7 221H900" stroke="#976442" stroke-width="12" stroke-dasharray="22 14"/>
+  <path d="M7 219H900" stroke="#cf9763" stroke-width="7" stroke-dasharray="22 14"/>
+  <path d="M9 220H900" stroke="#ebba86" stroke-width="2" stroke-dasharray="18 18"/>
+  <path d="M0 215H900" stroke="#466377" stroke-width="8"/>
+  <path d="M0 213.5H900" stroke="#adc4c9" stroke-width="5"/>
+  <path d="M0 212H900" stroke="#eefcfc" stroke-width="2"/>
+ </g>
+ <g fill="#55b95a">
+  <use href="#railscene-sprig" x="54" y="249"/><use href="#railscene-sprig" x="172" y="240"/>
+  <use href="#railscene-sprig" x="265" y="250"/><use href="#railscene-sprig" x="592" y="245"/>
+  <use href="#railscene-sprig" x="710" y="239"/><use href="#railscene-sprig" x="806" y="250"/>
+ </g>
+ <use href="#railscene-bloom" x="72" y="245"/><use href="#railscene-bloom" x="93" y="250"/>
+ <use href="#railscene-bloom" x="313" y="247"/><use href="#railscene-bloom" x="684" y="250"/>
+ <use href="#railscene-bloom" x="836" y="244"/><use href="#railscene-bloom" x="849" y="249"/>
+</g>
+
+<g id="rail-ticket" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="railgift-gold" x2=".15" y2="1">
+   <stop stop-color="#fff5a2"/><stop offset=".48" stop-color="#ffcb32"/><stop offset="1" stop-color="#ff8823"/>
+  </linearGradient>
+  <linearGradient id="railgift-water" x2="0" y2="1">
+   <stop stop-color="#98fff9"/><stop offset=".38" stop-color="#38e4dd"/><stop offset=".74" stop-color="#11b9c9"/><stop offset="1" stop-color="#1684bd"/>
+  </linearGradient>
+  <linearGradient id="railgift-warm" x2="0" y2="1">
+   <stop stop-color="#ffab70"/><stop offset=".5" stop-color="#ff6452"/><stop offset="1" stop-color="#e12751"/>
+  </linearGradient>
+  <linearGradient id="railgift-metal" x2=".15" y2="1">
+   <stop stop-color="#6dbfe2"/><stop offset=".46" stop-color="#3079ac"/><stop offset="1" stop-color="#263a6e"/>
+  </linearGradient>
+  <path id="railgift-cut" d="M17 29H103Q109 29 109 35V41L104 45L109 49V52C99 52 99 68 109 68V71L104 75L109 79V85Q109 91 103 91H17Q11 91 11 85V79L16 75L11 71V68C21 68 21 52 11 52V49L16 45L11 41V35Q11 29 17 29Z"/>
+  <path id="railgift-glint" d="M0-9Q1.5-2 7 0Q1.5 2 0 9Q-1.5 2-7 0Q-1.5-2 0-9Z" stroke="#f59a17" fill="#ffef82" stroke-width="1.7"/>
+ </defs>
+ <g transform="rotate(-23 60 60)">
+  <use href="#railgift-cut" fill="#f57b21" stroke="#9e3f31" stroke-width="3" y="3"/>
+  <use href="#railgift-cut" fill="url(#railgift-gold)" stroke="#b85129" stroke-width="2.7"/>
+  <path d="M18 33H91M97 33H103Q105 33 105 36" stroke="#fffad7" stroke-width="3" fill="none"/>
+  <rect x="24" y="38" width="49" height="44" rx="5" stroke="#dc6924" fill="#fff3ba" stroke-width="2.3"/>
+  <path d="M79 31V90" stroke="#b2552a" stroke-dasharray="3.3 4.7" stroke-width="2.6"/>
+  <path d="M87 42H95M87 47H95M87 54H95M87 73H95M87 78H95" stroke="#a9572d" stroke-width="2.7"/>
+  <path d="M87 62H95" stroke="#da5b22" stroke-width="6"/>
+  <path d="M48 42L54 53L67 55L58 65L60 77L48 71L36 77L38 64L29 55L42 53Z" fill="url(#railgift-warm)" stroke="#ae3442" stroke-width="2.5"/>
+  <path d="M48 49L44 56.5L36 57.5" stroke="#ffe0a2" stroke-width="3" fill="none"/>
+ </g>
+ <use href="#railgift-glint" transform="translate(22 24)"/>
+ <use href="#railgift-glint" transform="translate(39 16) scale(.6)"/>
+ <use href="#railgift-glint" transform="translate(96 94) scale(1.13)"/>
+</g>
+<g id="rail-case" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="25" y="96" width="15" height="10" rx="3" fill="#2c4674" stroke="#162b55" stroke-width="2"/>
+ <rect x="81" y="96" width="15" height="10" rx="3" fill="#2c4674" stroke="#162b55" stroke-width="2"/>
+ <path d="M42 35V23Q42 16 49 16H71Q78 16 78 23V35H70V25H50V35Z" fill="url(#railgift-gold)" stroke="#8f442c" stroke-width="3"/>
+ <path d="M45 24Q45 19 50 19H61" stroke="#fff4b8" fill="none" stroke-width="2.6"/>
+ <rect x="45" y="12" width="30" height="11" rx="5.5" fill="#ab5237" stroke="#733b30" stroke-width="2.4"/>
+ <path d="M49 16H64" stroke="#f99f51" stroke-width="2.5"/>
+ <rect x="8" y="32" width="104" height="69" rx="12" fill="#17769d" stroke="#164671" stroke-width="3.1"/>
+ <rect x="8" y="30" width="104" height="65" rx="12" fill="url(#railgift-water)" stroke="#135576" stroke-width="2.7"/>
+ <path d="M14 48V43Q14 36 22 36H53M56 36H68M24 89H96" fill="none" stroke="#c5fff9" stroke-width="3.4"/>
+ <path d="M24 30H35V95H24ZM85 30H96V95H85Z" fill="url(#railgift-gold)" stroke="#ab4b24" stroke-width="2.2"/>
+ <path d="M27 33V91M88 33V91" stroke="#fff4a8" stroke-width="2.3"/>
+ <path d="M23 97H36M84 97H97" stroke="#d66522" stroke-width="4.3"/>
+ <rect x="22" y="46" width="15" height="14" rx="3" fill="#fff28c" stroke="#8a3c2a" stroke-width="2.3"/>
+ <rect x="83" y="46" width="15" height="14" rx="3" fill="#fff28c" stroke="#8a3c2a" stroke-width="2.3"/>
+ <path d="M29.5 52V55M90.5 52V55" stroke="#994130" stroke-width="4"/>
+ <g transform="translate(52 54) rotate(-17)">
+  <rect x="-17" y="-13" width="34" height="27" fill="#2694d4" rx="2.8" stroke="#fffaf5" stroke-width="2.6"/>
+  <circle cx="7" cy="-4" r="5" fill="#ffe661"/>
+  <path d="M-15 8L-5-7L5 5L9 1L15 7V12.5H-15Z" fill="#7cf56a"/>
+  <path d="M-10 0L-5-7L1 0L-4-1L-5 1Z" fill="white"/>
+ </g>
+ <g transform="translate(72 75) rotate(18)">
+  <circle r="14" fill="#ffdb4f" stroke="#fffbe0" stroke-width="2.7"/>
+  <path d="M0-5C4-13 18-3 0 9C-18-3-4-13 0-5Z" fill="#fb474c" stroke="#be374c" stroke-width="1.5"/>
+ </g>
+ <path d="M9 78C16 78 21 85 21 95Q9 94 9 84ZM111 78C104 78 99 85 99 95Q111 94 111 84Z" fill="url(#railgift-warm)" stroke="#873847" stroke-width="2"/>
+</g>
+<g id="rail-clock" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <g id="railgift-face">
+   <circle r="35" fill="url(#railgift-gold)" stroke="#824327" stroke-width="2.6"/>
+   <circle r="30" fill="#ffffec" stroke="#ad5926" stroke-width="2"/>
+   <path d="M-25-3A26 26 0 0 1 25-3Q21-22 0-22Q-21-22-25-3Z" fill="#f3deae"/>
+   <path d="M0-25V-20M25 0H20M0 25V20M-25 0H-20" stroke="#21365e" stroke-width="3.7"/>
+   <path d="M12-21l-1 2M21-12l-2 1M21 12l-2-1M12 21l-1-2M-12 21l1-2M-21 12l2-1M-21-12l2 1M-12-21l1 2" stroke="#38617c" stroke-width="2.5"/>
+   <path d="M-11-8L0 0L14-13" fill="none" stroke="#21365e" stroke-width="4.8"/>
+   <circle r="4.4" fill="url(#railgift-warm)" stroke="#932f44" stroke-width="1.7"/>
+   <path d="M-30-10Q-27-23-13-29M-6-31L-3-31.6" fill="none" stroke="#fffacc" stroke-width="2.9"/>
+  </g>
+ </defs>
+ <path d="M67 21Q99 22 103 58" fill="none" stroke="#1b456e" stroke-width="5.6"/>
+ <path d="M87 31Q79 23 84 19" fill="none" stroke="#18a0ad" stroke-width="3"/>
+ <path d="M43 18H56V38H43Z" fill="url(#railgift-metal)" stroke="#203660" stroke-width="2.6"/>
+ <rect x="26" y="13" width="79" height="9" rx="4" fill="url(#railgift-metal)" stroke="#1b335b" stroke-width="2.7"/>
+ <path d="M32 16H76" stroke="#a9ecfd" stroke-width="2.2"/>
+ <circle cx="23" cy="17.5" r="6.3" fill="url(#railgift-gold)" stroke="#923b25" stroke-width="2.3"/>
+ <path d="M99 18H109V98H99Z" fill="url(#railgift-metal)" stroke="#193956" stroke-width="2.5"/>
+ <path d="M102 32V83" stroke="#66c9e6" stroke-width="2.5"/>
+ <circle cx="104" cy="11" r="7" fill="url(#railgift-gold)" stroke="#9e5531" stroke-width="2.4"/>
+ <path d="M96 18H112V25H96ZM97 94H111L114 107H94Z" fill="url(#railgift-gold)" stroke="#8c4625" stroke-width="2.3"/>
+ <rect x="91" y="104" width="26" height="7" rx="3" fill="#236e9b" stroke="#19375f" stroke-width="2.4"/>
+ <path d="M43 34H54A36 36 0 0 1 54 106H43Z" fill="url(#railgift-metal)" stroke="#1c3559" stroke-width="3"/>
+ <path d="M56 31V39H38V31Q46 25 56 31Z" fill="url(#railgift-gold)" stroke="#874129" stroke-width="2"/>
+ <path d="M67 41Q79 46 83 58" stroke="#82ddff" fill="none" stroke-width="3.5"/>
+ <use href="#railgift-face" transform="translate(43 70) scale(.99 1.035)"/>
+</g>
+<g id="v-station" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="railgift-wall" x2="0" y2="1">
+   <stop stop-color="#fff5c3"/><stop offset=".62" stop-color="#fff3cd"/><stop offset="1" stop-color="#f8c286"/>
+  </linearGradient>
+  <g id="railgift-tie">
+   <path d="M-2 97H2L4 111H-4Z" fill="#c37b40" stroke="#844139" stroke-width="1.8"/>
+  </g>
+ </defs>
+ <path d="M65 48H99Q106 48 109 55L114 65H65Z" fill="url(#railgift-warm)" stroke="#a32b43" stroke-width="2.3"/>
+ <path d="M81 52H100M70 60H111" stroke="#ffd28b" stroke-width="2.4"/>
+ <path d="M100 92V66M75 91V66M88 66Q101 68 101 82M86 66Q75 68 75 82" fill="none" stroke="#194972" stroke-width="4"/>
+ <path d="M87 67V73" stroke="#143c68" stroke-width="2.5"/>
+ <rect x="82" y="71" width="10" height="10" rx="3" fill="url(#railgift-gold)" stroke="#92513b" stroke-width="1.6"/>
+ <path d="M99 89V79" stroke="#61c9dc" stroke-width="2"/>
+ <rect x="65" y="62" width="50" height="5" rx="2.5" fill="#36cecc" stroke="#194972" stroke-width="2.3"/>
+ <rect x="11" y="38" width="61" height="57" rx="4" fill="url(#railgift-wall)" stroke="#a15036" stroke-width="2.8"/>
+ <path d="M16 45V90M67 45V90" stroke="#e88447" stroke-width="5"/>
+ <rect x="12" y="44" width="59" height="10" rx="2" fill="#fbb776"/>
+ <path d="M17 29V11H28V29Z" fill="#ea6040" stroke="#872e39" stroke-width="2.4"/>
+ <rect x="14" y="9" width="17" height="6" rx="2" fill="#ffb05c" stroke="#a63a30" stroke-width="2.3"/>
+ <path d="M5 45L15 25Q17 22 22 22H60Q66 22 68 26L78 45Z" fill="url(#railgift-warm)" stroke="#a92b44" stroke-width="2.7"/>
+ <path d="M11 35H70M21 26L15 43M61 26L67 43" stroke="#c93b46" stroke-width="2.2"/>
+ <path d="M14 31L17 26H62" stroke="#ffd490" stroke-width="3" fill="none"/>
+ <rect x="5" y="43" width="73" height="5.3" rx="2.6" fill="#f86841" stroke="#a73040" stroke-width="2.2"/>
+ <path d="M28 42V27A14 14 0 0 1 56 27V42" fill="#ffdb8d" stroke="#aa5037" stroke-width="2.2"/>
+ <path d="M26 27A16 16 0 0 1 58 27" fill="none" stroke="#a72a49" stroke-width="6.5"/>
+ <path d="M26 26A16 16 0 0 1 58 26" fill="none" stroke="#ff7456" stroke-width="3.3"/>
+ <use href="#railgift-face" transform="translate(42 29) scale(.326)"/>
+ <path d="M24 91V69A17 17 0 0 1 58 69V91Z" fill="url(#railgift-water)" stroke="#855042" stroke-width="2.7"/>
+ <path d="M24 68H58M41 54V92M41 68L29 58M41 68L53 58" stroke="#1b5b79" stroke-width="2.1"/>
+ <path d="M28 74V83M45 73V77" stroke="#cffff8" stroke-width="2.6"/>
+ <circle cx="37" cy="80" r="1.9" fill="#ffe04f"/><circle cx="45" cy="80" r="1.9" fill="#ffe04f"/>
+ <path d="M8 92C3 85 11 80 15 85C17 78 27 81 25 87Q32 86 31 92ZM64 92Q56 86 64 84C64 76 74 75 76 84Q86 82 84 92Z" stroke="#16825c" stroke-width="2" fill="#61d54b"/>
+ <path d="M13 87l1 0M69 82l1 0M78 88l1 0" stroke="#fff785" stroke-width="3"/>
+ <rect x="5" y="90" width="109" height="8" rx="3" fill="#e5f1fb" stroke="#584963" stroke-width="2.4"/>
+ <path d="M10 95H109" stroke="#93a5c5" stroke-width="2.7"/>
+ <use href="#railgift-tie" x="14"/><use href="#railgift-tie" x="32"/><use href="#railgift-tie" x="50"/><use href="#railgift-tie" x="68"/><use href="#railgift-tie" x="86"/><use href="#railgift-tie" x="104"/>
+ <path d="M8 100H110M5 108H113" stroke="#384363" stroke-width="4"/>
+ <path d="M8 99H110M5 107H113" stroke="#a9d8ec" stroke-width="1.6"/>
+</g>
+
 <g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
  <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
  <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
@@ -4498,6 +5103,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <button class="level" id="open-tens" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M6 38Q14-8 43 12" fill="none" stroke="#1488bc" stroke-dasharray="2 7" stroke-width="5" stroke-linecap="round"/><path d="M36 17L46 14 43 4" stroke="#1488bc" fill="none" stroke-linejoin="round" stroke-width="5"/><ellipse cx="32" cy="42" rx="26" ry="17" fill="#42ae68"/><ellipse cx="32" cy="39" rx="26" ry="17" fill="#b9ef76"/><text x="32" y="47" fill="#185b44" font-size="24" font-weight="700" text-anchor="middle" stroke="#185b44">10</text></svg>De 10 en 10<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-count" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><use href="#apple" transform="translate(30 35) scale(.92)"/></svg>Combien&nbsp;?<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-box" type="button"><svg aria-hidden="true" viewBox="0 0 120 90"><use href="#bx-sun" transform="scale(.78)"/><use href="#bx-moon" transform="translate(48 14) scale(.73)"/></svg>Fais 10<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
+       <button class="level" type="button" id="open-train">
+         <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#rail-engine"/></svg>
+         Le train des nombres
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
      </div>
    </section>
    <button id="back" class="tool" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg>Retour</button>
@@ -4608,6 +5218,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="reader-next" type="button" class="action go"><span id="reader-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
    </div>
  </section>
+ <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
+ <section id="trainMenu" class="board railway" aria-labelledby="train-menu-title" hidden>
+   <div class="topline">
+     <button id="train-menu-back" class="tool round" type="button" aria-label="Retour au calcul">
+       <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg>
+     </button>
+     <h2 tabindex="-1" id="train-menu-title">Le train des nombres</h2>
+     <svg aria-hidden="true" class="rail-logo" viewBox="0 0 140 140"><use href="#rail-engine"/></svg>
+   </div>
+   <div id="train-limits" class="switches" role="group" aria-label="Nombre maximum">
+     <button type="button" id="train-limit-20" aria-pressed="true" aria-label="Jusqu’à 20">20</button>
+     <button type="button" id="train-limit-59" aria-pressed="false" aria-label="Jusqu’à 59">59</button>
+     <button type="button" id="train-limit-99" aria-pressed="false" aria-label="Jusqu’à 99">99</button>
+   </div>
+   <div class="activities">
+     <button class="level" type="button" id="open-decode">
+       <svg viewBox="0 0 150 140" aria-hidden="true"><use href="#rail-car" x="2"/><use href="#rail-unit-bogie" x="76"/><use href="#rail-unit" x="83" y="79"/><use href="#rail-unit" x="112" y="79"/></svg>
+       Je compte les colis
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+     <button class="level" type="button" id="open-compose">
+       <svg viewBox="0 0 60 60" aria-hidden="true"><use href="#rail-unit" transform="translate(2 37)"/><use href="#rail-unit" transform="translate(30 37)"/><use href="#rail-unit" transform="translate(16 18)"/>
+         <path d="M47 4V22M38 13H56" fill="none" stroke="#00996a" stroke-linecap="round" stroke-width="6"/></svg>
+       Je charge le train
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+     <button class="level" type="button" id="open-compare">
+       <svg viewBox="0 0 60 60" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+         <path d="M22 8L4 20 22 32" stroke="#2186ca"/><path d="M38 8L56 20 38 32" stroke="#ec7623"/><path d="M20 43H40M20 54H40" stroke="#00996a"/></svg>
+       Je compare
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+   </div>
+ </section>
+ <section id="train" class="board exercise railway" hidden aria-labelledby="train-title">
+   <div class="topline">
+     <button id="train-back" class="tool round" type="button" aria-label="Retour aux trains"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="train-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-train" type="button" class="assist" aria-label="Aide pour les trains">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+   </div>
+   <h2 id="train-title" tabindex="-1">
+     <span id="train-query">Combien de colis ?</span>
+     <span id="train-order" hidden>Charge <strong id="train-goal"></strong> colis</span>
+     <span id="train-pair" hidden><span id="train-first"></span><strong id="train-sign">?</strong><span id="train-second"></span></span>
+   </h2>
+   <div id="train-stage">
+     <div class="rail-scene" id="train-a" role="img"></div>
+     <div class="rail-scene" id="train-b" role="img" hidden></div>
+   </div>
+   <div id="train-legend" aria-label="Chaque wagon bleu contient dix colis. Chaque colis jaune vaut une unité.">
+      <span class="rail-blue"><svg viewBox="0 0 72 140" aria-hidden="true"><use href="#rail-car"/></svg> = 10</span>
+      <span class="rail-gold"><svg viewBox="0 0 29 19.5" aria-hidden="true"><use href="#rail-unit"/></svg> = 1</span>
+   </div>
+   <p role="status" id="train-message" class="feedback"></p>
+   <div class="answers" id="train-answers" role="group" aria-label="Choisis la réponse">
+     <button type="button" id="train-answer-0"></button>
+     <button type="button" id="train-answer-1"></button>
+     <button type="button" id="train-answer-2"></button>
+   </div>
+   <div id="train-load" hidden>
+     <output id="train-total" class="sr" aria-label="Colis déjà chargés">0</output>
+     <div class="rail-blue">
+       <span id="train-tens"></span>
+       <button id="train-sub-ten" type="button" aria-label="Retirer une dizaine">−10</button>
+       <button id="train-add-ten" type="button" aria-label="Ajouter une dizaine">+10</button>
+     </div>
+     <div class="rail-gold">
+       <span id="train-ones"></span>
+       <button id="train-sub-one" type="button" aria-label="Retirer une unité">−1</button>
+       <button id="train-add-one" type="button" aria-label="Ajouter une unité">+1</button>
+     </div>
+     <div id="train-actions">
+       <button id="train-reset" type="button" class="action soft" aria-label="Vider le train">
+         <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 13A11 11 0 1 1 7 23M5 5V14H14"/></svg>Vider
+       </button>
+       <button id="train-check" type="button" class="action go"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L13 25 28 7"/></svg>Valider</button>
+     </div>
+   </div>
+   <div id="train-done" class="finish" hidden>
+     <button class="action go" type="button" id="train-next"><span id="train-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+
  <section id="marketMenu" class="board mint" aria-labelledby="market-menu-title" hidden>
    <div class="topline">
      <button class="tool round" type="button" id="market-menu-back" aria-label="Retour"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
@@ -4704,6 +5402,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="album-main" type="button" aria-pressed="true" aria-label="Écriture et calcul"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg>Écriture &amp; calcul</button>
      <button id="album-read" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg>Je lis</button>
      <button id="album-market" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg>Marché</button>
+     <button id="album-train" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 140 140"><use href="#rail-engine"/></svg>Train</button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -4720,6 +5419,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp market-stamp" id="stamp-pay" hidden></button>
      <button type="button" class="stamp market-stamp" id="stamp-basket" hidden></button>
      <button type="button" class="stamp market-stamp" id="stamp-change" hidden></button>
+     <button type="button" class="stamp train-stamp" id="stamp-decode" hidden></button>
+     <button type="button" class="stamp train-stamp" id="stamp-compose" hidden></button>
+     <button type="button" class="stamp train-stamp" id="stamp-compare" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -5349,9 +6051,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
-    counting: { title:'counting-title',say:'Tu veux calculer, sauter de dix en dix, compter les images ou remplir la boîte de dix ?' },
+    counting: { title:'counting-title',say:'Choisis ton activité de calcul. Tu peux aussi prendre le train des nombres !' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
     reading: { title:'reading-title',say:'Choisis un jeu. Lis un mot, assemble des syllabes ou lis une phrase.' },
+    trainMenu: {title:'train-menu-title',say:'Le train des nombres ! Choisis jusqu’où compter. Puis choisis un jeu.'},
+    train: {title:'train-title',say:''},
     marketMenu: { title:'market-menu-title',say:'Bienvenue au marché de Plume ! Choisis un jeu pour compter les euros.' },
     market: { title:'market-title',say:'' },
     reader: { title:'reader-title',say:'' },
@@ -5378,7 +6082,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     cat:['Chat',4,'pets'],pup:['Chiot',5,'pets'],
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
     balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift'],
-    pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift']
+    pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
+    station:['Gare',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -5544,12 +6249,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     sentence:['Une phrase','Je lis une phrase','hibou','le hibou'],
     pay:['Je paie','Je paie','croissant','le croissant'],
     basket:['Mon panier','Mon panier','strawberry','la fraise'],
-    change:['La monnaie','Je rends la monnaie','cake','le gâteau']
+    change:['La monnaie','Je rends la monnaie','cake','le gâteau'],
+    decode:['Les colis','Je compte les colis','ticket','le billet de train'],
+    compose:['Le train','Je charge le train','case','la valise'],
+    compare:['Je compare','Je compare','clock','l’horloge']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
   const marketKeys=['pay','basket','change'];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k));
+  const trainKeys=['decode','compose','compare'];
+  const trainLimits=[20,59,99];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k));
   // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
   // conserve ses images et les objectifs en cours, même au premier lancement.
   const albums={
@@ -5558,7 +6268,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     read:{keys:readKeys,art:'read-',gift:'library',what:'une boîte à livres',mine:'ma boîte à livres',
       label:'Boîte à livres gagnée !',title:'Ta boîte à livres'},
     market:{keys:marketKeys,art:'goods-',gift:'market',what:'un étal de marché',mine:'mon étal',
-      label:'Étal gagné !',title:'Ton étal du marché'}
+      label:'Étal gagné !',title:'Ton étal du marché'},
+    train:{keys:trainKeys,art:'rail-',gift:'station',what:'une gare',mine:'ma gare',label:'Gare gagnée !',title:'Ta gare'}
   };
   const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
   const groupFor=k=>albums[pageFor(k)].keys;
@@ -5649,6 +6360,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='train')return train.review(q);
     if(kind==='market')return market.review(q);
     if(kind==='reader')return reader.review(q);
     if(kind==='count')return countingGame.review(q);
@@ -5699,7 +6411,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -5708,6 +6420,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       defaults.writingPages=loadPages(data.writingPages);
       reconcileWriting(defaults);
       defaults.album=loadAlbum(data.album);
+      if(trainLimits.includes(data.trainLimit))defaults.trainLimit=data.trainLimit;
+      // Une seule gare par village. Restaurer le cadeau déjà remporté si
+      // le coffre était incomplet, sans toucher aux achats ni aux étoiles.
+      const {slots,box}=defaults.village, station=slots.indexOf('station');
+      if(station!==-1){
+        delete box.station;
+        for(let i=station+1;i<slots.length;i++)if(slots[i]==='station')slots[i]=null;
+      }else if(box.station||trainKeys.every(k=>defaults.album[k]===5))box.station=1;
       if (Number.isSafeInteger(data.stars) && data.stars >= 0) defaults.stars = data.stars;
       if (typeof data.sound === 'boolean') defaults.sound = data.sound;
       if (typeof data.voiceKey === 'string' && data.voiceKey.length <= 512) defaults.voiceKey = data.voiceKey;
@@ -5795,7 +6515,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -7848,7 +8568,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     lamp.addEventListener('click',help);
     buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
-    return {round,prepare,complete,stop,pause,review};
+    return {round,prepare,complete,stop,pause,review,number};
   }
   const countingGame=createCountingGame();
 
@@ -8610,6 +9330,319 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const market=createMarket();
   let marketOrigin='choose';
 
+  // Le train des nombres. Les boutons, les dessins, les calculs et les
+  // consignes orales partent du même entier. Le chargement n'est jamais
+  // sauvegardé comme une victoire avant la validation de l'enfant.
+  function createTrain(){
+    const game=id('train'),tip=id('train-message'),lamp=id('help-train');
+    const buttons=[0,1,2].map(i=>id('train-answer-'+i));
+    const actions={'add-ten':10,'sub-ten':-10,'add-one':1,'sub-one':-1};
+    const number=countingGame.number;
+    const signs={'<':'est plus petit que','=':'est égal à','>':'est plus grand que'};
+    const tens=n=>Math.floor(n/10), units=n=>n%10;
+    const count=(n,unit,oral=false)=>(oral?(n===1?'une':number(n)):n)+' '+unit+(n>1?'s':'');
+    const split=n=>count(tens(n),'dizaine',true)+' et '+count(units(n),'unité',true);
+    const breakdown=n=>String(10*tens(n))+' + '+units(n);
+    const compare=(a,b)=>a<b?'<':a>b?'>':'=';
+    const relation=q=>number(q.a)+' '+signs[q.answer]+' '+number(q.b);
+    const playing=()=>state.page==='train'&&state.phase==='playing';
+    const speak=text=>{spoken=text;narrator.read(text);};
+    let cargo=0;
+    function levels(){
+      for(const value of trainLimits)id('train-limit-'+value).setAttribute('aria-pressed',String(value===state.preferences.trainLimit));
+    }
+
+    // Cinq questions différentes. Une série de comparaisons contient les
+    // trois signes, une paire de même dizaine et un passage de dizaine.
+    function round(type,random=Math.random,limit=state.preferences.trainLimit){
+      const pick=list=>list[Math.floor(random()*list.length)];
+      const range=Array.from({length:limit+1},(_,i)=>i);
+      if(type==='compare'){
+        const orders=shuffle([1,1,-1,-1],random), pairs=[], seen=new Set();
+        const pair=(left,right,order)=>{
+          const a=order<0?left:right,b=order<0?right:left;
+          pairs.push({type,a,b,choices:['<','=','>'],answer:compare(a,b)});
+          seen.add(left+'-'+right);
+        };
+        // Les deux nombres changent sans déplacer les signes à l'écran.
+        const border=pick(range.filter(n=>n>0&&!units(n)));
+        pair(border-1,border,orders.pop());
+        const a=pick(range.filter(n=>n<limit&&units(n)<9));
+        pair(a,pick(range.filter(n=>n>a&&tens(n)===tens(a))),orders.pop());
+        const b=pick(range.filter(n=>n<=limit-10));
+        pair(b,b+10,orders.pop());
+        const c=pick(range.filter(n=>n<=limit-10));
+        pair(c,pick(range.filter(n=>n>c&&!seen.has(c+'-'+n))),orders.pop());
+        const same=pick(range);
+        pair(same,same,1);
+        return shuffle(pairs,random);
+      }
+      const used=new Set();
+      const choose=filter=>{
+        const pool=range.filter(n=>n>0&&!used.has(n)&&filter(n));
+        const n=pick(pool);
+        used.add(n);
+      };
+      // Inclure les dizaines exactes et les écritures avec un zéro,
+      // puis varier les unités et les valeurs proches de la borne.
+      choose(n=>n>=10&&units(n)>0&&units(n)<=5);
+      choose(n=>!units(n));
+      choose(n=>n>=10&&units(n)>=6);
+      choose(n=>n>limit-10);
+      const short=limit===20||random()<.33;
+      choose(n=>short?n<10:n>=10);
+      return Array.from(used,n=>{
+        if(type==='compose')return {type,n,answer:n};
+        const reverse=units(n)*10+tens(n);
+        const candidates=[reverse,n-10,n+10,n-1,n+1,n-2,n+2];
+        const near=[...new Set(candidates.filter(v=>v>=0&&v<=limit&&v!==n))];
+        // Proposer parfois l’écriture inversée (34 et 43) pour
+        // distinguer la valeur d’un chiffre de sa position.
+        const wrong=shuffle(near,random).slice(0,2);
+        if(reverse>=10&&near.includes(reverse)&&!wrong.includes(reverse))wrong[1]=reverse;
+        return {type,n,answer:n,choices:shuffle([n,...wrong],random)};
+      });
+    }
+    const decodePrompt=rotation([
+      'Combien de colis transporte Plume ? Chaque wagon bleu en contient dix.',
+      'Compte de dix en dix, puis ajoute les colis jaunes.',
+      'Combien de colis vois-tu dans ce train ?',
+      'Regarde le chargement. Choisis le nombre de colis.',
+      'Compte tous les colis. Pense aux wagons de dix !'
+    ]);
+    const loosePrompt=rotation([
+      'Il reste seulement des colis jaunes. Compte-les un par un.',
+      'Aucun wagon plein. Combien vois-tu de colis jaunes ?',
+      'Regarde le petit chargement. Combien de colis partent au village ?'
+    ]);
+    const fullPrompt=rotation([
+      'Tous les wagons sont pleins. Compte de dix en dix !',
+      'Dix colis par wagon. Combien cela fait-il en tout ?',
+      'Il y a seulement des dizaines. Combien de colis vois-tu ?'
+    ]);
+    const composePrompt=rotation([
+      n=>'Charge '+n+' colis. Tu peux ajouter dix colis ou un seul.',
+      n=>'Prépare le train avec '+n+' colis, puis valide.',
+      n=>'Il faut '+n+' colis pour le village. À toi de les charger !',
+      n=>'Essaie de faire '+n+' avec des dizaines et des unités.',
+      n=>'Plume doit livrer '+n+' colis. Prépare sa commande.'
+    ]);
+    const comparePrompt=rotation([
+      (a,b)=>'Compare '+a+' et '+b+'. Choisis le signe. Plus petit, égal ou plus grand ?',
+      (a,b)=>'Quel signe faut-il entre '+a+' et '+b+' ?',
+      (a,b)=>'Regarde les deux trains. Compare '+a+' et '+b+'.',
+      (a,b)=>'Écoute les nombres. '+a+', puis '+b+'. Quel signe choisis-tu ?',
+      (a,b)=>'À toi de comparer '+a+' et '+b+'. Regarde les dizaines en premier.'
+    ]);
+
+    // Le rail passe à 211 sur 252. Les deux trains de comparaison gardent
+    // exactement la même échelle, même si le nombre de wagons diffère.
+    function carriages(n,capacity,move){
+      const d=tens(n),u=units(n), width=140+72*Math.ceil(capacity/10);
+      let body='<use href="#rail-engine"/>';
+      for(let j=0;j<d;j++){
+        const x=140+j*72, exchange=j===d-1&&move===1&&!u;
+        const cls=exchange?' class="rail-after"':j===d-1&&move===10?' class="rail-drop"':'';
+        body+='<use href="#rail-car" x="'+x+'"'+cls+'/>';
+        // Le dixième colis rejoint les neuf autres, puis le wagon
+        // change de couleur. Aucun minuteur ne pilote la correction.
+        if(exchange)body+='<use href="#rail-packed" x="'+x+'" class="rail-before"/>';
+      }
+      if(u){
+        const x=140+d*72;
+        body+='<use href="#rail-unit-bogie" x="'+x+'"/>';
+        for(let i=0;i<u;i++){
+          const cls=(move===1&&i===u-1||move===-1&&u===9)?' class="rail-drop"':'';
+          body+='<use href="#rail-unit" x="'+(x+7+(i%2)*29)+'" y="'+(79-19.5*Math.floor(i/2))+'"'+cls+'/>';
+        }
+      }
+      return '<svg class="rail-stock" viewBox="0 0 '+width+' 137" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+body+'</svg>';
+    }
+    function scene(which,n,capacity,initial=false,move=0){
+      const el=id('train-'+which);
+      const pair=state.challenge.type==='compare';
+      el.setAttribute('aria-label',(pair?(which==='a'?'Premier train. ':'Deuxième train. '):'Train. ')+
+        (n?split(n)+'.':'Aucun colis.'));
+      const plaque=pair?'<span class="rail-tag">'+n+'</span>':'';
+      el.innerHTML='<svg class="rail-hills" viewBox="0 0 900 252" preserveAspectRatio="none" aria-hidden="true"><use href="#rail-hills"/></svg>'+
+        '<div class="rail-track'+(initial?' rail-arrival':'')+'">'+carriages(n,capacity,move)+'</div>'+plaque+
+        '<span class="rail-break" hidden></span>';
+    }
+    function showParts(which,n,solution=false){
+      const label=id('train-'+which).querySelector('.rail-break');
+      label.hidden=false;
+      label.innerHTML='<b>'+10*tens(n)+'</b> + <b>'+units(n)+'</b>'+(solution?' = '+n:'');
+    }
+    function ordinary(q){
+      if(q.type==='decode')return 'Choisis le nombre.';
+      if(q.type==='compare')return 'Choisis le signe.';
+      return 'Ajoute 10 ou 1.';
+    }
+    function renderCargo(delta=0,initial=false){
+      const limit=state.preferences.trainLimit;
+      scene('a',cargo,Math.max(cargo,state.challenge.n),initial,delta);
+      id('train-total').textContent=String(cargo);
+      id('train-tens').textContent=count(tens(cargo),'dizaine');
+      id('train-ones').textContent=count(units(cargo),'unité');
+      for(const [name,step] of Object.entries(actions)){
+        const button=id('train-'+name);
+        button.disabled=cargo+step<0||cargo+step>limit;
+        button.classList.remove('rail-advice');
+      }
+      id('train-reset').disabled=cargo===0;
+      id('train-check').disabled=false;
+      id('train-check').classList.remove('rail-advice');
+    }
+    function prepare(q){
+      const build=q.type==='compose', pair=q.type==='compare';
+      cargo=0;
+      game.dataset.kind=q.type;
+      game.classList.remove('solved');
+      lamp.disabled=false;
+      lamp.classList.remove('suggest');
+      id('train-query').hidden=build||pair;
+      id('train-order').hidden=!build;
+      id('train-pair').hidden=!pair;
+      id('train-b').hidden=!pair;
+      id('train-legend').hidden=pair||build;
+      id('train-load').hidden=!build;
+      id('train-answers').hidden=build;
+      tip.textContent=ordinary(q);
+      if(!build)buttons.forEach((b,i)=>{
+        const value=q.choices[i];
+        b.textContent=String(value);
+        b.disabled=false;
+        b.setAttribute('aria-label',pair?signs[value]:String(value));
+        b.classList.remove('retry');
+      });
+      if(pair){
+        id('train-first').textContent=String(q.a);
+        id('train-sign').textContent='?';
+        id('train-second').textContent=String(q.b);
+        const capacity=Math.max(q.a,q.b);
+        scene('a',q.a,capacity,true);scene('b',q.b,capacity,true);
+        id('train-title').setAttribute('aria-label','Compare '+q.a+' et '+q.b+'.');
+        return comparePrompt(number(q.a),number(q.b));
+      }
+      id('train-b').replaceChildren();
+      if(build){
+        id('train-goal').textContent=String(q.n);
+        renderCargo(0,true);
+        id('train-title').setAttribute('aria-label','Charge '+q.n+' colis.');
+        return composePrompt(number(q.n));
+      }
+      scene('a',q.n,q.n,true);
+      id('train-title').setAttribute('aria-label','Combien de colis ?');
+      return !tens(q.n)?loosePrompt():!units(q.n)?fullPrompt():decodePrompt();
+    }
+    function adjust(step){
+      if(!playing()||state.challenge.type!=='compose')return;
+      const next=step===0?0:cargo+step;
+      if(next<0||next>state.preferences.trainLimit||next===cargo)return;
+      cargo=next;
+      renderCargo(step);
+      const n=state.challenge.n;
+      tip.textContent=ordinary(state.challenge);
+      lamp.classList.remove('suggest');
+      // Lors d'un échange, l'explication reste disponible via Réécouter.
+      // Les appuis suivants ne déclenchent pas une file de voix superposées.
+      if(step===1&&!units(cargo)){
+        tip.textContent='10 unités = 1 dizaine';
+        speak('Dix unités font une dizaine. Le wagon est plein !');
+      }else if(step===-1&&units(cargo)===9){
+        tip.textContent='1 dizaine − 1 = 9 unités';
+        speak('On ouvre un wagon de dix. On enlève un colis. Il reste neuf unités.');
+      }else{
+        spoken='Prépare '+number(n)+' colis. Pour le moment, tu as '+split(cargo)+'.';
+        if(!step)tip.textContent='Le train est vide.';
+      }
+    }
+    function compareClue(q){
+      if(tens(q.a)!==tens(q.b))return ['Compare les dizaines.','Compare les dizaines. Le signe est ouvert du côté du plus grand nombre.'];
+      if(units(q.a)!==units(q.b))return ['Compare les unités.','Il y a autant de dizaines. Compare les unités. La pointe regarde le plus petit nombre.'];
+      return ['Autant de colis ?','Compte les wagons, puis les unités. Si tout est pareil, utilise le signe égal.'];
+    }
+    function help(){
+      if(!playing())return;
+      const q=state.challenge;
+      lamp.classList.remove('suggest');
+      if(q.type==='compare'){
+        showParts('a',q.a);showParts('b',q.b);
+        const [text,voice]=compareClue(q);
+        tip.textContent=text;
+        speak(number(q.a)+', c’est '+split(q.a)+'. '+number(q.b)+', c’est '+split(q.b)+'. '+voice);
+      }else if(q.type==='compose'){
+        const diff=q.n-cargo;
+        const key=!diff?'check':(diff>0?'add-':'sub-')+(Math.abs(diff)>=10?'ten':'one');
+        id('train-'+key).classList.add('rail-advice');
+        const nextStep=!diff?'Tu peux valider !':(diff>0?'Ajoute ':'Retire ')+(Math.abs(diff)>=10?'une dizaine.':'une unité.');
+        tip.textContent=nextStep;
+        showParts('a',q.n);
+        speak('Pour faire '+number(q.n)+', il faut '+split(q.n)+'. '+nextStep);
+      }else{
+        showParts('a',q.n);
+        tip.textContent='Dizaines puis unités.';
+        speak('Tu vois '+split(q.n)+'. Combien font '+number(10*tens(q.n))+' plus '+number(units(q.n))+' ?');
+      }
+    }
+    function check(i){
+      if(!playing())return;
+      const q=state.challenge;
+      if((q.type==='compose')!==(i===undefined))return;
+      const value=i===undefined?cargo:q.choices[i];
+      if(q.answer===value){ win();return; }
+      state.attempts++;
+      if(state.attempts>=2)lamp.classList.add('suggest');
+      if(q.type==='compose'){
+        tip.textContent=cargo>q.n?'Il y en a trop.':'Il en manque.';
+        speak(tip.textContent+' Tu as '+number(cargo)+' colis. Il en faut '+number(q.n)+'.');
+        return;
+      }
+      buttons.forEach((b,j)=>b.classList.toggle('retry',i===j));
+      if(q.type==='compare'){
+        const [text,voice]=compareClue(q);
+        tip.textContent=text;speak(voice);
+      }else{
+        const wrongTens=tens(value)!==tens(q.n);
+        tip.textContent=wrongTens?'Recompte les dizaines.':'Regarde les unités.';
+        speak(wrongTens?'Chaque wagon bleu vaut dix. Compte de dix en dix.':
+          'Tu as trouvé les dizaines ! Compte encore les colis jaunes, un par un.');
+      }
+    }
+    function explanation(q){
+      return q.type==='compare'?relation(q)+'.':
+        number(q.n)+' colis, c’est '+split(q.n)+'.';
+    }
+    function complete(q){
+      lamp.disabled=true;
+      lamp.classList.remove('suggest');
+      game.classList.add('solved');
+      id('train-load').hidden=true;
+      id('train-answers').hidden=true;
+      id('train-legend').hidden=true;
+      if(q.type==='compare'){
+        id('train-sign').textContent=q.answer;
+        showParts('a',q.a);showParts('b',q.b);
+      }else showParts('a',q.n,true);
+      id('train-title').setAttribute('aria-label',explanation(q));
+      return explanation(q);
+    }
+    function review(q){
+      if(q.type==='compare'){
+        const sign={'<':'&lt;','>':'&gt;','=':'='}[q.answer];
+        return ['<span>'+q.a+sign+q.b+'</span>',q.a+' '+q.answer+' '+q.b,explanation(q)];
+      }
+      return [String(q.n),breakdown(q.n)+' = '+q.n,explanation(q)];
+    }
+    for(const [name,step] of Object.entries(actions))id('train-'+name).addEventListener('click',()=>adjust(step));
+    id('train-reset').addEventListener('click',()=>adjust(0));
+    id('train-check').addEventListener('click',()=>check());
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>check(i)));
+    lamp.addEventListener('click',help);
+    return {levels,round,prepare,complete,review};
+  }
+  const train=createTrain();
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -9156,6 +10189,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
     if(next==='letters'||next==='wordPicker')showNotebook();
+    if(next==='trainMenu')train.levels();
     if(next==='marketMenu')market.levels();
     if(next==='reading')reader.levels();
     for (const name of Object.keys(screens)) id(name).hidden=next!==name;
@@ -9164,7 +10198,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader','market'].includes(next) || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market','train'].includes(next) || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -9182,6 +10216,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='train' ? train.round(activity)
       : kind==='market' ? market.round(activity)
       : kind==='reader' ? reader.round(activity)
       : kind==='tens' ? pond.round()
@@ -9201,7 +10236,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='market'){
+    if(session.kind==='train'){
+      spoken=train.prepare(q);
+    } else if(session.kind==='market'){
       spoken=market.prepare(q);
     } else if(session.kind==='reader'){
       spoken=reader.prepare(q);
@@ -9273,7 +10310,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='market'){
+    if(session.kind==='train'){
+      spoken=cheer+' '+train.complete(q);
+    } else if(session.kind==='market'){
       spoken=cheer+' '+market.complete(q);
     } else if(session.kind==='reader'){
       spoken=cheer+' '+reader.complete(q);
@@ -9397,6 +10436,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
     narrator.read(spoken);
   });
+  let trainOrigin='counting';
+  function rememberTrainOrigin(origin){
+    trainOrigin=origin;
+    id('train-menu-back').setAttribute('aria-label',origin==='album'?'Retour au carnet':'Retour au calcul');
+  }
+  click('open-train',()=>{rememberTrainOrigin('counting');show('trainMenu');});
+  click('train-menu-back',()=>show(trainOrigin));
+  click('train-back',()=>show('trainMenu'));
+  for(const stamp of trainKeys)click('open-'+stamp,()=>{
+    if(state.page==='album')rememberTrainOrigin('album');
+    startRound('train',stamp);
+  });
+  click('train-next',()=>advance('train'));
+  for(const n of trainLimits)click('train-limit-'+n,()=>{
+    state.preferences.trainLimit=n;
+    train.levels(); savePreferences();
+    spoken='Jusqu’à '+countingGame.number(n)+'. Choisis ton jeu.';
+    narrator.read(spoken);
+  });
   function openMarket(origin){
     marketOrigin=origin;
     id('market-menu-back').setAttribute('aria-label',origin==='village'?'Retour au village':origin==='album'?'Retour au carnet':'Retour aux ateliers');
@@ -9501,6 +10559,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      train:'trainMenu',trainMenu:trainOrigin,
       market:'marketMenu',marketMenu:marketOrigin,reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
   });
