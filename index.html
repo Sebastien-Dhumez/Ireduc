@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.11 • Le train des nombres
-  Trois ateliers de lecture, trois d’écriture, sept de mathématiques et trois au marché.
-  Les quatre pages du carnet se complètent indépendamment. Les euros sont fictifs.
+  Ireduc • Version 0.12 • L’horloge de la gare
+  Trois ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché.
+  Les cinq pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -2070,6 +2070,198 @@ body[data-page="train"] #garden:after {background:#f9fff55e}
  #train-ones,#train-tens {font-size:13px}
  #train-load .rail-blue button,#train-load .rail-gold button {font-size:18px}
  #train-next {font-size:15px}
+}
+
+/* L'horloge de la gare et la cinquième page du carnet. */
+#workshops #open-train:enabled {grid-column:auto}
+#workshops #open-clock:enabled {--light:#eae0ff;--paper:#f9f4ff;--deep:#b19bea;--accent:#633b99}
+#open-clock svg:first-child {height:2.1em;width:2.1em}
+#workshops #counting .activities {gap:clamp(10px,1.43vh,17px)}
+#counting .level {min-height:clamp(49px,7.44vh,80px)}
+body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
+@media(min-width:730px) and (min-height:521px){
+ body[data-page="counting"] #workshops {width:min(97%,856px);max-width:856px}
+ #workshops #counting .activities {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vh,20px) 18px}
+ #counting .level {font-size:clamp(18px,2.77vw,24px);gap:3%;padding:3px 3.2%;min-height:clamp(56px,11vh,106px)}
+ #counting .level .launch {width:1.16em;height:1.16em}
+}
+#album-clock[aria-pressed=true] {border-color:#a483e1;color:white;background:#7150ba}
+.clock-stamp {--tile:#f6eeff;--edge-color:#c49fec;--shadow-color:#b391de;--stamp-ink:#573689}
+#stamp-grid:has(#stamp-departure:not([hidden])) #album-gift {--tile:#fff1ca;--stamp-ink:#734621;--edge-color:#e4aa46}
+#album-pages button {padding:.16em .37em;gap:.22em;font-size:clamp(14px,2.3vw,20px)}
+#album-pages svg {width:1.82em}
+#v-station-clock svg {width:1.6em;height:1.6em}
+.time-pony {animation:time-ride 2.4s ease-in-out infinite alternate}
+.time-pony-alt {animation-delay:-2.4s}
+@keyframes time-ride {from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+#clockMenu {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
+#clockMenu .topline {grid-template-columns:auto minmax(0,1fr) auto}
+#clockMenu h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
+#clockMenu .rail-logo {width:clamp(50px,8.5vh,80px)}
+#clock-levels button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
+#clockMenu .activities {gap:clamp(11px,1.9vh,22px)}
+#clockMenu .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
+ box-shadow:0 4px var(--shade);transition:transform .16s;min-height:clamp(58px,9.85vh,102px);-webkit-text-stroke:.025em}
+#clockMenu .level svg:first-child {width:2.25em;height:2.25em}
+#clockMenu .level .launch {color:var(--ink-tone);opacity:.85}
+#open-telltime {--ink-tone:#13507c;--wash:#d9f4ff;--rim:#83c9ec;--shade:#6ab5df}
+#open-settime {--ink-tone:#82430d;--wash:#fff0bd;--rim:#ffbf62;--shade:#e59835}
+#open-departure {--ink-tone:#0a6655;--wash:#cdf8e8;--rim:#72d7b4;--shade:#53ba9b}
+#clock-free {--ink-tone:#613e98;--wash:#ece0ff;--rim:#c5a6fa;--shade:#ad8adc}
+#clockMenu .level:active {transform:translateY(3px)}
+@media(hover:hover){
+ #clockMenu .level:hover:not(:active) {transform:translateY(-3px)}
+}
+#clock {
+ --sp:clamp(10px,1.5vh,18px);--pad:clamp(10px,2.25vmin,25px);
+ --size:clamp(185px,min(42.5vh,74vw),382px);
+ width:min(100%,904px);align-items:center;padding-bottom:calc(var(--pad) + 10px)
+}
+#clock .topline {order:0}
+#clock #help-clock {grid-column:3}
+#clock-title {color:#174f7a;line-height:1.12;font-size:clamp(23px,min(6.6vw,4.55vh),43px);order:1}
+#clock-stage {order:2;isolation:isolate;position:relative;display:grid;place-items:center;
+ height:var(--size);background:#c9f6ff;overflow:hidden;border-radius:clamp(18px,3.8vmin,34px);box-shadow:0 3px #8acbc8}
+.time-platform {position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+#clock-dial {width:calc(var(--size) * .96);max-width:96%;filter:drop-shadow(0 4px 2px #11456a45)}
+#clock-face {width:100%;height:auto;aspect-ratio:1;display:block;touch-action:auto}
+#clock.manual:not(.solved) #clock-face {pointer-events:all;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#clock.manual:not(.solved) #clock-face:active {cursor:grabbing}
+#clock-ghost {display:none;opacity:.72}
+#clock.clock-hint #clock-ghost {display:inline}
+#clock-live {order:3;justify-self:center;color:#143f65;font-size:clamp(25px,min(7.5vw,4.5vh),43px);line-height:1.1;
+ padding:.1em .66em .14em;border:2px solid #ffc356;background:#fff2b3;border-radius:18px;font-variant-numeric:tabular-nums}
+#clock-message {order:4;line-height:1.15;min-height:1.25em;font-size:clamp(16px,min(4.56vw,2.98vh),27px)}
+#clock-answers,#clock-controls,#clock-done {order:5}
+#clock-answers {gap:clamp(7px,2vw,24px);margin:0}
+#clock-answers button {width:30%;max-width:205px;white-space:nowrap;line-height:1.06;font-variant-numeric:tabular-nums;
+ font-size:clamp(17px,min(5.45vw,4.56vh),39px);height:clamp(54px,9.3vh,89px);border-radius:clamp(15px,3vh,26px)}
+#clock.platforms #clock-stage,#clock.platforms #clock-answers {grid-column:1;grid-row:3}
+#clock.platforms #clock-answers {z-index:1;gap:clamp(4px,1vw,12px);padding:0 1.4%}
+#clock.platforms .time-platform {opacity:.78}
+#clock.platforms #clock-answers button {
+ display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.25em;padding:.35em .16em;
+ width:32%;max-width:248px;height:auto;white-space:normal;font-size:clamp(16px,min(4.8vw,3.5vh),32px);
+ background:linear-gradient(#fff,#e4faff);border-color:#fff;box-shadow:0 4px #75b7d3,0 6px 12px #174f7340}
+#clock.platforms #clock-answers button.retry {border-color:#ff9a4c;background:#ffedc8;box-shadow:0 4px #e58b39}
+#clock.platforms #clock-answers svg {width:100%;max-height:calc(var(--size) * .7);height:auto}
+#clock-controls,#clock-steps {display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vw,16px)}
+#clock-controls {gap:clamp(12px,2.85vw,34px)}
+#clock-controls button {height:clamp(50px,8vh,76px);font-size:clamp(18px,min(3.2vw,3.45vh),30px);padding:.25em .82em}
+#clock-steps button {min-width:3.72em;color:#114e94;background:linear-gradient(white,#d7ecff);border:2px solid #8ccaff;box-shadow:0 4px #509cda;border-radius:.76em}
+#clock-steps #clock-half {color:#9e342b;background:linear-gradient(white,#ffe1d8);border-color:#ffac9a;box-shadow:0 4px #e48369}
+#clock.solved #clock-title {color:#037353}
+#clock #clock-done .action {font-size:clamp(20px,min(5.25vw,3.5vh),32px)}
+@media(max-width:729px) and (min-height:521px){
+ #workshops #counting {padding:9px 11px 15px}
+ #counting .worktitle {margin-bottom:10px}
+ #counting .soon {display:none}
+ #workshops #counting .activities {gap:clamp(9px,1.42vh,14px)}
+ #counting .level {font-size:clamp(17px,min(5vw,2.9vh),24px);min-height:clamp(46px,7.94vh,78px)}
+ #clock-controls {flex-direction:column;gap:14px}
+ #clock-controls button {font-size:clamp(17px,4.63vw,25px);padding:0 .62em;height:clamp(48px,6.6vh,60px)}
+ #clock-steps {width:100%}
+ #clock-steps button {min-width:0;padding:0 .38em;flex:1;max-width:160px}
+ #clock-steps #clock-half {flex:1.42;max-width:195px}
+ #clock-controls #clock-check {min-width:58%}
+ #clock.manual:not(.solved) {--size:clamp(158px,min(71vw,calc(100svh - 446px)),348px)}
+ #clock.platforms {--size:clamp(175px,54vw,314px)}
+}
+@media(max-width:680px){
+ #album-pages {gap:4px}
+ #album-pages button {flex:1;min-width:0;max-width:none;min-height:48px;padding:2px}
+ #album-pages svg {display:block;width:clamp(32px,7vw,44px);height:36px}
+ #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #clockMenu .level {padding:4px 3%;gap:3%}
+ #clockMenu .level .launch {width:1.16em;height:1.16em}
+ #clockMenu .rail-logo {width:50px}
+ #clockMenu .level svg:first-child {width:2.08em;height:2.08em}
+}
+@media(max-width:480px){
+ #clockMenu .level {font-size:clamp(17px,5vw,22px)}
+ #clockMenu h2 {font-size:clamp(20px,5.25vw,24px)}
+ #clock {--pad:8px;--sp:11px;border-width:4px}
+ #clock-answers button {width:32%;border-width:2px}
+ #clock.platforms #clock-answers {padding:0 2px}
+ #clock.platforms #clock-answers button {padding:.45em 0;gap:.5em}
+ #clock-levels {gap:8px}
+ #clock-levels button {font-size:clamp(15px,4.55vw,19px)}
+ #v-edit.at-station {gap:6px}
+ #v-edit.at-station .action {padding:0 .45em;gap:.28em;font-size:clamp(16px,4.45vw,20px)}
+}
+@media(max-width:375px){
+ #v-edit.at-station .action svg {display:none}
+ #clockMenu .rail-logo {display:none}
+ #clockMenu .topline {grid-template-columns:48px 1fr}
+ #clockMenu h2 {justify-self:center}
+}
+@media(min-height:521px) and (max-height:680px){
+ #clock,#clockMenu {--sp:8px;--pad:8px}
+ #clock {--size:clamp(164px,min(65vw,calc(100svh - 367px)),273px)}
+ #clockMenu .activities {gap:11px}
+ #clockMenu .level {font-size:18px;min-height:52px}
+ #clockMenu .level svg:first-child {height:1.85em;width:1.85em}
+ #clock-title {font-size:clamp(20px,3.8vh,25px)}
+ #clock-controls {gap:10px}
+ #clock-live {font-size:21px}
+ #clock-message {font-size:16px}
+ #clock-steps button,#clock-controls #clock-check {height:46px;min-height:46px}
+ #clock.platforms {--size:clamp(162px,min(53vw,38vh),244px)}
+ #workshops #counting .level {min-height:46px;font-size:17px}
+ #workshops #counting .worktitle svg {width:42px}
+ #workshops #counting .activities {gap:8px 11px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #workshops #counting .activities {gap:8px 10px}
+ #counting #open-train {justify-content:flex-start;gap:7px;padding:3px 25px 3px 4px}
+ #counting #open-train svg:first-child,#counting #open-clock svg:first-child {width:1.7em;height:1.7em}
+ #clockMenu {--sp:10px;--pad:7px;max-width:765px}
+ #clockMenu .rail-logo {width:48px}
+ #clockMenu h2 {font-size:24px}
+ #clock-levels button {min-height:46px;padding:0;font-size:18px}
+ #clockMenu .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #clockMenu .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
+  padding:4px 2px 6px;font-size:clamp(15px,2.32vw,20px);min-height:clamp(75px,24.5vh,105px)}
+ #clockMenu .level svg:first-child {height:2.21em;width:2.21em}
+ #clockMenu .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
+ #clock {--sp:7px;--pad:7px;--size:clamp(128px,calc(100svh - 192px),318px);padding-bottom:12px;
+  max-width:872px;grid-template-columns:minmax(0,1.6fr) minmax(191px,1fr);column-gap:13px}
+ #clock .topline {grid-area:1/1}
+ #clock-title {grid-area:1/2;font-size:clamp(17px,3.28vw,25px)}
+ #clock-stage {grid-area:2/1}
+ #clock-message {grid-area:3/1;font-size:clamp(15px,2.54vw,20px)}
+ #clock-answers,#clock-done,#clock-controls {grid-area:2/2/4/3;align-self:center;gap:9px;flex-direction:column}
+ #clock-answers button {width:82%;max-width:210px;height:clamp(44px,14.4vh,67px);min-height:44px;font-size:clamp(19px,5.9vh,30px)}
+ #clock-steps {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:8px}
+ #clock-controls button,#clock #clock-done .action {font-size:clamp(16px,2.54vw,22px);min-height:44px;height:clamp(44px,13.4vh,58px);padding:0 .25em}
+ #clock #clock-done .action {min-width:96%}
+ #clock-controls #clock-half,#clock-check {grid-column:1/-1;width:100%}
+ #clock.free-clock #clock-live {grid-area:2/2;align-self:start;margin-top:3px;font-size:23px}
+ #clock.free-clock #clock-controls {align-self:end}
+ #clock.platforms {grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);--size:clamp(143px,calc(100svh - 174px),325px)}
+ #clock.platforms #clock-stage,#clock.platforms #clock-answers {grid-column:1/-1;grid-row:2;flex-direction:row}
+ #clock.platforms #clock-answers button {width:30%;max-width:223px;gap:2px;padding:3px 0}
+ #clock.platforms #clock-message {grid-area:3/1/4/3}
+ #clock.platforms #clock-answers svg {width:min(100%,calc(var(--size) * .69))}
+}
+@media(orientation:landscape) and (max-height:386px){
+ #clockMenu,#clock {--pad:5px;--sp:4px;padding-bottom:10px}
+ #clockMenu .activities {margin-top:5px}
+ #clock {column-gap:10px}
+ #clock .topline {gap:3px}
+ #clock .progress svg {width:clamp(19px,4.4vw,24px)}
+ #clock.platforms {--size:clamp(135px,calc(100svh - 192px),210px)}
+ #clock-title {font-size:clamp(16px,3.1vw,22px)}
+ #clock-message {font-size:15px}
+ #clock-answers,#clock-controls {gap:8px}
+ #clock-answers button {height:44px}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px){
+ #album-pages {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:100%}
+ #album-pages button {padding:0;min-height:39px;border-radius:13px}
+ #album-pages #album-main {grid-column:1/-1}
+ #album-pages svg {display:block;width:32px;height:32px}
+ #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 }
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
@@ -4325,6 +4517,403 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <path d="M8 99H110M5 107H113" stroke="#a9d8ec" stroke-width="1.6"/>
 </g>
 
+<g id="time-dial" stroke-linecap="round">
+ <defs>
+   <linearGradient id="time-enamel" x2="0" y2="1"><stop stop-color="#35b8c2"/><stop offset="1" stop-color="#145480"/></linearGradient>
+   <linearGradient id="time-gold" x2="0" y2="1"><stop stop-color="#fff5b4"/><stop offset=".54" stop-color="#ffd55c"/><stop offset="1" stop-color="#e7962e"/></linearGradient>
+ </defs>
+ <circle cx="160" cy="160" r="155" stroke="#113958" stroke-width="6" fill="url(#time-enamel)"/>
+ <path d="M22 104A148 148 0 0 1 257 48" stroke="#bafcff" stroke-width="4" fill="none" opacity=".8"/>
+ <circle cx="160" cy="160" r="142" stroke="#123f62" stroke-width="3" fill="url(#time-gold)"/>
+ <circle cx="160" cy="160" r="134" stroke="#bd8132" stroke-width="2" fill="#fffff4"/>
+ <path d="M42 101A132 132 0 0 1 278 101 Q160 -14 42 101" fill="#f3e7d4" opacity=".68"/>
+ <g stroke="#7097a4" stroke-width="2">
+  <path d="M160 31V39" transform="rotate(0 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(6 160 160)"/>
+  <path d="M160 31V34" transform="rotate(12 160 160)"/>
+  <path d="M160 31V34" transform="rotate(18 160 160)"/>
+  <path d="M160 31V34" transform="rotate(24 160 160)"/>
+  <path d="M160 31V39" transform="rotate(30 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(36 160 160)"/>
+  <path d="M160 31V34" transform="rotate(42 160 160)"/>
+  <path d="M160 31V34" transform="rotate(48 160 160)"/>
+  <path d="M160 31V34" transform="rotate(54 160 160)"/>
+  <path d="M160 31V39" transform="rotate(60 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(66 160 160)"/>
+  <path d="M160 31V34" transform="rotate(72 160 160)"/>
+  <path d="M160 31V34" transform="rotate(78 160 160)"/>
+  <path d="M160 31V34" transform="rotate(84 160 160)"/>
+  <path d="M160 31V39" transform="rotate(90 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(96 160 160)"/>
+  <path d="M160 31V34" transform="rotate(102 160 160)"/>
+  <path d="M160 31V34" transform="rotate(108 160 160)"/>
+  <path d="M160 31V34" transform="rotate(114 160 160)"/>
+  <path d="M160 31V39" transform="rotate(120 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(126 160 160)"/>
+  <path d="M160 31V34" transform="rotate(132 160 160)"/>
+  <path d="M160 31V34" transform="rotate(138 160 160)"/>
+  <path d="M160 31V34" transform="rotate(144 160 160)"/>
+  <path d="M160 31V39" transform="rotate(150 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(156 160 160)"/>
+  <path d="M160 31V34" transform="rotate(162 160 160)"/>
+  <path d="M160 31V34" transform="rotate(168 160 160)"/>
+  <path d="M160 31V34" transform="rotate(174 160 160)"/>
+  <path d="M160 31V39" transform="rotate(180 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(186 160 160)"/>
+  <path d="M160 31V34" transform="rotate(192 160 160)"/>
+  <path d="M160 31V34" transform="rotate(198 160 160)"/>
+  <path d="M160 31V34" transform="rotate(204 160 160)"/>
+  <path d="M160 31V39" transform="rotate(210 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(216 160 160)"/>
+  <path d="M160 31V34" transform="rotate(222 160 160)"/>
+  <path d="M160 31V34" transform="rotate(228 160 160)"/>
+  <path d="M160 31V34" transform="rotate(234 160 160)"/>
+  <path d="M160 31V39" transform="rotate(240 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(246 160 160)"/>
+  <path d="M160 31V34" transform="rotate(252 160 160)"/>
+  <path d="M160 31V34" transform="rotate(258 160 160)"/>
+  <path d="M160 31V34" transform="rotate(264 160 160)"/>
+  <path d="M160 31V39" transform="rotate(270 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(276 160 160)"/>
+  <path d="M160 31V34" transform="rotate(282 160 160)"/>
+  <path d="M160 31V34" transform="rotate(288 160 160)"/>
+  <path d="M160 31V34" transform="rotate(294 160 160)"/>
+  <path d="M160 31V39" transform="rotate(300 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(306 160 160)"/>
+  <path d="M160 31V34" transform="rotate(312 160 160)"/>
+  <path d="M160 31V34" transform="rotate(318 160 160)"/>
+  <path d="M160 31V34" transform="rotate(324 160 160)"/>
+  <path d="M160 31V39" transform="rotate(330 160 160)" stroke-width="4.3" stroke="#224b69"/>
+  <path d="M160 31V34" transform="rotate(336 160 160)"/>
+  <path d="M160 31V34" transform="rotate(342 160 160)"/>
+  <path d="M160 31V34" transform="rotate(348 160 160)"/>
+  <path d="M160 31V34" transform="rotate(354 160 160)"/>
+ </g>
+ <g text-anchor="middle" fill="#153954" font-family="Ireduc, sans-serif" font-weight="700" font-size="29" stroke="#153954" stroke-width=".55">
+  <text x="214.00" y="76.47">1</text>
+  <text x="253.53" y="116.00">2</text>
+  <text x="268.00" y="170.00">3</text>
+  <text x="253.53" y="224.00">4</text>
+  <text x="214.00" y="263.53">5</text>
+  <text x="160.00" y="278.00">6</text>
+  <text x="106.00" y="263.53">7</text>
+  <text x="66.47" y="224.00">8</text>
+  <text x="52.00" y="170.00">9</text>
+  <text x="66.47" y="116.00">10</text>
+  <text x="106.00" y="76.47">11</text>
+  <text x="160.00" y="62.00">12</text>
+ </g>
+</g>
+<g id="time-short" stroke-linejoin="round">
+ <path d="M150 167V110H143L160 86 177 110H170V167Z" fill="#248bfb" stroke="#084c91" stroke-width="3.5"/>
+ <path d="M155 145V112" fill="none" stroke="#a8e8ff" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="time-long" stroke-linejoin="round">
+ <path d="M155 167V83H150L160 64 170 83H165V167Z" fill="#ff6356" stroke="#b02728" stroke-width="3"/>
+</g>
+<g id="time-pin">
+ <circle cx="160" cy="160" r="12" stroke="#193956" fill="url(#time-gold)" stroke-width="4"/>
+ <circle cx="157" cy="157" r="3.5" fill="#ffffe9"/>
+</g>
+<g id="time-platform" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="timeview-sky" x2="0" y2="1">
+   <stop stop-color="#88ddff"/><stop offset=".61" stop-color="#ceeffb"/><stop offset="1" stop-color="#fffadf"/>
+  </linearGradient>
+  <linearGradient id="timeview-roof" x2=".03" y2="1">
+   <stop stop-color="#ffa480"/><stop offset=".6" stop-color="#ff7566"/><stop offset="1" stop-color="#e35653"/>
+  </linearGradient>
+  <linearGradient id="timeview-glass" x2=".4" y2="1">
+   <stop stop-color="#81c6e4"/><stop offset=".6" stop-color="#9ee6f8"/><stop offset="1" stop-color="#65b4db"/>
+  </linearGradient>
+  <linearGradient id="timeview-floor" x2="0" y2="1">
+   <stop stop-color="#ffe9ba"/><stop offset="1" stop-color="#efbd87"/>
+  </linearGradient>
+  <g id="timeview-window">
+   <path d="M0 0V-28a17 17 0 0 1 34 0V0Z" fill="url(#timeview-glass)" stroke="#d19364" stroke-width="4"/>
+   <path d="M3-34L11-41H20L2-22ZM2-13L26-37L29-34L2-7Z" fill="#ecffff" opacity=".58"/>
+   <path d="M17 0V-43M0-27H34" stroke="#fff4d3" stroke-width="3"/>
+   <path d="M-3 0H37" stroke="#d99255" stroke-width="6"/>
+   <path d="M-3 -1H37" stroke="#ffefd1" stroke-width="4"/>
+  </g>
+  <g id="timeview-flowers">
+   <ellipse cx="0" cy="0" rx="33" ry="5" fill="#ae704e" opacity=".32"/>
+   <path d="M-20-23L-16-5Q-16 0-11 0H11Q16 0 17-5L21-23Z" fill="#e67654" stroke="#be6550" stroke-width="2.6"/>
+   <path d="M-15-16L-13-6H4Q10-6 10-16" fill="#ff9963"/>
+   <path d="M-13-22Q-42-34-31-40Q-20-40-17-35Q-20-52-6-40Q-3-54 9-44Q20-52 20-34Q37-44 34-31Q27-20 8-20" fill="#329d72"/>
+   <path d="M-14-23Q-32-37-23-37Q-17-38-11-33Q-9-44-2-36Q6-30 15-35Q28-43 27-27L15-20" fill="#75cb6b"/>
+   <rect x="-24" y="-25" width="48" height="9" rx="4" fill="#ffad70" stroke="#c9644d" stroke-width="2.6"/>
+   <path d="M-20-22H9" stroke="#ffe0a6" stroke-width="3"/>
+   <use href="#railscene-bloom" x="8" y="-36"/><use href="#railscene-bloom" x="-14" y="-28"/>
+   <g stroke="#ff6094" stroke-width="6">
+    <path d="M-10-49V-40M-14-44H-6M1-36V-28M-3-32H5M25-41V-33M21-37H29"/>
+   </g>
+   <g fill="#ffe759"><circle cx="-10" cy="-44" r="2.7"/><circle cx="1" cy="-32" r="2.7"/><circle cx="25" cy="-37" r="2.7"/></g>
+  </g>
+ </defs>
+ <!-- La vallée et les petites maisons derrière la gare. -->
+ <path d="M0 0H840V258H0Z" fill="url(#timeview-sky)"/>
+ <circle cx="683" cy="63" r="54" fill="#fffdf3" opacity=".23"/>
+ <circle cx="683" cy="63" r="42" fill="#fffdda" opacity=".48"/>
+ <circle cx="683" cy="63" r="30" fill="#fff2a1"/>
+ <use href="#railscene-cloud" transform="translate(24 22) scale(.83)"/>
+ <use href="#railscene-cloud" transform="translate(173 47) scale(.64)"/>
+ <use href="#railscene-cloud" transform="translate(552 45) scale(1.05)"/>
+ <use href="#railscene-cloud" transform="translate(741 23) scale(.69)"/>
+ <path d="M0 143Q65 78 173 119C225 92 305 88 372 124Q435 62 559 122Q608 85 643 123Q702 91 742 118Q785 97 840 111V184H0Z" fill="#ecfdf8"/>
+ <path d="M0 123Q85 79 175 139Q264 84 345 143C426 188 510 98 605 140Q732 104 766 147Q813 115 840 123V199H0Z" fill="#94dfce"/>
+ <path d="M0 170Q165 103 236 162Q351 117 493 169C576 111 631 117 728 159Q796 124 840 152V212H0Z" fill="#77d4b0"/>
+ <path d="M0 157Q175 179 221 159Q336 134 508 178C648 212 738 109 840 168V258H0Z" fill="#b3eb8e"/>
+ <g opacity=".9">
+  <use href="#railscene-home" transform="translate(635 166) scale(.59)"/>
+  <use href="#railscene-home" transform="translate(666 159) scale(.77)"/>
+  <use href="#railscene-fir" transform="translate(623 165) scale(.45)"/>
+  <use href="#railscene-fir" transform="translate(715 158) scale(.61)"/>
+ </g>
+ <path d="M0 194Q230 168 324 199Q528 220 619 174Q689 160 732 192Q787 173 840 181V257H0Z" fill="#d2ef87"/>
+ <path d="M0 206C144 169 245 207 320 214Q417 228 557 204Q648 174 708 201Q798 176 840 194V261H0Z" fill="#8ad771"/>
+ <use href="#railscene-fir" transform="translate(23 193) scale(.98)"/>
+ <use href="#railscene-fir" transform="translate(226 212) scale(1.19)"/>
+ <use href="#railscene-fir" transform="translate(258 213) scale(.81)"/>
+ <use href="#railscene-fir" transform="translate(811 187) scale(1.22)"/>
+ <use href="#railscene-fir" transform="translate(772 202) scale(.84)"/>
+ <use href="#railscene-fir" transform="translate(578 214) scale(.73)"/>
+ <use href="#railscene-hedge" transform="translate(185 221) scale(.96 .86)"/>
+ <use href="#railscene-hedge" transform="translate(728 212) scale(.89 1.03)"/>
+ <path d="M0 239Q114 220 330 242Q444 253 529 222Q591 201 710 236Q768 208 840 227V259H0Z" fill="#adec77"/>
+ <use href="#railscene-fence" transform="translate(192 244) scale(.93)"/>
+ <use href="#railscene-fence" transform="translate(521 243) scale(.96)"/>
+ <use href="#railscene-fence" transform="translate(708 243) scale(.92)"/>
+ <!-- La marquise vitrée sur les portes de la gare. -->
+ <g stroke-width="3.1" stroke="#cf8758">
+  <path d="M0 115H180V250H0Z" fill="#ffd58d" stroke="none"/>
+  <path d="M0 111H171V235H0Z" fill="#ffe8ac" stroke="none"/>
+  <path d="M137 99V66H153V105" fill="#ec9a6f"/>
+  <rect x="134" y="61" width="22" height="9" rx="3" fill="#ed6f5c" stroke="#c9564a"/>
+  <path d="M0 86H163Q170 86 173 94L189 132H0Z" stroke="none" fill="url(#timeview-roof)"/>
+  <path d="M1 89H163Q169 89 170 94M15 88L5 125M129 91L139 126M152 92L166 127" stroke="#ffb28e" fill="none" stroke-width="3.5"/>
+  <path d="M0 133H186" stroke="#ba594b" stroke-width="9"/>
+  <path d="M0 130H189" stroke="#f68261" stroke-width="6"/>
+  <path d="M31 161V113L83 67L138 113V161" fill="#fff3cd"/>
+  <path d="M20 120L83 64L149 120" stroke="#c7514a" stroke-width="13" fill="none"/>
+  <path d="M20 117L83 61L149 117" stroke="#ff7c68" stroke-width="9" fill="none"/>
+  <path d="M26 111L83 61L117 90" stroke="#ffb691" stroke-width="3.5" fill="none"/>
+  <use href="#timeview-window" transform="translate(43 148) scale(.78)"/>
+  <use href="#timeview-window" transform="translate(71 148) scale(.78)"/>
+  <use href="#timeview-window" transform="translate(99 148) scale(.78)"/>
+  <path d="M0 160H180V192H0" fill="#e4a868" stroke="none" opacity=".58"/>
+  <path d="M55 247V202A29 29 0 0 1 113 202V247Z" fill="#4886aa" stroke="#b87750" stroke-width="6"/>
+  <path d="M59 242V202A25 25 0 0 1 109 202V242Z" fill="url(#timeview-glass)" stroke="#356f94"/>
+  <path d="M59 216L90 179Q100 181 103 186L60 234ZM87 231L109 204V212L92 231Z" fill="#ddf8ff" stroke="none" opacity=".69"/>
+  <path d="M85 178V246M59 201H109M60 234H108" stroke="#387499"/>
+  <path d="M78 219V225M92 219V225" stroke="#ffd46a" stroke-width="4"/>
+  <use href="#timeview-window" transform="translate(13 227) scale(.9)"/>
+  <use href="#timeview-window" transform="translate(127 227) scale(.9)"/>
+  <path d="M4 250V166H166V250M5 190L32 167M166 190L139 167" fill="none" stroke="#347995" stroke-width="6"/>
+  <path d="M2 181V248M164 181V248" stroke="#81c8cf" stroke-width="2.6"/>
+  <path d="M0 142H168L194 169H0Z" fill="url(#timeview-glass)" stroke="none"/>
+  <path d="M0 142H168L194 169M20 142L10 169M43 142L38 169M66 142L64 169M89 142L91 169M113 142L118 169M137 142L149 169M160 142L177 169" fill="none" stroke="#4483a2"/>
+  <path d="M0 149H170M2 162H185" stroke="#e4feff" stroke-width="3" opacity=".72"/>
+  <path d="M0 170H194" stroke="#407599" stroke-width="8"/>
+  <path d="M0 168H194" stroke="#70bcd2" stroke-width="3.5"/>
+  <path d="M0 246H186V258H0" stroke="none" fill="#cbb39a"/>
+  <path d="M1 247H183" stroke="#f9ddb1" stroke-width="4"/>
+ </g>
+ <use href="#railscene-hedge" transform="translate(145 252) scale(.74 .63)"/>
+ <!-- Voie, convoi et bordure du quai. Les roues touchent le rail à 258. -->
+ <path d="M0 255H840V277H0Z" fill="#c9a887"/>
+ <g stroke-linecap="butt">
+  <path d="M0 269H840" stroke="#967451" stroke-width="11" stroke-dasharray="19 12"/>
+  <path d="M0 267H840" stroke="#dfae75" stroke-width="6" stroke-dasharray="19 12"/>
+  <path d="M0 261H840" stroke="#597386" stroke-width="6"/>
+  <path d="M0 260H840" stroke="#bed0d4" stroke-width="3.2"/>
+  <path d="M0 259H840" stroke="#f3ffff" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(610 157.442) scale(.734)">
+  <use href="#rail-engine"/><use href="#rail-car" x="140"/><use href="#rail-car" x="212"/>
+ </g>
+ <path d="M0 275H840V360H0Z" fill="url(#timeview-floor)"/>
+ <g fill="none" stroke="#d7a983" stroke-width="2.6" stroke-linecap="butt" opacity=".63">
+  <path d="M0 311H840M0 341H840M23 291L2 311M108 291L91 311M195 291L182 311M281 291L273 311M697 291L711 311M783 291L801 311M45 311L17 341M149 311L128 341M243 311L229 341M602 311L614 341M696 311L716 341M786 311L816 341M95 341L80 360M198 341L188 360M668 341L680 360M768 341L786 360"/>
+ </g>
+ <path d="M0 275H840V291H0Z" fill="#fff8d8"/>
+ <path d="M0 277H840V286H0Z" fill="#ffcd5b"/>
+ <path d="M0 281H840" stroke="#fffbdb" stroke-width="4" stroke-dasharray="21 9" stroke-linecap="butt"/>
+ <!-- Le banc et le lampadaire. -->
+ <g transform="translate(74 330)">
+  <ellipse cx="60" rx="73" ry="7" fill="#a96c49" opacity=".26"/>
+  <path d="M8-58V-6M109-58V-6M0-2H16M101-2H117M7-20H109" fill="none" stroke="#426881" stroke-width="7"/>
+  <g fill="#f69752" stroke="#bb6a42" stroke-width="3.1">
+   <rect x="-5" y="-62" width="126" height="15" rx="4"/>
+   <rect x="-5" y="-44" width="126" height="13" rx="4"/>
+   <path d="M-5-28H121L127-20Q129-16 124-16H-8Q-12-16-10-20Z"/>
+  </g>
+  <path d="M1-58H115M1-40H115M0-25H117" stroke="#ffda91" stroke-width="3"/>
+ </g>
+ <g transform="translate(217 322)">
+  <ellipse rx="25" ry="5" fill="#b57245" opacity=".27"/>
+  <path d="M0-144V-5" stroke="#326384" stroke-width="10"/>
+  <path d="M-2-130V-18" stroke="#83bcc9" stroke-width="3"/>
+  <path d="M-16-1V-7L-10-10L-7-33H7L10-10L16-7V-1Z" fill="#437b95" stroke="#305e7a" stroke-width="3"/>
+  <path d="M-20-180H20L13-143H-13Z" fill="#fffad0" stroke="#3b728e" stroke-width="4"/>
+  <path d="M-2-177H12L9-148H-3Z" fill="#ffe687"/>
+  <path d="M0-195V-205M-13-139H13" stroke="#315c7d" stroke-width="7"/>
+  <path d="M-24-179Q-9-201 0-198Q12-200 24-179Z" fill="#4585a6" stroke="#305e7a" stroke-width="3"/>
+  <path d="M-11-187Q-5-194 0-193" stroke="#9cdbe7" fill="none" stroke-width="3"/>
+ </g>
+ <use href="#timeview-flowers" transform="translate(45 342) scale(1.08)"/>
+ <use href="#timeview-flowers" transform="translate(743 331) scale(.9)"/>
+ <use href="#timeview-flowers" transform="translate(794 342) scale(1.2)"/>
+</g>
+
+<!-- Trois souvenirs de la gare et un manège pour le village. -->
+<g id="time-watch" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="timegift-blue" x2="0" y2="1">
+   <stop stop-color="#6ce1ff"/><stop offset=".48" stop-color="#2aa9fb"/><stop offset="1" stop-color="#2656c1"/>
+  </linearGradient>
+  <linearGradient id="timegift-sea" x2=".14" y2="1">
+   <stop stop-color="#b6ffff"/><stop offset=".3" stop-color="#66f7fa"/><stop offset=".6" stop-color="#15c6d8"/><stop offset="1" stop-color="#1080b6"/>
+  </linearGradient>
+  <linearGradient id="timegift-red" x2=".16" y2="1">
+   <stop stop-color="#ffab70"/><stop offset=".4" stop-color="#ff6857"/><stop offset=".7" stop-color="#fd3648"/><stop offset="1" stop-color="#c92957"/>
+  </linearGradient>
+  <linearGradient id="timegift-gold" x2="0" y2="1">
+   <stop stop-color="#fffab4"/><stop offset=".43" stop-color="#ffda40"/><stop offset="1" stop-color="#ff9520"/>
+  </linearGradient>
+  <linearGradient id="timegift-brass" x2="1" y2=".11">
+   <stop stop-color="#ffc62d"/><stop offset=".26" stop-color="#ffed6c"/><stop offset=".49" stop-color="#ffce1d"/><stop offset=".85" stop-color="#f8841d"/><stop offset="1" stop-color="#ffc52d"/>
+  </linearGradient>
+  <path id="timegift-spark" d="M0-9Q1.5-2 7 0Q1.5 2 0 9Q-1.5 2-7 0Q-1.5-2 0-9Z" stroke="#f59424" fill="#ffffa6" stroke-width="1.7"/>
+  <path id="timegift-star" d="M0-10L3-4L10-3L5 2L6 9L0 6L-6 9L-5 2L-10-3L-3-4Z" fill="url(#timegift-gold)" stroke="#af4a27" stroke-width="1.9"/>
+ </defs>
+ <g transform="rotate(18 60 60) translate(2.4 2.4) scale(.96)">
+  <rect x="41" y="3" width="38" height="114" rx="8" fill="#2663ce" stroke="#123875" stroke-width="3"/>
+  <rect x="45" y="4.5" width="30" height="111" rx="5" fill="#299ef9"/>
+  <path d="M48 9V21M48 100V111" stroke="#77e4ff" stroke-width="3"/>
+  <path d="M58 103H62M58 110H62M58 10H62" stroke="#15458d" stroke-width="4.2"/>
+  <rect x="36" y="15" width="48" height="13" rx="5" fill="url(#timegift-sea)" stroke="#16468b" stroke-width="3"/>
+  <rect x="36" y="91" width="48" height="9.5" rx="4" fill="url(#timegift-sea)" stroke="#16468b" stroke-width="3"/>
+  <rect x="94" y="52" width="12" height="17" rx="4" fill="url(#timegift-gold)" stroke="#954023" stroke-width="3"/>
+  <path d="M100 58H104M100 63H104" stroke="#d96514" stroke-width="2"/>
+ </g>
+ <circle cx="60" cy="61.5" r="40" fill="#114083" stroke="#153670" stroke-width="3"/>
+ <circle cx="60" cy="58.5" r="39" fill="url(#timegift-blue)" stroke="#153670" stroke-width="2.6"/>
+ <circle cx="60" cy="58.5" r="32" fill="#fffdf3" stroke="#19457c" stroke-width="2.6"/>
+ <path d="M31 55A29.4 29.4 0 0 1 89.2 55Q83 33 60 34Q38 33 31 55Z" fill="#c6e8fa"/>
+ <path d="M60 31V36M60 81V86M33 58.5H38M82 58.5H87" stroke="#203665" stroke-width="4.2"/>
+ <path d="M46.5 35l1.5 2.6M73.5 35L72 37.6M83.5 45L81 46.5M83.5 72L81 70.5M73.5 82L72 79.4M46.5 82l1.5-2.6M36.5 72l2.5-1.5M36.5 45l2.5 1.5" stroke="#2d6187" stroke-width="3.1"/>
+ <path d="M60 58.5L46.5 50.7" stroke="#1762c0" stroke-width="6.8"/>
+ <path d="M60 58.5V39.5" stroke="#ed3949" stroke-width="4.8"/>
+ <circle cx="60" cy="58.5" r="5.3" stroke="#243966" fill="url(#timegift-gold)" stroke-width="2.5"/>
+ <path d="M27 45Q32 31 47 25M54 23L58 22.8" fill="none" stroke="#dcfeff" stroke-width="3.7"/>
+ <use href="#timegift-spark" transform="translate(22 16)"/>
+ <use href="#timegift-spark" transform="translate(96 99) scale(.8)"/>
+</g>
+<g id="time-bell" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="rotate(13 60 66)">
+  <circle cx="60" cy="22" r="11" fill="none" stroke="#993b23" stroke-width="9"/>
+  <circle cx="60" cy="22" r="11" fill="none" stroke="url(#timegift-gold)" stroke-width="4.4"/>
+  <ellipse cx="60" cy="93" rx="43" ry="12.4" fill="#90432a" stroke="#7b3628" stroke-width="3"/>
+  <ellipse cx="60" cy="94.5" rx="35.5" ry="7.5" fill="#602a36"/>
+  <circle cx="60" cy="98" r="12" stroke="#803832" fill="url(#timegift-gold)" stroke-width="3"/>
+  <path d="M55 103Q58 106 63 105" stroke="#ffed76" stroke-width="3.1" fill="none"/>
+  <path d="M18 88C26 80 28 79 30 55C31 33 46 27 60 27C75 27 89 35 90 55C92 79 94 80 102 88Q67 77 18 88Z" fill="url(#timegift-brass)" stroke="#a04524" stroke-width="3"/>
+  <path d="M28 75Q57 69 92 75" stroke="#d97215" stroke-width="4" fill="none"/>
+  <path d="M29 73Q62 67 91 73" fill="none" stroke="#fff276" stroke-width="2.5"/>
+  <path d="M36 65L36.5 61M37.5 55Q38 45 45 41" fill="none" stroke="#fffdd5" stroke-width="5.6"/>
+  <path d="M73 40Q83 47 83 63" fill="none" stroke="#ec7118" stroke-width="3.4"/>
+  <path d="M16 91Q15 85 23 83C45 77 75 77 97 83Q105 85 104 91Q103 98 97 96C75 91 45 91 23 96Q17 98 16 91Z" fill="url(#timegift-gold)" stroke="#a54622" stroke-width="3"/>
+  <path d="M22 88Q42 82 66 83" fill="none" stroke="#fffac6" stroke-width="3.4"/>
+  <g stroke="#a82243" stroke-width="2.5" fill="url(#timegift-red)">
+   <path d="M54 29Q44 46 21 43L25 37L15 34Q35 33 47 22ZM67 29Q74 46 98 42L94 36L104 32Q84 32 73 22Z"/>
+   <path d="M56 23Q29 2 27 19Q20 44 55 31ZM64 23Q91 2 93 19Q100 44 65 31Z"/>
+   <path d="M51 26L37 22M69 26L83 22" fill="none" stroke="#c12b47"/>
+   <rect x="50.5" y="18.5" width="19" height="17" rx="7" stroke-width="2.6"/>
+   <path d="M32 20Q33 14 42 18M56 23L61 22M76 18L83 16" stroke="#ffc2a3" fill="none" stroke-width="3.2"/>
+  </g>
+ </g>
+ <path d="M11 55L18 60M7 68L16 69M98 65L108 61M103 75L113 74" stroke="#ff8b20" stroke-width="4"/>
+ <use href="#timegift-spark" transform="translate(26 11) scale(.8)"/>
+ <use href="#timegift-spark" transform="translate(106 92) scale(.64)"/>
+</g>
+<g id="time-whistle" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <path id="timegift-cord" d="M22 61C2 45 4 22 17 20C34 17 17 48 39 44C59 40 14 15 39 9C57 4 60 30 55 42" fill="none"/>
+ </defs>
+ <use href="#timegift-cord" stroke-width="8" stroke="#b94d24"/>
+ <use href="#timegift-cord" stroke-width="4.25" stroke="#ff9a1f"/>
+ <use href="#timegift-cord" y="-.8" stroke-width="1.8" stroke="#ffef82" stroke-dasharray="9 3"/>
+ <ellipse cx="22" cy="63" rx="8" ry="9" stroke="#184778" stroke-width="7" fill="none"/>
+ <ellipse cx="22" cy="63" rx="8" ry="9" stroke="#c3e8fa" stroke-width="3" fill="none"/>
+ <g transform="rotate(-22 60 70)">
+  <path d="M41 100A30 30 0 0 1 36 40L54 40L111 45L111 67L77 72A30 30 0 0 1 51 100Z" fill="#1288a9" stroke="#143e69" stroke-width="3"/>
+  <path d="M20 50Q26 39 39 39H56L110 44V55L68 54Q40 45 20 50Z" fill="#a5fcfc" stroke="#185e7f" stroke-width="2.5"/>
+  <path d="M52 39H72L67 51L47 50Z" stroke="#155072" fill="#11345c" stroke-width="2"/>
+  <path d="M35 41Q25 43 23 48M79 44L95 45" stroke="white" fill="none" stroke-width="3.3"/>
+  <path d="M47 48L103 51V72L76 77A29 29 0 1 1 47 48Z" fill="url(#timegift-sea)" stroke="#154672" stroke-width="3.2"/>
+  <path d="M74 55L97 56" stroke="#c8ffff" stroke-width="3.4"/>
+  <path d="M80 68L98 65" stroke="#0f83ac" stroke-width="3.2"/>
+  <path d="M103 51L111 44V67L103 72Z" stroke="#173b68" stroke-width="2.8" fill="#0c97a7"/>
+  <path d="M105 54L109 49V63L105 67Z" fill="#11365a"/>
+  <path d="M22 72Q24 58 38 54" stroke="#e2ffff" stroke-width="4.8" fill="none"/>
+  <circle cx="47" cy="77" r="20.5" fill="#1e90bb" stroke="#16517e" stroke-width="2.7"/>
+  <circle cx="47" cy="78" r="17" fill="url(#timegift-sea)"/>
+  <use href="#timegift-star" transform="translate(47 78) scale(1.38)"/>
+ </g>
+ <path d="M102 24L108 15M108 32L116 30M94 21L94 12" stroke="#ff8d24" stroke-width="4.6"/>
+ <use href="#timegift-spark" transform="translate(85 86)"/>
+ <use href="#timegift-spark" transform="translate(97 75) scale(.68)"/>
+</g>
+<g id="v-carousel" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="timegift-horse" stroke="#63374a" stroke-width="1.7">
+   <path d="M33 16C41 10 46 16 46 23Q44 21 41 22Q45 26 42 30Q38 28 37 23Q37 19 33 21Z" fill="currentColor"/>
+   <path d="M17 20L19 28L24 35L20 37L12 28L12 22M33 22L37 29L32 36L29 34L31 29L26 26" fill="#ffc793"/>
+   <path d="M11 5Q17 0 21 6L20 8Q25 9 23 13Q23 15 26 17L17 20L10 15Z" fill="currentColor"/>
+   <path d="M7 6L6 1Q10 1 11 5L15 1L14 6Q18 7 19 12Q19 19 27 16C37 10 41 23 34 27L39 32L37 35L28 30L26 26L17 27Q14 29 10 25L6 23L4 29L.5 28L2 20Q4 17 10 20L11 14L6 16C-1 18-1 11 4 9Z" fill="#fffdf3"/>
+   <path d="M11 20Q15 20 18 15M4 10L7 15" stroke="#e9534d" stroke-width="2.1" fill="none"/>
+   <path d="M19 15Q24 18 30 15L30 20Q26 25 21 21Z" fill="currentColor"/>
+   <path d="M21 19Q25 22 28 19" fill="none" stroke="#ffd74c" stroke-width="1.8"/>
+   <path d="M3 27L2 30M21 35L22 36M31 34L30 35M37 33L38 34" stroke="#653350" stroke-width="3.4"/>
+   <circle cx="9.4" cy="9.4" r="1.35" stroke="none" fill="#342540"/>
+   <circle cx="13.2" cy="12.1" r="1.45" stroke="none" fill="#ffa987"/>
+   <path d="M6 6Q9 2 14 6L13 9Z" stroke-width="1.3" fill="currentColor"/>
+  </g>
+  <g id="timegift-post">
+   <rect x="-2.5" y="45" width="5" height="51" rx="2.5" fill="url(#timegift-brass)" stroke="#914228" stroke-width="1.6"/>
+   <path d="M-1 51V92" stroke="#fff9ba" stroke-width="1.3"/>
+  </g>
+  <g id="timegift-lights" fill="#fff9a7" stroke="#c86315" stroke-width="1.1">
+   <circle cx="16" r="2.2"/><circle cx="27" r="2.2"/><circle cx="38" r="2.2"/><circle cx="49" r="2.2"/>
+   <circle cx="60" r="2.2"/><circle cx="71" r="2.2"/><circle cx="82" r="2.2"/><circle cx="93" r="2.2"/><circle cx="104" r="2.2"/>
+  </g>
+ </defs>
+ <path d="M8 96Q59 88 112 96V105Q112 116 60 116Q8 116 8 105Z" fill="url(#timegift-red)" stroke="#863348" stroke-width="2.7"/>
+ <ellipse cx="60" cy="97" rx="54" ry="9.2" fill="url(#timegift-gold)" stroke="#903b2c" stroke-width="2.5"/>
+ <ellipse cx="60" cy="96" rx="47" ry="5.6" fill="#f69736"/>
+ <path d="M15 107Q59 115 105 107" stroke="#ffad38" stroke-width="2.9" fill="none"/>
+ <path d="M53 39H67V96H53Z" fill="url(#timegift-brass)" stroke="#944126" stroke-width="2.1"/>
+ <rect x="49" y="86" width="22" height="12" rx="3" fill="url(#timegift-sea)" stroke="#283966" stroke-width="2.1"/>
+ <path d="M53 59L67 52M53 70L67 63M53 81L67 74" stroke="#df5940" stroke-width="4"/>
+ <use href="#timegift-post" x="30"/><use href="#timegift-post" x="86"/>
+ <ellipse cx="30" cy="97" rx="17" ry="2.3" fill="#bb5e33" opacity=".68"/>
+ <ellipse cx="86" cy="97" rx="17" ry="2.3" fill="#bb5e33" opacity=".68"/>
+ <g class="time-pony"><use href="#timegift-horse" color="#f25174" transform="translate(8 55) scale(.93)"/></g>
+ <g class="time-pony time-pony-alt"><use href="#timegift-horse" color="#27c4ec" transform="translate(64 56.5) scale(.93)"/></g>
+ <path d="M7 38Q36 32 56 15H64Q84 32 113 38V43H7Z" fill="url(#timegift-red)" stroke="#943344" stroke-width="2.5"/>
+ <path d="M57 16Q45 31 16 39L34 40Q51 31 60 16M63 16Q75 31 104 39L86 40Q69 31 60 16M58 16L50 40H70L62 16Z" fill="#fff3cd"/>
+ <path d="M43 27L36 31M81 30L89 34" stroke="#ffba89" stroke-width="2.5"/>
+ <path d="M6 40V45C6 56 24 56 24 45C24 56 42 56 42 45C42 56 60 56 60 45C60 56 78 56 78 45C78 56 96 56 96 45C96 56 114 56 114 45V40Z" fill="url(#timegift-red)" stroke="#9e3747" stroke-width="2.2"/>
+ <path d="M24 45C24 56 42 56 42 45M60 45C60 56 78 56 78 45M96 45C96 56 114 56 114 45" stroke="#9e3747" fill="#fff5bf" stroke-width="2.2"/>
+ <rect x="4" y="37" width="112" height="8" rx="4" stroke="#91432e" stroke-width="2.3" fill="url(#timegift-gold)"/>
+ <use href="#timegift-lights" y="41"/>
+ <use href="#timegift-star" transform="translate(60 13)"/>
+ <path d="M55 11L58 10 60 6" fill="none" stroke="#fffbe0" stroke-width="1.6"/>
+ <use href="#timegift-spark" transform="translate(19 19) scale(.85)"/>
+ <use href="#timegift-spark" transform="translate(98 16) scale(.66)"/>
+</g>
+
 <g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
  <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
  <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
@@ -5108,6 +5697,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          Le train des nombres
          <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
        </button>
+       <button class="level" type="button" id="open-clock">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#rail-clock"/></svg>
+         L’heure
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
      </div>
    </section>
    <button id="back" class="tool" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg>Retour</button>
@@ -5219,6 +5813,88 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </div>
  </section>
  <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
+ <section id="clockMenu" class="board railway" aria-labelledby="clock-menu-title" hidden>
+   <div class="topline">
+     <button id="clock-menu-back" class="tool round" type="button" aria-label="Retour au calcul">
+       <svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg>
+     </button>
+     <h2 tabindex="-1" id="clock-menu-title">L’horloge de la gare</h2>
+     <svg aria-hidden="true" class="rail-logo" viewBox="0 0 120 120"><use href="#time-bell"/></svg>
+   </div>
+   <div id="clock-levels" class="switches" role="group" aria-label="Niveau">
+     <button type="button" id="clock-level-1" aria-pressed="true">Heures piles</button>
+     <button type="button" id="clock-level-2" aria-pressed="false" aria-label="Heures et demi-heures">Demi-heures</button>
+   </div>
+   <div class="activities">
+     <button class="level" type="button" id="open-telltime">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#time-watch"/></svg>
+         Je lis l’heure
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-settime">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#time-bell"/></svg>
+         Je règle l’heure
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-departure">
+         <svg viewBox="0 0 140 140" aria-hidden="true"><use href="#rail-engine"/></svg>
+         Je trouve le quai
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="clock-free">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#rail-clock"/></svg>
+         Horloge libre
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+   </div>
+ </section>
+ <section id="clock" class="board exercise railway" hidden aria-labelledby="clock-title">
+   <div class="topline">
+     <button id="clock-back" class="tool round" type="button" aria-label="Retour à l’horloge de la gare"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="clock-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-clock" type="button" class="assist" aria-label="Aide pour lire l’heure">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+   </div>
+   <h2 id="clock-title" tabindex="-1">Quelle heure est-il ?</h2>
+   <div id="clock-stage">
+     <svg class="time-platform" viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#time-platform"/></svg>
+     <div id="clock-dial">
+       <svg id="clock-face" viewBox="0 0 320 320" role="img" aria-label="Cadran de la gare">
+         <use href="#time-dial"/>
+         <g id="clock-ghost" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 11">
+           <g id="clock-ghost-short" stroke="#0063b1"><path d="M160 153V89"/><circle cx="160" cy="89" r="8" stroke-dasharray="none" stroke-width="4"/></g>
+           <g id="clock-ghost-long" stroke="#d43930"><path d="M160 144V69"/><circle cx="160" cy="69" r="8" stroke-dasharray="none" stroke-width="4"/></g>
+         </g>
+         <use id="clock-short" href="#time-short"/>
+         <use id="clock-long" href="#time-long"/>
+         <use href="#time-pin"/>
+       </svg>
+     </div>
+   </div>
+   <div id="clock-answers" class="answers" role="group" aria-label="Choisis la réponse">
+     <button type="button" id="clock-answer-0"></button>
+     <button type="button" id="clock-answer-1"></button>
+     <button type="button" id="clock-answer-2"></button>
+   </div>
+   <output id="clock-live" hidden aria-label="Heure affichée" aria-live="off"></output>
+   <p role="status" id="clock-message" class="feedback"></p>
+   <div id="clock-controls" hidden>
+     <div id="clock-steps">
+       <button class="action" id="clock-earlier" type="button" aria-label="Retirer une heure">− 1 h</button>
+       <button class="action" id="clock-later" type="button" aria-label="Ajouter une heure">+ 1 h</button>
+       <button class="action" id="clock-half" type="button" aria-label="Ajouter trente minutes">+ 30 min</button>
+     </div>
+     <button id="clock-check" type="button" class="action go"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L13 25 28 7"/></svg>Valider</button>
+   </div>
+   <div id="clock-done" class="finish" hidden>
+     <button class="action go" type="button" id="clock-next"><span id="clock-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+
  <section id="trainMenu" class="board railway" aria-labelledby="train-menu-title" hidden>
    <div class="topline">
      <button id="train-menu-back" class="tool round" type="button" aria-label="Retour au calcul">
@@ -5399,10 +6075,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      </div>
    </div>
    <div id="album-pages" role="group" aria-label="Pages du carnet">
-     <button id="album-main" type="button" aria-pressed="true" aria-label="Écriture et calcul"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg>Écriture &amp; calcul</button>
-     <button id="album-read" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg>Je lis</button>
-     <button id="album-market" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg>Marché</button>
-     <button id="album-train" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 140 140"><use href="#rail-engine"/></svg>Train</button>
+     <button id="album-main" type="button" aria-pressed="true" aria-label="Écriture et calcul"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg><span>Écriture &amp; calcul</span></button>
+     <button id="album-read" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg><span>Je lis</span></button>
+     <button id="album-market" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg><span>Marché</span></button>
+     <button id="album-train" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 140 140"><use href="#rail-engine"/></svg><span>Train</span></button>
+     <button id="album-clock" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#rail-clock"/></svg><span>Heure</span></button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -5422,6 +6099,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp train-stamp" id="stamp-decode" hidden></button>
      <button type="button" class="stamp train-stamp" id="stamp-compose" hidden></button>
      <button type="button" class="stamp train-stamp" id="stamp-compare" hidden></button>
+     <button type="button" class="stamp clock-stamp" id="stamp-telltime" hidden></button>
+     <button type="button" class="stamp clock-stamp" id="stamp-settime" hidden></button>
+     <button type="button" class="stamp clock-stamp" id="stamp-departure" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -6008,6 +6688,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div id="v-edit" hidden>
     <button id="v-cancel" class="action soft" type="button">Annuler</button>
     <span id="v-choice"></span>
+    <button id="v-station-clock" class="action go" type="button" aria-label="Jouer avec l’horloge de la gare" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#rail-clock"/></svg>Heure</button>
     <button id="v-store" class="action soft" type="button" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#vh-chest"/></svg>Ranger</button>
     <button id="v-confirm" class="action go" type="button" hidden>Poser</button>
    </div>
@@ -6051,9 +6732,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
-    counting: { title:'counting-title',say:'Choisis ton activité de calcul. Tu peux aussi prendre le train des nombres !' },
+    counting: { title:'counting-title',say:'Choisis ton activité. On peut compter, calculer, prendre le train ou lire l’heure !' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
     reading: { title:'reading-title',say:'Choisis un jeu. Lis un mot, assemble des syllabes ou lis une phrase.' },
+    clockMenu: {title:'clock-menu-title',say:'L’horloge de la gare ! Choisis les heures piles ou les demi-heures. Tu peux aussi jouer avec l’horloge libre.'},
+    clock: {title:'clock-title',say:''},
     trainMenu: {title:'train-menu-title',say:'Le train des nombres ! Choisis jusqu’où compter. Puis choisis un jeu.'},
     train: {title:'train-title',say:''},
     marketMenu: { title:'market-menu-title',say:'Bienvenue au marché de Plume ! Choisis un jeu pour compter les euros.' },
@@ -6083,7 +6766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
     balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift'],
     pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
-    station:['Gare',0,'gift']
+    station:['Gare',0,'gift'],carousel:['Manège',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -6252,14 +6935,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     change:['La monnaie','Je rends la monnaie','cake','le gâteau'],
     decode:['Les colis','Je compte les colis','ticket','le billet de train'],
     compose:['Le train','Je charge le train','case','la valise'],
-    compare:['Je compare','Je compare','clock','l’horloge']
+    compare:['Je compare','Je compare','clock','l’horloge'],
+    telltime:['Je lis l’heure','Je lis l’heure','watch','la montre'],
+    settime:['Je règle','Je règle l’heure','bell','la cloche'],
+    departure:['Le quai','Je trouve le quai','whistle','le sifflet']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
   const marketKeys=['pay','basket','change'];
   const trainKeys=['decode','compose','compare'];
   const trainLimits=[20,59,99];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k));
+  const clockKeys=['telltime','settime','departure'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k));
   // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
   // conserve ses images et les objectifs en cours, même au premier lancement.
   const albums={
@@ -6269,7 +6956,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       label:'Boîte à livres gagnée !',title:'Ta boîte à livres'},
     market:{keys:marketKeys,art:'goods-',gift:'market',what:'un étal de marché',mine:'mon étal',
       label:'Étal gagné !',title:'Ton étal du marché'},
-    train:{keys:trainKeys,art:'rail-',gift:'station',what:'une gare',mine:'ma gare',label:'Gare gagnée !',title:'Ta gare'}
+    train:{keys:trainKeys,art:'rail-',gift:'station',what:'une gare',mine:'ma gare',label:'Gare gagnée !',title:'Ta gare'},
+    clock:{keys:clockKeys,art:'time-',gift:'carousel',what:'un manège',mine:'mon manège',label:'Manège gagné !',title:'Ton manège'}
   };
   const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
   const groupFor=k=>albums[pageFor(k)].keys;
@@ -6360,6 +7048,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='clock')return clock.review(q);
     if(kind==='train')return train.review(q);
     if(kind==='market')return market.review(q);
     if(kind==='reader')return reader.review(q);
@@ -6411,7 +7100,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -6421,13 +7110,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       reconcileWriting(defaults);
       defaults.album=loadAlbum(data.album);
       if(trainLimits.includes(data.trainLimit))defaults.trainLimit=data.trainLimit;
-      // Une seule gare par village. Restaurer le cadeau déjà remporté si
-      // le coffre était incomplet, sans toucher aux achats ni aux étoiles.
-      const {slots,box}=defaults.village, station=slots.indexOf('station');
-      if(station!==-1){
-        delete box.station;
-        for(let i=station+1;i<slots.length;i++)if(slots[i]==='station')slots[i]=null;
-      }else if(box.station||trainKeys.every(k=>defaults.album[k]===5))box.station=1;
+      if([1,2].includes(data.clockLevel))defaults.clockLevel=data.clockLevel;
+      // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
+      // déjà remportés si le coffre était incomplet, sans toucher au solde.
+      const {slots,box}=defaults.village;
+      for(const {gift,keys} of [albums.train,albums.clock]){
+        const index=slots.indexOf(gift);
+        if(index!==-1){
+          delete box[gift];
+          for(let i=index+1;i<slots.length;i++)if(slots[i]===gift)slots[i]=null;
+        }else if(box[gift]||keys.every(k=>defaults.album[k]===5))box[gift]=1;
+      }
       if (Number.isSafeInteger(data.stars) && data.stars >= 0) defaults.stars = data.stars;
       if (typeof data.sound === 'boolean') defaults.sound = data.sound;
       if (typeof data.voiceKey === 'string' && data.voiceKey.length <= 512) defaults.voiceKey = data.voiceKey;
@@ -6515,7 +7208,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -9643,6 +10336,250 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const train=createTrain();
 
+  // L'horloge de la gare. Une unité vaut 30 minutes. Le même nombre
+  // pilote les deux aiguilles, les choix, la correction et la narration.
+  function createClock(){
+    const game=id('clock'),face=id('clock-face'),lamp=id('help-clock');
+    const tip=id('clock-message'),title=id('clock-title'),live=id('clock-live');
+    const buttons=[0,1,2].map(i=>id('clock-answer-'+i));
+    const wrap=(v,m=24)=>((v%m)+m)%m;
+    const hour=s=>Math.floor(s/2)||12;
+    const digital=s=>hour(s)+' h'+(s%2?' 30':'');
+    const oral=s=>(hour(s)===1?'une heure':words[hour(s)]+' heures')+(s%2?' et demie':'');
+    const turn=degrees=>'rotate('+degrees+' 160 160)';
+    const short=s=>turn(s*15),long=s=>turn((s%2)*180);
+    const small=s=>'<svg viewBox="0 0 320 320" aria-hidden="true"><use href="#time-dial"/>'+
+      '<use href="#time-short" transform="'+short(s)+'"/><use href="#time-long" transform="'+long(s)+'"/><use href="#time-pin"/></svg>';
+    const blue=s=>s%2?'entre le '+hour(s)+' et le '+hour(wrap(s+1)):'sur le '+hour(s);
+    const red=s=>s%2?'sur le 6':'sur le 12';
+    const describe=s=>'La petite aiguille bleue est '+blue(s)+'. La grande rouge est '+red(s)+'.';
+    const speak=text=>{spoken=text;narrator.read(text);};
+    const free=()=>state.page==='clock'&&state.phase==='explore';
+    const playing=()=>state.page==='clock'&&state.phase==='playing';
+    const movable=()=>free()||(playing()&&state.challenge.type==='settime');
+    const halves=()=>free()||state.preferences.clockLevel===2;
+    let value=16,drag=null;
+
+    function levels(){
+      for(const i of [1,2])id('clock-level-'+i).setAttribute('aria-pressed',String(i===state.preferences.clockLevel));
+    }
+    function round(type,random=Math.random,level=state.preferences.clockLevel){
+      // Cinq heures distinctes. Au niveau 2, entrelacer trois demi-heures
+      // et deux heures piles pour garder les deux aiguilles pertinentes.
+      const hours=shuffle(Array.from({length:12},(_,i)=>2*i),random);
+      const offsets=level===1?[0,0,0,0,0]:shuffle([1,1,1,0,0],random);
+      return offsets.map((offset,i)=>{
+        const answer=hours[i]+offset,side=random()<.5?2:-2;
+        if(type==='settime'){
+          const delta=level===1?2+2*Math.floor(random()*4):
+            [1,2,3,4,5,7][Math.floor(random()*6)];
+          return {type,answer,start:wrap(answer+(side>0?delta:-delta))};
+        }
+        const neighbor=wrap(answer+side);
+        const other=level===2?(answer^1):wrap(answer-side*(1+Math.floor(random()*3)));
+        return {type,answer,choices:shuffle([answer,neighbor,other],random)};
+      });
+    }
+    const readPrompt=rotation([
+      'Quelle heure indique cette horloge ?','Regarde les aiguilles. Quelle heure est-il ?',
+      'Plume regarde sa montre. Choisis la bonne heure.','Lis l’heure de la gare. Touche ta réponse.',
+      'À toi de lire l’heure ! Commence par la petite aiguille.'
+    ]);
+    const setPrompt=rotation([
+      t=>'Mets l’horloge sur '+t+'. Puis valide.',
+      t=>'Il est '+t+'. Place les aiguilles à la bonne heure.',
+      t=>'Essaie de régler la pendule sur '+t+'.',
+      t=>'Plume a rendez-vous à '+t+'. Montre cette heure.',
+      t=>'Règle l’horloge de la gare. Il est '+t+'.'
+    ]);
+    const tripPrompt=rotation([
+      t=>'Le train de Plume part à '+t+'. Choisis son quai.',
+      t=>'Le départ est à '+t+'. Touche la bonne horloge.',
+      t=>'Sur quel quai vois-tu '+t+' ?',
+      t=>'Voici le train de '+t+' ! Où est son quai ?',
+      t=>'À '+t+', on part au village. Trouve le bon cadran.'
+    ]);
+    function paint(s){
+      value=wrap(s);
+      id('clock-short').setAttribute('transform',short(value));
+      id('clock-long').setAttribute('transform',long(value));
+      face.setAttribute('aria-label',describe(value));
+      live.textContent=digital(value);
+      const half=id('clock-half');
+      half.textContent=value%2?'− 30 min':'+ 30 min';
+      half.setAttribute('aria-label',(value%2?'Retirer':'Ajouter')+' trente minutes');
+    }
+    function display(type){
+      const trip=type==='departure',manual=type==='settime'||type==='free';
+      game.classList.toggle('platforms',trip);
+      game.classList.toggle('manual',manual);
+      game.classList.toggle('free-clock',type==='free');
+      game.classList.remove('solved','clock-hint');
+      id('clock-dial').hidden=trip;
+      id('clock-stars').hidden=free();
+      id('clock-answers').hidden=manual;
+      id('clock-controls').hidden=!manual;
+      id('clock-half').hidden=!halves();
+      id('clock-check').hidden=free();
+      id('clock-done').hidden=true;
+      live.hidden=!free();
+      lamp.disabled=false;
+      lamp.classList.remove('suggest');
+      tip.classList.remove('positive');
+      title.removeAttribute('aria-label');
+    }
+    function explore(){
+      state.phase='explore';
+      display('free');
+      paint(16);
+      title.textContent='Horloge libre';
+      tip.textContent='Fais tourner les aiguilles !';
+      return 'Il est huit heures. Touche un nombre pour changer l’heure. Fais tourner la grande aiguille rouge pour les demi-heures, ou utilise les boutons.';
+    }
+    function prepare(q){
+      display(q.type);
+      const trip=q.type==='departure',set=q.type==='settime',target=digital(q.answer);
+      paint(set?q.start:q.answer);
+      title.textContent=trip?'Départ à '+target:set?'Règle sur '+target:'Quelle heure est-il ?';
+      tip.textContent=trip?'Choisis le bon quai.':set?'Tourne les aiguilles.':'Regarde la petite aiguille.';
+      if(!set)buttons.forEach((b,i)=>{
+        const s=q.choices[i],dock='Quai '+(i+1);
+        b.disabled=false;
+        b.classList.remove('retry');
+        if(trip)b.innerHTML=small(s)+'<span>'+dock+'</span>';
+        else b.textContent=digital(s);
+        b.setAttribute('aria-label',trip?dock+'. '+describe(s):oral(s));
+      });
+      return trip?tripPrompt(oral(q.answer)):set?setPrompt(oral(q.answer)):readPrompt();
+    }
+    function help(){
+      if(!(free()||playing())||drag)return;
+      lamp.classList.remove('suggest');
+      if(free()){
+        tip.textContent='Bleue = heures · Rouge = minutes';
+        speak(describe(value)+' Il est '+oral(value)+'. La rouge sur le douze, c’est l’heure pile. Sur le six, c’est la demie.');
+        return;
+      }
+      const q=state.challenge,s=q.answer;
+      if(q.type==='settime'){
+        id('clock-ghost-short').setAttribute('transform',short(s));
+        id('clock-ghost-long').setAttribute('transform',long(s));
+        game.classList.add('clock-hint');
+        tip.textContent='Suis les pointillés.';
+        speak('Pour faire '+oral(s)+', mets la petite aiguille bleue '+blue(s)+' et la grande rouge '+red(s)+'.');
+      }else{
+        tip.textContent='La petite '+blue(s)+'.';
+        speak(describe(s)+(s%2?' Le six indique une demi-heure.':' Le douze indique une heure pile.'));
+      }
+    }
+    function check(i){
+      if(!playing()||drag)return;
+      const q=state.challenge,set=q.type==='settime';
+      if(set!==(i===undefined))return;
+      const choice=set?value:q.choices[i];
+      if(choice===q.answer){win();return;}
+      state.attempts++;
+      if(state.attempts>=2)lamp.classList.add('suggest');
+      if(!set)buttons.forEach((b,j)=>b.classList.toggle('retry',i===j));
+      const minutes=choice%2!==q.answer%2;
+      tip.textContent=minutes?'La grande '+red(q.answer)+'.':'La petite '+blue(q.answer)+'.';
+      speak(minutes?'Regarde la grande aiguille rouge. Elle doit être '+red(q.answer)+'.':
+        'Regarde la petite aiguille bleue. Elle doit être '+blue(q.answer)+'.');
+    }
+    function complete(q){
+      const trip=q.type==='departure';
+      lamp.disabled=true;
+      lamp.classList.remove('suggest');
+      game.classList.remove('platforms','clock-hint');
+      game.classList.add('solved');
+      id('clock-answers').hidden=true;
+      id('clock-controls').hidden=true;
+      id('clock-dial').hidden=false;
+      const dock=trip?'Quai '+(q.choices.indexOf(q.answer)+1):'';
+      title.textContent=(trip?dock+' · ':'Il est ')+digital(q.answer);
+      return trip?dock+' ! Départ à '+oral(q.answer)+'.':'Il est '+oral(q.answer)+'.';
+    }
+    function review(q){
+      return [small(q.answer),digital(q.answer),'Il est '+oral(q.answer)+'. '+describe(q.answer)];
+    }
+
+    // Les boutons sont équivalents à la manipulation directe. Une
+    // demi-heure ajoutée par le bouton reste dans l'heure sélectionnée.
+    function announce(){
+      if(free()){
+        tip.textContent=value%2?'Et demie !':'Heure pile !';
+        speak('Il est '+oral(value)+'.');
+      }else{
+        tip.textContent='Pense à valider.';
+        spoken='À toi de régler l’horloge sur '+oral(state.challenge.answer)+'. '+describe(value);
+      }
+    }
+    function adjust(step){
+      if(!movable()||drag||(!step&&!halves()))return;
+      paint(step?value+step:value^1);
+      announce();
+    }
+    for(const [name,step] of [['earlier',-2],['later',2],['half',0]])
+      id('clock-'+name).addEventListener('click',()=>adjust(step));
+    id('clock-check').addEventListener('click',()=>check());
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>check(i)));
+    lamp.addEventListener('click',help);
+
+    // Les coordonnées en pixels CSS sont ramenées au cadran de 320 unités.
+    // Les différences angulaires passent sans saut de 359° à 0° et inversement.
+    function polar(e){
+      const r=face.getBoundingClientRect(),scale=320/Math.min(r.width,r.height);
+      const x=(e.clientX-r.left-r.width/2)*scale,y=(e.clientY-r.top-r.height/2)*scale;
+      return {angle:wrap(Math.atan2(x,-y)*180/Math.PI,360),radius:Math.hypot(x,y)};
+    }
+    const delta=(to,from)=>wrap(to-from+180,360)-180;
+    function move(e){
+      if(!drag||drag.id!==e.pointerId||!movable())return;
+      const p=polar(e);
+      if(p.radius<14)return;
+      if(drag.hand==='numbers'){
+        paint(Math.round(p.angle/30)*2+(drag.start%2));
+      }else{
+        const step=delta(p.angle,drag.angle);
+        drag.total+=step===-180&&p.angle>drag.angle?180:step;
+        drag.angle=p.angle;
+        paint(drag.start+(drag.hand==='minutes'?Math.round(drag.total/180):2*Math.round(drag.total/30)));
+      }
+    }
+    function leave(e){
+      if(!drag||(e&&e.pointerId!==drag.id))return;
+      const {id:ptr,start}=drag;drag=null;
+      paint(start);
+      if(face.hasPointerCapture?.(ptr))face.releasePointerCapture(ptr);
+    }
+    face.addEventListener('pointerdown',e=>{
+      if(!movable()||drag||e.isPrimary===false||e.button!==0)return;
+      const {angle,radius}=polar(e);
+      if(radius<14||radius>159)return;
+      const m=Math.abs(delta(angle,180*(value%2))),h=Math.abs(delta(angle,value*15));
+      // La pointe de la grande aiguille reste accessible à midi, même
+      // lorsque les aiguilles sont superposées. Les nombres règlent l'heure.
+      const hand=radius>=99?'numbers':halves()&&m<24&&(radius>71||m<h)?'minutes':
+        h<29&&radius<84?'hours':'numbers';
+      e.preventDefault();
+      try{face.setPointerCapture(e.pointerId);}catch{return;}
+      drag={id:e.pointerId,start:value,angle,total:0,hand};
+      if(hand==='numbers')move(e);
+    });
+    face.addEventListener('pointermove',move);
+    face.addEventListener('pointerup',e=>{
+      if(!drag||drag.id!==e.pointerId)return;
+      move(e);
+      drag=null;
+      if(face.hasPointerCapture?.(e.pointerId))face.releasePointerCapture(e.pointerId);
+      announce();
+    });
+    for(const name of ['pointercancel','lostpointercapture'])face.addEventListener(name,leave);
+    for(const name of ['blur','resize','pagehide'])window.addEventListener(name,()=>leave());
+    return {levels,round,prepare,explore,complete,review,leave};
+  }
+  const clock=createClock();
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -9738,6 +10675,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('v-actions').hidden=!!edit;
       id('v-plume').disabled=!!edit;
       id('v-store').hidden=!moving;
+      const station=moving&&edit.key==='station';
+      id('v-station-clock').hidden=!station;
+      id('v-choice').hidden=station;
+      id('v-edit').classList.toggle('at-station',station);
       id('v-confirm').hidden=!preview;
       id('v-confirm').disabled=!preview || edit.target===null;
       if(edit){
@@ -9772,7 +10713,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function editHint(){
       if(!edit)return;
-      const text=edit.type==='move'?'Touche une autre place.':edit.target===null?'Choisis une place.':'Appuie sur Poser.';
+      const text=edit.type==='move'&&edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':edit.type==='move'?'Touche une autre place.':edit.target===null?'Choisis une place.':'Appuie sur Poser.';
       message(text,true,true);
     }
     function close(refocus=true){
@@ -10176,6 +11117,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
     if(state.page==='village')village.leave();
+    if(state.page==='clock')clock.leave();
     if(state.page==='tracing' && tracing)tracing.stop();
     if(state.page==='math')orchard.reset();
     if(state.page==='tens')pond.stop();
@@ -10189,6 +11131,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
     if(next==='letters'||next==='wordPicker')showNotebook();
+    if(next==='clockMenu')clock.levels();
     if(next==='trainMenu')train.levels();
     if(next==='marketMenu')market.levels();
     if(next==='reading')reader.levels();
@@ -10198,14 +11141,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader','market','train'].includes(next) || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market','train'].includes(next) || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
+      if(next==='clock')spoken=clock.explore();
       focusTitle(next);
-      spoken=next==='summary' ? renderSummary() : next==='album'?renderAlbum():screens[next].say;
+      if(next!=='clock')spoken=next==='summary' ? renderSummary() : next==='album'?renderAlbum():screens[next].say;
       if(next==='letters'||next==='wordPicker')spoken=pagePrompt(spoken);
       if(next==='welcome')narrator.stop();
       else narrator.read(spoken);
@@ -10216,6 +11160,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='clock' ? clock.round(activity)
       : kind==='train' ? train.round(activity)
       : kind==='market' ? market.round(activity)
       : kind==='reader' ? reader.round(activity)
@@ -10236,7 +11181,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='train'){
+    if(session.kind==='clock'){
+      spoken=clock.prepare(q);
+    } else if(session.kind==='train'){
       spoken=train.prepare(q);
     } else if(session.kind==='market'){
       spoken=market.prepare(q);
@@ -10310,7 +11257,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='train'){
+    if(session.kind==='clock'){
+      spoken=cheer+' '+clock.complete(q);
+    } else if(session.kind==='train'){
       spoken=cheer+' '+train.complete(q);
     } else if(session.kind==='market'){
       spoken=cheer+' '+market.complete(q);
@@ -10436,6 +11385,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
     narrator.read(spoken);
   });
+  let clockOrigin='counting';
+  function rememberClockOrigin(origin){
+    clockOrigin=origin;
+    id('clock-menu-back').setAttribute('aria-label','Retour au '+({album:'carnet',village:'village',counting:'calcul'})[origin]);
+  }
+  click('open-clock',()=>{rememberClockOrigin('counting');show('clockMenu');});
+  click('v-station-clock',()=>{rememberClockOrigin('village');show('clockMenu');});
+  click('clock-menu-back',()=>show(clockOrigin));
+  click('clock-back',()=>show('clockMenu'));
+  click('clock-free',()=>{session=null;show('clock');});
+  for(const stamp of clockKeys)click('open-'+stamp,()=>{
+    if(state.page==='album')rememberClockOrigin('album');
+    startRound('clock',stamp);
+  });
+  click('clock-next',()=>advance('clock'));
+  for(const n of [1,2])click('clock-level-'+n,()=>{
+    state.preferences.clockLevel=n;
+    clock.levels();savePreferences();
+    spoken=n===1?'Les heures piles. Choisis ton jeu.':'Les heures et les demi-heures. Choisis ton jeu.';
+    narrator.read(spoken);
+  });
   let trainOrigin='counting';
   function rememberTrainOrigin(origin){
     trainOrigin=origin;
@@ -10546,7 +11516,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('pagehide',narrator.stop);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) {
-      narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();
+      narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();clock.leave();
       if(state.page==='market')market.stop();
       if(state.page==='count' && state.phase==='playing')countingGame.pause();
       if(state.page==='box' && state.phase==='playing')tenBox.pause();
@@ -10559,6 +11529,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      clock:'clockMenu',clockMenu:clockOrigin,
       train:'trainMenu',trainMenu:trainOrigin,
       market:'marketMenu',marketMenu:marketOrigin,reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
