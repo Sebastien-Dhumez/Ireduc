@@ -1,6 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.6 • Les mots, les collections et la boîte de dix
+  Ireduc • Version 0.7 • Étape 8, carnet des réussites et relecture
+  Prochaine étape proposée, ajuster la difficulté du tracé
+  après des essais avec des enfants sur le cahier.
   Trois ateliers d’écriture, quatre activités mathématiques et le village.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
@@ -1150,6 +1152,215 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
  #box-actions,#box-done {align-self:center;gap:10px}
  #box-message {font-size:15px}
 }
+/* Le défilement dans la boutique ne doit pas masquer le focus sous le titre. */
+#v-panel {scroll-padding-top:clamp(72px,13vh,110px);scroll-padding-bottom:16px}
+#v-stock button:focus-visible {outline-width:3px;outline-offset:2px}
+#v-actions {gap:clamp(8px,1.8vw,22px)}
+#v-actions button:focus-visible {outline-width:3px;outline-offset:2px}
+#v-world .v-slot:focus-visible {outline:3px solid #073867;outline-offset:0;box-shadow:0 0 0 5px white}
+#v-info,#v-meal-caption {overflow-wrap:anywhere}
+#v-panel #v-earn {white-space:normal;height:auto;padding:.45em .8em}
+@media (max-width:380px) {
+ #v-stock {column-gap:8px}
+ #v-actions button {font-size:clamp(11px,3.38vw,13px)}
+}
+@media (max-width:380px) and (orientation:portrait) {
+ #count-collection {--ct-h:clamp(235px,calc(100 * var(--unit) - 368px),350px)}
+}
+@media (orientation:portrait) {
+ /* Laisser respirer les cinq rangées de parcelles sur un petit écran. */
+ #village {min-height:calc(480px + var(--dock) + env(safe-area-inset-bottom,0px))}
+}
+@media (max-height:520px) and (orientation:landscape) {
+ /* Cinq cibles de 48 px, quatre intervalles et les deux bords du coffret. */
+ #box-tray {min-width:min(100%,270px)}
+}
+@media (max-height:375px) and (min-width:490px) and (orientation:landscape) {
+ #village {min-height:calc(255px + var(--dock) + env(safe-area-inset-bottom,0px))}
+}
+
+/* Carnet à spirale, utilisable au clavier et au toucher. */
+#open-album {padding:0 .88em 0 .4em;font-size:clamp(18px,2.7vh,24px);-webkit-text-stroke:.018em;position:relative}
+#open-album svg {height:84%;width:auto;aspect-ratio:1}
+#open-album.filled:after {content:"";position:absolute;top:-3px;right:-3px;width:13px;height:13px;
+ background:#ff7f29;box-shadow:0 2px 3px #8f563829;border:3px solid white;border-radius:100%}
+#album {width:min(96%,924px);position:relative;isolation:isolate;border-color:#339edf;
+ border-width:clamp(5px,1vmin,9px);border-left-width:clamp(11px,2vmin,18px);
+ border-radius:clamp(24px,4vmin,40px);padding-left:calc(1.7 * var(--pad));gap:clamp(8px,1.45vh,18px);
+ background:repeating-linear-gradient(#fffdf5 0 29px,#e6f4f4 29px 30px);
+ box-shadow:inset 4px 0 0 #e4eee6,inset 0 -5px 0 #f4e3bf,0 6px 0 #1d6ca8,0 14px 0 #24658929,0 20px 37px #11406836}
+.rings {position:absolute;left:calc(-1 * clamp(16px,3.3vmin,34px));inset-block:9%;display:flex;flex-direction:column;justify-content:space-between}
+.rings i {width:clamp(24px,5.25vmin,52px);height:clamp(9px,1.9vmin,18px);border-radius:1em;border:1px solid #33789b;
+ background:linear-gradient(#8ce8ff,#fff 37%,#b4d7ec 65%,#74a6c4 90%);box-shadow:0 2px 1px #0e5974a3;position:relative}
+.rings i:before {content:"";position:absolute;right:-4px;top:-32%;height:165%;aspect-ratio:1;background:#28617e;border-radius:100%;z-index:-1}
+.album-top,#sticker-total,.stamp-stars,.stamp,.summary-hat,.links-end,.links-end button,#trophy button,.solution {
+ display:flex;align-items:center;justify-content:center}
+.album-top {gap:clamp(8px,2vw,25px)}
+#album-title {font-size:clamp(26px,min(6vw,5.5vh),52px);color:#154f83}
+#sticker-total {gap:.22em;padding:.1em .55em .1em .19em;color:#804015;border:2px solid #ffd36a;border-radius:999px;
+ background:#fff3be;white-space:nowrap;font-size:clamp(17px,3.1vh,28px);-webkit-text-stroke:.025em}
+#sticker-total svg {width:1.55em;height:1.55em;overflow:visible}
+.album-tip {font-size:clamp(16px,min(4.5vw,3vh),25px);color:#325d81}
+#stamp-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.3vmin,22px);margin:3px 0 7px}
+.stamp {--tile:#e5f6ff;--edge-color:#a0d4ef;--stamp-ink:#165386;--shadow-color:#83bad4;
+ flex-direction:column;gap:clamp(2px,.58vh,6px);border-radius:clamp(19px,3vmin,32px);border:2px dashed var(--edge-color);
+ color:var(--stamp-ink);padding:clamp(5px,1.1vh,12px) 2px;box-shadow:0 4px 0 var(--shadow-color);
+ background:linear-gradient(155deg,#ffffffb5,transparent 58%),var(--tile);transition:transform .18s}
+#stamp-math,#stamp-count,#stamp-box,#stamp-tens {--tile:#fff2d6;--edge-color:#ffca81;--shadow-color:#ecac6c;--stamp-ink:#884316}
+.stamp .sticker {width:min(80%,clamp(70px,15vh,143px));height:auto;overflow:visible;transform:rotate(-4deg);filter:drop-shadow(0 3px 1px #24396d22)}
+.stamp:nth-child(even) .sticker {transform:rotate(5deg)}
+.stamp-name {font-size:clamp(16px,min(2.9vw,2.85vh),25px);-webkit-text-stroke:.024em}
+.stamp-stars {width:100%;gap:1%}
+.stamp-stars svg {width:min(17%,3vh,29px);height:auto}
+.unlit {filter:grayscale(1);opacity:.37}
+.stamp.collected {background:linear-gradient(#fffeeb,#fff3b7);--shadow-color:#e6a543;--stamp-ink:#77400b;border:2px solid #ffc549}
+.stamp.collected .sticker {animation:popstar .45s both}
+#album-gift {--tile:#f2e7ff;--stamp-ink:#5c3793;--edge-color:#bb9ae8;--shadow-color:#ac8bda}
+#album-gift:disabled {box-shadow:none;border-style:solid}
+#album-gift:enabled {--tile:#d8fff1;--stamp-ink:#006650;--edge-color:#66dcb6;--shadow-color:#51b6a2;border-style:solid}
+#album-gift .sticker {transform:none}
+#gift-caption {font-size:clamp(14px,2.25vh,21px)}
+#album-save {font-size:16px;color:#8a352e}
+@media (hover:hover) and (pointer:fine) {
+ .stamp:enabled:hover,#trophy button:hover,.links-end button:hover {transform:translateY(-3px)}
+}
+.stamp:enabled:active,#trophy button:active,.links-end button:active {transform:translateY(3px)}
+@media(max-width:600px),(max-height:520px){
+ #open-album {padding:0;width:var(--bar)}
+ #open-album span {display:none}
+}
+@media(max-width:620px) and (orientation:portrait){
+ #stamp-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,1.65vh,16px)}
+ #album {--pad:clamp(9px,2.9vw,15px);width:98%;gap:8px}
+ .stamp {padding:clamp(3px,.64vh,8px) 0}
+ .stamp-name {font-size:clamp(15px,4.2vw,21px)}
+ .stamp .sticker {width:clamp(46px,calc((100svh - 490px) / 4),110px)}
+ .stamp-stars svg {width:min(15%,2.4vh)}
+ #sticker-total {font-size:clamp(15px,4.3vw,20px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #album {width:min(97%,820px);--pad:10px;gap:5px}
+ #album .album-top {gap:12px}
+ #album-title {font-size:24px}
+ #sticker-total {font-size:16px}
+ .album-tip {font-size:16px}
+ #stamp-grid {gap:10px;margin:2px 0}
+ .stamp {padding:3px 1px;gap:1px}
+ .stamp .sticker {width:clamp(41px,calc((100svh - 306px) * .5),93px)}
+ .stamp-name {font-size:clamp(14px,2.5vw,18px)}
+ .stamp-stars svg {width:clamp(13px,3.8vh,19px)}
+}
+@media(orientation:landscape) and (max-height:386px){
+ #album {grid-template-columns:auto minmax(0,1fr);align-items:center}
+ #album .album-top {flex-direction:column;gap:6px;grid-column:1;align-self:end}
+ #album-title {font-size:19px}
+ #album-tip {max-width:90px;grid-column:1;align-self:start;font-size:15px;justify-self:center}
+ #stamp-grid {grid-row:1/3;grid-column:2}
+ .stamp-name {font-size:14px}
+ #gift-caption {font-size:12px}
+ #album-save {grid-column:1/-1}
+}
+@media(max-width:515px) and (orientation:landscape){
+ #album {grid-template-columns:minmax(0,1fr)}
+ #album .album-top {flex-direction:row}
+ #album-tip {max-width:none}
+ #stamp-grid {grid-column:1;grid-row:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* Un geste peut être repris sans effacer le reste du mot. */
+#trace-actions {gap:clamp(9px,1.8vw,20px)}
+#trace-actions .action {padding-inline:.83em;font-size:clamp(18px,min(4.1vw,3.75vh),31px)}
+#trace-actions button {max-width:none}
+#undo-ink {background:#f1edff;color:#6643a4;box-shadow:0 5px #c7b9ee}
+@media(max-width:599px){
+ #trace-actions #undo-ink {padding:0;width:var(--key)}
+ #undo-ink span {display:none}
+ #undo-ink svg {width:1.3em;height:1.3em}
+ #trace-actions .action {font-size:clamp(16px,4.7vw,22px);padding-inline:.55em}
+}
+@media(max-width:360px) {
+ #trace-actions #undo-ink {width:48px}
+ #trace-actions .action {padding-inline:.45em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #trace-actions {display:grid;grid-template-columns:1fr 1fr;width:100%;gap:11px 9px}
+ #trace-actions #undo-ink,#trace-actions #clear-ink {font-size:0;padding:0;width:100%;height:48px}
+ #trace-actions #undo-ink svg,#trace-actions #clear-ink svg {width:25px;height:25px}
+ #trace-actions #validate {grid-column:1/-1;font-size:18px}
+}
+/* Les étoiles du bilan permettent de relire chaque solution. */
+#summary {width:min(100%,650px);gap:clamp(12px,2.3vh,24px);--key:clamp(50px,7.8vh,68px)}
+.summary-hat {gap:clamp(6px,1.4vw,16px);width:100%}
+.summary-hat .champ {width:min(31%,19vh);height:auto}
+#summary .summary-hat p {font-size:clamp(18px,min(4.3vw,3.8vh),29px)}
+#summary h2 {font-size:clamp(30px,min(8vw,6.6vh),53px)}
+#review {width:100%;min-width:0}
+#trophy {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.7vw,14px)}
+#trophy button {padding:4px 1px 9px;min-width:0;min-height:56px;gap:4px;flex-direction:column;border:2px solid #ffdc80;
+ border-radius:19px;box-shadow:0 4px #f4c561;background:linear-gradient(white 26%,#fff5cd);transition:transform .18s}
+#trophy button[aria-pressed=true] {border-color:#1681c6;box-shadow:0 4px #1681c6;background:#dcf7ff}
+#trophy .review-star {width:min(77%,7vh,59px);height:auto;animation:popstar .45s both}
+#trophy button:nth-child(2) .review-star {animation-delay:.09s}
+#trophy button:nth-child(3) .review-star {animation-delay:.18s}
+#trophy button:nth-child(4) .review-star {animation-delay:.27s}
+#trophy button:nth-child(5) .review-star {animation-delay:.36s}
+#trophy .solution {width:100%;flex-direction:column;font-size:clamp(13px,min(3.9vw,2.9vh),24px);line-height:1.16;white-space:nowrap}
+#trophy .solution b {color:#007354;font-weight:700;-webkit-text-stroke:.033em}
+#trophy .solution svg {width:92%;height:clamp(26px,5.2vh,49px);color:#155a98;animation:none}
+#summary #review-line {font-size:clamp(16px,min(4.8vw,3vh),25px);color:#20557b;margin-top:clamp(10px,1.8vh,19px)}
+.links-end {width:100%;gap:12px}
+.links-end button {background:#e8f7ff;border:2px solid #b2dffa;border-radius:22px;gap:.45em;
+ color:#145584;box-shadow:0 3px #81bfde;min-height:55px;padding:4px;flex:1;transition:transform .18s;
+ font-size:clamp(16px,min(3.85vw,2.8vh),23px);line-height:1.1}
+.links-end #summary-village {color:#12654e;background:#e1ffed;border-color:#91e8c1;box-shadow:0 3px #5ec5ab}
+.links-end svg {width:clamp(45px,7.5vh,80px);height:auto}
+.end-actions {margin-top:0}
+@media(max-width:540px){
+ #summary {padding-inline:7px}
+ #trophy button {border-radius:14px}
+ #trophy .solution {font-size:clamp(12px,3.75vw,20px)}
+ #summary .links-end {gap:8px}
+ .links-end button {gap:3px;border-radius:16px;font-size:clamp(15px,4.1vw,20px)}
+ .links-end svg {width:clamp(39px,11vw,54px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #summary {grid-template-columns:1fr;gap:10px;width:min(100%,620px)}
+ #summary .summary-hat {gap:6px}
+ #summary .summary-hat .champ {width:66px}
+ #summary .summary-hat>div {display:flex;align-items:center;gap:12px}
+ #summary h2 {font-size:24px}
+ #summary .summary-hat p {font-size:18px}
+ #trophy button {gap:1px;padding:2px 1px 4px;border-radius:14px}
+ #trophy .review-star {width:27px}
+ #trophy .solution {font-size:15px}
+ #trophy .solution svg {height:31px}
+ #summary #review-line {margin-top:7px;font-size:16px}
+ .links-end svg {width:39px}
+ .links-end button {padding:1px;min-height:48px;font-size:16px}
+ .end-actions {gap:12px}
+ #summary .end-actions .action {font-size:17px}
+}
+@media(max-height:383px) and (orientation:landscape){
+ #summary {grid-template-columns:minmax(0,1fr) 145px;gap:10px 14px;width:min(100%,704px)}
+ .summary-hat {grid-column:1;grid-row:1}
+ #summary #review {grid-column:1;grid-row:2/4}
+ #summary .links-end {grid-column:2;grid-row:1/3;flex-direction:column;gap:9px}
+ .links-end button {width:100%}
+ #summary .end-actions {grid-column:2;grid-row:3;gap:8px;display:grid;grid-template-columns:1fr 1fr}
+ #summary .end-actions .action {padding:0;font-size:15px}
+ #summary .end-actions svg {display:none}
+}
+/* Quatre rangées lisibles avant le bas de l’écran en portrait.
+   Le carnet peut toujours grandir lorsqu’un avertissement est affiché. */
+@media(max-width:620px) and (orientation:portrait){
+ .stamp .sticker {width:clamp(38px,calc(25svh - 111px - 6vw),110px)}
+}
+@media(max-width:620px) and (max-height:610px) and (orientation:portrait){
+ .stamp {padding:3px 0;gap:1px}
+}
+@media(max-width:360px) {
+ #trophy .solution span {word-spacing:-.08em}
+}
+
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
 @keyframes drift {0%,100%{transform:translate(0,-5px) rotate(3deg)}50%{transform:translate(-8px,12px) rotate(-6deg)}}
@@ -1758,6 +1969,69 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <path d="M-3 19C-17 8-20-5-13-15Q-15 9 10 12Q8 16 3 19" fill="#8d326f" opacity=".25"/>
  <ellipse cx="-8" cy="-11" rx="4.3" ry="7" transform="rotate(26 -8 -11)" fill="white" opacity=".65"/>
 </g>
+<linearGradient id="note-bg" x2="0.3" y2="1">
+ <stop stop-color="#6ce2fb"/><stop offset="1" stop-color="#2aa3ef"/>
+</linearGradient>
+<linearGradient id="note-wire" x2="0" y2="1">
+ <stop stop-color="#bffbff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#91c5de"/>
+</linearGradient>
+<g id="note-loop">
+ <circle r="5.6" fill="#1768a6"/>
+ <path d="M-14 3C-18-4-10-6 0-1" fill="none" stroke="#1b648a" stroke-linecap="round" stroke-width="8"/>
+ <path d="M-14 2C-18-5-10-7 0-2" fill="none" stroke="url(#note-wire)" stroke-linecap="round" stroke-width="5.7"/>
+</g>
+<g id="note-art" transform="rotate(-9 50 50)" stroke-linejoin="round">
+ <rect x="17" y="12" width="72" height="80" rx="12" fill="#227eb8" stroke="#195e93" stroke-width="3"/>
+ <rect x="19" y="12" width="68" height="76" rx="10" fill="#fff9dc"/>
+ <path d="M61 74H76V97L68 91L61 97Z" fill="#ff5772" stroke="#c23756" stroke-width="2.4"/>
+ <rect x="16" y="6" width="73" height="75" rx="11" fill="url(#note-bg)" stroke="#1167a6" stroke-width="3"/>
+ <path d="M28 10H77Q85 10 85 19" fill="none" stroke="#bafcff" stroke-width="4" stroke-linecap="round"/>
+ <path d="M33 8V79" fill="none" stroke="#1287c7" stroke-width="2.4"/>
+ <use href="#note-loop" x="23" y="23"/><use href="#note-loop" x="23" y="44"/><use href="#note-loop" x="23" y="65"/>
+ <circle cx="60" cy="44" r="22.2" fill="#fff" stroke="#1899ce" stroke-width="1.6"/>
+ <use href="#star-art" transform="translate(40 23.6) scale(.8)"/>
+</g>
+<g id="seal-art">
+ <path d="M0-57Q12-66 23-53Q37-57 43-41Q58-37 55-22Q67-12 57 0Q67 12 54 23Q57 39 42 43Q36 58 22 54Q12 67 0 57Q-12 67-22 54Q-37 58-43 42Q-57 37-54 21Q-67 12-57 0Q-67-12-54-22Q-57-37-43-42Q-37-57-22-54Q-12-66 0-57Z" fill="#ffd443" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+ <circle r="49" fill="#fff3ac" stroke="#e69428" stroke-width="2" stroke-dasharray="3 4" stroke-linecap="round"/>
+</g>
+<g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
+ <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
+ <path d="M18 86A42 57 0 0 1 102 86H78A18 30 0 0 0 42 86Z" fill="#ffe84a"/>
+ <path d="M24 86A36 50 0 0 1 96 86H78A18 30 0 0 0 42 86Z" fill="#51e587"/>
+ <path d="M30 86A30 43 0 0 1 90 86H78A18 30 0 0 0 42 86Z" fill="#23c6ff"/>
+ <path d="M36 86A24 36 0 0 1 84 86H78A18 30 0 0 0 42 86Z" fill="#a177ff"/>
+ <path d="M42 86A18 30 0 0 1 78 86" fill="none" stroke="#6651c0" stroke-width="2.5"/>
+ <path d="M8.5 83Q10 51 24 33L44 39L22 83M68 19Q76 21 82 25L60 54Q53 55 48 61Z" fill="#fff" opacity=".18"/>
+ <path d="M83 25Q111 46 112 83H79Q77 64 68 58Q90 57 83 25" fill="#9b2587" opacity=".15"/>
+ <path d="M24 42Q37 22 56 20M63 20L66 20.5" stroke="#ffdec0" stroke-width="3.1" fill="none"/>
+ <path d="M39 14L34 7M51 9L50 4M79 14L83 8" stroke="#fffbea" stroke-width="4" fill="none"/>
+ <g fill="#fff789" stroke="#ffaf28" stroke-width="2">
+  <path d="M13 18Q14 29 22 30Q14 31 13 41Q11 31 3 30Q11 29 13 18Z"/>
+  <path d="M102 7Q104 19 114 21Q104 22 102 34Q100 22 90 21Q100 19 102 7Z"/>
+ </g>
+ <path d="M60 56V67" fill="none" stroke="#ea8117" stroke-width="4"/>
+ <path d="M60 56V67" fill="none" stroke="#ffe661" stroke-width="1.7"/>
+ <path d="M57 64Q60 58 63 64L66 70L73 71Q78 72 74 77L69 81L70 88Q71 94 65 91L60 88L55 91Q49 94 50 88L51 81L46 77Q42 72 47 71L54 70Z" fill="#ffc523" stroke="#dc721c" stroke-width="2.4"/>
+ <path d="M58 64Q60 61 62 65L65 71L72 72Q69 82 52 85L53 80L47 75Q45 73 48 72L55 71Z" fill="#ffee55"/>
+ <path d="M49 75L56 73L59 67" stroke="#fffde6" stroke-width="3" fill="none"/>
+ <g id="vd-rain-cloud">
+  <path d="M4 94C1 85 6 79 13 79C15 61 38 62 40 77C55 77 60 98 46 103Q42 105 38 104Q30 110 20 105Q8 107 4 94Z" fill="#c1e6ff" stroke="#458bcf" stroke-width="2.6"/>
+  <path d="M5 89Q5 80 14 80C17 63 37 63 39 79Q53 79 52 92Q46 101 36 98Q28 104 20 99Q8 101 5 89Z" fill="#fff"/>
+  <path d="M17 79Q20 69 29 70" fill="none" stroke="#e4f7ff" stroke-width="3.1"/>
+  <ellipse cx="13" cy="93" rx="5.1" ry="3.1" fill="#ff99b1"/>
+  <ellipse cx="43" cy="93" rx="5.1" ry="3.1" fill="#ff99b1"/>
+  <path d="M24 91Q28 97 32 91" fill="none" stroke="#25477d" stroke-width="2.8"/>
+ </g>
+ <use href="#vd-rain-cloud" x="64"/>
+ <g fill="#25477d">
+  <ellipse cx="18" cy="86" rx="3.1" ry="4.3"/>
+  <ellipse cx="38" cy="86" rx="3.1" ry="4.3"/>
+ </g>
+ <circle cx="17.3" cy="84.5" r="1.2" fill="#fff"/><circle cx="37.3" cy="84.5" r="1.2" fill="#fff"/>
+ <path d="M79 88Q82.5 81 86 88M98 88Q101.5 81 105 88" fill="none" stroke="#25477d" stroke-width="3.2"/>
+</g>
 <g id="v-balloons">
  <path d="M37 48Q62 67 60 99M60 44V99M87 52Q64 68 60 99" stroke="#985445" stroke-width="2.6" fill="none"/>
  <use href="#vh-balloon" transform="translate(32 40) rotate(-17)" color="#fc5477"/>
@@ -2270,6 +2544,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg>
     <span id="points">0</span>
    </div>
+   <button id="open-album" class="tool" type="button" aria-label="Mon carnet" title="Mon carnet">
+     <svg aria-hidden="true" viewBox="0 0 100 100"><use href="#note-art"/></svg>
+     <span>Mon carnet</span>
+   </button>
  </div>
  <div class="tools">
   <button id="repeat" class="tool" type="button" aria-label="Réécouter" title="Réécouter" hidden>
@@ -2466,17 +2744,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </div>
    <p class="feedback" role="status" id="trace-message"></p>
    <div id="trace-actions">
+     <button type="button" class="action soft" id="undo-ink" aria-label="Annuler le dernier trait" title="Annuler le dernier trait" disabled>
+       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 5L4 13L12 21M5 13H19C30 13 32 27 16 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+       <span>Annuler</span>
+     </button>
      <button type="button" class="action soft" id="clear-ink"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20L19 4Q21 2 23 4L29 10Q31 12 29 14L15 28H11L4 22Z" fill="#fd9c9b" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 12L22 22M14 28H29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Effacer</button>
      <button type="button" class="action go" id="validate"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17L13 25L27 8" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Valider</button>
    </div>
    <div class="finish" id="trace-done" hidden><button type="button" id="trace-next" class="action go"><span id="trace-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button></div>
  </section>
 
+ <section id="album" class="board" aria-labelledby="album-title" hidden>
+   <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="album-top">
+     <h2 tabindex="-1" id="album-title">Mon carnet</h2>
+     <div id="sticker-total" role="img" aria-label="0 image sur 7">
+       <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#seal-art" transform="translate(60 60) scale(.92)"/><use href="#star-art" transform="translate(25 23) scale(1.4)"/></svg>
+       <span id="sticker-count">0 / 7</span>
+     </div>
+   </div>
+   <p class="album-tip" id="album-tip">5 étoiles par image</p>
+   <div id="stamp-grid">
+     <button type="button" class="stamp" id="stamp-trace"></button>
+     <button type="button" class="stamp" id="stamp-copy"></button>
+     <button type="button" class="stamp" id="stamp-words"></button>
+     <button type="button" class="stamp" id="stamp-math"></button>
+     <button type="button" class="stamp" id="stamp-tens"></button>
+     <button type="button" class="stamp" id="stamp-count"></button>
+     <button type="button" class="stamp" id="stamp-box"></button>
+     <button type="button" id="album-gift" class="stamp" disabled>
+       <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rainbow"/></svg>
+       <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
+       <span id="gift-caption">7 images</span>
+     </button>
+   </div>
+   <p id="album-save" role="status" hidden>Ce navigateur ne garde pas les progrès.</p>
+ </section>
  <section id="summary" class="board" hidden aria-labelledby="summary-title">
-   <svg class="champ" viewBox="0 0 400 274" aria-hidden="true"><use href="#plume"/><use href="#shine" transform="translate(70 57) scale(1.2)"/><use href="#shine" transform="translate(325 45) scale(.8)"/></svg>
-   <h2 id="summary-title" tabindex="-1">Bravo&nbsp;!</h2>
-   <div class="progress" id="trophy" aria-hidden="true"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
-   <p>Tu as gagné 5 étoiles&nbsp;!</p>
+   <div class="summary-hat">
+     <svg class="champ" viewBox="0 0 400 274" aria-hidden="true"><use href="#plume"/><use href="#shine" transform="translate(70 57) scale(1.2)"/><use href="#shine" transform="translate(325 45) scale(.8)"/></svg>
+     <div><h2 id="summary-title" tabindex="-1">Bravo&nbsp;!</h2><p>Tu as gagné 5 étoiles&nbsp;!</p></div>
+   </div>
+   <div id="review">
+     <div id="trophy" role="group" aria-label="Mes cinq réussites"></div>
+     <p id="review-line" role="status"></p>
+   </div>
+   <div class="links-end">
+    <button id="summary-album" type="button"><span id="award-picture"></span><span id="award-text">Mon carnet</span></button>
+    <button id="summary-village" type="button"><svg aria-hidden="true" viewBox="0 0 308 218"><use href="#vh-town"/></svg><span id="summary-village-name">Village</span></button>
+   </div>
    <div class="end-actions">
     <button id="again" class="action go" type="button"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5L27 16L7 27Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg> Encore</button>
     <button id="choose-again" class="action soft" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg> Choisir</button>
@@ -3088,6 +3404,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Les phrases destinées à l’oral sont indépendantes des libellés visuels.
   const screens = {
+    album: { title:'album-title',say:'Mon carnet. Touche un animal pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
     choose: { title: 'choice-title', say: 'Tu veux écrire ou compter ?' },
@@ -3117,7 +3434,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     chick:['Poussin',2,'pets'],rabbit:['Lapin',4,'pets'],
     cat:['Chat',4,'pets'],pup:['Chiot',5,'pets'],
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
-    balloons:['Ballons',0,'gift']
+    balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -3136,14 +3453,145 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return {slots,box,meals};
   }
 
+  // Le carnet suit les défis réussis, tous essais confondus. Aucun nom,
+  // tracé ni détail des erreurs n'est sauvegardé. Dépenser une étoile au
+  // village ne retire jamais un autocollant à l'enfant.
+  const stampInfo={
+    trace:['Je trace','Je suis le tracé','rabbit','le lapin'],
+    copy:['Je recopie','Je recopie','cat','le chat'],
+    words:['Les mots','J’attache les lettres','fox','le renard'],
+    math:['Je calcule','Je calcule','chick','le poussin'],
+    tens:['De 10 en 10','De dix en dix','plume','Plume'],
+    count:['Combien ?','Combien ?','sheep','le mouton'],
+    box:['Fais 10','Fais dix','pup','le chiot']
+  };
+  const stampKeys=Object.keys(stampInfo);
+  function loadAlbum(raw){
+    const album={};
+    for(const k of stampKeys){
+      const n=raw?.[k];
+      album[k]=Number.isInteger(n) && n>=0 && n<=5 ? n : 0;
+    }
+    return album;
+  }
+  function filledCount(){
+    return stampKeys.filter(k=>state.preferences.album[k]===5).length;
+  }
+  function rememberWin(){
+    const {album,village}=state.preferences, k=session.stamp;
+    if(album[k]===5)return;
+    ++album[k];
+    if(album[k]!==5)return;
+    session.newSticker=true;
+    // Un seul passage de 4 à 5. On ajoute le cadeau avant l'enregistrement
+    // du défi, y compris si l'enfant quitte avant la fin de la série.
+    if(filledCount()===stampKeys.length && !village.box.rainbow && !village.slots.includes('rainbow')){
+      village.box.rainbow=1;
+      session.prize=true;
+    }
+  }
+
+  function sticker(key,earned){
+    const picture=stampInfo[key][2];
+    const animal=picture==='plume'?
+      '<use href="#plume" transform="translate(2 19) scale(.29)"/>':
+      '<use href="#v-'+picture+'" transform="translate(7 5) scale(.89)"/>';
+    const outline=earned?
+      '<use href="#seal-art" transform="translate(60 60) scale(.95)"/>':
+      '<circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity=".44" stroke-width="2.5" stroke-dasharray="4.3 5.6" fill="white" fill-opacity=".72"/>';
+    const tick=earned?'<circle cx="100" cy="95" r="17" fill="#009d6b" stroke="white" stroke-width="4"/>'+
+      '<path d="M92 95l6 6 11-13" stroke="white" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'';
+    return '<svg class="sticker" aria-hidden="true" viewBox="0 0 120 120">'+outline+animal+tick+'</svg>';
+  }
+  function renderAlbum(){
+    const n=filledCount(), gift=id('album-gift'), full=n===stampKeys.length;
+    id('sticker-count').textContent=n+' / '+stampKeys.length;
+    id('sticker-total').setAttribute('aria-label',n+(n>1?' images':' image')+' sur sept');
+    for(const key of stampKeys){
+      const button=id('stamp-'+key), count=state.preferences.album[key], earned=count===5;
+      const [short,title,,name]=stampInfo[key];
+      button.classList.toggle('collected',earned);
+      button.setAttribute('aria-label',title+'. '+(earned?'Image gagnée, '+name+'.':count+' sur 5 pour gagner '+name+'.'));
+      const row=Array.from({length:5},(_,i)=>'<svg viewBox="0 0 50 51" aria-hidden="true" class="'+(count>i?'lit':'unlit')+'"><use href="#star-art"/></svg>').join('');
+      button.innerHTML=sticker(key,earned)+'<span class="stamp-name">'+short+'</span><span class="stamp-stars">'+row+'</span>';
+    }
+    const inBox=!!state.preferences.village.box.rainbow;
+    gift.disabled=!full;
+    id('album-tip').textContent=full?'Les 7 images sont à toi !':'5 étoiles par activité = 1 image';
+    id('gift-name').textContent=full?'Au village !':'Arc-en-ciel';
+    id('gift-caption').textContent=!full?'7 images':inBox?'Dans le coffre':'Au jardin';
+    gift.setAttribute('aria-label',!full?'Sept images pour gagner l’arc-en-ciel.':inBox?
+      'Voir mon arc-en-ciel dans le coffre du village.':'Voir mon arc-en-ciel au village.');
+    id('album-save').hidden=!temporary;
+    return full?'Ton carnet est complet ! '+(inBox?'Ton arc-en-ciel est dans le coffre du village.':'Ton arc-en-ciel décore le village.'):
+      (n ? 'Tu as '+(n===1?'une image':words[n]+' images')+'. ':'')+
+      'Touche un animal. Gagne cinq étoiles dans son activité pour avoir son image. Avec les sept images, tu gagneras un arc-en-ciel pour ton village !';
+  }
+
+  // Bilan à écouter. Les cinq cartes viennent de la série jouée. Relire une
+  // solution ne modifie ni le score, ni la difficulté, ni le tirage suivant.
+  function reviewItem(kind,q) {
+    if(kind==='tracing'){
+      const word=q.length>1;
+      return [word?wordIcon(q):letterIcon(q), word?'Le mot « '+q+' »':'La lettre « '+q+' »',word?wordPhrases[q]:'La lettre '+q+'.'];
+    }
+    if(kind==='tens'){
+      const n=q.answer/10;
+      return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
+    }
+    if(kind==='count')return countingGame.review(q);
+    const box=kind==='box';
+    const a=box?q.fixed:q.a, b=box?10-a:q.b, c=box?10:q.answer;
+    const add=box||isAddition(q);
+    const task=a+(add?' + ':' − ')+b;
+    return ['<span>'+task+'</span><b>= '+c+'</b>',task+' = '+c,
+      words[a]+(add?' plus ':' moins ')+words[b]+' égale '+words[c]+'.'];
+  }
+  function renderSummary(){
+    const prize=session.prize, k=session.stamp;
+    const stampName=stampInfo[k][3];
+    id('award-picture').innerHTML=prize?'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rainbow"/></svg>':sticker(k,true);
+    id('award-text').textContent=prize?'Arc-en-ciel gagné !':session.newSticker?'Image gagnée !':'Mon carnet';
+    id('summary-album').setAttribute('aria-label','Mon carnet. Image gagnée, '+stampName+'. '+filledCount()+' sur sept.');
+    id('summary-village-name').textContent=prize?'Mon coffre':'Village';
+    const solutions=session.questions.map(q=>reviewItem(session.kind,q));
+    const cards=id('trophy');
+    cards.replaceChildren();
+    function select(i){
+      if(state.page!=='summary')return;
+      const [,label,audio]=solutions[i];
+      for(const [j,el] of Array.from(cards.children).entries())el.setAttribute('aria-pressed',String(i===j));
+      id('review-line').textContent=label;
+      spoken=audio;
+      narrator.read(spoken);
+    }
+    solutions.forEach(([icon,label],i)=>{
+      const b=document.createElement('button');
+      b.type='button';
+      b.id='review-'+i;
+      b.setAttribute('aria-pressed','false');
+      b.setAttribute('aria-label','Revoir le défi '+(i+1)+'. '+label);
+      b.innerHTML='<svg class="review-star" aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg>'+
+        '<span class="solution">'+icon+'</span>';
+      b.addEventListener('click',()=>select(i));
+      cards.append(b);
+    });
+    id('review-line').textContent='Touche une étoile pour revoir.';
+    const reward=prize?'Tu as les sept images ! Ton arc-en-ciel est dans le coffre du village.':
+      session.newSticker?'Tu gagnes une image pour ton carnet. Voici '+stampName+' !':'Touche une étoile pour revoir ta réponse.';
+    return roundOver()+' '+reward;
+  }
+
+  let temporary=false;
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
-    const defaults = { village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
+    const defaults = { album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
       writingLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
       defaults.village=loadGarden(data.village);
+      defaults.album=loadAlbum(data.album);
       if (Number.isSafeInteger(data.stars) && data.stars >= 0) defaults.stars = data.stars;
       if (typeof data.sound === 'boolean') defaults.sound = data.sound;
       if (typeof data.voiceKey === 'string' && data.voiceKey.length <= 512) defaults.voiceKey = data.voiceKey;
@@ -3152,7 +3600,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if ([10,20].includes(data.mathLimit)) defaults.mathLimit = data.mathLimit;
       if ([1,2,3].includes(data.writingLevel)) defaults.writingLevel = data.writingLevel;
       if ([10,20,59,100].includes(data.countLimit)) defaults.countLimit = data.countLimit;
-    } catch { /* En mémoire pour la durée de la session. */ }
+    } catch { temporary=true; }
     return defaults;
   }
   const state = {
@@ -3161,7 +3609,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   };
   function savePreferences() {
     try { window.localStorage.setItem(storageKey, JSON.stringify(state.preferences)); }
-    catch { return false; }
+    catch { temporary=true;return false; }
+    temporary=false;
     return true;
   }
 
@@ -3367,6 +3816,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const first = state.page === 'welcome';
     const {sound, stars} = state.preferences;
     id('home').hidden = first;
+    id('open-album').hidden=!first;
+    id('open-album').classList.toggle('filled',first && !!state.preferences.village.box.rainbow);
     id('voice-open').hidden = !first;
     id('repeat').hidden = first;
     id('sound').setAttribute('aria-pressed', String(sound));
@@ -3978,12 +4429,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
     // Distinguer une tentative de détail d’une reprise du corps de lettre.
     // Les coordonnées originelles restent intactes pendant la correction.
-    function splitInk(model,strokes) {
+    function splitInk(model,strokes,r) {
       const body=[],details=[];
-      for (const line of strokes) {
+      for (const [i,line] of strokes.entries()) {
         if (!line.length) continue;
         const short=length(line)<(model.letter==='i' ? .68 : 2.1);
-        if (model.extra.length && body.length && short &&
+        // Une reprise en haut du o ou du t peut être aussi courte que
+        // la barre. Si le trait se poursuit, le laisser dans le corps.
+        const next=strokes[i+1];
+        const resumed=model.extra.length && short && line.length>1 && body.length && (
+          dist(last(last(body)),line[0])<=1.5*r || (next?.length && length(next)>=2.1 && dist(last(line),next[0])<=1.5*r)
+        );
+        if (model.extra.length && body.length && short && !resumed &&
            (details.length || line.every(p=>p.y<-.72))) details.push(line);
         else if (line.length>1) body.push(line);
       }
@@ -4017,6 +4474,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       return false;
     }
 
+    // Si la petite boucle du e est décalée, son aire projetée autour
+    // du modèle peut être sous-estimée. Vérifier alors un vrai croisement
+    // de l’encre, dans le bon sens et avec une forme assez arrondie.
+    function hasSmallLoop(lines,center,r,width) {
+      const cross=(a,b,c,d)=>(b.x-a.x)*(d.y-c.y)-(b.y-a.y)*(d.x-c.x);
+      for(const line of lines){
+        const points=resample(line);
+        for(let i=1;i<points.length;i++){
+          const a=points[i-1],b=points[i];
+          if(dist(a,center)>1.5*r)continue;
+          for(let j=i+3;j<points.length;j++){
+            const c=points[j-1],d=points[j];
+            if(dist(c,center)>1.5*r)continue;
+            const det=cross(a,b,c,d);
+            if(Math.abs(det)<1e-8)continue;
+            const t=cross(a,c,c,d)/det,u=cross(a,c,a,b)/det;
+            if(t<0||t>1||u<0||u>1)continue;
+            const o=mix(a,b,t);
+            let area=0;
+            for(let k=i+1;k<j;k++)area+=cross(o,points[k-1],o,points[k])/2;
+            const perimeter=length([o,...points.slice(i,j),o]);
+            if(area<=-.012*width && -area>=.025*perimeter**2)return true;
+          }
+        }
+      }
+      return false;
+    }
+
     // Correction du corps de lettre. Une seule projection par échantillon,
     // parmi les segments proches du jalon actuellement recherché.
     function checkBody(m,lines,amount,settings,r,level) {
@@ -4039,7 +4524,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           const p=samples[i], d=i?dist(p,samples[i-1]):0;
           top=Math.min(top,p.y); bottom=Math.max(bottom,p.y);
           const target=marks[Math.min(stage,marks.length-1)];
-          const ceiling=Math.min(progress+1.5*r,target.s+rules.step);
+          // À un demi-tour (p, t, a), le crayon peut repartir avant la
+          // pointe exacte. Chercher sur les deux branches dans le rayon,
+          // sans dépasser le prochain jalon ni créditer le vide.
+          const ceiling=Math.min(progress+2*r,target.s+rules.step);
           let found=null;
           for (let j=1;j<path.length;j++) {
             const a=path[j-1], b=path[j];
@@ -4069,7 +4557,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           prior=s;
           progress=Math.max(progress,s);
           const final=stage===marks.length-1;
-          if (stage<marks.length && s>=target.s-r*(final?1.5:.78) &&
+          if (stage<marks.length && s>=target.s-r*(final?1.5:1) &&
               dist(p,target)<=(final?1.5*r:r)) stage++;
           if (round && stage>=4 && dist(p,path[0])<=r) closed=true;
         }
@@ -4079,7 +4567,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (separated) result.hint='Efface et trace sans sauter.';
       else if (round && (area>-.22*m.width || !closed)) result.hint=stage<2?'Tourne vers la gauche.':'Ferme le rond.';
       else if (loop && top>marks[1].y+r) result.hint=letter==='l'?'Monte jusqu’au ciel.':'Monte jusqu’à l’herbe.';
-      else if (loop && (stage<3 || area>-(letter==='e' ? .03 : .07)*m.width)) result.hint='Fais la boucle à gauche.';
+      else if (loop && (stage<3 || (area>-(letter==='e' ? .05 : .07)*m.width &&
+          !(letter==='e' && hasSmallLoop(lines,center,r,m.width))))) result.hint='Fais la boucle à gauche.';
       else if (letter==='p' && (bottom<2-r || stage<2)) result.hint='Descends jusqu’à la terre.';
       else if (letter==='p' && stage<4) result.hint='Remonte sur le trait.';
       else if (letter==='m' && stage<6) result.hint='Fais les trois ponts.';
@@ -4093,8 +4582,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
 
     function evaluate(model,strokes,level=1) {
-      const {body,details}=splitInk(model,strokes);
       const opts=rules[level], r=strokes.some(s=>s.touch)?opts.touch:opts.radius;
+      const {body,details}=splitInk(model,strokes,r);
       const amount=body.reduce((sum,line)=>sum+length(line),0);
       if (!amount) return {ok:false,empty:!strokes.length,hint:'Pars du point vert.'};
       // En copie, ajuster uniquement l’abscisse et la largeur. Les hauteurs
@@ -4141,11 +4630,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         [lines[i].slice(j),...lines.slice(i+1)].filter(line=>line.length>1)
       ];
     }
+    function meanX(points) {
+      return points.reduce((n,p)=>n+p.x,0)/points.length;
+    }
     function checkWord(model,strokes) {
       // Même tolérance que pour la copie. On recale une lettre après
       // l'autre sur l'attache réellement dessinée, jamais sur sa hauteur.
       const opts=rules[2],r=strokes.some(s=>s.touch)?opts.touch:opts.radius;
-      const {body,details}=splitInk(model,strokes);
+      const {body,details}=splitInk(model,strokes,r);
       if(!body.length)return {ok:false,empty:!strokes.length,hint:'Pars du point vert.'};
       const fail=hint=>({ok:false,hint});
       if(body.reduce((n,line)=>n+length(line),0)>model.total*rules.maxLength*1.25)
@@ -4167,14 +4659,25 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             return {...fail('Termine '+which+letter+'.'),letter,index};
           }
           const begin=lines[0][0],amount=lines.reduce((sum,line)=>sum+length(line),0);
+          const center=meanX(lines.flat());
           let best=null,quality=-1;
           for(const k of [1,.90,1.12,.80,1.25]){
             const x=(previous?.x ?? 0)+form.start[0]*k;
-            const origin=x+clamp(begin.x-x,-.3,.3);
-            // Avant les ronds, on vérifie aussi la jonction physique
-            // entre la fin du geste précédent et le flanc du rond.
-            const candidate=makeModel(letter,k,origin-form.start[0],form);
-            const test=checkBody(candidate,lines,amount,opts,r,3);
+            // Le contact de départ seul est fragile lors d’un raccord.
+            // Estimer le décalage sur l’ensemble de la lettre, en gardant
+            // une marge de 0,3 interligne et les hauteurs inchangées.
+            const candidate=makeModel(letter,k,x-form.start[0],form);
+            const shift=clamp(center-meanX(candidate.path),-.3,.3);
+            for(const p of [...candidate.path,...candidate.extra])p.x+=shift;
+            // Une lettre ronde doit toucher la fin du geste précédent.
+            let test=checkBody(candidate,lines,amount,opts,r,3);
+            // Si la lettre est tronquée, son centre peut tromper.
+            const correction=clamp(begin.x-x,-.3,.3)-shift;
+            if(!test.ok && Math.abs(correction)>.045){
+              for(const p of [...candidate.path,...candidate.extra])p.x+=correction;
+              const retry=checkBody(candidate,lines,amount,opts,r,3);
+              if(retry.ok || retry.stage>test.stage)test=retry;
+            }
             if(test.ok && previous && form.start[0] &&
                 !lines.some(line=>line.some(p=>dist(p,previous)<=1.25*r))){
               test.ok=false;test.hint='Relie les lettres.';
@@ -4359,7 +4862,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (end) {
           dot(c,end.x,end.y,size*1.46,'#b7450c'); dot(c,end.x,end.y,size,'#ffce45');
         }
-        if (now>=animation.finish) { animation=null; if (showDetail || level===3) drawPaper(); setTracingDemo(false); }
+        if (now>=animation.finish) { animation=null; updateUndo(); if (showDetail || level===3) drawPaper(); setTracingDemo(false); }
         requestPaint();
       } else {
         for (const line of strokes) paintLine(c,line,size,locked?'#008063':'#7541c7');
@@ -4376,7 +4879,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const batch=event.getCoalescedEvents?.() || [];
       function append({x,y}) {
         if (!active.line) {
-          active.line=[]; active.line.touch=active.touch; strokes.push(active.line);
+          active.line=[]; active.line.touch=active.touch; active.line.startIndex=active.startIndex;
+          active.line.earlierGuide=active.earlierGuide;
+          strokes.push(active.line);
         }
         const p={x:(x-ox)/scale,y:(y-oy)/scale};
         if (!active.line.length || dist(last(active.line),p)>.0001) active.line.push(p);
@@ -4403,7 +4908,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function down(e) {
       if (!model || !view || locked || animation || active || e.button!==0) return;
       if (e.cancelable) e.preventDefault();
-      active={id:e.pointerId,touch:e.pointerType==='touch',line:null};
+      // Si la pointe sort du cahier et revient pendant un même mouvement,
+      // tous les morceaux produits par ce contact s'annulent ensemble.
+      active={id:e.pointerId,touch:e.pointerType==='touch',line:null,
+        startIndex:strokes.length,earlierGuide:showDetail};
+      id('undo-ink').disabled=true;
       try { ink.setPointerCapture(e.pointerId); } catch { /* Écoute aussi sur window. */ }
       record(e);
     }
@@ -4414,6 +4923,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (!active) return;
       const pointer=active.id;
       active=null;
+      updateUndo();
       try { if (ink.hasPointerCapture(pointer)) ink.releasePointerCapture(pointer); } catch { /* Déjà libéré. */ }
     }
     function up(e) {
@@ -4444,6 +4954,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       resolution=null;
       cancelAnimationFrame(frame); frame=0;
       model=null; view=null; strokes=[]; locked=false; showDetail=false;
+      updateUndo();
       if (animation) { animation=null; setTracingDemo(false); }
     }
     function start(letter,mode=1) {
@@ -4452,9 +4963,23 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       model=level===3?makeWord(letter):models[letter];
       resize(); observer?.observe(ink);
     }
+    function updateUndo(){
+      id('undo-ink').disabled=!strokes.length || !!active || !!animation || locked;
+    }
+    function undo(){
+      if (!model || locked || animation || active || !strokes.length)return;
+      const previous=last(strokes);
+      strokes.length=previous.startIndex;
+      showDetail=previous.earlierGuide;
+      updateUndo();
+      if(view)drawPaper();
+      requestPaint();
+      tell('trace-message',strokes.length?'À toi de continuer !':'Pars du point vert.');
+    }
+    id('undo-ink').addEventListener('click',undo);
     function clear() {
       if (!model || locked || animation) return;
-      release(); strokes=[]; showDetail=false; if (view) drawPaper(); requestPaint();
+      release(); strokes=[]; showDetail=false; updateUndo(); if (view) drawPaper(); requestPaint();
     }
     function demo() {
       if (!model || animation || locked) return;
@@ -4471,14 +4996,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           finish:start+(still?2300:speed*size+pause*(lines.length-1)+730)};
       }
       if ((level===3 || showDetail) && view) drawPaper();
-      setTracingDemo(true); requestPaint();
+      updateUndo(); setTracingDemo(true); requestPaint();
     }
     function validate() {
       if (!model || locked || animation || active) return {ok:false,busy:true,hint:''};
       const result=level===3?checkWord(model,strokes):evaluate(model,strokes,level);
       if(level===3 && view){showDetail=result.barStart || false;drawPaper();}
       if (level===1 && model.extra.length && view) {showDetail=!!result.detail;drawPaper();}
-      if (result.ok) { locked=true; requestPaint(); }
+      if (result.ok) { locked=true; updateUndo(); requestPaint(); }
       return result;
     }
     return {start,stop,clear,demo,validate};
@@ -4930,9 +5455,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       title.textContent=d && u ? (n-u)+' + '+u+' = '+n : d>1 ? d+' paquets de 10 = '+n : n+' '+label(n,families[q.kind]);
       return explanation(q);
     }
+    function review(q){
+      const f=families[q.kind], n=q.answer;
+      const decomposition=n>10 && n%10 ? n-n%10+' + '+n%10+' = '+n:n+' '+label(n,f);
+      return [String(n),decomposition,explanation(q)];
+    }
     lamp.addEventListener('click',help);
     buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
-    return {round,prepare,complete,stop,pause};
+    return {round,prepare,complete,stop,pause,review};
   }
   const countingGame=createCountingGame();
 
@@ -5211,7 +5741,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       width=w;height=h;
       const tall=w/h<1.01 || w<490;
       const divisions=tall?[4,4,4,4,4]:[7,6,7];
-      const unit=Math.max(43,Math.min(w/(tall?4.7:7.7),h*(tall ? .105 : .167),160));
+      // Séparer les cibles et garder la barre d’actions accessible en paysage.
+      const compact=!tall && h<300;
+      const firstRow=tall?44.5:compact?52:51, step=tall?10.7:compact?19:18;
+      const unit=Math.max(43,Math.min(w/(tall?4.7:7.8),h*(tall ? .097 : .155),160));
       const hit=Math.max(48,unit);
       // L’herbe se déploie sur toute la largeur. On compense la déformation
       // de ses petits éléments pour conserver des fleurs rondes en portrait.
@@ -5230,8 +5763,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         const gap=tall?22.6:13.6;
         for(let col=0;col<n;col++,i++){
           const x=50+(col-(n-1)/2)*gap;
-          const y=(tall?43.4:47.1)+row*(tall?9.6:15.6);
-          grid[i]={x,y,gap,step:tall?9.6:15.6};
+          const y=firstRow+row*step;
+          grid[i]={x,y,gap,step};
           const el=slots[i];
           el.style.left=x+'%';el.style.top=y+'%';el.style.zIndex=String(2+row);
         }
@@ -5711,7 +6244,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
       focusTitle(next);
-      spoken=next==='summary' ? roundOver() : screens[next].say;
+      spoken=next==='summary' ? renderSummary() : next==='album'?renderAlbum():screens[next].say;
       if(next==='welcome')narrator.stop();
       else narrator.read(spoken);
     }
@@ -5724,7 +6257,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       : kind==='tens' ? pond.round()
       : kind==='count' ? countingGame.round(prefs.countLimit)
       : kind==='box' ? tenBox.round() : letterRound();
-    session={kind,questions,index:0,earned:0};
+    const stamp=kind==='tracing' ? stampKeys[prefs.writingLevel-1] : kind;
+    session={kind,questions,index:0,earned:0,stamp,newSticker:false,prize:false};
     show(kind);
   }
   function prepareQuestion(){
@@ -5795,6 +6329,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.phase='won';
     session.earned++;
     state.preferences.stars++;
+    const hadSticker=session.newSticker;
+    rememberWin();
     renderHeader();
     savePreferences();
     const q=state.challenge;
@@ -5824,7 +6360,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       spoken=cheer+(state.preferences.writingLevel===3?' Tu as écrit le mot ':' Tu as tracé la lettre ')+q+' !';
     }
     const feedback=id(prefix+'-message');
-    feedback.textContent=cheer;
+    if(session.newSticker && !hadSticker){
+      if(session.earned<5){
+        spoken+=session.prize?' Ton arc-en-ciel est dans le coffre du village !':' Tu gagnes une image pour ton carnet !';
+      }
+      feedback.textContent=session.prize?'Arc-en-ciel gagné !':'Une image pour toi !';
+    } else feedback.textContent=cheer;
     feedback.classList.add('positive');
     paintProgress(prefix);
     id(prefix+'-next-text').textContent=session.earned===5?'Voir mes étoiles':'Suivant';
@@ -5886,6 +6427,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     'letters-back':'writing','open-tens':'tens'};
   const click=(button,handler)=>id(button).addEventListener('click',handler);
   for(const [button,page] of Object.entries(links)) click(button,()=>show(page));
+  click('open-album',()=>show('album'));
+  click('summary-album',()=>show('album'));
+  function visitGarden(withGift){
+    show('village');
+    if(withGift && state.preferences.village.box.rainbow)id('v-box').click();
+  }
+  click('summary-village',()=>visitGarden(session?.prize));
+  click('album-gift',()=>visitGarden(true));
+  for (const k of stampKeys)click('stamp-'+k,()=>{
+    if(state.page==='album')id('open-'+k).click();
+  });
   for (const mode of Object.keys(labels)) click('mode-'+mode,()=>updateOptions(mode,state.preferences.mathLimit));
   for (const limit of [10,20])click('limit-'+limit,()=>updateOptions(state.preferences.operation,limit));
   click('start-math',()=>startRound('math'));
@@ -5963,7 +6515,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='village') {village.back();return;}
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
-    const back={choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+    const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
       box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
   });
