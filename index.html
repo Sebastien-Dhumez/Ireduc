@@ -1,6 +1,6 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.4 • Village de Plume
+  Ireduc • Version 0.5 • La voix de Plume
   Étapes 1 à 3, Je calcule, De 10 en 10 et le village.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
@@ -904,6 +904,43 @@ body[data-page="village"] #confetti {z-index:5}
 }
 @media(max-width:455px) and (orientation:landscape){
  .welcome-buttons .play {width:41vw;font-size:6vw}
+}
+/* Le réglage de la voix est réservé à l’accueil. Les boutons de lecture
+   et de coupure du son restent accessibles pendant les activités. */
+#voice-settings:not([open]) {display:none}
+#voice-settings {
+ padding:0;border:0;border-radius:30px;color:var(--ink);background:#fff;overflow:auto;
+ width:min(440px,93vw);max-width:95vw;max-height:92vh;max-height:92dvh;
+ box-shadow:0 6px #95d1ea,0 20px 58px #0e355866;overscroll-behavior:contain
+}
+#voice-settings::backdrop {background:#123a5e73}
+@supports not selector(dialog:modal) {
+ #voice-settings[open] {position:fixed;inset:0;margin:auto;z-index:20;height:fit-content;
+  box-shadow:0 6px #95d1ea,0 0 0 150vmax #123a5e73}
+}
+.voice-sheet {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.4vh,24px);
+ padding:clamp(16px,4vw,27px);padding-bottom:28px;--key:54px;
+ background:linear-gradient(#def7ff,#fff 40%,#fff 80%,#effaff)}
+.voice-sheet h2 {display:flex;align-items:center;justify-content:center;gap:8px;
+ font-size:clamp(21px,5.9vw,31px);color:#144f7d}
+.voice-sheet h2 svg {width:23%}
+.voice-sheet select {display:block;width:100%;min-height:50px;padding:8px 10px;margin-top:8px;
+ border:2px solid #8cc4e8;border-radius:15px;background:white;color:var(--ink);
+ font:inherit;font-size:clamp(16px,4vw,19px);text-overflow:ellipsis}
+.voice-sheet label {text-align:left;font-size:17px}
+.voice-sheet #voice-info {margin-top:-7px;line-height:1.35;color:#3b617a;font-size:15px;overflow-wrap:anywhere}
+.voice-sheet .switches {gap:14px;font-size:clamp(16px,4vw,19px)}
+.voice-sheet .voice-actions {display:flex;gap:14px}
+.voice-sheet .action {flex:1;padding:0 10px;font-size:clamp(18px,4.6vw,23px)}
+#voice-test:disabled {background:#edf1f5;color:#627181;box-shadow:0 4px #dce5ec}
+body.talking #voice-test svg {animation:speaking .6s ease infinite alternate}
+@media(max-height:460px){
+ .voice-sheet {padding:12px 20px 20px;gap:12px;--key:48px}
+ .voice-sheet h2 {font-size:22px}
+ .voice-sheet h2 svg {width:52px}
+ .voice-sheet label {font-size:16px}
+ .voice-sheet select {margin-top:3px}
+ .voice-sheet .voice-actions {margin-top:4px}
 }
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
@@ -2003,11 +2040,35 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     </svg>
     <span>Réécouter</span>
   </button>
+  <button id="voice-open" class="round tool" type="button" aria-label="Régler la voix de Plume" title="Régler la voix de Plume" aria-haspopup="dialog" aria-controls="voice-settings">
+   <svg aria-hidden="true" viewBox="0 0 36 36" stroke="currentColor" stroke-width="3.3" stroke-linecap="round">
+    <path d="M4 8H32M4 18H32M4 28H32"/>
+    <circle cx="12" cy="8" r="4" fill="#83ebd4"/><circle cx="24" cy="18" r="4" fill="#ffdb61"/>
+    <circle cx="15" cy="28" r="4" fill="#83ebd4"/>
+   </svg>
+  </button>
   <button id="sound" class="round tool" type="button" aria-label="Voix de Plume" aria-pressed="true" title="Couper la voix">
    <svg aria-hidden="true" viewBox="0 0 36 32"><use class="on" href="#speaker-art"/><use class="off" href="#mute-art"/></svg>
   </button>
  </div>
 </header>
+<dialog id="voice-settings" aria-labelledby="voice-heading">
+ <div class="voice-sheet">
+  <h2 id="voice-heading"><svg aria-hidden="true" viewBox="0 0 400 274"><use href="#plume"/></svg>La voix de Plume</h2>
+  <label for="voice-list">Voix française
+   <select id="voice-list" aria-describedby="voice-info"></select>
+  </label>
+  <p id="voice-info" role="status"></p>
+  <div class="switches" role="group" aria-label="Rythme de lecture">
+   <button id="voice-normal" type="button" aria-pressed="true">Naturel</button>
+   <button id="voice-slow" type="button" aria-pressed="false">Plus lent</button>
+  </div>
+  <div class="voice-actions">
+   <button type="button" class="action soft" id="voice-test"><svg viewBox="0 0 36 32" aria-hidden="true"><use href="#speaker-art"/></svg>Écouter</button>
+   <button type="button" class="action go" id="voice-done"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17L13 25L27 8" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>OK</button>
+  </div>
+ </div>
+</dialog>
 <main id="game">
  <section id="welcome" aria-labelledby="name">
   <div class="welcome-logo">
@@ -2683,13 +2744,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
-    const defaults = { village:loadGarden(null), stars: 0, sound: true, writingLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
+    const defaults = { village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
+      writingLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
       defaults.village=loadGarden(data.village);
       if (Number.isSafeInteger(data.stars) && data.stars >= 0) defaults.stars = data.stars;
       if (typeof data.sound === 'boolean') defaults.sound = data.sound;
+      if (typeof data.voiceKey === 'string' && data.voiceKey.length <= 512) defaults.voiceKey = data.voiceKey;
+      if (typeof data.slow === 'boolean') defaults.slow = data.slow;
       if (['plus','minus','mix'].includes(data.operation)) defaults.operation = data.operation;
       if ([10,20].includes(data.mathLimit)) defaults.mathLimit = data.mathLimit;
       if ([1,2,3].includes(data.writingLevel)) defaults.writingLevel = data.writingLevel;
@@ -2720,96 +2784,188 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     messageTimer = setTimeout(clearNotice, 2400);
   }
 
-  // Une seule consigne à la fois. Une annulation tardive ne peut pas couper
-  // la nouvelle animation et ne déclenche jamais une seconde lecture.
+  // Les voix disponibles et leurs noms dépendent du système. La Web Speech
+  // API ne donne pas de note de qualité. Le choix manuel prime sur le tri.
   function createNarrator() {
-    let synth = null;
-    let voices = [];
-    let current = null;
-    let sequence = 0;
-    let timer = 0;
+    const prefs=state.preferences;
+    const dialog=id('voice-settings'), list=id('voice-list'), info=id('voice-info');
+    let synth=null, voices=[], hasCatalog=false, current=null, timer=0;
+    let failedKey='', retryAfter=0;
     try {
-      if (typeof window.SpeechSynthesisUtterance === 'function') synth = window.speechSynthesis || null;
-    } catch { /* Le parcours visuel reste disponible. */ }
-
-    function refresh() {
-      if (!synth) return;
-      try { voices = Array.from(synth.getVoices() || []); }
-      catch { voices = []; }
+      if (typeof window.SpeechSynthesisUtterance==='function') synth=window.speechSynthesis || null;
+    } catch { /* Les consignes visuelles restent disponibles. */ }
+    const lang=v=>String(v.lang || '').replace('_','-').toLowerCase();
+    const key=v=>[lang(v),v.name,v.voiceURI || '',v.localService?'local':'web'].join('|');
+    const offline=()=>window.navigator.onLine===false;
+    function rank(v) {
+      const label=(v.name+' '+(v.voiceURI||'')).toLowerCase();
+      const quality=/premium|natural|naturel|neural|neuronal|multilingual|siri/.test(label) ? 48
+        : /enhanced|amélior|high.quality|haute qualité|superior/.test(label) ? 38
+        : /google|microsoft.+online/.test(label) ? 24 : 0;
+      const basic=/espeak|compact|eloquence|robot|formant/.test(label);
+      return (lang(v)==='fr-fr'?56:0)+quality+(v.localService?5:0)+(v.default?2:0)-(basic?32:0);
     }
-    function frenchVoice() {
-      const lang = v => String(v.lang || '').replace('_', '-').toLowerCase();
-      const fr = voices.filter(v => /^fr(-|$)/.test(lang(v)));
-      return fr.find(v => v.localService && lang(v) === 'fr-fr')
-          || fr.find(v => v.localService)
-          || fr.find(v => lang(v) === 'fr-fr') || fr[0];
+    function refresh() {
+      if(!synth)return;
+      try {
+        const all=Array.from(synth.getVoices() || []);
+        hasCatalog=all.length>0;
+        const fr=all.filter(v=>/^fr(-|$)/.test(lang(v)));
+        voices=Array.from(new Map(fr.map(v=>[key(v),v])).values()).sort((a,b)=>rank(b)-rank(a));
+      } catch { voices=[]; hasCatalog=false; }
+    }
+    function pick(preview=false) {
+      const ready=voices.filter(v=>(v.localService || !offline()) &&
+        (preview || key(v)!==failedKey || Date.now()>=retryAfter));
+      return ready.find(v=>key(v)===prefs.voiceKey) || ready[0] ||
+        voices.find(v=>v.localService || !offline());
     }
     function talking(value) {
-      id('sound').classList.toggle('speaking', value);
-      document.body.classList.toggle('talking', value);
+      id('sound').classList.toggle('speaking',value);
+      document.body.classList.toggle('talking',value);
     }
     function stop() {
-      sequence++;
       clearTimeout(timer);
-      current = null;
+      current=null;
       talking(false);
-      if (synth) {
-        try { synth.cancel(); } catch { /* Moteur vocal indisponible. */ }
-      }
+      try { if(synth)synth.cancel(); } catch { /* moteur arrêté */ }
     }
-    function fallback() {
+    function unavailable() {
       id('sound').classList.add('unavailable');
-      if (state.page !== 'math' && state.page !== 'tracing' && state.page !== 'tens' && state.page !== 'village' &&
-          (state.page !== 'welcome' || id('message').hidden)) notice('Voix indisponible');
+      if(dialog.hasAttribute('open')) {
+        info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
+      } else if(!['math','tracing','tens','village'].includes(state.page) &&
+          (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
-    function read(text) {
+    function read(text,preview=false) {
       stop();
-      if (!state.preferences.sound) return;
-      if (!synth) { fallback(); return; }
+      if(!prefs.sound && !preview)return;
+      if(!synth){unavailable();return;}
       refresh();
-      const voice = frenchVoice();
-      // Une liste vide au premier geste est courante. Laisser alors le
-      // navigateur choisir d’après la langue plutôt que d’attendre.
-      if (voices.length && !voice) { fallback(); return; }
-      const ticket = sequence;
-      function finish(failed) {
-        if (ticket !== sequence || !current) return;
-        clearTimeout(timer);
-        current = null;
-        talking(false);
-        if (failed) fallback();
-      }
-      try {
-        const phrase = new window.SpeechSynthesisUtterance(text);
-        current = phrase;
-        if (voice) phrase.voice = voice;
-        phrase.lang = voice ? voice.lang.replace('_','-') : 'fr-FR';
-        phrase.rate = 0.9;
-        phrase.pitch = 1;
-        phrase.onstart = () => {
-          if (ticket !== sequence || current !== phrase) return;
+      const voice=pick(preview);
+      // Au premier geste, le catalogue peut être vide. Autoriser la lecture
+      // en fr-FR pendant son chargement, sans attendre un second appui.
+      if(hasCatalog && !voice){unavailable();return;}
+      function speak(v,secondTry=false) {
+        let phrase=null,started=false;
+        function finish(failed) {
+          // Un événement tardif (annulation, changement d'écran, panne)
+          // ne doit ni interrompre la phrase suivante ni relire l'ancienne.
+          if(current!==phrase)return;
           clearTimeout(timer);
-          id('sound').classList.remove('unavailable');
-          talking(true);
-          timer = setTimeout(() => { if (ticket === sequence) stop(); }, 18000);
-        };
-        phrase.onend = () => finish(false);
-        phrase.onerror = event => finish(!['canceled','interrupted'].includes(event.error));
-        timer = setTimeout(() => {
-          if (ticket !== sequence || !current) return;
-          stop();
-          fallback();
-        }, 5500);
-        synth.speak(phrase);
-      } catch {
-        if (sequence === ticket) { stop(); fallback(); }
+          current=null;
+          talking(false);
+          if(!failed)return;
+          try { synth.cancel(); } catch { /* déjà arrêté */ }
+          if(!started && !secondTry) {
+            refresh();
+            const other=voices.find(w=>w.localService && (!v || key(w)!==key(v)));
+            if(other) {
+              if(v){failedKey=key(v);retryAfter=Date.now()+60000;}
+              speak(other,true);
+              return;
+            }
+          }
+          unavailable();
+        }
+        try {
+          phrase=new window.SpeechSynthesisUtterance(text);
+          current=phrase;
+          if(v)phrase.voice=v;
+          phrase.lang=v ? v.lang.replace('_','-') : 'fr-FR';
+          // Timbre d'origine, consigne posée et félicitations plus vives.
+          const pace=preview || state.phase==='won' || state.page==='summary' ? .98
+            : state.page==='math' || state.page==='welcome' || state.page==='village' ? .94 : .90;
+          phrase.rate=prefs.slow ? pace-.14 : pace;
+          phrase.pitch=1;
+          phrase.onstart=()=>{
+            if(current!==phrase)return;
+            started=true;
+            clearTimeout(timer);
+            id('sound').classList.remove('unavailable');
+            if(preview && dialog.hasAttribute('open') && v)info.textContent=(secondTry?'Voix de secours · ':'')+v.name;
+            talking(true);
+            timer=setTimeout(()=>{if(current===phrase)stop();},24000);
+          };
+          phrase.onend=()=>finish(false);
+          phrase.onerror=e=>finish(!['canceled','interrupted'].includes(e.error));
+          timer=setTimeout(()=>finish(true),v && !v.localService ? 3200:5500);
+          synth.speak(phrase);
+        } catch { finish(true); }
       }
+      speak(voice);
     }
+
+    // Aperçu explicite, même quand les consignes automatiques sont coupées.
+    // Les réglages sont enregistrés avec les étoiles et le village.
+    function describe() {
+      const v=pick(true);
+      id('voice-normal').setAttribute('aria-pressed',String(!prefs.slow));
+      id('voice-slow').setAttribute('aria-pressed',String(prefs.slow));
+      id('voice-test').disabled=!synth || (hasCatalog && !v);
+      list.disabled=!voices.length;
+      let text='Voix du navigateur. Appuie sur Écouter pour la tester.';
+      if(v) {
+        const fallback=prefs.voiceKey && prefs.voiceKey!==key(v);
+        text=(fallback?'Voix de secours · ':'')+v.name+(v.localService?' · sur cet appareil':' · connexion requise');
+      } else if(!synth || (hasCatalog && !voices.length)){
+        text='Pour entendre Plume, installe une voix française sur cet appareil.';
+      } else if(hasCatalog)text='Ces voix ont besoin d’une connexion Internet.';
+      info.textContent=text;
+    }
+    function fillList() {
+      const add=(value,label)=>{
+        const option=document.createElement('option');
+        option.value=value;option.textContent=label;list.append(option);
+      };
+      list.replaceChildren();
+      add('','Automatique');
+      for(const v of voices)add(key(v),v.name+' ('+v.lang+')'+(v.localService?'':' · en ligne'));
+      list.value=voices.some(v=>key(v)===prefs.voiceKey)?prefs.voiceKey:'';
+      describe();
+    }
+    function updateVoices() {
+      refresh();
+      if(dialog.hasAttribute('open'))fillList();
+    }
+    id('voice-open').addEventListener('click',()=>{
+      if(state.page!=='welcome' || dialog.hasAttribute('open'))return;
+      stop();clearNotice();refresh();fillList();
+      if(typeof dialog.showModal==='function')dialog.showModal();
+      else {
+        dialog.setAttribute('open','');
+        id('game').inert=true;
+        document.querySelector('header').inert=true;
+      }
+    });
+    function closeSettings() {
+      stop();
+      if(typeof dialog.close==='function')dialog.close();
+      else {
+        dialog.removeAttribute('open');
+        id('game').inert=false;
+        document.querySelector('header').inert=false;
+      }
+      id('voice-open').focus({preventScroll:true});
+    }
+    dialog.addEventListener('cancel',e=>{e.preventDefault();closeSettings();});
+    id('voice-done').addEventListener('click',closeSettings);
+    list.addEventListener('change',()=>{
+      stop();prefs.voiceKey=list.value;savePreferences();describe();
+    });
+    for(const slow of [true,false]){
+      id(slow?'voice-slow':'voice-normal').addEventListener('click',()=>{
+        stop();prefs.slow=slow;savePreferences();describe();
+      });
+    }
+    id('voice-test').addEventListener('click',()=>{
+      read('Coucou, c’est Plume ! On compte ensemble ? Deux plus trois, ça fait cinq.',true);
+    });
     refresh();
-    if (synth && typeof synth.addEventListener === 'function') {
-      synth.addEventListener('voiceschanged', refresh);
-    }
-    return {read, stop};
+    if(synth && typeof synth.addEventListener==='function')synth.addEventListener('voiceschanged',updateVoices);
+    window.addEventListener('online',updateVoices);
+    window.addEventListener('offline',updateVoices);
+    return {read,stop};
   }
   const narrator = createNarrator();
 
@@ -2817,6 +2973,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const first = state.page === 'welcome';
     const {sound, stars} = state.preferences;
     id('home').hidden = first;
+    id('voice-open').hidden = !first;
     id('repeat').hidden = first;
     id('sound').setAttribute('aria-pressed', String(sound));
     id('sound').title = sound ? 'Couper la voix' : 'Activer la voix';
@@ -2944,6 +3101,105 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return words[q.a] + (q.op==='plus' ? ' plus ' : ' moins ') + words[q.b];
   }
   function isAddition(q) { return q.op === 'plus'; }
+
+  // Chaque famille de répliques a sa pioche. Elle survit à « Rejouer ».
+  // On écarte aussi les dernières formules au changement de pioche, pour
+  // que cinq calculs de suite gardent cinq formulations différentes.
+  function rotation(lines) {
+    let bag=[],recent=[];
+    const gap=Math.min(4,lines.length-1);
+    return (...args)=>{
+      if(!bag.length)bag=shuffle(lines,Math.random);
+      const slot=bag.findIndex(line=>!recent.includes(line));
+      const [line]=bag.splice(slot,1);
+      recent=[line,...recent].slice(0,gap);
+      return typeof line==='function' ? line(...args) : line;
+    };
+  }
+  const cheers=rotation([
+    'Bien joué !','Tu as trouvé !','Super !','Bravo !','C’est ça !','Très bien !',
+    'Exactement !','En plein dans le mille !','Et voilà !','Joli travail !',
+    'Oui, c’est juste !','Une étoile pour toi !'
+  ]);
+  const afterRetry=rotation([
+    'Tu as réussi !','Bravo pour tes efforts !','Ça y est, tu as trouvé !',
+    'Joli progrès !','Oui, cette fois !','Tes efforts ont payé !'
+  ]);
+  const roundOver=rotation([
+    'Tu as gagné cinq étoiles ! On refait une partie ?',
+    'Et voilà tes cinq étoiles ! Tu veux continuer ?',
+    'Cinq étoiles de plus pour ton village ! Bravo !',
+    'Tu as relevé les cinq défis ! Regarde tes étoiles !',
+    'Regarde comme elles brillent, tes cinq étoiles ! On rejoue ?'
+  ]);
+  const fruitNumber=n=>n===1?'une':words[n];
+  const apples=n=>fruitNumber(n)+(n>1?' pommes':' pomme');
+  const mathQuestion=rotation([
+    q=>'Combien font '+spokenMath(q)+' ?',
+    q=>spokenMath(q)+', ça fait combien ?',
+    q=>'À toi de jouer ! '+spokenMath(q)+' ?',
+    q=>'Tu peux m’aider ? '+spokenMath(q)+', ça donne quoi ?',
+    q=>spokenMath(q)+'. Quel résultat as-tu trouvé ?',
+    q=>'Regarde les pommes. '+spokenMath(q)+(isAddition(q)?', combien en tout ?':', combien en reste-t-il ?'),
+    q=>'On essaie ensemble ? '+spokenMath(q)+' ?',
+    q=>spokenMath(q)+'. Quelle réponse choisis-tu ?',
+    q=>'J’ai '+apples(q.a)+(isAddition(q)?'. J’en ajoute ':'. J’en retire ')+fruitNumber(q.b)+
+      (isAddition(q)?'. Combien j’en ai en tout ?':'. Combien m’en reste-t-il ?'),
+    q=>'Tu as '+apples(q.a)+(isAddition(q)?'. Tu en ajoutes ':'. Tu en enlèves ')+fruitNumber(q.b)+
+      (isAddition(q)?'. Tu en as combien maintenant ?':'. Il t’en reste combien ?')
+  ]);
+  const mathResult=rotation([
+    q=>spokenMath(q)+', ça fait '+words[q.answer]+'.',
+    q=>isAddition(q)?'En tout, ça fait '+apples(q.answer)+' !':'Il reste '+apples(q.answer)+' !',
+    q=>'La réponse, c’est '+words[q.answer]+' !',
+    q=>spokenMath(q)+' égale '+words[q.answer]+'.',
+    q=>words[q.answer]+', c’est le bon nombre !',
+    q=>isAddition(q)?'Ça nous donne '+apples(q.answer)+'.':'On garde '+apples(q.answer)+'.'
+  ]);
+  const addHint=rotation([
+    'Compte les pommes des deux côtés.',
+    'Commence à gauche, puis continue à droite.',
+    'Regarde bien les deux groupes. On les réunit.',
+    'Compte toutes les pommes, une par une.',
+    'Pour ajouter, on met tout ensemble.'
+  ]);
+  const removeHint=rotation([
+    'Compte seulement les pommes sans trait.',
+    'Regarde les pommes qui restent.',
+    'Laisse de côté les pommes barrées.',
+    'Passe les pommes barrées et compte les autres.',
+    'Pour soustraire, on enlève les pommes barrées.'
+  ]);
+  const helpTip=rotation([
+    'Touche l’ampoule. On va compter ensemble.',
+    'Tu peux toucher l’ampoule pour voir comment faire.',
+    'Besoin d’un coup de pouce ? Essaie l’ampoule.',
+    'Prends ton temps. L’ampoule peut t’aider.',
+    'On reprend doucement ? Touche l’ampoule.'
+  ]);
+  const countTogether=rotation(['Compte avec moi !','On compte ensemble ?','Suis les nombres.','Regarde bien les pommes.']);
+  const tensQuestion=rotation([
+    (line,from)=>'On part de '+from+' et on ajoute dix. Où va Plume ?',
+    line=>'Écoute la suite. '+line+' ?',
+    (line,from)=>'Sur quelle feuille vais-je sauter ? '+from+' plus dix ?',
+    line=>'On compte de dix en dix. '+line+' ?',
+    (line,from)=>'Un saut de dix à partir de '+from+'. Ça donne combien ?',
+    line=>'Trouve le nombre caché. '+line+' ?',
+    (line,from)=>'Je suis sur '+from+'. J’avance de dix. Où suis-je ?'
+  ]);
+  const tensHint=rotation([
+    from=>'Pars de '+from+'. Ajoute dix.',
+    from=>'Regarde la feuille '+from+'. Avance d’une dizaine.',
+    from=>'Une dizaine de plus que '+from+', ça donne quoi ?',
+    from=>'Fais un saut de dix, en partant de '+from+'.'
+  ]);
+  const tensResult=rotation([
+    (line,from,to)=>from+' plus dix, ça fait '+to+' !',
+    line=>'Et la suite est complète ! '+line,
+    (line,from,to)=>'D’un seul saut, on passe de '+from+' à '+to+' !',
+    (line,from,to)=>'Le nombre caché, c’était '+to+' !',
+    line=>'Comptons ensemble. '+line
+  ]);
 
   // Les rangées de cinq et les deux couleurs gardent la décomposition visible.
   // Une soustraction part d'un seul groupe, y compris si tout est retiré.
@@ -3075,7 +3331,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (helping) {endHelp(); hintForMath(); return;}
       endHelp();
       const available=fruit.filter(f=>!f.removed);
-      const tip=available.length ? 'Compte avec moi !' : 'Il n’y en a pas. C’est zéro !';
+      const tip=available.length ? countTogether() : 'Il n’y en a pas. C’est zéro !';
       tell('math-message',tip);
       if(!available.length)return;
       helping=true;
@@ -3802,7 +4058,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
       move(missing-1,missing-1,true);
       id('pond').setAttribute('aria-label',caption(q)+' ?');
-      return 'Compte de dix en dix. '+caption(q)+' ? Quel nombre manque ?';
+      return tensQuestion(caption(q),decades[before/10]);
     }
     function help(){
       if (state.page!=='tens'||state.phase!=='playing')return;
@@ -3839,7 +4095,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(state.attempts>=2)id('help-tens').classList.add('suggest');
       const from=q.line[q.missing-1];
       id('tens-message').textContent=state.attempts<2?'Ajoute 10 à '+from+'.':'Essaie avec l’aide !';
-      narrator.read(state.attempts<2?'Pars de '+decades[from/10]+'. Ajoute dix.':'Appuie sur l’ampoule pour compter avec moi.');
+      narrator.read(state.attempts<2 ? tensHint(decades[from/10]) : helpTip());
     }
     function complete(q){
       endHelp();
@@ -3855,7 +4111,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('tens-title').textContent='La suite complète';
       move(q.missing-1,q.missing,true);
       if(session.index===4)lastRound=session.questions;
-      return sequence;
+      return tensResult(sequence,decades[q.line[q.missing-1]/10],decades[q.answer/10]);
     }
     function pause(){
       if(state.page!=='tens')return;
@@ -4317,7 +4573,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   let tracing=null, session=null, lastCalculation='', unlock=0, cleanup=0;
   let spoken='';
   const labels={plus:'Plus',minus:'Moins',mix:'Mélange'};
-  const cheers=['Bravo !','Super !','Très bien !','Bien joué !','Bravo !'];
 
   function tell(element,text) {
     id(element).textContent=text;
@@ -4412,7 +4667,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
       focusTitle(next);
-      spoken=screens[next].say;
+      spoken=next==='summary' ? roundOver() : screens[next].say;
       if(next==='welcome')narrator.stop();
       else narrator.read(spoken);
     }
@@ -4446,8 +4701,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('operator').textContent=isAddition(q)?'+':'−';
       id('operand-b').textContent=String(q.b);
       id('result').textContent='?';
-      spoken=spokenMath(q)+', ça fait combien ?';
-      id('math-title').setAttribute('aria-label',spoken);
+      spoken=mathQuestion(q);
+      id('math-title').setAttribute('aria-label',spokenMath(q)+' égale combien ?');
       orchard.prepare(q);
       id('answers').hidden=false;
       id('help-math').disabled=false;
@@ -4492,7 +4747,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     savePreferences();
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
-    const cheer=cheers[session.index];
+    const cheer=state.attempts ? afterRetry() : cheers();
     if(session.kind==='tens'){
       spoken=cheer+' '+pond.complete(q);
     } else if(math){
@@ -4503,8 +4758,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('help-math').classList.remove('suggest');
       id('math').classList.add('solved');
       id('result').textContent=String(q.answer);
-      spoken=cheer+' '+spokenMath(q)+', ça fait '+words[q.answer]+'.';
-      id('math-title').setAttribute('aria-label',spoken);
+      spoken=cheer+' '+mathResult(q);
+      id('math-title').setAttribute('aria-label',spokenMath(q)+' égale '+words[q.answer]+'.');
     } else {
       id('trace-actions').hidden=true;
       id('demo').disabled=true;
@@ -4549,7 +4804,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     answers.forEach((b,j)=>b.classList.toggle('retry',i===j));
     const hint=isAddition(q)?'Compte les deux groupes.':'Compte les pommes non barrées.';
     if(state.attempts>=2)id('help-math').classList.add('suggest');
-    tell('math-message',state.attempts>=2?'Essaie avec l’aide !':hint);
+    id('math-message').textContent=state.attempts>=2?'Essaie avec l’aide !':hint;
+    narrator.read(state.attempts>=2 ? helpTip() : isAddition(q) ? addHint() : removeHint());
   }
   function setTracingDemo(active) {
     if(state.page!=='tracing'||state.phase==='won')return;
