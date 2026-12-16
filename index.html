@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.8 • Je lis, les syllabes et les phrases en images
-  Trois ateliers de lecture, trois d’écriture, quatre de mathématiques et le village.
-  Le carnet possède deux pages indépendantes. Les réussites s’ajoutent au fil des parties.
+  Ireduc • Version 0.9 • Le marché de Plume
+  Trois ateliers de lecture, trois d’écriture, quatre de mathématiques et trois au marché.
+  Les trois pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -106,7 +106,7 @@ main>section,main>#workshops {animation:enter .32s ease-out both}
 .play:before {content:"";position:absolute;top:10%;height:8%;width:13%;left:12%;border-radius:50px;background:#fff7c292;transform:rotate(-7deg);z-index:-1}
 .play svg {width:.74em;height:.84em;filter:drop-shadow(0 3px 0 #ce4a19)}
 .play:active,.route:active {transform:translateY(5px) scale(.978);filter:saturate(1.12)}
-/* Le choix des trois ateliers */
+/* Le choix des quatre ateliers */
 .blue {--accent:#1169ae;--paper:#e9fbff;--light:#a2e8ff;--deep:#58acd9}
 .apricot {--accent:#a9441c;--paper:#fff3dc;--light:#ffdf80;--deep:#ee9b51}
 #choose {width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3.2vh,36px);padding-bottom:4vh}
@@ -1503,6 +1503,230 @@ body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff5
 }
 
 
+/* Quatre portes et accès direct depuis le village. */
+.mint {--accent:#086753;--paper:#e6fff2;--light:#a4f5ce;--deep:#4abb9b}
+#choose .routes {gap:clamp(12px,2.1vw,36px)}
+#choose .route {width:min(21.3vw,42vh,302px)}
+#choose .route span {font-size:clamp(17px,min(3.43vw,5.25vh),42px);white-space:nowrap}
+#v-actions {width:min(100%,1000px)}
+#v-actions #v-market-open {color:#075947;background:linear-gradient(#ecfff4,#97efcc);box-shadow:0 4px #25a487,0 8px #24696a44}
+#album-market[aria-pressed=true] {border-color:#46b19a;color:white;background:#087663}
+#album-market svg {width:1.55em}
+.market-stamp {--tile:#d8fff1;--edge-color:#6cd9bd;--shadow-color:#54c7a6;--stamp-ink:#086753}
+#stamp-grid:has(#stamp-pay:not([hidden])) #album-gift {--tile:#fff2cb;--stamp-ink:#7b411d;--edge-color:#efbd62}
+@media(min-height:521px) and (max-width:900px),(orientation:portrait){
+ #choose .routes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,75vh,720px);
+  gap:clamp(18px,3.2vh,33px) clamp(12px,3vw,24px)}
+ #choose {gap:clamp(12px,2.6vh,30px);padding-bottom:1vh}
+ #choose .guide {width:min(28vw,17vh)}
+ #choose .route {width:100%;height:auto;flex-direction:column;justify-content:center;gap:clamp(5px,1.3vh,17px);
+  padding:clamp(8px,2.25vh,26px) 2px;border-radius:clamp(22px,6vw,43px)}
+ #choose .route>svg {width:min(84%,22vh);height:auto}
+ #choose .route span {font-size:clamp(19px,min(6vw,4.7vh),40px)}
+}
+@media(max-width:720px){
+ #v-actions {gap:clamp(4px,1.5vw,9px)}
+ #v-actions button {font-size:clamp(10px,2.95vw,17px);border-width:2px}
+ #album-pages button {padding:.16em .5em;gap:.22em;font-size:clamp(14px,3.65vw,18px)}
+}
+@media(max-width:470px){
+ #album-pages svg {display:none}
+ #album-pages button {font-size:clamp(14px,3.8vw,16px);border-radius:16px}
+}
+@media(max-width:345px){
+ #v-actions {gap:4px}
+ #v-actions button {border-radius:13px;font-size:10px}
+ #v-actions button svg {width:93%}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #choose .route {width:min(21vw,46vh);gap:5px;padding:8px 2px}
+ #choose .route>svg {width:78%}
+ #choose .route span {font-size:clamp(15px,min(3.32vw,6.1vh),26px)}
+ #v-actions {gap:6px}
+ #v-actions button {font-size:clamp(12px,2.2vw,15px)}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px){
+ #album-pages button {min-height:44px;font-size:13px;padding:0 .24em}
+ #album .album-top {gap:3px}
+ #album-pages {gap:4px}
+ #album-title {font-size:17px}
+}
+/* Comptoir du marché. Les prix et ce que donne le client restent visibles
+   pendant que l’enfant dépose sa monnaie et après la validation. */
+[data-page="market"] #garden * {animation-play-state:paused}
+#marketMenu,#market {background:linear-gradient(166deg,white 52%,#effff9);
+ box-shadow:0 6px var(--deep),0 13px #18635523,0 16px 38px #04446f29}
+#marketMenu {width:min(100%,560px);--sp:clamp(16px,2.7vh,30px)}
+#marketMenu .marketLogo {width:clamp(53px,10.5vh,100px)}
+#market-menu-title {font-size:clamp(26px,min(6.6vw,5.2vh),47px)}
+#market-limits button {font-size:clamp(16px,min(4.5vw,2.75vh),24px)}
+#market-limits button[aria-pressed=true] {color:var(--accent);border-color:#23ac83;background:#ddfff2;box-shadow:0 4px #209477}
+#market-limits button[aria-pressed=true]:after {background-color:#0a9475}
+#marketMenu .activities {gap:clamp(12px,2.25vh,24px)}
+#marketMenu .level {background:linear-gradient(145deg,#d9fff0,#ecfff6);border-color:#64d3b3;color:#075e4f;
+ box-shadow:0 4px #4abb9b;padding:.22em 4%;font-size:clamp(17px,min(5.2vw,3vh),29px);-webkit-text-stroke:.02em;transition:transform .16s}
+#marketMenu .level svg:first-child {height:2.44em;width:2.44em}
+#marketMenu .launch {color:#099776}
+#market {--sp:clamp(8px,1.4vh,18px);--counter:clamp(135px,21vh,228px);--lever:clamp(48px,7vh,64px);
+ width:min(100%,808px);align-items:center}
+#market-title {line-height:1.1;font-size:clamp(24px,min(6vw,4.65vh),44px);color:var(--accent)}
+#market-shop {height:var(--counter);width:100%;isolation:isolate;position:relative;
+ border-radius:clamp(15px,2.8vh,29px);overflow:hidden;
+ background:radial-gradient(ellipse 32% 36% at 12% 87%,#b4e691 98%,transparent 100%),
+ radial-gradient(ellipse 47% 37% at 91% 87%,#8fda86 98%,transparent 100%),
+ radial-gradient(ellipse 6% 6% at 25% 44%,#fff 94%,transparent 100%),
+ radial-gradient(ellipse 3.5% 10% at 25% 40%,#fff 92%,transparent 100%),
+ radial-gradient(ellipse 10% 7% at 80% 34%,#ffffffdd 94%,transparent 100%),
+ linear-gradient(#84dcfb,#edfcff 79%);box-shadow:inset 0 0 0 2px #2199ad29}
+#market-shop:after {content:"";position:absolute;inset:auto 0 0;height:19%;z-index:-1;
+ background:repeating-linear-gradient(90deg,transparent 0 16%,#c16b2c57 16% calc(16% + 2px)),
+ linear-gradient(#ffd282,#f5ab55 65%,#e0873c);border-top:5px solid #ffe6a5;box-shadow:0 -3px #c46c36,inset 0 -3px #b15d2e}
+.awning {position:absolute;inset:0 0 auto;height:17%;display:flex;filter:drop-shadow(0 3px 1px #633b423b);z-index:2;pointer-events:none}
+.awning i {flex:1;background:linear-gradient(#ff9270,#ff5656 65%,#f54756);border-bottom:3px solid #cc3854;
+ border-radius:0 0 54% 54% / 0 0 72% 72%}
+.awning i:nth-child(even) {background:linear-gradient(#fff4d6,#fffde8 53%,#ffd692);border-color:#eaaa61}
+#market-order {position:absolute;inset:17% 3% 2%;display:flex;align-items:flex-end;justify-content:center;
+ gap:clamp(15px,8%,63px);font-size:clamp(24px,4.5vh,46px)}
+.market-product,.market-customer {height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.market-product {width:33%}
+.market-product>svg,#market-order .market-guest svg {width:100%;height:78%;filter:drop-shadow(0 3px 1px #62431a35)}
+.market-product>b,.market-customer>b {position:relative;display:block;min-width:2.75em;margin-top:-.14em;border:2px solid #bb691b;
+ background:linear-gradient(#fff6bd,#ffda62);padding:.02em .36em;border-radius:.39em;color:#633418;
+ box-shadow:0 3px #bc702e;line-height:1.05;-webkit-text-stroke:.033em;white-space:nowrap}
+#market-order strong {align-self:center;font-size:1.28em;line-height:1;color:#156592;-webkit-text-stroke:.05em}
+#market-order>.market-guest {height:98%;width:30%;display:flex;align-items:center;justify-content:center;padding-bottom:3%}
+#market-order>.market-guest svg {height:100%}
+.market-customer {width:47%}
+.market-customer .market-guest {position:absolute;inset:0 48% 14% 0;display:grid;place-items:center}
+.market-customer .tender {height:72%;width:56%;margin-left:44%;display:grid;align-content:center;justify-items:center}
+.market-customer .tender svg {width:100%;height:auto;filter:drop-shadow(0 3px 1px #1f466137);transform:rotate(-5deg)}
+.market-customer>b {background:linear-gradient(white,#bcecff);color:#144377;border-color:#3588bd;box-shadow:0 3px #226999}
+#market[data-kind="basket"] #market-shop {height:calc(var(--counter) * 1.28)}
+#market[data-kind="basket"] #market-order {gap:1%}
+#market-tray,#market-stacks,#market-money,#market-actions,#market-money button,#market-stacks button,#market-hint,.cash-dots {display:flex;align-items:center;justify-content:center}
+#market-tray {width:min(96%,630px);justify-self:center;gap:clamp(3px,1vw,12px);
+ padding:clamp(3px,.64vh,8px);border:3px dashed #7ec6be;border-radius:clamp(16px,2.8vh,32px);
+ background:#edf9f7;box-shadow:inset 0 2px 6px #2368561c}
+#market-tray.over {border-color:#079871;background:#d3ffe8;box-shadow:0 0 0 4px #55e4b25c}
+#market-tray.retry {border-color:#e79938;animation:retry .27s}
+#market-sum {flex:none;display:grid;place-items:center;color:#07634e;font-size:clamp(21px,min(6vw,4.6vh),46px);
+ min-width:2.8em;padding:0 .18em;min-height:var(--lever);-webkit-text-stroke:.03em;white-space:nowrap;
+ border-radius:.4em;background:#d0f4e9}
+#market-stacks {min-width:0;flex:1;gap:clamp(5px,1.5vw,21px)}
+#tray-guide {font-size:clamp(16px,2.7vh,23px);color:#447773}
+#market-stacks button {position:relative;height:var(--lever);width:min(22%,95px);min-width:40px;border-radius:13px}
+#market-stacks svg {height:88%;width:92%;filter:drop-shadow(0 2px 1px #24396d23)}
+#market-stacks span:not(#tray-guide) {position:absolute;bottom:-1px;right:-2px;border-radius:18px;background:#21598c;color:white;
+ border:1.5px solid white;padding:.02em .33em;font-size:clamp(13px,min(3.5vw,2.2vh),19px)}
+#market-money {gap:clamp(6px,1.9vw,22px);margin:2px 0}
+#market-money button {touch-action:none;width:min(17%,113px);min-width:48px;height:clamp(55px,9.3vh,103px);
+ transition:transform .18s;border-radius:16px;cursor:grab}
+#market-money button:nth-child(n+3) {width:min(23%,148px)}
+#market-money svg {width:100%;height:100%;filter:drop-shadow(0 4px 1px #2c516326)}
+#market-money button:active {transform:translateY(3px) scale(.96);cursor:grabbing}
+#market-ghost {pointer-events:none;position:fixed;left:0;top:0;width:clamp(72px,14vmin,120px);z-index:19;
+ filter:drop-shadow(0 7px 5px #20436b4d)}
+#market-ghost svg {width:100%;max-height:94px}
+#market-message {font-size:clamp(16px,min(4.75vw,2.9vh),26px);min-height:1.2em;text-wrap:balance}
+#market-actions {gap:clamp(9px,2vw,18px)}
+#market-actions .action,#market-done .action {height:var(--lever);font-size:clamp(18px,min(5vw,3.22vh),29px);padding:.25em .82em}
+#market-actions .soft {min-width:var(--lever)}
+#market-actions #market-undo {padding:0}
+#market-actions button:disabled {background:#e2ebef;color:#627480;text-shadow:none;box-shadow:0 3px #bacbd4}
+#market .recommend {outline:4px solid #fbab20;outline-offset:1px}
+#market .recommend:focus-visible {outline-color:var(--hit)}
+#market-options {padding-bottom:4px}
+#market-options button {font-size:clamp(24px,min(6.7vw,5.25vh),48px);white-space:nowrap}
+#market-hint {font-size:clamp(17px,min(4.7vw,3vh),28px);color:#285879;line-height:1.1}
+#market.solved #market-hint {font-size:clamp(20px,min(5.5vw,4vh),36px);color:#00634f}
+.cash-dots {display:grid;grid-template-columns:repeat(10,1fr);gap:5px}
+.cash-dots i {width:clamp(14px,3.6vw,28px);aspect-ratio:1;border-radius:50%;background:#167ac8}
+.cash-dots .second {background:#e86149}
+.cash-dots i:nth-child(5n+1):not(:nth-child(10n+1)) {margin-left:8px}
+@media(hover:hover) and (pointer:fine){
+ #market-money button:hover,#market-stacks button:enabled:hover,#marketMenu .level:hover {transform:translateY(-3px)}
+}
+@media(max-width:600px){
+ #market-tray {width:100%}
+ #market-actions #market-clear span {display:none}
+ #market-actions #market-clear {padding:0}
+ #marketMenu .level {padding:4px 3%;gap:3%}
+ #marketMenu .level .launch {width:1.22em;height:1.22em}
+ #market .market-customer {width:51%}
+ #market-stacks {gap:4px}
+ #market-stacks button {min-width:42px;width:23%}
+ #market-order {font-size:clamp(22px,min(7.5vw,4.2vh),32px)}
+ #market-money button {width:19%}
+ #market-money button:nth-child(n+3) {width:27%}
+}
+@media(max-width:365px){
+ #marketMenu .level {font-size:16px}
+ #marketMenu .marketLogo {width:50px}
+ #market-menu-title {font-size:24px}
+ #market-sum {font-size:19px;min-width:2.6em}
+ #market-stacks button {min-width:38px}
+ #market-stacks span:not(#tray-guide) {font-size:12px}
+ #market-stacks svg {width:97%}
+}
+@media(orientation:portrait) and (max-height:690px){
+ #market {--pad:8px;--sp:7px;--counter:clamp(111px,20vh,138px);--lever:48px}
+ #market-tray {padding:2px}
+ #market-title {font-size:22px}
+ #market-money button {height:50px}
+ #market-hint {font-size:16px}
+ #market-message {font-size:16px}
+ [data-page="market"] main {padding-bottom:14px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #marketMenu {max-width:670px;--pad:8px;--sp:10px}
+ #marketMenu .level {position:relative;font-size:clamp(15px,2.3vw,18px);min-height:68px;flex-direction:column;justify-content:center;padding:4px}
+ #marketMenu .level .launch {position:absolute;right:4px;top:4px;width:17px;height:17px}
+ #marketMenu .marketLogo {width:55px}
+ #marketMenu .activities {display:flex;gap:10px}
+ #marketMenu .level svg:first-child {width:2.15em;height:2.15em}
+ #marketMenu #market-limits {width:77%;justify-self:center}
+ #market {--counter:clamp(121px,calc(100svh - 232px),265px);--sp:6px;--pad:7px;--lever:48px;
+  max-width:860px;grid-template-columns:minmax(0,1fr) minmax(0,1.09fr);gap:var(--sp) 13px}
+ #market .topline {grid-row:1;grid-column:1;grid-template-columns:48px 1fr 48px;gap:3px}
+ #market .topline button {width:48px;padding:0}
+ #market .topline button span {display:none}
+ #market .progress {gap:2px}
+ #market .progress svg {width:clamp(20px,4vw,27px)}
+ #market-title {grid-row:2;grid-column:1;font-size:clamp(18px,3.7vw,26px)}
+ #market-shop {grid-column:1;grid-row:3/7}
+ #market[data-kind="basket"] #market-shop {height:var(--counter)}
+ #market-order {font-size:clamp(20px,5vh,27px)}
+ #market-tray {grid-row:1/3;min-height:60px;width:100%;padding:2px;gap:3px}
+ #market-tray,#market-money,#market-hint,#market-message,#market-done,#market-actions,#market-options {grid-column:2}
+ #market-hint {font-size:16px}
+ #market-message {font-size:16px}
+ #market-actions .action,#market-done .action {font-size:17px;padding:.2em .6em}
+ #market-actions #market-clear {padding:0}
+ #market-clear span {display:none}
+ #market-money {gap:7px;margin:0}
+ #market-money button {height:clamp(50px,14vh,72px);width:18%}
+ #market-money button:nth-child(n+3) {width:25%}
+ #market-options {gap:9px}
+ #market-options button {width:30%;height:54px;font-size:clamp(19px,3.6vw,26px)}
+ #market[data-kind="basket"] #market-hint {grid-row:1/3}
+ #market[data-kind="basket"] #market-options {grid-row:4/6}
+ #market[data-kind="basket"] #market-message {grid-row:3}
+ #market[data-kind="basket"] #market-done {grid-row:4/6}
+ .cash-dots i {width:clamp(14px,2.6vw,23px)}
+ #market-stacks {gap:4px}
+ #market-stacks button {min-width:40px}
+ #market-sum {font-size:20px;min-width:2.4em}
+ [data-page="market"] main {padding-bottom:12px}
+}
+@media(orientation:landscape) and (max-height:360px) {
+ #market {--counter:112px;--sp:4px;--pad:6px}
+ #market-menu-title {font-size:24px}
+ #market-title {font-size:18px}
+ #market-hint,#market-message {font-size:15px}
+ #market-actions .action {height:48px}
+}
+
+
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
 @keyframes drift {0%,100%{transform:translate(0,-5px) rotate(3deg)}50%{transform:translate(-8px,12px) rotate(-6deg)}}
@@ -2892,6 +3116,407 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <use href="#rb8-daisy" transform="translate(86 100) scale(.58)"/>
 </g>
 
+<!-- L’étal du marché. Les roues touchent le sol du village à y = 108. -->
+<linearGradient id="cart9-cloth" x2="0" y2="1">
+ <stop stop-color="#ffb584"/><stop offset=".23" stop-color="#ff7465"/><stop offset=".75" stop-color="#ff4b57"/><stop offset="1" stop-color="#dc3353"/>
+</linearGradient>
+<linearGradient id="cart9-ivory" x2="0" y2="1">
+ <stop stop-color="#fffadf"/><stop offset=".28" stop-color="#fffef2"/><stop offset="1" stop-color="#ffdf9a"/>
+</linearGradient>
+<linearGradient id="cart9-wood" x2="0" y2="1">
+ <stop stop-color="#ffdd84"/><stop offset=".46" stop-color="#ffb64b"/><stop offset="1" stop-color="#ec7c33"/>
+</linearGradient>
+<linearGradient id="cart9-walnut" x2=".28" y2="1">
+ <stop stop-color="#e48c4e"/><stop offset=".54" stop-color="#b35837"/><stop offset="1" stop-color="#823145"/>
+</linearGradient>
+<radialGradient id="cart9-peel" cx=".28" cy=".2" r=".86">
+ <stop stop-color="#ff9262"/><stop offset=".55" stop-color="#ff394b"/><stop offset="1" stop-color="#c71342"/>
+</radialGradient>
+<radialGradient id="cart9-greens" cx=".34" cy=".14" r=".91">
+ <stop stop-color="#deff62"/><stop offset=".48" stop-color="#83df3b"/><stop offset="1" stop-color="#11a55b"/>
+</radialGradient>
+<linearGradient id="cart9-root" x2=".98" y2=".29">
+ <stop stop-color="#fff16a"/><stop offset=".43" stop-color="#ffab18"/><stop offset="1" stop-color="#ff631a"/>
+</linearGradient>
+<g id="cart9-wheel">
+ <circle r="12" fill="url(#cart9-walnut)" stroke="#6d3340" stroke-width="2.4"/>
+ <path d="M-9-3Q-6-10 2-9.5" stroke="#ffb067" stroke-width="2" fill="none"/>
+ <circle r="7.5" fill="#ffb85a" stroke="#833a32" stroke-width="1.6"/>
+ <path d="M0-7V7M-6-3.5L6 3.5M-6 3.5L6-3.5" stroke="#bf673a" stroke-width="1.8"/>
+ <circle r="3.6" fill="#fff09f" stroke="#914132" stroke-width="1.5"/>
+</g>
+<g id="cart9-frame">
+ <rect x="17" y="24" width="7" height="46" rx="3" fill="url(#cart9-wood)" stroke="#934732" stroke-width="2"/>
+ <path d="M18 45L23 43V31H18Z" fill="#a14a36"/>
+ <path d="M19.5 47V59" stroke="#ffec93" stroke-width="1.7"/>
+</g>
+<g id="cart9-fruit">
+ <path d="M0-6Q1-12-2-13" fill="none" stroke="#6c3831" stroke-width="2.7"/>
+ <path d="M0-8Q.5-15 9-14Q9-7 0-8Z" fill="url(#cart9-greens)" stroke="#178948" stroke-width="1.3"/>
+ <path d="M0-7C-11-12-14 4-5 9Q-3 10 0 9Q3 10 5 9C14 3 11-12 0-7Z" fill="url(#cart9-peel)" stroke="#b42646" stroke-width="1.6"/>
+ <path d="M-6 0Q-6-3-3-4" stroke="#fff4df" stroke-width="2.45" fill="none"/>
+</g>
+<g id="cart9-carrot">
+ <path d="M0 0C-11-3-8-10-4-8C-7-14 3-15 2-8C9-14 13-6 0 0Z" fill="url(#cart9-greens)" stroke="#128448" stroke-width="1.7"/>
+ <path d="M-6 3C-6-3 6-3 6 3Q6 10 1.7 21Q0 24-1.7 21Q-6 12-6 3Z" fill="url(#cart9-root)" stroke="#d65920" stroke-width="1.8"/>
+ <path d="M-3.4 4L-2.8 7" stroke="#fff599" stroke-width="2.1"/>
+ <path d="M4.6 6L1.7 6.6M-3 12H-.5" stroke="#df611c" stroke-width="1.6"/>
+</g>
+<g id="v-market" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#cart9-frame"/><use href="#cart9-frame" transform="translate(120 0) scale(-1 1)"/>
+ <rect x="16" y="61" width="88" height="18" rx="3" fill="#ac5037" stroke="#893734" stroke-width="2.5"/>
+ <path d="M21 71H99L95 91Q94 94 91 94H29Q26 94 25 91Z" fill="url(#cart9-walnut)" stroke="#743640" stroke-width="2.5"/>
+ <path d="M19 72H101L98 85Q97 88 93 88H27Q23 88 22 85Z" fill="url(#cart9-wood)" stroke="#a24d31" stroke-width="2"/>
+ <path d="M29 81H90M41 84H51M67 84H70" fill="none" stroke="#e88432" stroke-width="1.7"/>
+ <use href="#cart9-wheel" x="33" y="95"/><use href="#cart9-wheel" x="87" y="95"/>
+ <use href="#cart9-fruit" transform="translate(28 58) rotate(-17) scale(.99)"/>
+ <use href="#cart9-fruit" transform="translate(41 62) rotate(13) scale(.97)"/>
+ <use href="#cart9-carrot" transform="translate(79 55) rotate(-12)"/>
+ <use href="#cart9-carrot" transform="translate(94 55) rotate(26) scale(1.05)"/>
+ <g stroke="#188445" stroke-width="1.9" fill="url(#cart9-greens)">
+  <path d="M51 67C39 60 43 48 52 50C53 41 68 41 68 50C78 46 79 60 69 67Z"/>
+  <path d="M59 69Q48 62 52 56C49 48 58 47 60 51C66 45 71 52 68 56Q72 64 59 69Z"/>
+  <path d="M57 71Q44 67 44 59C40 52 51 51 52 58Q62 57 62 69Z"/>
+  <path d="M58 70Q59 58 67 59C72 47 85 61 69 70Z"/>
+ </g>
+ <path d="M54 49Q55 45.5 60 46M48 58L54 64M64 65L71 60" fill="none" stroke="#dfff7d" stroke-width="2.1"/>
+ <rect x="10" y="66" width="100" height="11" rx="4" fill="url(#cart9-wood)" stroke="#9e472d" stroke-width="2.5"/>
+ <path d="M15 69H47M71 69H98M102 69H104" stroke="#fff8b6" stroke-width="2.7"/>
+ <path d="M25 74H42M74 74H87" stroke="#db732b" stroke-width="1.6"/>
+ <circle cx="60" cy="77" r="11.5" fill="#ffdb4f" stroke="#b45a21" stroke-width="2.3"/>
+ <circle cx="60" cy="77" r="8.8" fill="#ff9a17"/>
+ <path d="M60 69.8L62.2 74.4L67.2 75L63.6 78.6L64.4 83.3L60 81L55.6 83.3L56.4 78.6L52.8 75L57.8 74.4Z" fill="#fffbaa" stroke="#fff8ce" stroke-width="1.2"/>
+ <!-- Toile tendue et festons arrondis. -->
+ <path d="M7.5 28L19 10Q21 7 26 7H94Q99 7 101 10L112.5 28V33Q105 46 97.5 34Q90 46 82.5 34Q75 46 67.5 34Q60 46 52.5 34Q45 46 37.5 34Q30 46 22.5 34Q15 46 7.5 33Z" fill="url(#cart9-cloth)"/>
+ <path d="M33 7L22.5 28V34Q30 46 37.5 34V28L44 7ZM54.5 7L52.5 28V34Q60 46 67.5 34V28L65.5 7ZM76 7L82.5 28V34Q90 46 97.5 34V28L87 7Z" fill="url(#cart9-ivory)"/>
+ <path d="M7.5 28H112.5V32H7.5Z" fill="#f3a133" opacity=".21"/>
+ <path d="M11 27H109" stroke="#fff" opacity=".56" stroke-width="2"/>
+ <path d="M22 12Q23 10 27 10H91" stroke="#fffce4" stroke-width="2.7" fill="none" opacity=".75"/>
+ <path d="M7.5 28L19 10Q21 7 26 7H94Q99 7 101 10L112.5 28V33Q105 46 97.5 34Q90 46 82.5 34Q75 46 67.5 34Q60 46 52.5 34Q45 46 37.5 34Q30 46 22.5 34Q15 46 7.5 33Z" fill="none" stroke="#a52d47" stroke-width="2.6"/>
+ <path d="M22.5 34V30M37.5 34V30M52.5 34V30M67.5 34V30M82.5 34V30M97.5 34V30" stroke="#be4952" stroke-width="1.65"/>
+</g>
+
+<!-- Monnaie du jeu. Chiffres et signe euro tracés pour garder le même rendu hors ligne. -->
+<linearGradient id="cash9-gold" x2=".37" y2="1">
+ <stop stop-color="#fff5a8"/><stop offset=".25" stop-color="#ffdc49"/><stop offset=".55" stop-color="#fff288"/><stop offset=".83" stop-color="#ffca37"/><stop offset="1" stop-color="#f8a22a"/>
+</linearGradient>
+<linearGradient id="cash9-silver" x2=".35" y2="1">
+ <stop stop-color="#f3faff"/><stop offset=".24" stop-color="#b9c9de"/><stop offset=".54" stop-color="#f8fdff"/><stop offset=".78" stop-color="#d7e3f1"/><stop offset="1" stop-color="#91a8c3"/>
+</linearGradient>
+<linearGradient id="cash9-blue" x2=".32" y2="1">
+ <stop stop-color="#e0f3ff"/><stop offset=".34" stop-color="#95b8d5"/><stop offset=".7" stop-color="#c5deec"/><stop offset="1" stop-color="#819ebf"/>
+</linearGradient>
+<linearGradient id="cash9-coral" x2=".3" y2="1">
+ <stop stop-color="#ffc494"/><stop offset=".34" stop-color="#ff7a56"/><stop offset=".69" stop-color="#ffac7d"/><stop offset="1" stop-color="#eb5941"/>
+</linearGradient>
+<path id="cash9-euro" d="M9-11C-6-18-10 18 9 11M-9-3H5M-9 3H4" fill="none" stroke-width="4.3"/>
+<g id="cash9-one" stroke-width="7.5" fill="none">
+ <path d="M-23-9L-13-17V17M-22 17H-4"/>
+ <use href="#cash9-euro" x="15" y="3"/>
+</g>
+<g id="cash9-two" stroke-width="7.5" fill="none">
+ <path d="M-22-10C-17-22-1-18-3-7C-4 0-16 6-22 16H-4"/>
+ <use href="#cash9-euro" x="15" y="3"/>
+</g>
+<g id="cash9-five" stroke-width="7.5" fill="none">
+ <path d="M-3-17H-21L-23-1C-14-6-2-5-2 7C-2 18-15 21-24 14"/>
+ <use href="#cash9-euro" x="15" y="3"/>
+</g>
+<g id="cash9-ten" stroke-width="7.5" fill="none">
+ <path d="M-37-9L-28-17V17M-36 17H-20"/>
+ <ellipse cx="1" rx="11" ry="17"/>
+ <use href="#cash9-euro" x="29" y="5"/>
+</g>
+<g id="cash9-glint" fill="white" stroke="white" stroke-width="1.5">
+ <path d="M0-6Q1-1 5 0Q1 1 0 6Q-1 1-5 0Q-1-1 0-6Z"/>
+</g>
+<g id="cash9-shine" fill="none">
+ <circle r="42.5" stroke="white" stroke-opacity=".62" stroke-width="2"/>
+ <circle r="39" stroke-width="3.5" stroke-dasharray="1 9.21" opacity=".6"/>
+ <path d="M-30-26Q-20-38-4-40" stroke="white" stroke-width="3.5" opacity=".75"/>
+ <circle r="31.6" stroke="white" stroke-width="1.9" opacity=".8"/>
+ <use href="#cash9-glint" x="-28" y="-27"/>
+ <use href="#cash9-glint" transform="translate(30 24) scale(.8)"/>
+</g>
+<g id="money-1" transform="translate(50 47)" stroke-linejoin="round" stroke-linecap="round">
+ <circle cy="5" r="46" fill="#db7b12" stroke="#ae5912" stroke-width="3"/>
+ <circle r="45" fill="url(#cash9-gold)" stroke="#d98512" stroke-width="3.3"/>
+ <circle r="34" fill="url(#cash9-silver)" stroke="#ac730e" stroke-width="2.4"/>
+ <use href="#cash9-shine" stroke="#bf730a"/>
+ <use href="#cash9-one" y="1.7" stroke="white"/>
+ <use href="#cash9-one" stroke="#263958"/>
+</g>
+<g id="money-2" transform="translate(50 47)" stroke-linejoin="round" stroke-linecap="round">
+ <circle cy="5" r="46" fill="#8396b8" stroke="#475879" stroke-width="3"/>
+ <circle r="45" fill="url(#cash9-silver)" stroke="#6b819f" stroke-width="3.3"/>
+ <circle r="34" fill="url(#cash9-gold)" stroke="#9e702e" stroke-width="2.4"/>
+ <use href="#cash9-shine" stroke="#647899"/>
+ <use href="#cash9-two" y="1.7" stroke="#fff9bd"/>
+ <use href="#cash9-two" stroke="#542f21"/>
+</g>
+<!-- Les bandes et les étoiles remplacent volontairement les motifs des billets. -->
+<g id="cash9-paper">
+ <path d="M14 5H30V81H14Z" fill="#fff" opacity=".24"/>
+ <path d="M20 5V81M130 5V81M138 5V81" stroke-width="4" opacity=".27"/>
+ <path d="M24 8H134Q135 20 148 20V66Q135 66 134 78H24Q23 66 10 66V20Q23 20 24 8Z" fill="none" stroke-width="2.7" stroke-opacity=".61"/>
+ <path d="M25 14H132M23 72H133" fill="none" stroke-width="2" stroke-dasharray="2 5" opacity=".48"/>
+ <path d="M7 15V11Q7 7 11 7H72" stroke="white" stroke-width="3" opacity=".56" fill="none"/>
+ <ellipse cx="79" cy="43" rx="53" ry="36" fill="#fff" fill-opacity=".72" stroke="white" stroke-width="2"/>
+ <g fill="#fffaf0" stroke-width="2">
+  <path id="cash9-star" d="M20 32L23 39L31 40L25 46L27 54L20 50L13 54L15 46L9 40L17 39Z"/>
+  <use href="#cash9-star" x="118"/>
+ </g>
+ <use href="#cash9-glint" x="38" y="21"/>
+ <use href="#cash9-glint" x="119" y="65"/>
+</g>
+<g id="money-5" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="2" y="6" width="154" height="82" rx="9" fill="#7c94b2" stroke="#415976" stroke-width="3.2"/>
+ <rect x="2" y="2" width="154" height="81" rx="9" fill="url(#cash9-blue)" stroke="#55789d" stroke-width="3.2"/>
+ <use href="#cash9-paper" stroke="#507395"/>
+ <g transform="translate(79 43) scale(1.34)">
+  <use href="#cash9-five" y="1.6" stroke="white"/>
+  <use href="#cash9-five" stroke="#1c4268"/>
+ </g>
+</g>
+<g id="money-10" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="2" y="6" width="154" height="82" rx="9" fill="#da5336" stroke="#a03628" stroke-width="3.2"/>
+ <rect x="2" y="2" width="154" height="81" rx="9" fill="url(#cash9-coral)" stroke="#c14329" stroke-width="3.2"/>
+ <use href="#cash9-paper" stroke="#b53c2b"/>
+ <g transform="translate(79 43) scale(1.1)">
+  <use href="#cash9-ten" y="1.6" stroke="white"/>
+  <use href="#cash9-ten" stroke="#8e2621"/>
+ </g>
+</g>
+<linearGradient id="cash9-azure" x2=".3" y2="1">
+ <stop stop-color="#98eaff"/><stop offset=".34" stop-color="#43a1ff"/><stop offset=".69" stop-color="#74d2ff"/><stop offset="1" stop-color="#2b7ae5"/>
+</linearGradient>
+<g id="cash9-twenty" stroke-width="7.5" fill="none">
+ <path d="M-38-10C-33-22-17-18-19-7C-20 0-32 6-38 17H-20"/>
+ <ellipse cx="1" rx="11" ry="17"/>
+ <use href="#cash9-euro" x="30" y="5"/>
+</g>
+<g id="money-20" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="2" y="6" width="154" height="82" rx="9" fill="#2879d0" stroke="#15498f" stroke-width="3.2"/>
+ <rect x="2" y="2" width="154" height="81" rx="9" fill="url(#cash9-azure)" stroke="#1968bf" stroke-width="3.2"/>
+ <use href="#cash9-paper" stroke="#07539e"/>
+ <g transform="translate(79 43) scale(1.1)">
+  <use href="#cash9-twenty" y="1.6" stroke="white"/>
+  <use href="#cash9-twenty" stroke="#123b82"/>
+ </g>
+</g>
+
+  <!-- Le marché de Plume, articles de l’étal. Dessins dans un carré de 120 unités. -->
+  <ellipse id="goods9-shadow" cx="60" cy="109" rx="43" ry="5.6" fill="#58457b" opacity=".14" stroke="none"/>
+  <linearGradient id="goods9-crust" x2="0" y2="1">
+    <stop stop-color="#fff3a7"/><stop offset=".25" stop-color="#ffce55"/><stop offset=".63" stop-color="#ff9931"/><stop offset=".85" stop-color="#e3741d"/><stop offset="1" stop-color="#ffad3b"/>
+  </linearGradient>
+  <radialGradient id="goods9-puff" cx=".43" cy=".14" r=".83">
+    <stop stop-color="#fff4b0"/><stop offset=".36" stop-color="#ffc74d"/><stop offset=".72" stop-color="#ff9525"/><stop offset="1" stop-color="#e4721a"/>
+  </radialGradient>
+  <radialGradient id="goods9-berry" cx=".3" cy=".21" r=".85">
+    <stop stop-color="#ff8d8a"/><stop offset=".37" stop-color="#ff4749"/><stop offset=".79" stop-color="#ee1845"/><stop offset="1" stop-color="#bf1352"/>
+  </radialGradient>
+  <linearGradient id="goods9-leaf" x2=".22" y2="1">
+    <stop stop-color="#d0fa53"/><stop offset=".48" stop-color="#67d537"/><stop offset="1" stop-color="#04a455"/>
+  </linearGradient>
+  <g id="goods9-slit" stroke="none">
+    <path d="M-11-16Q3-16 11 8Q0 9-11-16" fill="#c8611f"/>
+    <path d="M-10-15Q3-16 10 5Q-4 3-10-15" fill="#fff1a8"/>
+    <path d="M-9-14Q1-12 6 0Q-5-3-9-14" fill="#fffbd2"/>
+  </g>
+  <g id="goods-bread" stroke-width="2.6" stroke="#a85826" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#goods9-shadow" transform="translate(-2 -2)"/>
+    <g transform="translate(60 58) rotate(-39)">
+      <path d="M-64 4C-66-7-55-15-42-17Q-5-22 40-17C55-16 65-10 65 1Q65 15 43 18Q6 21-40 19C-52 18-63 13-64 4Z" fill="url(#goods9-crust)"/>
+      <path d="M-57 7C-45 19 43 17 58 7Q48 17 8 16C-31 16-51 17-57 7" fill="#ffbf4a" stroke="none"/>
+      <path d="M-57-4Q-54-9-47-10M-35-13L-33-13M-10-15L-6-15M14-15H18M38-13L41-12" fill="none" stroke="#fff9ce" stroke-width="3.1"/>
+      <use href="#goods9-slit" transform="translate(-37 1) scale(.93)"/>
+      <use href="#goods9-slit" transform="translate(-12 -1)"/>
+      <use href="#goods9-slit" transform="translate(13 -1)"/>
+      <use href="#goods9-slit" transform="translate(38 1) scale(.93)"/>
+      <path d="M-48 6L-46 6M-20 1L-19 1M-15 7L-12 7M7 6H9M31 4H33M54-2H55" stroke="#d66e28" stroke-width="2"/>
+    </g>
+  </g>
+  <g id="goods9-horn" stroke="#a9531e" stroke-width="2.25">
+    <path d="M11 68Q9 89 34 99C42 102 44 99 39 94Q31 86 31 66Z" fill="url(#goods9-puff)"/>
+    <path d="M13 46C1 65 6 86 13 85Q25 82 34 78L28 46Z" fill="url(#goods9-puff)"/>
+    <path d="M31 30C17 33 8 57 12 73Q13 78 19 76Q30 71 43 71L44 36Z" fill="url(#goods9-puff)"/>
+    <path d="M53 28C38 21 25 36 24 61Q23 73 32 71Q44 67 54 68L64 45Z" fill="url(#goods9-puff)"/>
+    <path d="M17 60Q18 53 21 48M30 46Q32 40 37 37" stroke="#fff4ae" fill="none" stroke-width="3.3"/>
+    <path d="M34 94L30 91M26 84L21 82M31 67L40 64M19 72L22 70" fill="none" stroke="#ffc24a"/>
+  </g>
+  <g id="goods-croissant" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#goods9-shadow" transform="translate(0 -4)"/>
+    <use href="#goods9-horn"/>
+    <use href="#goods9-horn" transform="translate(120 0) scale(-1 1)"/>
+    <path d="M36 28Q38 18 59 18Q82 18 84 29Q87 44 76 67Q74 73 67 71Q60 69 52 71Q46 73 43 65Q34 43 36 28Z" stroke="#a9531e" stroke-width="2.7" fill="url(#goods9-crust)"/>
+    <path d="M43 32Q45 26 56 26M64 26L66 26" stroke="#fffae2" fill="none" stroke-width="4.3"/>
+    <path d="M45 43Q60 37 76 43M49 58Q58 54 71 57" fill="none" stroke="#f49725" stroke-width="2.4"/>
+    <path d="M47 45Q60 40 72 44M51 61Q59 58 68 60" fill="none" stroke="#ffd774" stroke-width="2.3"/>
+    <path d="M51 67Q60 65 69 67" stroke="#ffb430" stroke-width="2.8" fill="none"/>
+  </g>
+  <linearGradient id="goods9-root" x1=".2" y1=".1" x2=".77" y2=".71">
+    <stop stop-color="#ffd755"/><stop offset=".28" stop-color="#ffaa2c"/><stop offset=".64" stop-color="#ff8517"/><stop offset="1" stop-color="#f25615"/>
+  </linearGradient>
+  <g id="goods-carrot" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+    <use href="#goods9-shadow"/>
+    <g stroke="#248340">
+      <path d="M73 48Q58 21 68 13Q71 10 74 13Q80-1 88 8Q94 11 86 25L81 42" fill="url(#goods9-leaf)"/>
+      <path d="M71 42Q80 13 95 12C99 6 109 11 108 17Q119 23 106 29L85 42Z" fill="url(#goods9-leaf)"/>
+      <path d="M78 40Q98 25 107 31Q119 36 109 43Q115 51 101 52Q92 51 81 48Z" fill="url(#goods9-leaf)"/>
+      <path d="M77 40L93 22M74 42L75 24M84 44L101 40" fill="none" stroke="#339634"/>
+    </g>
+    <path d="M9 99Q25 62 45 39C57 25 69 25 82 37Q100 54 83 70Q63 89 18 107Q4 112 9 99Z" fill="url(#goods9-root)" stroke="#c45213"/>
+    <path d="M18 98Q39 76 72 65Q85 59 88 49Q92 64 61 82Q40 95 18 104Z" fill="#f35a11" opacity=".43"/>
+    <path d="M45 40L55 49M34 55L39 59M64 83L54 74M78 73L70 67M23 76L29 80M38 97L34 92" fill="none" stroke="#d7510c" stroke-width="3"/>
+    <path d="M56 36Q64 31 73 38M42 54L45 50M26 87L31 79" fill="none" stroke="#ffe98d" stroke-width="4.4"/>
+  </g>
+  <g id="goods9-seed" stroke="none">
+    <ellipse rx="2.85" ry="3.9" fill="#be1940"/>
+    <ellipse cy="-.9" rx="1.85" ry="2.8" fill="#ffdb74"/>
+  </g>
+  <g id="goods-strawberry" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.7">
+    <use href="#goods9-shadow" transform="translate(21 0) scale(.65 1)"/>
+    <path d="M56 30C39 17 10 26 15 56C19 78 39 106 57 109C78 111 101 77 105 53C109 29 85 15 67 29Z" stroke="#af1843" fill="url(#goods9-berry)"/>
+    <path d="M38 40Q28 43 29 55M31 63L32 65" stroke="#ffe0cc" stroke-width="6.2" fill="none"/>
+    <path d="M58 31Q59 14 69 6Q74 2 78 8Q79 11 73 15Q67 21 67 31Z" stroke="#248340" fill="url(#goods9-leaf)"/>
+    <path d="M61 25Q41 7 28 17L45 25Q27 26 26 38Q45 37 53 33Q50 42 57 50Q65 44 66 33Q78 41 92 39Q90 26 78 25Q87 21 92 14Q76 12 61 25Z" stroke="#208046" fill="url(#goods9-leaf)"/>
+    <path d="M34 33Q44 29 51 30M58 42L60 34M71 27L81 30" stroke="#bffa5a" fill="none" stroke-width="2.3"/>
+    <use href="#goods9-seed" transform="translate(44 50) rotate(-17)"/>
+    <use href="#goods9-seed" transform="translate(75 48) rotate(12)"/>
+    <use href="#goods9-seed" transform="translate(92 49) rotate(21)"/>
+    <use href="#goods9-seed" transform="translate(58 60)"/>
+    <use href="#goods9-seed" transform="translate(82 64) rotate(12)"/>
+    <use href="#goods9-seed" transform="translate(42 68) rotate(-18)"/>
+    <use href="#goods9-seed" transform="translate(65 75) rotate(10)"/>
+    <use href="#goods9-seed" transform="translate(51 83) rotate(-7)"/>
+    <use href="#goods9-seed" transform="translate(74 84) rotate(21)"/>
+    <use href="#goods9-seed" transform="translate(60 94)"/>
+  </g>
+  <linearGradient id="goods9-cheddar" x2=".17" y2="1">
+    <stop stop-color="#fff5a8"/><stop offset="1" stop-color="#ffd524"/>
+  </linearGradient>
+  <linearGradient id="goods9-emmental" x2="0" y2="1">
+    <stop stop-color="#ffdd38"/><stop offset="1" stop-color="#ff9f10"/>
+  </linearGradient>
+  <g id="goods9-hole" stroke="none">
+    <circle r="9" cy="1.7" fill="#ffe991"/>
+    <circle r="9" fill="#e4770a"/>
+    <path d="M-8 2C-6-5 4-7 8-2Q9 6 1 8Q-6 8-8 2" fill="#ff9e0a"/>
+  </g>
+  <g id="goods-cheese" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.6" stroke="#b8650a">
+    <use href="#goods9-shadow" transform="translate(-6 -5) scale(1.1 1)"/>
+    <path d="M8 55Q17 26 47 17Q51 16 54 19L110 52Q113 53 110 58L34 71L8 62Z" fill="url(#goods9-cheddar)"/>
+    <path d="M9 55L40 63L111 54V94Q111 97 108 97L40 106L10 96Q8 95 8 92V57Z" fill="url(#goods9-emmental)"/>
+    <path d="M8 55L40 63V106L10 96Q8 95 8 92Z" fill="#f79512"/>
+    <path d="M12 61L35 67M45 67L104 59" stroke="#fff17c" stroke-width="3.8"/>
+    <path d="M17 49Q20 42 27 36M33 31L36 29" stroke="#fffbd7" stroke-width="4.3"/>
+    <use href="#goods9-hole" transform="translate(48 34) scale(.8 .48)"/>
+    <use href="#goods9-hole" transform="translate(69 47) scale(1.1 .69)"/>
+    <use href="#goods9-hole" transform="translate(35 50) scale(.73 .42)"/>
+    <use href="#goods9-hole" transform="translate(57 79) scale(1.08 1)"/>
+    <use href="#goods9-hole" transform="translate(80 89) scale(.62 .59)"/>
+    <use href="#goods9-hole" transform="translate(94 74) scale(.96 .94)"/>
+    <use href="#goods9-hole" transform="translate(23 81) scale(.78 1.07)"/>
+  </g>
+  <linearGradient id="goods9-cocoa" x2="1" y2="0">
+    <stop stop-color="#79383a"/><stop offset=".18" stop-color="#b95636"/><stop offset=".42" stop-color="#d57941"/><stop offset=".76" stop-color="#aa4736"/><stop offset="1" stop-color="#6f3234"/>
+  </linearGradient>
+  <radialGradient id="goods9-icing" cx=".35" cy=".2" r=".83">
+    <stop stop-color="#d97d51"/><stop offset=".41" stop-color="#964133"/><stop offset="1" stop-color="#602537"/>
+  </radialGradient>
+  <g id="goods9-cherry">
+    <circle r="9" stroke="#a30e44" fill="url(#goods9-berry)" stroke-width="1.8"/>
+    <ellipse cx="-3" cy="-3.2" rx="3.1" ry="1.9" transform="rotate(-27 -3 -3.2)" fill="#ffefdf"/>
+  </g>
+  <g id="goods-cake" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.45">
+    <use href="#goods9-shadow"/>
+    <ellipse cx="60" cy="96" rx="53" ry="14.5" fill="#89dcff" stroke="#537aaa"/>
+    <ellipse cx="60" cy="93" rx="53" ry="13" fill="#e0fbff" stroke="#537aaa"/>
+    <path d="M16 52H104V89C104 108 16 108 16 89Z" fill="url(#goods9-cocoa)" stroke="#652735"/>
+    <path d="M17.3 70C25 84 94 84 102.7 70V79C95 93 25 93 17.3 79Z" fill="#ffdfa1"/>
+    <path d="M18 72C26 85 94 85 102 72" fill="none" stroke="#fff5d5" stroke-width="2.6"/>
+    <path d="M15 50C15 30 105 30 105 50L105 61Q102 70 97 64Q91 58 89 68Q88 78 82 75Q78 74 77 68Q76 62 70 66Q65 69 60 65Q52 62 51 69Q51 78 45 76Q41 75 40 68Q39 61 34 63Q29 68 26 63Q23 58 21 63Q17 68 15 62Z" fill="url(#goods9-icing)" stroke="#582337"/>
+    <path d="M22 51Q32 59 59 59Q83 59 97 52M45 65V68" stroke="#ffb28e" stroke-width="3" opacity=".8" fill="none"/>
+    <g fill="#fff3d4" stroke="#d88653" stroke-width="1.65">
+      <path d="M32 50Q17 50 21 42Q22 39 26 38Q30 36 28 32Q39 34 40 44Q41 49 32 50Z"/>
+      <path d="M86 50Q73 48 78 40Q80 37 83 36Q88 33 86 31Q96 33 98 43Q98 48 86 50Z"/>
+      <path d="M57 55Q45 54 48 46Q50 42 54 41Q59 39 57 36Q69 37 70 48Q71 56 57 55Z"/>
+    </g>
+    <use href="#goods9-cherry" x="41" y="41"/>
+    <use href="#goods9-cherry" x="74" y="43"/>
+    <path d="M55 23H65V42Q61 45 55 42Z" fill="#73e8ff" stroke="#247cb0"/>
+    <path d="M57 31L63 27M57 39L63 35" fill="none" stroke="#f6fcff"/>
+    <path d="M60 23V19" stroke="#5b3533"/>
+    <path d="M60 4C60 8 67 9 66 15C65 23 54 22 54 15Q53 11 60 4Z" fill="#ffcb23" stroke="#ef6714" stroke-width="2"/>
+    <path d="M60 12Q66 18 60 19Q55 18 60 12" fill="#fffab4"/>
+    <path d="M46 15L42 12M73 15L77 12M47 24H43M73 24H77" fill="none" stroke="#ffac14"/>
+  </g>
+
+<!-- Le panier de courses, garni de pain et de fruits. -->
+<linearGradient id="basket9-honey" x2="0" y2="1">
+ <stop stop-color="#fff5a8"/><stop offset=".34" stop-color="#ffce58"/><stop offset=".84" stop-color="#ef852e"/><stop offset="1" stop-color="#e67230"/>
+</linearGradient>
+<linearGradient id="basket9-wicker" x2=".12" y2="1">
+ <stop stop-color="#c46432"/><stop offset=".22" stop-color="#ffb448"/><stop offset=".68" stop-color="#f89238"/><stop offset="1" stop-color="#c05832"/>
+</linearGradient>
+<linearGradient id="basket9-bread" x2="1" y2=".02">
+ <stop stop-color="#ffea91"/><stop offset=".43" stop-color="#ffbe47"/><stop offset=".84" stop-color="#f98822"/><stop offset="1" stop-color="#ffac46"/>
+</linearGradient>
+<radialGradient id="basket9-red" cx=".28" cy=".2" r=".89">
+ <stop stop-color="#ffaca7"/><stop offset=".48" stop-color="#ff3748"/><stop offset="1" stop-color="#bd164f"/>
+</radialGradient>
+<radialGradient id="basket9-green" cx=".32" cy=".1" r=".92">
+ <stop stop-color="#e4ff6c"/><stop offset=".47" stop-color="#88e737"/><stop offset="1" stop-color="#03aa6f"/>
+</radialGradient>
+<radialGradient id="basket9-pear" cx=".29" cy=".28" r=".89">
+ <stop stop-color="#ffff9c"/><stop offset=".56" stop-color="#ffe52d"/><stop offset="1" stop-color="#ff971a"/>
+</radialGradient>
+<g id="basket9-cut">
+ <path d="M-9 4Q-4-4 9-5Q3 6-9 4Z" fill="#e6761b"/>
+ <path d="M-9 4Q-4-6 9-5Q-1 3-9 4" fill="#fff9cd"/>
+</g>
+<g id="shop-basket" stroke-linecap="round" stroke-linejoin="round">
+ <ellipse cx="60" cy="109" rx="43" ry="5.6" fill="#58457b" opacity=".14"/>
+ <path d="M18 61C18-8 102-8 102 61" stroke="#96462a" stroke-width="12" fill="none"/>
+ <path d="M18 61C18-8 102-8 102 61" stroke="url(#basket9-honey)" stroke-width="7" fill="none"/>
+ <path d="M32 20Q42 8 61 8M69 9L75 11" stroke="#fffaab" stroke-width="2.6" fill="none"/>
+ <ellipse cx="60" cy="61" rx="50" ry="13" fill="#a24b31" stroke="#8a3c2a" stroke-width="2.6"/>
+ <g transform="translate(24 39) rotate(-23)">
+  <rect x="-13" y="-29" width="26" height="70" rx="13" fill="url(#basket9-bread)" stroke="#ae551f" stroke-width="2.7"/>
+  <use href="#basket9-cut" y="-14"/>
+  <use href="#basket9-cut" y="0"/>
+  <use href="#basket9-cut" y="14"/>
+  <path d="M-8-20Q-6-25 0-25" stroke="#fffacc" stroke-width="3.1" fill="none"/>
+ </g>
+ <g fill="url(#basket9-green)" stroke="#248c40" stroke-width="2.4">
+  <path d="M58 62Q37 42 48 32C45 24 56 19 61 23C70 13 83 21 80 29Q91 32 77 48Z"/>
+  <path d="M56 59C26 43 33 28 44 31C48 27 59 32 57 40Q65 44 63 58Z"/>
+  <path d="M57 63C51 49 57 36 67 37C71 24 83 28 82 35C98 37 83 58 57 63Z"/>
+ </g>
+ <path d="M60 34L66 25M63 51L73 39M41 36L46 38" fill="none" stroke="#e0ff8d" stroke-width="3"/>
+ <path d="M91 36Q88 28 97 23" stroke="#78422a" stroke-width="4" fill="none"/>
+ <path d="M94 30Q96 17 111 19Q108 32 94 30Z" fill="url(#basket9-green)" stroke="#107544" stroke-width="2.1"/>
+ <path d="M91 32C78 31 85 43 72 49C54 59 80 77 94 69Q110 63 102 47Q99 32 91 32Z" fill="url(#basket9-pear)" stroke="#d78516" stroke-width="2.4"/>
+ <path d="M87 44L89 40M77 55L80 53" fill="none" stroke="#fffef0" stroke-width="3.8"/>
+ <path d="M44 48Q43 39 38 36" stroke="#783529" stroke-width="4.3" fill="none"/>
+ <path d="M44 43Q47 31 60 33Q59 45 44 43Z" fill="url(#basket9-green)" stroke="#158443" stroke-width="2.4"/>
+ <path d="M44 46C23 33 16 70 34 74Q40 76 45 73Q62 80 63 57C63 48 56 41 44 46Z" fill="url(#basket9-red)" stroke="#bd2042" stroke-width="2.5"/>
+ <path d="M31 55Q32 51 36 51" fill="none" stroke="#fff8d8" stroke-width="4.5"/>
+ <!-- Trois rangs de tressage. -->
+ <path d="M11 61L20 97Q22 107 34 108Q60 111 86 108Q98 107 100 97L109 61Z" fill="url(#basket9-wicker)" stroke="#953d29" stroke-width="3"/>
+ <g fill="none">
+  <path d="M29 70L35 105M44 70L47 106M60 71V108M76 70L73 106M91 70L85 105" stroke="#ae5229" stroke-width="2.25"/>
+  <path d="M16 79Q59 85 104 79M20 92Q60 97 100 92" stroke="#ae5229" stroke-width="2.6"/>
+  <path d="M29 69L31 81M60 71V83M91 69L89 81M44.7 82L46 95M75.3 82L74 95M33 94L34.7 106M60 95V107.8M87 94L85.3 106" stroke="#be6232" stroke-width="14" stroke-linecap="butt"/>
+  <path d="M29 69L31 81M60 71V83M91 69L89 81M44.7 82L46 95M75.3 82L74 95M33 94L34.7 106M60 95V107.8M87 94L85.3 106" stroke="#ffcb5c" stroke-width="10" stroke-linecap="butt"/>
+  <path d="M27 73L32 73.5M57 75H63M88 73L93 72.5M42 86L48 86.4M72 86.4L78 86M31 98L36 98.5M57 99H63M84 98.5L89 98" stroke="#fff198" stroke-width="2.6"/>
+  <path d="M19 82L20 89M101 82L100 89" stroke="#ffcb5c" stroke-width="2.8"/>
+ </g>
+ <path d="M11 57Q59 63 109 57C116 56 117 68 109 69Q60 75 11 69C3 68 4 56 11 57Z" stroke="#9e4827" stroke-width="2.75" fill="url(#basket9-honey)"/>
+ <path d="M12 60Q48 65 84 62M92 62L107 60" fill="none" stroke="#ffffc2" stroke-width="3.2"/>
+</g>
+
 <g id="v-rainbow" stroke-linecap="round" stroke-linejoin="round">
  <path d="M7 86A53 69 0 0 1 113 86H78A18 30 0 0 0 42 86Z" fill="#ff5874" stroke="#c43865" stroke-width="2.6"/>
  <path d="M12.5 86A47.5 63 0 0 1 107.5 86H78A18 30 0 0 0 42 86Z" fill="#ff9a32"/>
@@ -3616,6 +4241,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <svg viewBox="0 0 236 175" aria-hidden="true"><use href="#abacus"/></svg>
        <span>Je compte</span>
      </button>
+     <button id="open-market" class="route mint" type="button">
+       <svg viewBox="0 0 236 175" aria-hidden="true"><use href="#v-market" transform="translate(22 -4) scale(1.6)"/></svg>
+       <span>Le marché</span>
+     </button>
    </div>
  </section>
  <div id="workshops" hidden>
@@ -3769,6 +4398,89 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="reader-next" type="button" class="action go"><span id="reader-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
    </div>
  </section>
+ <section id="marketMenu" class="board mint" aria-labelledby="market-menu-title" hidden>
+   <div class="topline">
+     <button class="tool round" type="button" id="market-menu-back" aria-label="Retour"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <h2 tabindex="-1" id="market-menu-title">Le marché</h2>
+     <svg aria-hidden="true" class="marketLogo" viewBox="0 0 120 120"><use href="#v-market"/></svg>
+   </div>
+   <div id="market-limits" class="switches" role="group" aria-label="Montant maximum">
+     <button type="button" id="market-limit-10" aria-pressed="true">Jusqu’à 10 €</button>
+     <button type="button" id="market-limit-20" aria-pressed="false">Jusqu’à 20 €</button>
+   </div>
+   <div class="activities">
+     <button class="level" type="button" id="open-pay">
+       <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#money-2" transform="translate(30 3) scale(.86)"/><use href="#money-1" transform="translate(1 44) scale(.74)"/></svg>
+       Je paie
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+     <button class="level" type="button" id="open-basket">
+       <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#shop-basket"/></svg>
+       Mon panier
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+     <button class="level" type="button" id="open-change">
+       <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#money-5" transform="translate(0 22) scale(.73)"/><use href="#money-2" transform="translate(57 48) scale(.6)"/></svg>
+       Je rends la monnaie
+       <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+     </button>
+   </div>
+ </section>
+ <section id="market" class="board exercise mint" hidden aria-labelledby="market-title">
+   <div class="topline">
+     <button id="market-back" class="tool round" type="button" aria-label="Retour au marché"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="market-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-market" type="button" class="assist" aria-label="Aide pour compter">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+   </div>
+   <h2 tabindex="-1" id="market-title">Je paie</h2>
+   <div id="market-shop" role="img">
+     <div id="market-order" aria-hidden="true"></div>
+     <div class="awning" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   </div>
+   <div id="market-tray" role="group" aria-label="Ma monnaie">
+     <div id="market-stacks">
+       <span id="tray-guide" aria-hidden="true">Ta monnaie</span>
+       <button id="return-1" type="button" hidden><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#money-1"/></svg><span id="qty-1"></span></button>
+       <button id="return-2" type="button" hidden><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#money-2"/></svg><span id="qty-2"></span></button>
+       <button id="return-5" type="button" hidden><svg aria-hidden="true" viewBox="0 0 158 90"><use href="#money-5"/></svg><span id="qty-5"></span></button>
+       <button id="return-10" type="button" hidden><svg aria-hidden="true" viewBox="0 0 158 90"><use href="#money-10"/></svg><span id="qty-10"></span></button>
+     </div>
+     <output id="market-sum" aria-live="polite" aria-label="Somme déposée">0 €</output>
+   </div>
+   <div id="market-money" role="group" aria-label="Choisis les pièces et les billets">
+     <button id="coin-1" type="button" aria-label="Ajouter une pièce de 1 euro"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#money-1"/></svg></button>
+     <button id="coin-2" type="button" aria-label="Ajouter une pièce de 2 euros"><svg aria-hidden="true" viewBox="0 0 100 100"><use href="#money-2"/></svg></button>
+     <button id="coin-5" type="button" aria-label="Ajouter un billet de 5 euros"><svg aria-hidden="true" viewBox="0 0 158 90"><use href="#money-5"/></svg></button>
+     <button id="coin-10" type="button" aria-label="Ajouter un billet de 10 euros"><svg aria-hidden="true" viewBox="0 0 158 90"><use href="#money-10"/></svg></button>
+   </div>
+   <div id="market-hint" hidden></div>
+   <p class="feedback" role="status" id="market-message"></p>
+   <div id="market-actions">
+     <button type="button" class="action soft" id="market-undo" aria-label="Retirer le dernier ajout" disabled><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M12 5L4 13L12 21M5 13H19C30 13 32 27 16 27" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+     <button type="button" class="action soft" id="market-clear" aria-label="Tout effacer" disabled>
+       <svg aria-hidden="true" viewBox="0 0 32 32"><path stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M3 8H29M12 7V4H20V7M7 8L9 28H23L25 8M13 13L14 23M19 13L18 23"/></svg>
+       <span>Effacer</span>
+     </button>
+     <button id="market-check" type="button" class="action go" disabled>
+       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 17L12 25L28 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Valider
+     </button>
+   </div>
+   <div class="answers" id="market-options" role="group" aria-label="Prix du panier" hidden>
+     <button id="market-option-0" type="button"></button>
+     <button id="market-option-1" type="button"></button>
+     <button id="market-option-2" type="button"></button>
+   </div>
+   <div class="finish" id="market-done" hidden>
+     <button id="market-next" type="button" class="action go"><span id="market-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+ <div id="market-ghost" aria-hidden="true" hidden></div>
+
  <section id="album" class="board" aria-labelledby="album-title" hidden>
    <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
    <div class="album-top">
@@ -3781,6 +4493,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div id="album-pages" role="group" aria-label="Pages du carnet">
      <button id="album-main" type="button" aria-pressed="true" aria-label="Écriture et calcul"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg>Écriture &amp; calcul</button>
      <button id="album-read" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 236 175"><use href="#reading-art"/></svg>Je lis</button>
+     <button id="album-market" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg>Marché</button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -3794,6 +4507,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp read-stamp" id="stamp-readword" hidden></button>
      <button type="button" class="stamp read-stamp" id="stamp-syllables" hidden></button>
      <button type="button" class="stamp read-stamp" id="stamp-sentence" hidden></button>
+     <button type="button" class="stamp market-stamp" id="stamp-pay" hidden></button>
+     <button type="button" class="stamp market-stamp" id="stamp-basket" hidden></button>
+     <button type="button" class="stamp market-stamp" id="stamp-change" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -4327,6 +5043,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="v-decor" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-tulips" transform="translate(-8 -22) scale(1.13)"/></svg>Décos</button>
     <button id="v-pets" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-rabbit"/></svg>Animaux</button>
     <button id="v-box" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#vh-chest"/></svg>Coffre<span id="v-badge" hidden></span></button>
+    <button id="v-market-open" type="button" aria-label="Le marché de Plume"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#v-market"/></svg>Marché</button>
     <button id="v-play" type="button" aria-label="Jouer pour gagner des étoiles"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#star-art" transform="translate(6 4) scale(2.15)"/></svg>Jouer</button>
    </nav>
    <div id="v-edit" hidden>
@@ -4372,12 +5089,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
-    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ?' },
+    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Par quel mot veux-tu commencer ? Tu peux aussi choisir Mélange.' },
     counting: { title:'counting-title',say:'Tu veux calculer, sauter de dix en dix, compter les images ou remplir la boîte de dix ?' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
     reading: { title:'reading-title',say:'Choisis un jeu. Lis un mot, assemble des syllabes ou lis une phrase.' },
+    marketMenu: { title:'market-menu-title',say:'Bienvenue au marché de Plume ! Choisis un jeu pour compter les euros.' },
+    market: { title:'market-title',say:'' },
     reader: { title:'reader-title',say:'' },
     count: { title:'count-title',say:'Compte les images.' },
     box: { title:'box-title',say:'Complète la boîte de dix.' },
@@ -4401,7 +5120,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     chick:['Poussin',2,'pets'],rabbit:['Lapin',4,'pets'],
     cat:['Chat',4,'pets'],pup:['Chiot',5,'pets'],
     sheep:['Mouton',5,'pets'],fox:['Renard',6,'pets'],
-    balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift']
+    balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -4433,16 +5152,32 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     box:['Fais 10','Fais 10','pup','le chiot'],
     readword:['Un mot','Je lis un mot','panda','le panda'],
     syllables:['Syllabes','Les syllabes','robot','le robot'],
-    sentence:['Une phrase','Je lis une phrase','hibou','le hibou']
+    sentence:['Une phrase','Je lis une phrase','hibou','le hibou'],
+    pay:['Je paie','Je paie','croissant','le croissant'],
+    basket:['Mon panier','Mon panier','strawberry','la fraise'],
+    change:['La monnaie','Je rends la monnaie','cake','le gâteau']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k));
-  const groupFor=k=>readKeys.includes(k)?readKeys:classicKeys;
-  const giftFor=k=>readKeys.includes(k)?'library':'rainbow';
-  const giftText=gift=>gift==='library'?'Boîte à livres gagnée !':'Arc-en-ciel gagné !';
-  const giftAudio=gift=>gift==='library'?'Ta boîte à livres est dans le coffre du village !':'Ton arc-en-ciel est dans le coffre du village !';
-  let albumReading=false;
+  const marketKeys=['pay','basket','change'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k));
+  // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
+  // conserve ses images et les objectifs en cours, même au premier lancement.
+  const albums={
+    main:{keys:classicKeys,art:'v-',gift:'rainbow',what:'un arc-en-ciel',mine:'mon arc-en-ciel',
+      label:'Arc-en-ciel gagné !',title:'Ton arc-en-ciel'},
+    read:{keys:readKeys,art:'read-',gift:'library',what:'une boîte à livres',mine:'ma boîte à livres',
+      label:'Boîte à livres gagnée !',title:'Ta boîte à livres'},
+    market:{keys:marketKeys,art:'goods-',gift:'market',what:'un étal de marché',mine:'mon étal',
+      label:'Étal gagné !',title:'Ton étal du marché'}
+  };
+  const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
+  const groupFor=k=>albums[pageFor(k)].keys;
+  const giftFor=k=>albums[pageFor(k)].gift;
+  const rewardFor=gift=>Object.values(albums).find(a=>a.gift===gift);
+  const giftText=gift=>rewardFor(gift).label;
+  const giftAudio=gift=>rewardFor(gift).title+' est dans le coffre du village !';
+  let albumPage='main';
   function loadAlbum(raw){
     const album={};
     for(const k of stampKeys){
@@ -4473,7 +5208,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const picture=stampInfo[key][2];
     const animal=picture==='plume'?
       '<use href="#plume" transform="translate(2 19) scale(.29)"/>':
-      '<use href="#'+(readKeys.includes(key)?'read-':'v-')+picture+'" transform="translate(7 5) scale(.89)"/>';
+      '<use href="#'+albums[pageFor(key)].art+picture+'" transform="translate(7 5) scale(.89)"/>';
     const outline=earned?
       '<use href="#seal-art" transform="translate(60 60) scale(.95)"/>':
       '<circle cx="60" cy="60" r="52" stroke="currentColor" stroke-opacity=".44" stroke-width="2.5" stroke-dasharray="4.3 5.6" fill="white" fill-opacity=".72"/>';
@@ -4482,13 +5217,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return '<svg class="sticker" aria-hidden="true" viewBox="0 0 120 120">'+outline+animal+tick+'</svg>';
   }
   function renderAlbum(){
-    const keys=albumReading?readKeys:classicKeys, prize=giftFor(keys[0]);
+    const {keys,gift:prize,mine,what,title:rewardTitle}=albums[albumPage];
     const n=filledCount(keys), gift=id('album-gift'), full=n===keys.length;
-    const total=albumReading?'trois':'sept';
+    const total=words[keys.length];
     id('sticker-count').textContent=n+' / '+keys.length;
     id('sticker-total').setAttribute('aria-label',n+(n>1?' images':' image')+' sur '+total);
-    id('album-read').setAttribute('aria-pressed',String(albumReading));
-    id('album-main').setAttribute('aria-pressed',String(!albumReading));
+    for(const page of Object.keys(albums))id('album-'+page).setAttribute('aria-pressed',String(albumPage===page));
     for(const key of stampKeys){
       const button=id('stamp-'+key), count=state.preferences.album[key], earned=count===5;
       button.hidden=!keys.includes(key);
@@ -4500,8 +5234,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       button.innerHTML=sticker(key,earned)+'<span class="stamp-name">'+short+'</span><span class="stamp-stars">'+row+'</span>';
     }
     const inBox=!!state.preferences.village.box[prize];
-    const what=albumReading?'une boîte à livres':'un arc-en-ciel';
-    const mine=albumReading?'ma boîte à livres':'mon arc-en-ciel';
     gift.disabled=!full;
     id('gift-picture').setAttribute('href','#v-'+prize);
     id('album-tip').textContent=full?'Les '+keys.length+' images sont à toi !':'5 étoiles par activité = 1 image';
@@ -4511,7 +5243,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       'Voir '+mine+(inBox?' dans le coffre du village.':' au village.'));
     id('album-save').hidden=!temporary;
     return full?'Tu as toutes les images de cette page ! '+(inBox?giftAudio(prize):
-      (albumReading?'Ta boîte à livres':'Ton arc-en-ciel')+' décore le village.'):
+      rewardTitle+' décore le village.'):
       (n ? 'Tu as '+(n===1?'une image':words[n]+' images')+'. ':'')+
       'Touche un dessin. Gagne cinq étoiles dans son activité pour avoir son image. Avec les '+total+' images, tu gagneras '+what+' pour ton village !';
   }
@@ -4527,6 +5259,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='market')return market.review(q);
     if(kind==='reader')return reader.review(q);
     if(kind==='count')return countingGame.review(q);
     const box=kind==='box';
@@ -4576,7 +5309,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -4588,6 +5321,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (typeof data.slow === 'boolean') defaults.slow = data.slow;
       if (['plus','minus','mix'].includes(data.operation)) defaults.operation = data.operation;
       if ([10,20].includes(data.mathLimit)) defaults.mathLimit = data.mathLimit;
+      if ([10,20].includes(data.marketLimit)) defaults.marketLimit=data.marketLimit;
       if ([1,2].includes(data.readLevel)) defaults.readLevel=data.readLevel;
       if ([1,2,3].includes(data.writingLevel)) defaults.writingLevel = data.writingLevel;
       if ([10,20,59,100].includes(data.countLimit)) defaults.countLimit = data.countLimit;
@@ -4668,7 +5402,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -4808,7 +5542,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const {sound, stars} = state.preferences;
     id('home').hidden = first;
     id('open-album').hidden=!first;
-    id('open-album').classList.toggle('filled',first && !!(state.preferences.village.box.rainbow||state.preferences.village.box.library));
+    id('open-album').classList.toggle('filled',first && Object.values(albums).some(a=>state.preferences.village.box[a.gift]));
     id('voice-open').hidden = !first;
     id('repeat').hidden = first;
     id('sound').setAttribute('aria-pressed', String(sound));
@@ -6910,6 +7644,308 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const reader=createReader();
 
+  // Le marché utilise des euros de jeu. Aucun bouton de paiement ne peut
+  // toucher au solde du village. Seul win() crédite une étoile.
+  function createMarket(){
+    const items=[
+      ['La baguette','goods-bread',1,3],['Le croissant','goods-croissant',1,3],
+      ['La carotte','goods-carrot',1,2],['La fraise','goods-strawberry',1,2],
+      ['Le fromage','goods-cheese',3,9],['Le gâteau','goods-cake',5,20],
+      ['La tomate','read-tomate',1,2],['La salade','read-salade',1,3],
+      ['La banane','read-banane',1,2],['Le kiwi','read-kiwi',1,2],
+      ['Le domino','read-domino',1,4],['Le dé','read-de',1,3],
+      ['Le sac','read-sac',4,20],['La jupe','read-jupe',5,20],
+      ['Le robot','read-robot',4,20],['Le panier','shop-basket',4,20]
+    ].map(([name,icon,lo,hi])=>({name,icon,lo,hi}));
+    const animals=[
+      ['Le lapin','v-rabbit'],['Le chat','v-cat'],['Le renard','v-fox'],
+      ['Le poussin','v-chick'],['Le chiot','v-pup'],['Le mouton','v-sheep']
+    ];
+    const values=[1,2,5,10], last={};
+    const price=n=>n+' €', euros=n=>(words[n]||String(n))+(n>1?' euros':' euro');
+    const range=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
+    // Une série comporte cinq montants différents. Les emplacements des
+    // bonnes réponses sont équilibrés, même avec un générateur déterministe.
+    function round(stamp,random=Math.random,limit=state.preferences.marketLimit){
+      const mix=a=>shuffle(a,random), pick=a=>a[Math.floor(random()*a.length)];
+      const basket=stamp==='basket', change=stamp==='change';
+      const guests=mix(animals), used=new Set();
+      const slots=mix([0,1,2,...mix([0,1,2]).slice(0,2)]);
+      const low=mix(range(basket?2:1,change?4:5));
+      const middle=mix(range(change?5:6,change?9:10));
+      const high=mix(range(change?10:11,change?16:20));
+      const answers=limit===10?[...low.slice(0,2),...middle.slice(0,3)]:
+        [low[0],middle[0],...high.slice(0,3)];
+      if(answers[0]===last[stamp])[answers[0],answers[1]]=[answers[1],answers[0]];
+      function goods(n,avoid){
+        const valid=items.filter(x=>x.lo<=n && n<=x.hi && x!==avoid);
+        const fresh=valid.filter(x=>!used.has(x));
+        const article=pick(fresh.length?fresh:valid);
+        used.add(article);
+        return article;
+      }
+      return answers.map((answer,i)=>{
+        const b=basket?pick(range(1,answer-1)):change?(answer<5?5:answer<10?10:20):0;
+        const a=basket?answer-b:change?b-answer:answer;
+        const article=goods(a);
+        const q={stamp,limit,answer,a,b,article,guest:guests[i]};
+        if(basket){
+          q.extra=goods(b,article);
+          const near=range(1,limit).filter(n=>n!==answer&&Math.abs(n-answer)<=3);
+          q.choices=mix(near).slice(0,2);
+          q.choices.splice(slots[i],0,answer);
+        }
+        return q;
+      });
+    }
+    const board=id('market'), tray=id('market-tray'), tip=id('market-message');
+    const hint=id('market-hint'), assist=id('help-market'), ghost=id('market-ghost');
+    const options=[0,1,2].map(n=>id('market-option-'+n));
+    const active=()=>state.page==='market' && state.phase==='playing';
+    const paying=()=>active()&&session.stamp!=='basket';
+    const prompts={
+      pay:rotation(['À toi de payer !','Prépare le bon montant.','Trouve la somme exacte.','Fais tes courses !']),
+      basket:rotation(['Combien coûte ton panier ?','Quel est le prix des deux articles ?','Combien faut-il payer en tout ?','Additionne les deux prix.']),
+      change:rotation(['Combien dois-tu rendre ?','À toi de rendre la monnaie !','Quelle somme faut-il rendre ?','Prépare la monnaie à rendre.'])
+    };
+    let deposited=[], drag=null, ignoreUntil=0, hints=0, instruction='';
+    const sum=()=>deposited.reduce((a,b)=>a+b,0);
+    function levels(){
+      for(const limit of [10,20])id('market-limit-'+limit).setAttribute('aria-pressed',String(limit===state.preferences.marketLimit));
+    }
+    const picture=(key,box='120 120')=>'<svg aria-hidden="true" viewBox="0 0 '+box+'"><use href="#'+key+'"/></svg>';
+    const coin=n=>picture('money-'+n,n>2?'158 90':'100 100');
+    const tag=(item,cost)=>'<div class="market-product">'+picture(item.icon)+'<b>'+price(cost)+'</b></div>';
+    function order(q){
+      const product=tag(q.article,q.a);
+      const merch='<div class="market-guest">'+picture(q.guest[1])+'</div>';
+      if(q.stamp==='basket')return product+'<strong>+</strong>'+tag(q.extra,q.b);
+      if(q.stamp==='pay')return merch+product;
+      const note=coin(q.b);
+      return '<div class="market-customer">'+merch+'<div class="tender">'+note+'</div><b>'+price(q.b)+'</b></div>'+product;
+    }
+    function sentence(q){
+      const desc=q.article.name+' coûte '+euros(q.a)+'. ';
+      if(q.stamp==='pay')return desc;
+      if(q.stamp==='basket')return desc+q.extra.name+' coûte '+euros(q.b)+'. ';
+      return q.guest[0]+' donne '+euros(q.b)+'. '+desc;
+    }
+    const brief=q=>q.stamp==='change'?'Que dois-tu rendre ?':q.stamp==='basket'?'Combien en tout ?':'Paie le prix exact.';
+    function prepare(q){
+      stop();
+      deposited=[];hints=0;last[q.stamp]=q.answer;
+      const basket=q.stamp==='basket';
+      board.dataset.kind=q.stamp;
+      board.classList.remove('solved');
+      id('market-title').textContent=q.stamp==='pay'?'Je paie':basket?'Mon panier':'Je rends la monnaie';
+      id('market-shop').setAttribute('aria-label',sentence(q));
+      id('market-order').innerHTML=order(q);
+      id('market-options').hidden=!basket;
+      id('market-money').hidden=id('market-actions').hidden=tray.hidden=basket;
+      options.forEach((b,i)=>{
+        b.disabled=!basket;
+        b.classList.remove('retry','recommend');
+        if(basket)b.textContent=price(q.choices[i]);
+      });
+      for(const v of values){
+        id('coin-'+v).hidden=v===10&&q.limit===10;
+        id('coin-'+v).disabled=basket;
+      }
+      assist.disabled=false;
+      const intro=prompts[q.stamp]();
+      instruction=(q.stamp==='pay'?intro+' '+sentence(q):sentence(q)+intro)+
+        (basket?'':' Touche les pièces ou les billets, puis valide.');
+      renderAmount();
+      return instruction;
+    }
+    // Une pile par valeur tient dans un petit écran, même avec vingt pièces.
+    // Les boutons sont stables pour éviter de perdre le focus au retrait.
+    function renderAmount(){
+      const total=sum(),q=state.challenge;
+      id('market-sum').textContent=price(total);
+      id('tray-guide').hidden=!!deposited.length;
+      for(const n of values){
+        const qty=deposited.filter(x=>x===n).length, b=id('return-'+n);
+        id('coin-'+n).classList.remove('recommend');
+        b.hidden=!qty;
+        b.disabled=!paying()||!qty;
+        if(!qty)continue;
+        id('qty-'+n).textContent='×'+qty;
+        b.setAttribute('aria-label',qty+' fois '+euros(n)+'. Retirer '+euros(n)+'.');
+      }
+      for(const k of ['check','undo','clear'])id('market-'+k).disabled=!deposited.length||!paying();
+      hint.hidden=true;
+      assist.classList.remove('suggest');
+      tray.classList.remove('retry');
+      tip.textContent=brief(q);
+      // Un indice donné avant un ajout ou un retrait peut être périmé.
+      if(spoken!==instruction)narrator.stop();
+      spoken=instruction;
+    }
+    function speak(text){spoken=text;narrator.read(text)}
+    function add(n){
+      if(!paying()||id('coin-'+n).hidden)return;
+      if(deposited.length>=20){
+        tip.textContent='Retire une pièce ou valide.';
+        speak('Tu as posé vingt pièces ou billets. Tu peux en retirer ou valider.');
+        return;
+      }
+      deposited.push(n);
+      renderAmount();
+    }
+    function take(n){
+      if(!paying()||drag)return;
+      const index=deposited.lastIndexOf(n);
+      if(index===-1)return;
+      deposited.splice(index,1);
+      renderAmount();
+    }
+    function check(i){
+      if(!active()||drag)return;
+      const q=state.challenge, basket=q.stamp==='basket';
+      if(basket?!Number.isInteger(i):!deposited.length)return;
+      const got=basket?q.choices[i]:sum();
+      if(got===q.answer){
+        if(!basket)q.payment=deposited.slice();
+        win();return;
+      }
+      ++state.attempts;
+      assist.classList.add('suggest');
+      const more=got<q.answer;
+      if(basket){
+        options.forEach((b,j)=>b.classList.toggle('retry',i===j));
+        tip.textContent=more?'C’est un peu plus.':'C’est un peu moins.';
+      }else{
+        tray.classList.add('retry');
+        tip.textContent=more?'Il en manque encore.':'C’est trop. Retire de l’argent.';
+      }
+      speak(tip.textContent+' '+(basket?'Compte les deux prix ensemble.':q.stamp==='change'?
+        'Ajoute ce que tu rends au prix. Tu dois retrouver la somme donnée.':'Compare ta monnaie au prix indiqué.'));
+    }
+    // L’aide guide une action à la fois. Les paquets de cinq et les deux
+    // couleurs permettent de compter les prix sans lire le résultat.
+    function help(){
+      if(!active()||drag)return;
+      const q=state.challenge;
+      hints++;assist.classList.remove('suggest');
+      if(q.stamp==='basket'){
+        const dots=range(1,q.answer).map(i=>'<i class="'+(i>q.a?'second':'first')+'"></i>').join('');
+        hint.innerHTML='<div class="cash-dots" aria-hidden="true">'+dots+'</div>';
+        hint.hidden=false;
+        const direct=hints>=2||state.attempts>=2;
+        if(direct)options[q.choices.indexOf(q.answer)].classList.add('recommend');
+        tip.textContent=direct?'Regarde le prix entouré.':'Compte les points.';
+        speak(words[q.a]+' plus '+words[q.b]+'. '+tip.textContent);
+        return;
+      }
+      const d=q.answer-sum();
+      if(d>0){
+        const v=values.filter(n=>!id('coin-'+n).hidden&&n<=d).pop();
+        id('coin-'+v).classList.add('recommend');
+        tip.textContent='Ajoute '+price(v)+'.';
+        speak('Tu peux ajouter '+euros(v)+'.');
+      }else if(d<0){
+        tip.textContent='Enlève le dernier ajout.';
+        speak('Tu as déposé trop d’argent. Appuie sur la flèche pour retirer le dernier ajout.');
+      }else{
+        tip.textContent='Tu peux valider !';
+        speak('Le compte est bon. Appuie sur valider.');
+      }
+      if(q.stamp==='change'){
+        hint.textContent=price(q.a)+' + ? = '+price(q.b);
+        hint.hidden=false;
+      }
+    }
+    function equation(q){
+      if(q.stamp==='pay'){
+        const parts=q.payment;
+        if(!parts||parts.length===1||parts.length>5)return 'Prix payé · '+price(q.answer);
+        return parts.join(' + ')+' = '+price(q.answer);
+      }
+      return (q.stamp==='basket'?q.a+' + '+q.b:q.b+' − '+q.a)+' = '+price(q.answer);
+    }
+    function solution(q){
+      if(q.stamp==='pay')return q.article.name+' coûte '+euros(q.answer)+'. Tu as payé le prix exact.';
+      if(q.stamp==='change')return euros(q.b)+' moins '+euros(q.a)+'. Tu rends '+euros(q.answer)+'.';
+      return euros(q.a)+' plus '+euros(q.b)+'. En tout, cela fait '+euros(q.answer)+'.';
+    }
+    function complete(q){
+      stop();
+      board.classList.add('solved');
+      assist.disabled=true;assist.classList.remove('suggest');
+      id('market-actions').hidden=id('market-money').hidden=id('market-options').hidden=true;
+      for(const v of values)id('return-'+v).disabled=id('coin-'+v).disabled=true;
+      tray.classList.remove('retry');
+      options.forEach(b=>b.disabled=true);
+      hint.textContent=equation(q);hint.hidden=false;
+      return solution(q);
+    }
+    function review(q){
+      const icon=q.stamp==='basket'?'shop-basket':q.article.icon;
+      return [picture(icon),equation(q),solution(q)];
+    }
+    // Au clavier et sur un appui court, le clic natif suffit. Après un
+    // déplacement, une seule pièce est déposée et seulement sur le plateau.
+    function stop(){
+      if(!drag)return;
+      const {pointerId,moved,source}=drag;drag=null;
+      if(moved)ignoreUntil=performance.now()+500;
+      ghost.hidden=true;
+      tray.classList.remove('over');
+      try{source.releasePointerCapture(pointerId)}catch{ /* capture déjà relâchée */ }
+    }
+    function inside(e){
+      const r=tray.getBoundingClientRect();
+      return e.clientX>=r.left&&e.clientX<=r.left+r.width&&e.clientY>=r.top&&e.clientY<=r.top+r.height;
+    }
+    function moving(e){
+      if(!drag||drag.pointerId!==e.pointerId||!paying())return;
+      if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+      drag.moved=true;
+      ghost.hidden=false;
+      ghost.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-68%)';
+      tray.classList.toggle('over',inside(e));
+    }
+    const lost=e=>{if(drag?.pointerId===e.pointerId)stop()};
+    for(const n of values){
+      const b=id('coin-'+n);
+      b.addEventListener('pointerdown',e=>{
+        if(!paying()||drag||b.hidden||e.button!==0||e.isPrimary===false)return;
+        ignoreUntil=0;
+        drag={pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false,source:b,n};
+        ghost.innerHTML=coin(n);
+        try{b.setPointerCapture(e.pointerId)}catch{ /* écoute aussi sur window */ }
+      });
+      b.addEventListener('lostpointercapture',lost);
+      b.addEventListener('click',e=>{
+        if(!drag && (e.detail===0||performance.now()>=ignoreUntil))add(n);
+      });
+      id('return-'+n).addEventListener('click',()=>take(n));
+    }
+    window.addEventListener('pointermove',moving);
+    window.addEventListener('pointerup',e=>{
+      if(!drag||drag.pointerId!==e.pointerId)return;
+      moving(e);
+      const {moved,n}=drag;
+      stop();
+      if(moved&&inside(e))add(n);
+    });
+    window.addEventListener('pointercancel',lost);
+    window.addEventListener('blur',stop);
+    window.addEventListener('resize',stop);
+    id('market-undo').addEventListener('click',()=>take(deposited[deposited.length-1]));
+    id('market-clear').addEventListener('click',()=>{
+      if(!paying()||drag)return;
+      deposited=[];renderAmount();
+    });
+    id('market-check').addEventListener('click',()=>check());
+    options.forEach((b,i)=>b.addEventListener('click',()=>check(i)));
+    assist.addEventListener('click',help);
+    return {levels,round,prepare,complete,review,stop};
+  }
+  const market=createMarket();
+  let marketOrigin='choose';
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -7452,6 +8488,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(state.page==='math')orchard.reset();
     if(state.page==='tens')pond.stop();
     if(state.page==='box')tenBox.stop();
+    if(state.page==='market')market.stop();
     if(state.page==='count')countingGame.stop();
     clearNotice();removeConfetti();clearTimeout(unlock);
     state.page=next;
@@ -7459,6 +8496,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.activity=null;state.challenge=null;state.attempts=0;
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
+    if(next==='marketMenu')market.levels();
     if(next==='reading')reader.levels();
     for (const name of Object.keys(screens)) id(name).hidden=next!==name;
     if (next==='setup')renderOptions();
@@ -7466,7 +8504,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader'].includes(next) || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market'].includes(next) || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -7483,6 +8521,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='market' ? market.round(activity)
       : kind==='reader' ? reader.round(activity)
       : kind==='tens' ? pond.round()
       : kind==='count' ? countingGame.round(prefs.countLimit)
@@ -7501,7 +8540,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='reader'){
+    if(session.kind==='market'){
+      spoken=market.prepare(q);
+    } else if(session.kind==='reader'){
       spoken=reader.prepare(q);
     } else if(session.kind==='count'){
       spoken=countingGame.prepare(q);
@@ -7568,7 +8609,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='reader'){
+    if(session.kind==='market'){
+      spoken=cheer+' '+market.complete(q);
+    } else if(session.kind==='reader'){
       spoken=cheer+' '+reader.complete(q);
     } else if(session.kind==='count'){
       spoken=cheer+' '+countingGame.complete(q);
@@ -7661,11 +8704,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     'letters-back':'writing','open-tens':'tens'};
   const click=(button,handler)=>id(button).addEventListener('click',handler);
   for(const [button,page] of Object.entries(links)) click(button,()=>show(page));
-  click('open-album',()=>{albumReading=false;show('album')});
-  click('summary-album',()=>{albumReading=readKeys.includes(session?.stamp);show('album')});
-  for(const page of ['main','read'])click('album-'+page,()=>{
+  click('open-album',()=>{albumPage='main';show('album')});
+  click('summary-album',()=>{albumPage=pageFor(session?.stamp)||'main';show('album')});
+  for(const page of Object.keys(albums))click('album-'+page,()=>{
     if(state.page!=='album')return;
-    albumReading=page==='read';
+    albumPage=page;
     spoken=renderAlbum();narrator.read(spoken);
   });
   function visitGarden(withGift){
@@ -7673,7 +8716,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(withGift && state.preferences.village.box[withGift])id('v-box').click();
   }
   click('summary-village',()=>visitGarden(session?.prize));
-  click('album-gift',()=>visitGarden(albumReading?'library':'rainbow'));
+  click('album-gift',()=>visitGarden(albums[albumPage].gift));
   for (const k of stampKeys)click('stamp-'+k,()=>{
     if(state.page==='album')id('open-'+k).click();
   });
@@ -7685,6 +8728,29 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.preferences.readLevel=level;
     reader.levels();savePreferences();
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
+    narrator.read(spoken);
+  });
+  function openMarket(origin){
+    marketOrigin=origin;
+    id('market-menu-back').setAttribute('aria-label',origin==='village'?'Retour au village':origin==='album'?'Retour au carnet':'Retour aux ateliers');
+    show('marketMenu');
+  }
+  click('open-market',()=>openMarket('choose'));
+  click('v-market-open',()=>openMarket('village'));
+  click('market-menu-back',()=>show(marketOrigin));
+  click('market-back',()=>show('marketMenu'));
+  for(const stamp of marketKeys)click('open-'+stamp,()=>{
+    if(state.page==='album'){
+      marketOrigin='album';
+      id('market-menu-back').setAttribute('aria-label','Retour au carnet');
+    }
+    startRound('market',stamp);
+  });
+  click('market-next',()=>advance('market'));
+  for(const limit of [10,20])click('market-limit-'+limit,()=>{
+    state.preferences.marketLimit=limit;
+    market.levels();savePreferences();
+    spoken='Jusqu’à '+words[limit]+' euros.';
     narrator.read(spoken);
   });
   click('start-math',()=>startRound('math'));
@@ -7752,6 +8818,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) {
       narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();
+      if(state.page==='market')market.stop();
       if(state.page==='count' && state.phase==='playing')countingGame.pause();
       if(state.page==='box' && state.phase==='playing')tenBox.pause();
       if(state.page==='math' && state.phase==='playing') {orchard.endHelp();hintForMath();}
@@ -7763,7 +8830,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
-      reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
+      market:'marketMenu',marketMenu:marketOrigin,reader:'reading',reading:'choose',box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
   });
   renderHeader();
