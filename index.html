@@ -1,11 +1,10 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.5 • La voix de Plume
-  Étapes 1 à 3, Je calcule, De 10 en 10 et le village.
+  Ireduc • Version 0.6 • Les mots, les collections et la boîte de dix
+  Trois ateliers d’écriture, quatre activités mathématiques et le village.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
-  Suite du parcours d’écriture : les mots en cursive (la, le, papa et moto).
 -->
 <html lang="fr">
 <head>
@@ -941,6 +940,215 @@ body.talking #voice-test svg {animation:speaking .6s ease infinite alternate}
  .voice-sheet label {font-size:16px}
  .voice-sheet select {margin-top:3px}
  .voice-sheet .voice-actions {margin-top:4px}
+}
+/* Quatre paliers de dénombrement, avec le même repère de sélection que
+   les opérations. Le niveau choisi reste indépendant de « Je calcule ». */
+#countSetup,#wordPicker {
+ width:min(100%,615px);--sp:clamp(16px,3.2vh,33px);padding-bottom:calc(var(--pad) + 10px)
+}
+#countSetup {background:linear-gradient(160deg,#fff 15%,#fff5dc);
+ box-shadow:0 6px #f5ad55,0 14px 0 #763f1821,0 18px 36px #583a1229}
+#countSetup h2,#wordPicker h2 {font-size:clamp(24px,4.3vh,39px)}
+#count-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.7vh,25px)}
+#count-choices button {font-size:clamp(32px,min(7.5vh,11vw),57px);padding:.26em;line-height:1.13;
+ font-variant-numeric:tabular-nums;-webkit-text-stroke:.04em}
+#count-choices button:after {font-size:.52em}
+#start-count {justify-self:center;min-width:55%;background:linear-gradient(#ffab30,#f36916);
+ text-shadow:0 2px #a63c0b;box-shadow:inset 0 3px #ffd269,0 5px #c34a13}
+#wordPicker {background:linear-gradient(#fff 25%,#e0f6ff)}
+#word-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:clamp(13px,2.4vh,24px) clamp(9px,2.2vw,22px)}
+#word-grid button {grid-column:span 2;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:6px;border-radius:clamp(17px,3vh,28px);background:linear-gradient(#fff 35%,#f0faff);
+ color:#106aaf;border:3px solid #abd7f3;box-shadow:0 5px #7cb2db;
+ font-size:clamp(20px,min(4.4vh,6vw),34px);height:clamp(91px,16vh,139px);transition:transform .15s}
+#word-grid button:nth-child(n+4) {grid-column:span 3}
+#word-grid span {color:#516f8e}
+#word-grid svg {height:49%;width:81%}
+#word-grid button:active {transform:translateY(4px)}
+@media(hover:hover) and (pointer:fine) {
+ #word-grid button:hover:not(:active) {transform:translateY(-3px);border-color:#218ac7}
+}
+#word-mix {justify-self:center;min-width:55%}
+#tracing.word #example-letter {width:4em;height:1.98em}
+#tracing.word #example-letter svg {width:92%;height:88%}
+#tracing.word #letter-task {font-size:.87em}
+#tracing.word #tracing-title {font-size:clamp(20px,min(5.9vw,4.1vh),37px)}
+@media(max-width:500px){
+ #wordPicker h2,#countSetup h2 {font-size:clamp(20px,5.4vw,27px)}
+ #wordPicker .mini,#countSetup .mini {width:50px}
+ #word-grid button {border-width:2px}
+ #word-grid {column-gap:8px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+ #wordPicker,#countSetup {width:min(100%,760px);--sp:12px;padding:8px 13px 15px}
+ #word-grid {grid-template-columns:repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.42fr));gap:10px}
+ #word-grid button,#word-grid button:nth-child(n+4){grid-column:auto;height:clamp(67px,23vh,106px);gap:2px;font-size:18px}
+ #word-grid svg {height:51%;width:88%}
+ #count-choices {grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #count-choices button {font-size:clamp(25px,9vh,41px)}
+ #tracing.word #tracing-title {flex-wrap:wrap;font-size:19px;gap:4px 8px}
+ #tracing.word #example-letter {width:clamp(116px,23vw,192px);height:2.55em}
+ #tracing.word #letter-task {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #tracing.word #letter {display:none}
+}
+@media(max-height:360px) and (orientation:landscape) {
+ #wordPicker,#countSetup {--sp:10px;padding:4px 10px 11px}
+ #word-grid button,#word-grid button:nth-child(n+4) {height:63px;font-size:17px}
+}
+/* Combien ? Les paquets gardent deux rangées de cinq, même après rotation. */
+body[data-page="count"] #garden * {animation-play-state:paused}
+body[data-page="count"] #garden:after {background:#f9fff55e}
+#count {width:min(100%,844px);--sp:clamp(10px,1.7vh,18px)}
+#count-title {color:#18598b;font-size:clamp(21px,min(5.5vw,4.7vh),40px);line-height:1.21}
+#count.solved #count-title {color:#00734d}
+#count-collection {
+ --ct-cols:var(--ct-wide);
+ --ct-rows:var(--ct-high);
+ --ct-gap:clamp(6px,1vmin,12px);
+ --ct-h:clamp(210px,calc(100 * var(--unit) - 425px),350px);
+ display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:var(--ct-gap);
+ width:100%;height:var(--ct-h);border-radius:clamp(18px,4vmin,32px);
+ background:linear-gradient(154deg,#fff8e9,#fff5d8);
+ box-shadow:inset 0 0 0 2px #f4e3bf;isolation:isolate
+}
+#count-collection .ct-panel {
+ /* La largeur est bornée à la fois par les colonnes et par la hauteur disponible. */
+ width:min(calc((100% - var(--ct-gap)*(var(--ct-cols) + 1)) / var(--ct-cols) - .5px),
+   calc((var(--ct-h) - var(--ct-gap)*(var(--ct-rows) + 1)) / var(--ct-rows) * 2.25 - .5px));
+ aspect-ratio:9/4;height:auto;flex:none
+}
+.ct-frame {fill:#effcff;stroke:#42a8ce;stroke-width:6}
+.ct-spot {opacity:0;fill:#fff;stroke:#0d78bf;stroke-width:5}
+.ct-past .ct-frame {fill:#dcf4df;stroke:#55b692}
+.ct-now .ct-frame {fill:#ffdb59;stroke:#0b669e;stroke-width:10}
+.ct-item.ct-past .ct-spot {opacity:.55;stroke:#48ac83}
+.ct-item.ct-now .ct-spot {opacity:1;fill:#ffde59;stroke:#126594}
+#count.solved .ct-frame {fill:#e2fae6;stroke:#2caf80}
+#count-done {height:calc(var(--key) * 1.26)}
+#count-answers button {width:27%;padding:0;font-size:clamp(32px,6vh,52px)}
+@media(max-width:700px) {
+ #count-collection {
+  --ct-h:clamp(225px,calc(100 * var(--unit) - 368px),350px);
+  --ct-cols:var(--ct-narrow);--ct-rows:var(--ct-tall);--ct-gap:5px
+ }
+ #count-answers button {width:29%;font-size:clamp(28px,8.5vw,43px)}
+ #count-done {height:clamp(62px,10vh,88px)}
+}
+@media(max-width:360px) {
+ #count-collection {--ct-gap:4px}
+ #count-title {font-size:20px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+ #count {width:min(100%,880px);grid-template-columns:minmax(0,1fr) clamp(128px,25%,190px);
+   gap:5px 13px;--pad:8px}
+ #count .topline,#count-title,#count-collection,#count-message {grid-column:1}
+ #count-title {font-size:clamp(18px,5.4vh,24px)}
+ #count-collection {--ct-cols:var(--ct-flat);--ct-rows:var(--ct-low);
+   --ct-gap:4px;--ct-h:clamp(104px,calc(100 * var(--unit) - 232px),270px)}
+ #count-answers,#count-done {grid-column:2;grid-row:1/5;flex-direction:column;justify-content:center;height:auto;gap:12px}
+ #count-answers button {height:clamp(48px,15.5vh,70px);font-size:32px;width:85%;border-radius:18px}
+ #count-done .action {white-space:normal;font-size:18px}
+ #count-message {font-size:16px}
+}
+@media(max-height:355px) and (orientation:landscape) {
+ #count {--pad:5px;row-gap:3px}
+ #count-collection {--ct-h:clamp(100px,calc(100 * var(--unit) - 217px),138px);--ct-gap:3px}
+ #count-message {font-size:15px}
+}
+/* Le coffret de dix. La cible tactile occupe toute la case, même dans
+   les coins. Le jeton en mouvement laisse le pointeur atteindre la case. */
+body:is([data-page="box"],[data-page="count"]) #garden * {animation-play-state:paused}
+body:is([data-page="box"],[data-page="count"]) #garden:after {background:#f9fff55e}
+#box {
+ --sp:clamp(10px,1.8vh,19px);
+ width:min(100%,720px);background:linear-gradient(164deg,#fff 53%,#edf9ff);
+ align-items:center
+}
+#box-title {justify-self:center}
+#box-equation {font-size:clamp(34px,min(7.5vh,11vw),66px);gap:.29em}
+#box-equation span:nth-child(odd) {display:grid;place-items:center;min-width:1.28em;height:1.18em;
+ border-radius:.32em;padding:0 .12em}
+#box-fixed {color:#92400c;background:#ffedaf}
+#box-missing {color:#0a609f;background:#d8f6ff}
+#box-total {color:#12654f}
+#box.solved #box-missing {animation:popstar .45s}
+#box-tray {
+ --bevel:clamp(7px,1.6vw,15px);
+ width:min(100%,clamp(256px,63vh,538px));justify-self:center;display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(3px,.85vw,9px);
+ padding:var(--bevel);border-radius:clamp(16px,4.6vw,34px);
+ background:linear-gradient(104deg,#fff2 0%,transparent 50%),
+ repeating-linear-gradient(175deg,transparent 0 13%,#d3893433 14%,transparent 15% 23%),
+ linear-gradient(#ffd893,#ffb966 58%,#e99752);
+ box-shadow:inset 0 3px #ffefbf,inset 0 -3px #dc8447,0 0 0 2px #c46a2f,0 6px #ab5528,0 10px 0 #ad613324;
+ margin:3px 0 9px
+}
+.box-cell {width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:23%;
+ position:relative;box-shadow:inset 0 3px 0 #a4472830,inset 0 0 0 1.8px #c07637,0 2px #ffefb9;
+ background:linear-gradient(140deg,#ffe2ac,#fff5d5);color:#784018;min-width:0}
+.box-cell[aria-disabled=true] {cursor:default}
+.box-cell[aria-pressed=false]:before {content:"";position:absolute;inset:13%;border:2px dashed #ca8446;border-radius:50%}
+.box-cell[aria-pressed=false]:active,.box-cell.over {background:#cbfaff;outline:3px solid #1487c5;z-index:1}
+.box-cell[aria-pressed=false].over:before {border-color:#1681c5}
+.box-cell:focus-visible {z-index:1;outline-offset:1px}
+.box-cell svg {width:95%;height:95%;position:absolute}
+.box-cell .moon {animation:token-in .24s cubic-bezier(.15,.83,.44,1.45)}
+.box-cell .number {position:absolute;font-size:clamp(19px,min(6vw,3.8vh),39px);-webkit-text-stroke:.04em}
+.box-cell.hint {background:#dbfaff;color:#0a508f}
+.box-cell.hint:before {border-color:#41a4c7}
+.box-cell.hint .number {animation:popstar .31s}
+#box.solved .box-cell svg {animation:token-in .3s ease-out backwards;animation-delay:calc(.035s * var(--n))}
+@keyframes token-in {from {transform:translateY(-13%) scale(.66) rotate(-12deg)}to{transform:none}}
+.box-hand,#box-actions {display:flex;align-items:center;justify-content:center;gap:clamp(10px,2.4vw,25px)}
+.box-hand {min-height:clamp(53px,8vh,77px)}
+#box-supply {
+ background:linear-gradient(#ecfdff,#cff3fe);color:#155a90;
+ display:flex;align-items:center;justify-content:center;gap:.22em;padding:0 .55em 0 .11em;
+ border:2px solid #68cbe8;border-radius:48px;box-shadow:0 4px #3599c8;
+ font-size:clamp(21px,3.7vh,32px);line-height:1;white-space:nowrap;touch-action:none;
+ cursor:grab;min-height:48px;-webkit-touch-callout:none;flex:none;-webkit-text-stroke:.03em
+}
+#box-supply svg {width:clamp(50px,7.8vh,79px);height:auto;overflow:visible}
+#box-supply:enabled:active {transform:translateY(3px);box-shadow:none;cursor:grabbing}
+#box-supply:disabled,#box-clear:disabled {opacity:.5;box-shadow:none;cursor:default}
+#box-message {line-height:1.18;font-size:clamp(17px,2.9vh,26px)}
+#box-actions .action {min-width:31%;max-width:49%;padding:0 .76em}
+#box-ghost {position:fixed;pointer-events:none;left:0;top:0;z-index:20;overflow:visible;
+ width:clamp(45px,9vw,85px);height:auto;filter:drop-shadow(0 7px 5px #135a8177)}
+@media(max-width:700px){
+ #box-tray {width:min(100%,62vh,485px)}
+ #box-actions .action {font-size:clamp(17px,5.2vw,24px);padding:0 .6em;min-width:42%}
+ #box .box-hand {min-height:54px}
+ #box-message {font-size:clamp(16px,4.3vw,23px)}
+ #box-supply {font-size:clamp(18px,5.4vw,25px)}
+ #box-supply svg {width:clamp(48px,14vw,68px)}
+}
+@media(min-height:521px) and (max-height:680px){
+ #box {--sp:9px;--pad:10px;--key:51px}
+ #box-tray {width:min(100%,53vh)}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #box {grid-template-columns:minmax(0,1fr) clamp(141px,29%,222px);gap:10px 14px;max-width:805px}
+ #box .topline {grid-row:1;grid-column:1}
+ #box-title {grid-column:2;grid-row:1}
+ #box-equation {font-size:clamp(21px,4.15vw,34px);gap:.16em}
+ #box-tray {grid-row:2/4;grid-column:1;width:min(100%,clamp(253px,calc(220svh - 405px),510px));--bevel:7px;gap:4px}
+ #box .box-hand {grid-row:2;grid-column:2;flex-direction:column;gap:8px;align-self:stretch}
+ #box-message {font-size:16px}
+ #box-actions,#box-done {grid-column:2;grid-row:3;flex-direction:column;gap:9px}
+ #box-actions .action,#box-done .action {font-size:17px;width:100%;max-width:none;white-space:normal}
+ #box-supply {font-size:20px}
+ #box-supply svg {width:48px}
+}
+@media(orientation:landscape) and (max-height:388px){
+ #box {gap:6px 12px;--pad:7px;--key:48px;grid-template-columns:minmax(0,1fr) minmax(153px,30%)}
+ #box-title {grid-row:2;grid-column:1}
+ #box-equation {font-size:25px}
+ #box-tray {grid-row:3;grid-column:1;width:min(100%,clamp(255px,calc(210svh - 432px),380px))}
+ #box .box-hand {grid-row:1/3;min-height:0}
+ #box-actions,#box-done {align-self:center;gap:10px}
+ #box-message {font-size:15px}
 }
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
@@ -2021,6 +2229,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <use href="#vd-leaf" transform="translate(68 105.75) rotate(28) scale(-.73 .73)"/>
  <use href="#vd-daisy" transform="translate(83 98) scale(.34)"/>
 </g>
+ <!-- Jetons du coffret. Le relief et le motif distinguent les deux collections. -->
+ <linearGradient id="bx-sky" x2="0" y2="1">
+   <stop stop-color="#55e8fb"/><stop offset="1" stop-color="#1786ed"/>
+ </linearGradient>
+ <linearGradient id="bx-light" x2=".22" y2="1">
+   <stop stop-color="#fff5a2"/><stop offset="1" stop-color="#ffbf19"/>
+ </linearGradient>
+ <g id="bx-sun">
+   <circle cx="50" cy="52" r="46" fill="#b55616"/>
+   <circle cx="50" cy="48" r="45" fill="#ffae11" stroke="#e68013" stroke-width="2.4"/>
+   <circle cx="50" cy="47" r="41.5" fill="url(#bx-light)" stroke="#fff5a1" stroke-width="3"/>
+   <circle cx="50" cy="47.5" r="33" fill="#ffad16" stroke="#e68816" stroke-width="1.6"/>
+   <path fill="#fff49c" d="M50 17L56 26 66 21 67 32 78 33 73 43 81 49 72 55 76 65 65 65 63 76 54 70 47 78 42 69 31 73 31 62 21 60 26 51 18 44 28 39 25 29 36 30 39 20 46 26Z"/>
+   <circle cx="50" cy="48" r="21.5" fill="#ffe661"/>
+   <g fill="#803a18"><ellipse cx="42" cy="46" rx="2.8" ry="3.6"/><ellipse cx="58" cy="46" rx="2.8" ry="3.6"/></g>
+   <path d="M45 53Q50 60 55 53" stroke="#923817" stroke-width="2.9" fill="none" stroke-linecap="round"/>
+   <path d="M35 52H38M62 52H65" stroke="#ff8d4a" stroke-width="5" stroke-linecap="round"/>
+   <path d="M19 26Q25 16 38 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
+ <g id="bx-moon">
+   <circle cx="50" cy="52" r="46" fill="#084496"/>
+   <circle cx="50" cy="48" r="45" fill="#1e90ed" stroke="#1164c2" stroke-width="2.4"/>
+   <circle cx="50" cy="47" r="41.5" fill="url(#bx-sky)" stroke="#bafcff" stroke-width="3"/>
+   <circle cx="50" cy="47.5" r="33" fill="#146dd5" stroke="#195fba" stroke-width="1.6"/>
+   <path d="M44 21C22 26 15 58 38 71Q61 84 76 60C55 65 36 44 46 23Q47 20 44 21" fill="#d2f3ff"/>
+   <path d="M42 22C20 37 31 67 54 68Q66 69 75 60C52 66 35 44 45 22Z" fill="#fff"/>
+   <path d="M36 46Q39 51 42 46M40 56Q42 60 46 59" stroke="#1b5098" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+   <ellipse cx="36" cy="53" rx="3.6" ry="2.4" fill="#ff9daa"/>
+   <path d="M60 24Q61 36 71 36Q61 38 60 49Q57 38 49 37Q58 35 60 24M72 41Q73 48 78 49Q73 50 72 56Q71 50 65 49Q71 48 72 41" fill="#fff5a3"/>
+   <path d="M19 26Q25 16 38 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+ </g>
 </defs></svg>
 <header aria-label="Commandes du jeu">
  <div class="tools">
@@ -2152,20 +2391,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <div class="activities">
        <button class="level" id="open-trace" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M8 47C68 12 32-8 22 22C15 45 38 58 51 35" fill="none" stroke="#1b7ed2" stroke-width="5.5" stroke-dasharray="1 9" stroke-linecap="round"/><circle cx="8" cy="47" r="5" fill="#16ad70"/></svg>Je suis le tracé<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-copy" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><use href="#pencil" transform="translate(30 30) rotate(34) scale(.36)"/></svg>Je recopie<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
-       <button class="level" type="button" disabled><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M4 47C52-1 22-4 16 24C9 55 27 51 41 35C58 12 23 25 36 43Q44 53 56 39" stroke="#2274bc" fill="none" stroke-width="4" stroke-linecap="round"/></svg>J’attache les lettres<svg class="locked" aria-label="Indisponible" viewBox="0 0 32 32"><use href="#lock-art"/></svg></button>
+       <button class="level" id="open-words" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M4 47C52-1 22-4 16 24C9 55 27 51 41 35C58 12 23 25 36 43Q44 53 56 39" stroke="#2274bc" fill="none" stroke-width="4" stroke-linecap="round"/></svg>J’attache les lettres<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
      </div>
    </section>
-   <section id="counting" class="apricot" aria-labelledby="count-title" hidden>
+   <section id="counting" class="apricot" aria-labelledby="counting-title" hidden>
      <div class="worktitle">
        <svg aria-hidden="true" viewBox="0 0 236 175"><use href="#abacus"/></svg>
-       <h2 tabindex="-1" id="count-title">Je compte</h2>
+       <h2 tabindex="-1" id="counting-title">Je compte</h2>
      </div>
      <p class="soon">Choisis ton activité.</p>
      <div class="activities">
        <button class="level" id="open-math" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path stroke="#1688d3" stroke-linecap="round" stroke-width="8" d="M18 10V36M5 23H31"/><path stroke="#e9575e" stroke-linecap="round" stroke-width="8" d="M30 46H55"/></svg>Je calcule<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
        <button class="level" id="open-tens" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><path d="M6 38Q14-8 43 12" fill="none" stroke="#1488bc" stroke-dasharray="2 7" stroke-width="5" stroke-linecap="round"/><path d="M36 17L46 14 43 4" stroke="#1488bc" fill="none" stroke-linejoin="round" stroke-width="5"/><ellipse cx="32" cy="42" rx="26" ry="17" fill="#42ae68"/><ellipse cx="32" cy="39" rx="26" ry="17" fill="#b9ef76"/><text x="32" y="47" fill="#185b44" font-size="24" font-weight="700" text-anchor="middle" stroke="#185b44">10</text></svg>De 10 en 10<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
-       <button class="level" type="button" disabled><svg aria-hidden="true" viewBox="0 0 60 60"><use href="#apple" transform="translate(30 35) scale(.92)"/></svg>Combien&nbsp;?<svg class="locked" aria-label="Indisponible" viewBox="0 0 32 32"><use href="#lock-art"/></svg></button>
-       <button class="level" type="button" disabled><svg aria-hidden="true" viewBox="0 0 60 60"><circle r="27" cx="30" cy="30" fill="#ffc437"/><text x="30" y="41" fill="#814208" font-size="32" text-anchor="middle" stroke="#814208">10</text></svg>Fais 10<svg class="locked" aria-label="Indisponible" viewBox="0 0 32 32"><use href="#lock-art"/></svg></button>
+       <button class="level" id="open-count" type="button"><svg aria-hidden="true" viewBox="0 0 60 60"><use href="#apple" transform="translate(30 35) scale(.92)"/></svg>Combien&nbsp;?<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
+       <button class="level" id="open-box" type="button"><svg aria-hidden="true" viewBox="0 0 120 90"><use href="#bx-sun" transform="scale(.78)"/><use href="#bx-moon" transform="translate(48 14) scale(.73)"/></svg>Fais 10<svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="currentColor"/><path d="M14 10L26 18L14 26Z" fill="white" stroke="white" stroke-width="3" stroke-linejoin="round"/></svg></button>
      </div>
    </section>
    <button id="back" class="tool" type="button"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg>Retour</button>
@@ -2440,6 +2679,156 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      Mélange
    </button>
  </section>
+ <section id="wordPicker" class="board blue" aria-labelledby="word-title" hidden>
+   <div class="topline">
+     <button id="word-back" class="tool round" type="button" aria-label="Retour à l’écriture"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <h2 tabindex="-1" id="word-title">Choisis un mot</h2>
+     <svg class="mini" aria-hidden="true" viewBox="0 0 400 274"><use href="#plume"/></svg>
+   </div>
+   <div id="word-grid" role="group" aria-label="Premier mot de la série">
+     <button type="button" id="word-le" aria-label="Commencer par le">le</button>
+     <button type="button" id="word-la" aria-label="Commencer par la">la</button>
+     <button type="button" id="word-ma" aria-label="Commencer par ma">ma</button>
+     <button type="button" id="word-papa" aria-label="Commencer par papa">papa</button>
+     <button type="button" id="word-moto" aria-label="Commencer par moto">moto</button>
+   </div>
+   <button id="word-mix" type="button" class="action go">
+     <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 9H8C17 9 19 27 27 27H32M3 27H8C17 27 19 9 27 9H32M27 4L32 9L27 14M27 22L32 27L27 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/></svg>
+     Mélange
+   </button>
+ </section>
+ <section id="countSetup" class="board apricot" hidden aria-labelledby="count-setup-title">
+   <div class="topline">
+     <button id="count-setup-back" class="tool round" type="button" aria-label="Retour à Je compte"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <h2 tabindex="-1" id="count-setup-title">Je compte jusqu’à…</h2>
+     <svg class="mini" aria-hidden="true" viewBox="0 0 400 274"><use href="#plume"/></svg>
+   </div>
+   <div id="count-choices" class="switches" role="group" aria-label="Jusqu’à quel nombre ?">
+     <button type="button" id="count-limit-10" aria-pressed="false">10</button>
+     <button type="button" id="count-limit-20" aria-pressed="false">20</button>
+     <button type="button" id="count-limit-59" aria-pressed="false">59</button>
+     <button type="button" id="count-limit-100" aria-pressed="false">100</button>
+   </div>
+   <button id="start-count" type="button" class="go action"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 5L27 16L7 27Z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg> Jouer</button>
+ </section>
+
+ <section id="count" class="board exercise" hidden aria-labelledby="count-title">
+   <svg class="library" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+     <radialGradient id="ct-pink" cx=".35" cy=".2" r=".8">
+      <stop stop-color="#ffb5d3"/><stop offset=".56" stop-color="#fc5e92"/><stop offset="1" stop-color="#e22476"/>
+     </radialGradient>
+     <linearGradient id="ct-blue" x2=".45" y2="1">
+      <stop stop-color="#6ce2fb"/><stop offset=".52" stop-color="#348bea"/><stop offset="1" stop-color="#6950db"/>
+     </linearGradient>
+     <linearGradient id="ct-orange" x2=".12" y2="1">
+      <stop stop-color="#ffcf4f"/><stop offset=".6" stop-color="#ff8723"/><stop offset="1" stop-color="#fb5130"/>
+     </linearGradient>
+     <g id="ct-apple"><use href="#apple" transform="translate(0 10) scale(1.22)"/></g>
+     <g id="ct-flower">
+      <path d="M-12-24C-13-45 14-45 13-24C31-35 45-12 26-2C49 5 35 32 17 20C24 43-8 47-9 24C-26 43-43 18-25 8C-48 5-40-23-20-15Q-23-22-12-24Z" fill="url(#ct-pink)" stroke="#ca255a" stroke-width="2.5"/>
+      <path d="M-5-27Q-4-31 1-31M-29-4L-27-6" fill="none" stroke="#fff1ee" stroke-width="4" stroke-linecap="round"/>
+      <circle r="16" fill="#ffef82"/><circle cy="1" r="13" fill="#ffb623"/>
+      <ellipse cx="-4" cy="-4" rx="6" ry="3" fill="#ffffcd" transform="rotate(-16)"/>
+     </g>
+     <g id="ct-ladybug" stroke-linecap="round">
+      <path d="M-12-18Q-11-34-21-35M12-18Q11-34 21-35M-34-5H34M-35 13L0 6L35 13M-26 29L0 9L26 29" fill="none" stroke="#283453" stroke-width="4"/>
+      <circle cy="-17" r="18" fill="#243754"/>
+      <circle cx="-7" cy="-22" r="5.8" fill="#fff"/><circle cx="7" cy="-22" r="5.8" fill="#fff"/>
+      <circle cx="-6" cy="-21" r="3" fill="#152342"/><circle cx="6" cy="-21" r="3" fill="#152342"/>
+      <ellipse cy="9" rx="29" ry="27" fill="url(#apple-red)" stroke="#802646" stroke-width="3"/>
+      <path d="M0-15V33" fill="none" stroke="#5b2943" stroke-width="3"/>
+      <g fill="#273553"><circle cx="-15" cy="3" r="7"/><circle cx="15" cy="3" r="7"/>
+       <circle cx="-11" cy="21" r="5.5"/><circle cx="11" cy="21" r="5.5"/></g>
+      <path d="M-20-4L-16-8" fill="none" stroke="#ffe0cc" stroke-width="4"/>
+     </g>
+     <g id="ct-fish" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-18 2Q-47-33-41-8L-38 1Q-50 37-17 6M-5-14Q-2-36 21-27L20-10M-2 17Q-1 35 15 28L18 17" fill="#ff9234" stroke="#db6126" stroke-width="3"/>
+      <path d="M-28 1Q-15-23 10-22Q35-22 41 2Q33 22 9 23Q-16 24-28 1" stroke="#d35a2a" stroke-width="3" fill="url(#ct-orange)"/>
+      <path d="M3-20Q-6 2 3 21L12 21Q3 1 11-21M-17-10Q-21-3-18 11L-12 15Q-15 0-10-15" fill="#fffbea"/>
+      <circle cx="22" cy="-5" r="9" fill="#fff"/><circle cx="24" cy="-5" r="6" fill="#123255"/><circle cx="25" cy="-7" r="2" fill="#fff"/>
+      <path d="M26 8Q31 13 35 6" fill="none" stroke="#672e41" stroke-width="2.5"/>
+     </g>
+     <g id="ct-butterfly">
+      <g id="ct-forewing">
+       <path d="M0 10Q-7-32-31-30C-46-29-42-5-24 3C-45 19-16 49 0 10Z" fill="url(#ct-blue)" stroke="#3556b3" stroke-width="3"/>
+       <path d="M-8-2Q-19-24-30-21Q-35-9-8-2" fill="#b9feff"/>
+       <circle cx="-18" cy="16" r="6" fill="#fff0a1"/>
+      </g>
+      <use href="#ct-forewing" transform="scale(-1 1)"/>
+      <path d="M0-9Q-2-28-11-32M0-9Q2-28 11-32" fill="none" stroke="#1b3860" stroke-linecap="round" stroke-width="3.5"/>
+      <ellipse cy="5" ry="19" rx="6" fill="#1c3660"/><circle cy="-10" r="7" fill="#1c3660"/>
+     </g>
+     <g id="ct-basket" stroke-linejoin="round">
+      <ellipse cy="95" rx="122" ry="9" fill="#b06924" opacity=".22"/>
+      <path d="M-85-7C-76-125 76-125 85-7" fill="none" stroke="#aa5632" stroke-width="17"/>
+      <path d="M-85-10C-76-129 76-129 85-10" fill="none" stroke="#ffba58" stroke-width="11"/>
+      <ellipse cy="-6" rx="122" ry="26" fill="#a24b2a" stroke="#da7330" stroke-width="9"/>
+      <path d="M-121-3Q0 42 121-3L97 73Q89 106-89 84L-99 73Z" fill="#ffbe54" stroke="#ab5727" stroke-width="5"/>
+      <path d="M-113 19Q0 56 113 19M-103 52Q0 77 103 52M-60 13L-49 87M0 20V92M60 13L49 87" stroke="#e37c30" stroke-width="9" fill="none"/>
+      <path d="M-120-5Q0 41 120-5" fill="none" stroke="#a9572b" stroke-width="23" stroke-linecap="round"/>
+      <path d="M-120-7Q0 39 120-7" fill="none" stroke="#ffcf61" stroke-width="15" stroke-linecap="round"/>
+     </g>
+    </defs>
+   </svg>
+   <div class="topline">
+     <button id="count-back" class="round tool" type="button" aria-label="Choisir une autre limite"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="count-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-count" class="assist" type="button" aria-label="Aide pour compter" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" stroke="#92541a" stroke-width="2.3" fill="#ffda50"/><path d="M13 29H23M16 33H20M18 24V17L14 13M18 17L22 13" fill="none" stroke="#92541a" stroke-width="2.7" stroke-linecap="round"/></svg><span>Aide</span></button>
+   </div>
+   <h2 tabindex="-1" id="count-title"></h2>
+   <div id="count-collection" role="img"></div>
+   <p class="feedback" role="status" id="count-message"></p>
+   <div id="count-answers" class="answers" role="group" aria-label="Choisis le bon nombre">
+     <button type="button" id="count-answer-0"></button>
+     <button type="button" id="count-answer-1"></button>
+     <button type="button" id="count-answer-2"></button>
+   </div>
+   <div class="finish" id="count-done" hidden>
+     <button id="count-next" type="button" class="action go"><span id="count-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+
+
+ <section id="box" class="board exercise" aria-labelledby="box-title" hidden>
+   <div class="topline">
+     <button id="box-back" class="round tool" type="button" aria-label="Retour à Je compte"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+     <div id="box-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <button id="help-box" class="assist" type="button" aria-label="Compter les cases vides" aria-pressed="false"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" stroke="#92541a" stroke-width="2.3" fill="#ffda50"/><path d="M13 29H23M16 33H20M18 24V17L14 13M18 17L22 13" fill="none" stroke="#92541a" stroke-width="2.7" stroke-linecap="round"/></svg><span>Aide</span></button>
+   </div>
+   <h2 tabindex="-1" id="box-title">
+    <span class="sr">Fais 10</span>
+    <span class="equation" id="box-equation" aria-hidden="true"><span id="box-fixed"></span><span>+</span><span id="box-missing">?</span><span>=</span><span id="box-total">10</span></span>
+   </h2>
+   <div id="box-tray" role="group" aria-label="Boîte de dix cases">
+     <button id="box-cell-0" class="box-cell" type="button" style="--n:0" aria-label="Case 1" aria-pressed="false"></button>
+     <button id="box-cell-1" class="box-cell" type="button" style="--n:1" aria-label="Case 2" aria-pressed="false"></button>
+     <button id="box-cell-2" class="box-cell" type="button" style="--n:2" aria-label="Case 3" aria-pressed="false"></button>
+     <button id="box-cell-3" class="box-cell" type="button" style="--n:3" aria-label="Case 4" aria-pressed="false"></button>
+     <button id="box-cell-4" class="box-cell" type="button" style="--n:4" aria-label="Case 5" aria-pressed="false"></button>
+     <button id="box-cell-5" class="box-cell" type="button" style="--n:5" aria-label="Case 6" aria-pressed="false"></button>
+     <button id="box-cell-6" class="box-cell" type="button" style="--n:6" aria-label="Case 7" aria-pressed="false"></button>
+     <button id="box-cell-7" class="box-cell" type="button" style="--n:7" aria-label="Case 8" aria-pressed="false"></button>
+     <button id="box-cell-8" class="box-cell" type="button" style="--n:8" aria-label="Case 9" aria-pressed="false"></button>
+     <button id="box-cell-9" class="box-cell" type="button" style="--n:9" aria-label="Case 10" aria-pressed="false"></button>
+   </div>
+   <div class="box-hand">
+    <button id="box-supply" type="button" aria-label="Ajouter un jeton bleu, par appui ou glissement">
+      <svg viewBox="0 0 118 105" aria-hidden="true">
+       <use href="#bx-moon" transform="translate(2 8) scale(.98)"/><use href="#bx-moon" transform="translate(9 4) scale(.98)"/>
+       <use href="#bx-moon" transform="translate(16 0) scale(.98)"/>
+      </svg>
+      <span>+ 1</span>
+    </button>
+    <p class="feedback" role="status" id="box-message"></p>
+   </div>
+   <div id="box-actions">
+     <button type="button" class="action soft" id="box-clear"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20L19 4Q21 2 23 4L29 10Q31 12 29 14L15 28H11L4 22Z" fill="#fd9c9b" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 12L22 22M14 28H29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Effacer</button>
+     <button type="button" class="action go" id="box-check"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17L13 25L27 8" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg> Valider</button>
+   </div>
+   <div class="finish" id="box-done" hidden><button type="button" id="box-next" class="action go"><span id="box-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button></div>
+ </section>
+
  <!-- Le village partage le même porte-étoiles avec les exercices. -->
  <section id="village" aria-labelledby="village-title" hidden>
   <div id="v-world">
@@ -2689,6 +3078,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
  </section>
 </main>
+<svg id="box-ghost" viewBox="0 0 100 100" aria-hidden="true" hidden=""><use href="#bx-moon"/></svg>
 <div id="confetti" aria-hidden="true"></div>
 <div class="status" role="status" aria-live="polite" aria-atomic="true"><span id="message" hidden></span></div>
 <noscript><p class="plain">Pour jouer à Ireduc, ouvre ce fichier dans un navigateur avec JavaScript activé.</p></noscript>
@@ -2701,8 +3091,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
     choose: { title: 'choice-title', say: 'Tu veux écrire ou compter ?' },
-    writing: { title: 'write-title', say: 'Tu veux suivre les points, ou recopier une lettre ?' },
-    counting: { title: 'count-title', say: 'Tu veux calculer ou compter de dix en dix avec moi ?' },
+    writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
+    wordPicker: { title:'word-title',say:'Par quel mot veux-tu commencer ? Tu peux aussi choisir Mélange.' },
+    counting: { title:'counting-title',say:'Tu veux calculer, sauter de dix en dix, compter les images ou remplir la boîte de dix ?' },
+    countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
+    count: { title:'count-title',say:'Compte les images.' },
+    box: { title:'box-title',say:'Complète la boîte de dix.' },
     tens: { title:'tens-title',say:'Compte de dix en dix avec Plume. Appuie sur plus dix pour avancer.' },
     letters: { title:'letters-title',say:'Choisis ta première lettre, ou appuie sur Mélange.' },
     setup: { title: 'setup-title', say: 'Choisis plus, moins ou mélange. Puis choisis jusqu’à dix ou jusqu’à vingt.' },
@@ -2834,7 +3228,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','village'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -3457,6 +3851,53 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       (dot?'<circle cx="'+dot[0]+'" cy="'+dot[1]+'" r=".11" fill="currentColor"/>':'')+'</svg>';
   }
 
+  // Le tracé, la miniature et la correction partagent les mêmes attaches.
+  // Avant chaque rond, le geste précédent rejoint son bord gauche, puis
+  // le crayon se lève et repart en haut à droite. Les autres liens sont
+  // continus, y compris les départs du second p et du t après le o.
+  function wordShape(word) {
+    let x=0;
+    return Array.from(word,(letter,i)=>{
+      const lift=!i || letter==='a' || letter==='o';
+      let {start=[0,0],curves,bar}=letterForms[letter];
+      if (letter==='l' && word[i+1]==='e') curves=curves.slice(0,-1);
+      if (letter==='e') curves=[[.30,0,.62,-.32,.93,-.50],...curves.slice(1)];
+      if (letter==='p' && i>0) {
+        start=[0,-.39];
+        curves=[[.18,-.56,.38,-.82,.54,-1],
+          ...curves.slice(1).map(c=>c.map((v,j)=>j%2?v:v-.35))];
+      }
+      if (letter==='t') {
+        start=[0,-.88];
+        curves=[[.18,-1.08,.44,-1.51,.54,-2],
+          [.37,-.60,.24,0,.69,0],[.93,0,1.15,-.18,1.42,-.43]];
+        bar=[-.08,-1.23,1.04,-1.23];
+      }
+      if (word[i+1]==='a' || word[i+1]==='o') {
+        curves=curves.slice();
+        curves[curves.length-1]=[...curves[curves.length-1].slice(0,5),-.43];
+      }
+      const glyph={letter,lift,x,form:{start,curves,bar}};
+      x+=curves[curves.length-1][4];
+      return glyph;
+    });
+  }
+  function wordIcon(word) {
+    let d='',width=0,barLine='';
+    for (const {lift,x,form:{start,curves,bar}} of wordShape(word)) {
+      const offset=points=>points.map((v,i)=>i%2?v:v+x).join(' ');
+      if(lift)d+='M'+offset(start);
+      for(const curve of curves)d+='C'+offset(curve);
+      if(bar)barLine='M'+offset(bar);
+      width=x+curves[curves.length-1][4];
+    }
+    const top=word.includes('l')?-3:word.includes('t')?-2:-1;
+    const bottom=word.includes('p')?2:0;
+    const box=[-.21,top-.24,width+.42,bottom-top+.48].join(' ');
+    return '<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="'+box+'">'+
+      '<path d="'+d+barLine+'" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width=".138"/></svg>';
+  }
+
   function createTracing() {
     const paper = id('paper'), ink = id('ink');
     const page = paper.getContext('2d'), pen = ink.getContext('2d');
@@ -3499,8 +3940,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (dist(last(sampled),last(points))>1e-6) sampled.push(last(points));
       return sampled;
     }
-    function makeModel(letter,width=1,shift=0) {
-      const {start=[0,0],curves,dot,bar}=letterForms[letter];
+    function makeModel(letter,width=1,shift=0,form=letterForms[letter]) {
+      const {start=[0,0],curves,dot,bar}=form;
       const px=x=>start[0]+(x-start[0])*width+shift;
       const path=[{x:px(start[0]),y:start[1],s:0}], marks=[];
       for (const [x1,y1,x2,y2,x,y] of curves) {
@@ -3519,6 +3960,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     const models={};
     for (const letter of Object.keys(letterForms)) models[letter]=makeModel(letter);
+
+    function makeWord(word) {
+      const runs=[], paths=[];
+      let total=0,extra=[];
+      for(const glyph of wordShape(word)){
+        const part=makeModel(glyph.letter,1,glyph.x,glyph.form);
+        if(glyph.lift){runs.push([]);paths.push([]);}
+        last(runs).push({...glyph,part});
+        const line=last(paths),before=line.length?last(line).s:0;
+        for(const p of part.path.slice(line.length?1:0))line.push({...p,s:before+p.s});
+        if(part.extra.length)extra=part.extra;
+        total+=part.total;
+      }
+      return {word,runs,paths,path:paths[0],extent:last(last(paths)).x,extra,total};
+    }
 
     // Distinguer une tentative de détail d’une reprise du corps de lettre.
     // Les coordonnées originelles restent intactes pendant la correction.
@@ -3659,6 +4115,90 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       }
       return best;
     }
+    // Dans le, ap et ot, deux lettres se suivent sans lever. Retrouver
+    // le raccord en s'appuyant à la fois sur sa hauteur, son abscisse et
+    // son rang dans le geste. Préserver les interruptions du contact.
+    function separateLetters(run,lines) {
+      if(run.length===1)return [lines];
+      const first=run[0].part, second=run[1].part, end=last(first.path);
+      const size=lines.reduce((n,line)=>n+length(line),0);
+      if(size<first.total*.65)return [lines];
+      const progress=first.total/(first.total+second.total);
+      const dx=lines[0][0].x-first.path[0].x;
+      let s=0,best=Infinity,cut=null;
+      for(let i=0;i<lines.length;i++){
+        const line=lines[i];
+        for(let j=0;j<line.length;j++){
+          const p=line[j];
+          if(j)s+=dist(p,line[j-1]);
+          const score=Math.abs(p.y-end.y)+.38*Math.abs(p.x-end.x-dx)+4*Math.abs(s/size-progress);
+          if(score<best){best=score;cut={i,j};}
+        }
+      }
+      const {i,j}=cut;
+      return [
+        [...lines.slice(0,i),lines[i].slice(0,j+1)].filter(line=>line.length>1),
+        [lines[i].slice(j),...lines.slice(i+1)].filter(line=>line.length>1)
+      ];
+    }
+    function checkWord(model,strokes) {
+      // Même tolérance que pour la copie. On recale une lettre après
+      // l'autre sur l'attache réellement dessinée, jamais sur sa hauteur.
+      const opts=rules[2],r=strokes.some(s=>s.touch)?opts.touch:opts.radius;
+      const {body,details}=splitInk(model,strokes);
+      if(!body.length)return {ok:false,empty:!strokes.length,hint:'Pars du point vert.'};
+      const fail=hint=>({ok:false,hint});
+      if(body.reduce((n,line)=>n+length(line),0)>model.total*rules.maxLength*1.25)
+        return fail('Efface et suis le modèle.');
+      const groups=[];
+      for(const line of body){
+        if(!groups.length || dist(last(last(last(groups))),line[0])>1.5*r)groups.push([]);
+        last(groups).push(resample(line));
+      }
+      let previous=null,crossed=false,barStart=null,index=0;
+      const results=[];
+      for(let i=0;i<model.runs.length;i++){
+        const run=model.runs[i], group=groups[i];
+        const letters=group?separateLetters(run,group):[];
+        for(let j=0;j<run.length;j++,index++){
+          const {letter,form}=run[j],lines=letters[j];
+          if(!lines?.length) {
+            const which=i>1 && index===model.word.length-1?'le dernier ':'le ';
+            return {...fail('Termine '+which+letter+'.'),letter,index};
+          }
+          const begin=lines[0][0],amount=lines.reduce((sum,line)=>sum+length(line),0);
+          let best=null,quality=-1;
+          for(const k of [1,.90,1.12,.80,1.25]){
+            const x=(previous?.x ?? 0)+form.start[0]*k;
+            const origin=x+clamp(begin.x-x,-.3,.3);
+            // Avant les ronds, on vérifie aussi la jonction physique
+            // entre la fin du geste précédent et le flanc du rond.
+            const candidate=makeModel(letter,k,origin-form.start[0],form);
+            const test=checkBody(candidate,lines,amount,opts,r,3);
+            if(test.ok && previous && form.start[0] &&
+                !lines.some(line=>line.some(p=>dist(p,previous)<=1.25*r))){
+              test.ok=false;test.hint='Relie les lettres.';
+            }
+            if(test.ok){
+              if(letter==='t'){
+                crossed=details.some(line=>detailMatches(candidate,line,r,lines));
+                barStart=candidate.extra[0];
+              }
+              best=test;break;
+            }
+            const score=test.stage/10+test.coverage+test.accuracy;
+            if(score>quality){quality=score;best=test;}
+          }
+          if(!best.ok)return {...best,index};
+          results.push(best);
+          previous=last(last(lines));
+        }
+      }
+      if(groups.length>model.runs.length)return fail('Efface les traits en trop.');
+      if(model.extra.length && !crossed)
+        return {...fail('Ajoute la barre du t.'),letter:'t',detail:true,barStart};
+      return {ok:true,results};
+    }
     let level=1, showDetail=false;
     let model=null, view=null, strokes=[], active=null, locked=false;
     let frame=0, animation=null, resolution=null;
@@ -3671,9 +4211,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const w=ink.clientWidth,h=ink.clientHeight,dpr=window.devicePixelRatio || 1;
       if (!w || !h || (view && view.w===w && view.h===h && view.dpr===dpr)) return;
       release();
-      const scale=Math.min((h-2*clamp(h*.065,13,26))/5,(w-56)/Math.max(3.35,last(model.path).x+.84));
+      const scale=Math.min((h-2*clamp(h*.065,13,26))/5,(w-56)/Math.max(3.35,(model.extent ?? last(model.path).x)+.84));
       if (scale<=0) return;
-      view={w,h,dpr,scale,ox:w/2+16-last(model.path).x*scale/2,oy:(h+scale)/2};
+      view={w,h,dpr,scale,ox:w/2+16-(model.extent ?? last(model.path).x)*scale/2,oy:(h+scale)/2};
       for (const canvas of [paper,ink]) {
         canvas.width=Math.round(w*dpr); canvas.height=Math.round(h*dpr);
         canvas.getContext('2d').setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
@@ -3719,6 +4259,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const [start,next]=model.path;
       const secondary=showDetail && !animation && level===1;
       const size=clamp(s*.17,6.4,11);
+      if (level===3 && animation) {
+        // Les pointillés n'existent que le temps de la démonstration.
+        c.save(); c.translate(ox,oy); c.scale(s,s);
+        const width=clamp(s*.076,2,4.6)/s;
+        c.setLineDash([width,width*1.95]);
+        for(const line of animation.lines)paintLine(c,line,width,'#366b9c');
+        c.restore();
+      }
       if (level===1) {
         c.save(); c.translate(ox,oy); c.scale(s,s);
         c.strokeStyle='#366b9c'; c.lineCap='round'; c.lineJoin='round';
@@ -3746,7 +4294,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           c.restore();
         }
       }
-      const origin=secondary?model.extra[0]:start;
+      const origin=level===3 && showDetail && !animation ? showDetail : secondary?model.extra[0]:start;
       const x=ox+origin.x*s, y=oy+origin.y*s;
       dot(c,x,y,size+2.2,'#fff'); dot(c,x,y,size,'#008568'); dot(c,x,y,size*.54,'#77f89f');
     }
@@ -3788,8 +4336,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         // La démonstration remplace provisoirement le rendu de l’enfant.
         // Elle ne modifie ni les données de l’encre ni celles du correcteur.
         const elapsed=now-animation.start, t=animation.still?1:clamp(elapsed/animation.duration,0,1);
-        let end=paintLine(c,model.path,size,'#dc650e',t*model.total);
-        if (model.extra.length && t===1) {
+        let end;
+        if(level===3) {
+          // Un temps d’arrêt matérialise chaque levée devant un rond
+          // et le retour en arrière pour la barre finale du t.
+          let clock=animation.still?Infinity:elapsed;
+          for(const line of animation.lines){
+            if(clock<0){end=line[0];break;}
+            const length=last(line).s;
+            end=paintLine(c,line,size,'#dc650e',clock/animation.speed);
+            clock-=length*animation.speed;
+            if(clock<0)break;
+            clock-=animation.pause;
+          }
+        } else end=paintLine(c,model.path,size,'#dc650e',t*model.total);
+        if (level!==3 && model.extra.length && t===1) {
           // Pause sans trait entre le corps de la lettre et son détail.
           end=null;
           const part=animation.still?1:clamp((elapsed-animation.duration-340)/540,0,1);
@@ -3798,7 +4359,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         if (end) {
           dot(c,end.x,end.y,size*1.46,'#b7450c'); dot(c,end.x,end.y,size,'#ffce45');
         }
-        if (now>=animation.finish) { animation=null; if (showDetail) drawPaper(); setTracingDemo(false); }
+        if (now>=animation.finish) { animation=null; if (showDetail || level===3) drawPaper(); setTracingDemo(false); }
         requestPaint();
       } else {
         for (const line of strokes) paintLine(c,line,size,locked?'#008063':'#7541c7');
@@ -3887,8 +4448,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     function start(letter,mode=1) {
       stop();
-      level=mode===2?2:1;
-      model=models[letter];
+      level=mode===3?3:mode===2?2:1;
+      model=level===3?makeWord(letter):models[letter];
       resize(); observer?.observe(ink);
     }
     function clear() {
@@ -3901,18 +4462,28 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const start=performance.now(), duration=clamp(470*model.total,1800,4100);
       const still=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       animation={start,duration,still,finish:start+(still?1450:duration+520+(model.extra.length?880:0))};
-      if (showDetail && view) drawPaper();
+      if(level===3){
+        const lines=model.paths.slice(),pause=490;
+        if(model.extra.length)lines.push(model.extra);
+        const size=lines.reduce((n,line)=>n+last(line).s,0);
+        const speed=Math.min(410,8500/size);
+        animation={start,duration:speed*size,still,pause,speed,lines,
+          finish:start+(still?2300:speed*size+pause*(lines.length-1)+730)};
+      }
+      if ((level===3 || showDetail) && view) drawPaper();
       setTracingDemo(true); requestPaint();
     }
     function validate() {
       if (!model || locked || animation || active) return {ok:false,busy:true,hint:''};
-      const result=evaluate(model,strokes,level);
+      const result=level===3?checkWord(model,strokes):evaluate(model,strokes,level);
+      if(level===3 && view){showDetail=result.barStart || false;drawPaper();}
       if (level===1 && model.extra.length && view) {showDetail=!!result.detail;drawPaper();}
       if (result.ok) { locked=true; requestPaint(); }
       return result;
     }
     return {start,stop,clear,demo,validate};
   }
+
 
   // Chaque position est une dizaine. Les valeurs du jeu, du dessin et de
   // la voix sont obtenues à partir de la même suite de quatre nombres.
@@ -4123,6 +4694,459 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     }
     return {explore,step,prepare,help,choose,complete,stop,pause,round:()=>tenRound(lastRound)};
   }
+
+  // Combien ? Les nombres, les dessins et les phrases partagent la même
+  // décomposition. Un cadre bleu contient toujours deux rangées de cinq.
+  function createCountingGame() {
+    const families=[
+      {icon:'apple',noun:'pomme',one:'une'},
+      {icon:'flower',noun:'fleur',one:'une'},
+      {icon:'ladybug',noun:'coccinelle',one:'une'},
+      {icon:'fish',noun:'poisson',one:'un'},
+      {icon:'butterfly',noun:'papillon',one:'un'}
+    ];
+    const board=id('count'), title=id('count-title'), field=id('count-collection');
+    const tip=id('count-message'), lamp=id('help-count');
+    const buttons=[0,1,2].map(n=>id('count-answer-'+n));
+    let current=null, last=-1, lastKind=-1, steps=[], timer=0, helping=false;
+    const ask=rotation([
+      noun=>'Combien de '+noun+' vois-tu ?',
+      noun=>'Compte les '+noun+'. Quel nombre as-tu trouvé ?',
+      noun=>'Peux-tu me dire combien il y a de '+noun+' ?',
+      noun=>'Tu m’aides à compter les '+noun+' ?',
+      noun=>'À toi de compter les '+noun+'. Choisis ta réponse.'
+    ]);
+    const unitTip=rotation([
+      'Pose ton doigt sur chaque image pour compter.',
+      'Recommence doucement, sans compter deux fois la même image.',
+      'Commence en haut à gauche. Compte une image à la fois.'
+    ]);
+    const packTip=rotation([
+      'Chaque cadre contient dix images. Compte les cadres de dix en dix.',
+      'Dix images dans chaque cadre bleu. On avance de dix à chaque fois.',
+      'On fait des sauts de dix. Un saut pour chaque cadre bleu.'
+    ]);
+
+    // Une série pioche dans cinq intervalles. Le plafond ne réduit jamais
+    // le nombre de choix. Aux bords, les erreurs possibles sont du même côté.
+    const ranges={
+      10:[[1,3],[4,5],[6,7],[8,9],[0,10]],
+      20:[[0,9],[10,12],[13,15],[16,18],[19,20]],
+      59:[[0,20],[21,29],[30,39],[40,49],[50,59]],
+      100:[[0,59],[60,69],[70,79],[80,89],[90,100]]
+    };
+    function round(limit,random=Math.random) {
+      const kinds=shuffle(families.map((_,i)=>i),random);
+      if(kinds[0]===lastKind)[kinds[0],kinds[1]]=[kinds[1],kinds[0]];
+      const used=new Set();
+      return ranges[limit].map(([a,b],i)=>{
+        let pool=Array.from({length:b-a+1},(_,j)=>a+j);
+        if(limit===10 && i===4)pool=[0,10];
+        pool=pool.filter(n=>!used.has(n)&&(i!==0||n!==last));
+        const answer=limit===100 && i===4 && random()<.45 ? 100 : pool[Math.floor(random()*pool.length)];
+        used.add(answer);
+        const near=[-1,1,-2,2,-10,10].map(delta=>answer+delta).filter(n=>n>=0&&n<=limit);
+        const wrong=shuffle(near,random).slice(0,2);
+        return {answer,choices:shuffle([answer,...wrong],random),limit,kind:kinds[i],
+          scattered:answer<20 && random()<.5};
+      });
+    }
+    function number(n) {
+      if(n<=20)return words[n];
+      if(n%10===0)return decades[n/10];
+      const base=n>=80?80:n>=60?60:n-n%10;
+      const rest=n-base;
+      const join=base!==80 && (rest===1||rest===11)?' et ':'-';
+      return (base===80?'quatre-vingt':decades[base/10])+join+words[rest];
+    }
+    const label=(n,f)=>f.noun+(n>1?'s':'');
+    const quantity=(n,f)=>(n===1?f.one:number(n))+' '+label(n,f);
+    function explanation(q) {
+      const f=families[q.kind], n=q.answer, d=Math.floor(n/10), u=n%10;
+      if(!n)return 'Le panier est vide. Il y a zéro '+f.noun+'.';
+      if(!d)return 'Il y a '+quantity(n,f)+' !';
+      const packs=words[d][0].toUpperCase()+words[d].slice(1)+(d===1?' paquet':' paquets')+' de dix';
+      return packs+(u?' et '+quantity(u,f):'')+', ça fait '+number(n)+' !';
+    }
+
+    // Le nombre de colonnes ne change que par CSS, sans perturber le
+    // défilement de l'aide ni la disposition des unités dans chaque paquet.
+    function layout(size) {
+      function setGrid(x,y,cols) {
+        field.style.setProperty('--ct-'+x,cols);
+        field.style.setProperty('--ct-'+y,Math.ceil(size/cols));
+      }
+      setGrid('wide','high',size<=2?size:size<=4?2:size<=6?3:4);
+      setGrid('narrow','tall',size<=2?1:2);
+      setGrid('flat','low',size<=3?size:size<=6?3:size<=8?4:5);
+    }
+    function draw(q) {
+      const n=q.answer, f=families[q.kind], d=Math.floor(n/10), units=n%10;
+      const aria=[];
+      field.replaceChildren();
+      steps=[];
+      layout(Math.max(1,Math.ceil(n/10)));
+      function panel(type) {
+        const panel=svgNode('svg',{viewBox:'0 0 540 240',class:'ct-panel '+type,'aria-hidden':true});
+        field.append(panel);
+        return panel;
+      }
+      if(n===0) {
+        panel('ct-empty').append(svgNode('use',{href:'#ct-basket',transform:'translate(270 111)'}));
+        field.setAttribute('aria-label','Un panier vide.');
+        return;
+      }
+      function item(parent,x,y,scale) {
+        const obj=svgNode('g',{class:'ct-item',transform:'translate('+x+' '+y+') scale('+scale+')'});
+        obj.append(svgNode('circle',{r:46,class:'ct-spot'}),svgNode('use',{href:'#ct-'+f.icon}));
+        parent.append(obj);
+        return obj;
+      }
+      for(let j=0;j<d;j++) {
+        const group=panel('ct-ten');
+        group.append(svgNode('rect',{x:6,y:6,rx:38,width:528,height:228,class:'ct-frame'}));
+        aria.push('Un paquet de dix '+f.noun+'s.');
+        for(let i=0;i<10;i++){
+          const obj=item(group,70+100*(i%5),69+102*Math.floor(i/5),1);
+          if(n===10)steps.push({element:obj,value:i+1});
+        }
+        if(n>10)steps.push({element:group,value:10*(j+1)});
+      }
+      if(units) {
+        const loose=panel('ct-singles');
+        const size=d?1:units===1?2:units<=3?1.45:units===4?1.18:1;
+        const split=units<=5 ? units : q.scattered?Math.ceil(units/2):5;
+        for(let i=0;i<units;i++){
+          const second=i>=split, col=second?i-split:i;
+          const cols=second?units-split:split;
+          const gap=Math.min(164,510/cols);
+          const x=270+(col-(cols-1)/2)*gap;
+          const y=units<=5 ? 120+(q.scattered&&units>1?(i%2?34:-34):0)
+              : (second?175:65)+(q.scattered?(col%2?6:-6):0);
+          const obj=item(loose,x,y,size);
+          steps.push({element:obj,value:d*10+i+1});
+          aria.push(f.one+' '+f.noun+'.');
+        }
+      }
+      field.setAttribute('aria-label',aria.join(' '));
+    }
+    function resetHelp(){
+      clearTimeout(timer);
+      helping=false;
+      lamp.setAttribute('aria-pressed','false');
+      for(const {element} of steps)element.classList.remove('ct-now','ct-past');
+    }
+    function showQuestion(){
+      title.textContent='Combien de '+families[current.kind].noun+'s ?';
+      tip.textContent=current.answer>10?'Un cadre bleu = 10':'Choisis le bon nombre.';
+    }
+    function stop() {
+      resetHelp();
+      current=null;
+      steps=[];
+    }
+    function pause() {
+      if(!current || state.phase!=='playing')return;
+      resetHelp();
+      showQuestion();
+    }
+    function prepare(q) {
+      stop();
+      current=q;last=q.answer;lastKind=q.kind;
+      board.classList.remove('solved');
+      lamp.disabled=false;
+      lamp.classList.remove('suggest');
+      draw(q);
+      showQuestion();
+      id('count-answers').hidden=false;
+      buttons.forEach((b,i)=>{
+        b.textContent=String(q.choices[i]);
+        b.disabled=false;
+        b.classList.remove('retry');
+      });
+      const family=families[q.kind];
+      return !last ? 'Regarde le panier. Combien de '+family.noun+'s contient-il ?'
+        : ask(family.noun+'s')+(last>10?' Dans chaque cadre bleu, il y en a dix.':'');
+    }
+    function help() {
+      if(state.page!=='count'||state.phase!=='playing'||!current)return;
+      if(helping){pause();narrator.stop();return;}
+      resetHelp();
+      helping=true;
+      lamp.classList.remove('suggest');
+      lamp.setAttribute('aria-pressed','true');
+      if(!steps.length) {
+        title.textContent='0';
+        tip.textContent='Le panier est vide.';
+        narrator.read(explanation(current));
+        return;
+      }
+      narrator.read(steps.map(step=>number(step.value)).join(', ')+'.');
+      let i=0;
+      function flash(){
+        if(!helping)return;
+        if(i>0){
+          const prev=steps[i-1].element;
+          prev.classList.remove('ct-now');
+          prev.classList.add('ct-past');
+        }
+        if(i===steps.length){
+          tip.textContent='Choisis le dernier nombre.';
+          lamp.setAttribute('aria-pressed','false');
+          helping=false;
+          return;
+        }
+        const {element,value}=steps[i++];
+        const group=element.classList.contains('ct-ten');
+        element.classList.add('ct-now');
+        title.textContent=String(value);
+        tip.textContent=group?'De 10 en 10':'De 1 en 1';
+        timer=setTimeout(flash,group||value>=70?860:value>10?720:580);
+      }
+      flash();
+    }
+    function choose(i) {
+      if(state.page!=='count' || state.phase!=='playing' || !current)return;
+      if(current.choices[i]===current.answer){win();return;}
+      state.attempts++;
+      pause();
+      buttons.forEach((b,j)=>b.classList.toggle('retry',i===j));
+      const extra=state.attempts>=2, packs=current.answer>10;
+      lamp.classList.toggle('suggest',extra);
+      tip.textContent=extra?'Essaie avec l’aide !':packs?'Un cadre bleu = 10':
+        current.answer?'Compte chaque image.':'Regarde le panier.';
+      const loose=packs&&current.answer%10!==0;
+      narrator.read(extra?helpTip():packs?packTip()+(loose?' Puis ajoute les images sans cadre.':''):
+        current.answer?unitTip():'Regarde dans le panier. Est-ce qu’il y a quelque chose ?');
+    }
+    function complete(q) {
+      resetHelp();
+      lamp.disabled=true;
+      lamp.classList.remove('suggest');
+      board.classList.add('solved');
+      buttons.forEach(b=>b.disabled=true);
+      id('count-answers').hidden=true;
+      const n=q.answer, d=Math.floor(n/10), u=n%10;
+      title.textContent=d && u ? (n-u)+' + '+u+' = '+n : d>1 ? d+' paquets de 10 = '+n : n+' '+label(n,families[q.kind]);
+      return explanation(q);
+    }
+    lamp.addEventListener('click',help);
+    buttons.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+    return {round,prepare,complete,stop,pause};
+  }
+  const countingGame=createCountingGame();
+
+  // Compléments à dix. Les emplacements des soleils sont immuables.
+  // Une lune n’existe que dans une case, même après un double événement.
+  function createTenBox() {
+    const cells=Array.from(id('box-tray').children);
+    const supply=id('box-supply'), ghost=id('box-ghost'), tip=id('box-message');
+    const help=id('help-box'),added=new Set();
+    let fixed=0,previous=-1,extreme=0,deck=[],drag=null,ignoreUntil=0,helpTimer=0;
+    const active=()=>state.page==='box' && state.phase==='playing';
+    const remaining=()=>10-fixed-added.size;
+    const token=n=>words[n]+(n>1?' jetons':' jeton');
+    const findEmpty=()=>cells.map((_,i)=>i).filter(i=>i>=fixed && !added.has(i));
+    const question=rotation([
+      n=>'Il y a '+token(n)+'. Ajoute des jetons pour faire dix.',
+      n=>'On part de '+words[n]+'. Combien faut-il ajouter pour faire dix ?',
+      n=>'Tu as '+token(n)+'. Touche les cases vides pour compléter la boîte.',
+      n=>'Avec '+token(n)+', combien manque-t-il pour arriver à dix ?',
+      n=>'Voilà '+token(n)+'. Remplis la boîte, puis touche Valider.'
+    ]);
+    const result=rotation([
+      (a,b)=>words[a]+' plus '+words[b]+', ça fait dix !',
+      (a,b)=>'Avec '+token(a)+' et '+token(b)+' de plus, on obtient dix !',
+      (a,b)=>words[a]+' et '+words[b]+', ça fait bien dix !',
+      (a,b)=>'Tu as ajouté '+token(b)+' à '+words[a]+' pour faire dix !',
+      (a,b)=>'La boîte est pleine ! '+words[a]+' plus '+words[b]+' égale dix.'
+    ]);
+    function round(random=Math.random){
+      const picks=[];
+      // Quatre compléments distincts et une boîte vide ou déjà pleine,
+      // toujours après les deux premiers défis. Cycle des neuf compléments.
+      while(picks.length<4){
+        if(!deck.length)deck=shuffle([1,2,3,4,5,6,7,8,9],random);
+        const j=deck.findIndex(n=>picks.length ? !picks.includes(n) : n!==previous);
+        if(j===-1){
+          // Reprise d’une série interrompue au tout dernier tirage.
+          deck=shuffle([1,2,3,4,5,6,7,8,9],random);
+          continue;
+        }
+        picks.push(deck.splice(j,1)[0]);
+      }
+      picks.splice(2+Math.floor(random()*3),0,extreme);
+      extreme=10-extreme;
+      return picks.map(n=>({fixed:n}));
+    }
+    function draw(i) {
+      const cell=cells[i],sun=i<fixed,moon=added.has(i);
+      const full=sun || moon;
+      cell.setAttribute('aria-pressed',String(full));
+      cell.setAttribute('aria-disabled',String(sun || state.phase==='won'));
+      cell.setAttribute('aria-label','Case '+(i+1)+(sun?', soleil fixe':moon?', retirer la lune':', ajouter une lune'));
+      cell.innerHTML=full?'<svg class="'+(sun?'sun':'moon')+'" viewBox="0 0 100 100" aria-hidden="true"><use href="#bx-'+(sun?'sun':'moon')+'"/></svg>':'';
+    }
+    function status(){
+      const full=!remaining();
+      supply.disabled=full;
+      id('box-clear').disabled=!added.size;
+      help.classList.toggle('suggest',!full && state.attempts>=2);
+      tip.textContent=full?'Boîte pleine ! Valide.':added.size?
+        added.size+(added.size>1?' jetons ajoutés':' jeton ajouté'):'Remplis la boîte.';
+    }
+    function endHint(){
+      clearTimeout(helpTimer);
+      helpTimer=0;
+      help.setAttribute('aria-pressed','false');
+      for(const cell of cells){
+        if(cell.classList.contains('hint'))cell.replaceChildren();
+        cell.classList.remove('hint');
+      }
+    }
+    function change(i,onlyAdd=false){
+      if(!active() || i<fixed || i>=10 || (onlyAdd && added.has(i)))return;
+      endHint();
+      narrator.stop();
+      if(added.has(i))added.delete(i);
+      else added.add(i);
+      draw(i);
+      status();
+      if(!remaining())narrator.read('La boîte est pleine. Tu peux valider !');
+    }
+    function clear(){
+      if(!active())return;
+      stop();narrator.stop();added.clear();
+      cells.forEach((cell,i)=>{cell.tabIndex=0;draw(i);});
+      status();
+    }
+    function hint(){
+      if(!active())return;
+      if(help.getAttribute('aria-pressed')==='true'){
+        endHint();status();narrator.stop();return;
+      }
+      const empty=findEmpty();
+      if(!empty.length){narrator.read('Il n’y a plus de case vide. Appuie sur Valider.');return;}
+      help.setAttribute('aria-pressed','true');help.classList.remove('suggest');
+      tip.textContent='Compte les cases vides.';
+      narrator.read('Compte les cases vides avec moi. '+empty.map((_,k)=>k?words[k+1]:'une').join(', ')+'.');
+      let k=0;
+      function step(){
+        if(!active() || help.getAttribute('aria-pressed')!=='true')return;
+        const el=cells[empty[k++]];
+        el.classList.add('hint');
+        el.innerHTML='<span class="number" aria-hidden="true">'+k+'</span>';
+        if(k<empty.length)helpTimer=setTimeout(step,state.preferences.slow?740:570);
+        else tip.textContent=k===1?'Une case vide.':k+' cases vides.';
+      }
+      if(lowMotion.matches){for(;k<empty.length;){step();clearTimeout(helpTimer);}}
+      else helpTimer=setTimeout(step,1100);
+    }
+    function check(){
+      if(!active() || drag)return;
+      endHint();
+      const left=remaining();
+      if(!left){win();return;}
+      state.attempts++;
+      if(state.attempts>=2)help.classList.add('suggest');
+      tip.textContent=left===1?'Il reste une place.':'Il reste '+left+' places.';
+      narrator.read(left===1?'Encore une place. Touche la case vide.':
+        'Il manque encore '+token(left)+'. Regarde les cases vides.');
+    }
+    function prepare(q){
+      stop();
+      previous=fixed=q.fixed;
+      added.clear();
+      id('box').classList.remove('solved');
+      id('box-title').setAttribute('aria-label','Fais dix. '+words[fixed]+' plus combien égale dix ?');
+      id('box-fixed').textContent=String(fixed);
+      id('box-missing').textContent='?';
+      id('box-actions').hidden=false;
+      supply.hidden=false;
+      help.disabled=false;
+      help.classList.remove('suggest');
+      cells.forEach((cell,i)=>{cell.tabIndex=0;draw(i);});
+      status();
+      if(fixed===10)return 'Il y a déjà dix jetons. Faut-il en ajouter ? Si la boîte est pleine, touche Valider.';
+      if(fixed===0)return 'La boîte est vide. Pars de zéro et ajoute des jetons pour faire dix.';
+      return question(fixed);
+    }
+    function complete(){
+      stop();
+      const b=added.size;
+      id('box').classList.add('solved');
+      id('box-title').setAttribute('aria-label',words[fixed]+' plus '+words[b]+' égale dix.');
+      id('box-missing').textContent=String(b);
+      id('box-actions').hidden=true;supply.hidden=true;
+      help.disabled=true;help.classList.remove('suggest');
+      cells.forEach((c,i)=>{
+        c.setAttribute('aria-disabled','true');
+        c.setAttribute('aria-label','Case '+(i+1)+(i<fixed?', soleil':', lune'));
+        c.tabIndex=-1;
+      });
+      return fixed===10?'Il ne manquait rien. Dix plus zéro, ça fait dix !':
+        fixed===0?'Tu as rempli les dix cases ! Zéro plus dix, ça fait dix !':result(fixed,b);
+    }
+
+    // Un appui sur la réserve utilise le clic natif (aussi au clavier).
+    // Dès 8 pixels, un dépôt n'est accepté que sur une case libre.
+    function highlight(cell){
+      for(const c of cells)c.classList.toggle('over',c===cell);
+    }
+    function target(e){
+      const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.box-cell');
+      const i=cells.indexOf(cell);
+      return i>=fixed && !added.has(i)?i:-1;
+    }
+    function cancelDrag(){
+      if(!drag)return;
+      const {pointerId,moved}=drag;drag=null;
+      if(moved)ignoreUntil=performance.now()+500;
+      ghost.setAttribute('hidden','');
+      highlight(null);
+      try {supply.releasePointerCapture(pointerId);} catch { /* capture déjà libérée */ }
+    }
+    function stop(){endHint();cancelDrag();}
+    function pause(){stop();if(active())status();}
+    supply.addEventListener('pointerdown',e=>{
+      if(!active() || drag || e.button!==0 || e.isPrimary===false || !remaining())return;
+      ignoreUntil=0;
+      drag={pointerId:e.pointerId,x:e.clientX,y:e.clientY,moved:false};
+      try{supply.setPointerCapture(e.pointerId);}catch{ /* suivi sur la fenêtre */ }
+    });
+    function moving(e) {
+      if(!drag || drag.pointerId!==e.pointerId || !active())return;
+      if(!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+      drag.moved=true;
+      ghost.removeAttribute('hidden');
+      ghost.style.transform='translate('+e.clientX+'px,'+e.clientY+'px) translate(-50%,-68%)';
+      highlight(cells[target(e)]);
+    }
+    window.addEventListener('pointermove',moving);
+    window.addEventListener('pointerup',e=>{
+      if(!drag || drag.pointerId!==e.pointerId)return;
+      moving(e);
+      const drop=drag.moved, dest=drop?target(e):-1;
+      cancelDrag();
+      if(drop && dest>=0)change(dest,true);
+    });
+    const lost=e=>{if(drag?.pointerId===e.pointerId)cancelDrag();};
+    window.addEventListener('pointercancel',lost);
+    supply.addEventListener('lostpointercapture',lost);
+    window.addEventListener('blur',cancelDrag);
+    window.addEventListener('resize',cancelDrag);
+    supply.addEventListener('click',e=>{
+      if(!active() || drag || (e.detail!==0 && performance.now()<ignoreUntil))return;
+      const i=findEmpty()[0];
+      if(i!==undefined)change(i,true);
+    });
+    cells.forEach((cell,i)=>cell.addEventListener('click',()=>{if(!drag)change(i);}));
+    id('box-check').addEventListener('click',check);
+    id('box-clear').addEventListener('click',clear);
+    help.addEventListener('click',hint);
+    return {round,prepare,complete,stop,pause};
+  }
+  const tenBox=createTenBox();
 
   // Activités et récompenses. Une série n’est modifiée que par une action
   // explicite. La réécoute et les changements de taille ne tirent rien.
@@ -4548,19 +5572,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const orchard=createOrchard();
   const pond=createPond();
   const alphabet=[...'eliutmoap'];
+  const wordList=['le','la','ma','papa','moto'];
+  const wordPhrases={
+    le:'Écris « le », comme dans « le vélo ». Enchaîne les deux boucles.',
+    la:'Écris « la », comme dans « la lune ». Lève ton crayon avant le rond du a.',
+    ma:'Écris « ma », comme dans « ma main ». Lève ton crayon avant le rond du a.',
+    papa:'Écris « papa ». Descends bien sous la ligne pour chaque p.',
+    moto:'Écris « moto ». Pense à la barre du t, à la fin.'
+  };
+  const countLimits=new Map([[10,'dix'],[20,'vingt'],[59,'cinquante-neuf'],[100,'cent']]);
+  function renderCountLimit(){
+    for(const n of countLimits.keys())id('count-limit-'+n).setAttribute('aria-pressed',String(n===state.preferences.countLimit));
+  }
+  function returnToWriting(){show(state.preferences.writingLevel===3?'wordPicker':'letters');}
   let firstLetter='', previousLetter='';
   function chooseLevel(level) {
     state.preferences.writingLevel=level;
     savePreferences();
+    if(level===3){show('wordPicker');return;}
     id('letters-title').textContent=level===1?'Je suis le tracé':'Je recopie';
     show('letters');
   }
   function letterRound(){
-    if(firstLetter){
-      const offset=alphabet.indexOf(firstLetter);
-      return Array.from({length:5},(_,i)=>alphabet[(offset+i)%alphabet.length]);
+    const items=state.preferences.writingLevel===3?wordList:alphabet;
+    if(items.includes(firstLetter)){
+      const offset=items.indexOf(firstLetter);
+      return Array.from({length:5},(_,i)=>items[(offset+i)%items.length]);
     }
-    const round=shuffle(alphabet,Math.random);
+    const round=shuffle(items,Math.random);
     if(round[0]===previousLetter)[round[0],round[1]]=[round[1],round[0]];
     return round.slice(0,5);
   }
@@ -4581,6 +5620,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function sayAgain() {
     clearNotice();
     if(state.page==='tens' && state.phase==='playing')pond.pause();
+    if(state.page==='count' && state.phase==='playing')countingGame.pause();
+    if(state.page==='box' && state.phase==='playing')tenBox.pause();
     narrator.read(spoken || screens[state.page].say);
   }
   function toggleVoice() {
@@ -4649,6 +5690,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(state.page==='tracing' && tracing)tracing.stop();
     if(state.page==='math')orchard.reset();
     if(state.page==='tens')pond.stop();
+    if(state.page==='box')tenBox.stop();
+    if(state.page==='count')countingGame.stop();
     clearNotice();removeConfetti();clearTimeout(unlock);
     state.page=next;
     state.phase='menu';
@@ -4657,10 +5700,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id('workshops').hidden=next!=='writing' && next!=='counting';
     for (const name of Object.keys(screens)) id(name).hidden=next!==name;
     if (next==='setup')renderOptions();
+    if (next==='countSetup')renderCountLimit();
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (next==='math' || next==='tracing' || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count'].includes(next) || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -4677,7 +5721,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
-      : kind==='tens' ? pond.round() : letterRound();
+      : kind==='tens' ? pond.round()
+      : kind==='count' ? countingGame.round(prefs.countLimit)
+      : kind==='box' ? tenBox.round() : letterRound();
     session={kind,questions,index:0,earned:0};
     show(kind);
   }
@@ -4691,7 +5737,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='tens'){
+    if(session.kind==='count'){
+      spoken=countingGame.prepare(q);
+    } else if(session.kind==='box'){
+      spoken=tenBox.prepare(q);
+    } else if(session.kind==='tens'){
       spoken=pond.prepare(q);
     } else if(math){
       lastCalculation=q.key;
@@ -4715,12 +5765,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       });
     } else {
       previousLetter=q;
-      const copy=state.preferences.writingLevel===2;
-      id('letter-task').textContent=copy?'Recopie la lettre':'Trace la lettre';
+      const level=state.preferences.writingLevel,word=level===3,copy=level===2;
+      id('letter-task').textContent=word?'Écris':copy?'Recopie la lettre':'Trace la lettre';
       id('letter').textContent=q;
-      id('example-letter').innerHTML=letterIcon(q);
+      id('example-letter').innerHTML=word?wordIcon(q):letterIcon(q);
+      id('tracing').classList.toggle('word',word);
       id('tracing').classList.toggle('copy',copy);
-      id('ink').setAttribute('aria-label','Trace la lettre '+q+' à partir du point vert.');
+      id('tracing-title').setAttribute('aria-label',id('letter-task').textContent+' '+q);
+      id('ink').setAttribute('aria-label',(word?'Écris le mot ':'Trace la lettre ')+q+' à partir du point vert.');
       id('trace-actions').hidden=false;
       id('tracing').classList.remove('solved');
       id('demo').disabled=false;
@@ -4729,10 +5781,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('clear-ink').disabled=false;
       id('trace-message').textContent='Pars du point vert.';
       if (!tracing)tracing=createTracing();
-      tracing.start(q,copy?2:1);
+      tracing.start(q,level);
       const start=q==='a'||q==='o'?' Pars du point vert. Tourne vers la gauche.':' Pars du point vert.';
       const detail=q==='t'?' Termine par la barre.':q==='i'?' Termine par le point.':'';
-      spoken=(copy?'Recopie':'Trace')+' la lettre '+q+'.'+start+detail;
+      spoken=word ? wordPhrases[q] : (copy?'Recopie':'Trace')+' la lettre '+q+'.'+start+detail;
     }
     focusTitle(session.kind);
     narrator.read(spoken);
@@ -4748,7 +5800,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='tens'){
+    if(session.kind==='count'){
+      spoken=cheer+' '+countingGame.complete(q);
+    } else if(session.kind==='box'){
+      spoken=cheer+' '+tenBox.complete(q);
+    } else if(session.kind==='tens'){
       spoken=cheer+' '+pond.complete(q);
     } else if(math){
       orchard.complete();
@@ -4765,7 +5821,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('demo').disabled=true;
       id('demo').classList.remove('suggest');
       id('tracing').classList.add('solved');
-      spoken=cheer+' Tu as tracé la lettre '+q+' !';
+      spoken=cheer+(state.preferences.writingLevel===3?' Tu as écrit le mot ':' Tu as tracé la lettre ')+q+' !';
     }
     const feedback=id(prefix+'-message');
     feedback.textContent=cheer;
@@ -4825,7 +5881,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
 
   const links={'open-village':'village','v-play':'choose','v-earn':'choose',play:'choose','open-writing':'writing','open-counting':'counting',back:'choose',home:'welcome',
-    'open-math':'setup','setup-back':'counting','math-back':'setup','trace-back':'letters','choose-again':'choose',
+    'open-math':'setup','setup-back':'counting','math-back':'setup','choose-again':'choose',
+    'word-back':'writing','open-count':'countSetup','count-setup-back':'counting','count-back':'countSetup','box-back':'counting',
     'letters-back':'writing','open-tens':'tens'};
   const click=(button,handler)=>id(button).addEventListener('click',handler);
   for(const [button,page] of Object.entries(links)) click(button,()=>show(page));
@@ -4834,6 +5891,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   click('start-math',()=>startRound('math'));
   click('open-trace',()=>chooseLevel(1));
   click('open-copy',()=>chooseLevel(2));
+  click('open-words',()=>chooseLevel(3));
+  click('trace-back',returnToWriting);
+  for(const word of wordList){
+    const button='word-'+word;
+    id(button).innerHTML='<span>'+word+'</span>'+wordIcon(word);
+    click(button,()=>{firstLetter=word;startRound('tracing');});
+  }
+  click('word-mix',()=>{firstLetter='';startRound('tracing');});
+  for(const [limit,name] of countLimits){
+    click('count-limit-'+limit,()=>{
+      state.preferences.countLimit=limit;
+      renderCountLimit();
+      savePreferences();
+      narrator.read('Jusqu’à '+name+'.');
+    });
+  }
+  click('start-count',()=>startRound('count'));
+  click('open-box',()=>startRound('box'));
+  click('box-next',()=>advance('box'));
+  click('count-next',()=>advance('count'));
   for (const letter of alphabet){
     const name='pick-'+letter;
     id(name).innerHTML='<span>'+letter+'</span>'+letterIcon(letter);
@@ -4876,6 +5953,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) {
       narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();
+      if(state.page==='count' && state.phase==='playing')countingGame.pause();
+      if(state.page==='box' && state.phase==='playing')tenBox.pause();
       if(state.page==='math' && state.phase==='playing') {orchard.endHelp();hintForMath();}
     }
   });
@@ -4883,7 +5962,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(event.key!=='Escape'||event.repeat||state.page==='welcome')return;
     if (state.page==='village') {village.back();return;}
     if (state.page==='tens') {tensBack();return;}
-    const back={choose:'welcome',math:'setup',tracing:'letters',letters:'writing',setup:'counting'};
+    if (state.page==='tracing') {returnToWriting();return;}
+    const back={choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      box:'counting',count:'countSetup',countSetup:'counting'};
     show(back[state.page]||'choose');
   });
   renderHeader();
