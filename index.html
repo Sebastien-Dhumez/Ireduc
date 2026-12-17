@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.14 • La poste de Plume
+  Ireduc • Version 0.15 • Les mosaïques de Plume
   Six ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
-  Les sept pages du carnet se complètent indépendamment. Les euros sont fictifs.
+  Trois défis de géométrie et de logique, et un atelier de dessin. Les huit pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -2094,23 +2094,23 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
 .time-pony {animation:time-ride 2.4s ease-in-out infinite alternate}
 .time-pony-alt {animation-delay:-2.4s}
 @keyframes time-ride {from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-:is(#clockMenu,#storyMenu,#postMenu) {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
-:is(#clockMenu,#storyMenu,#postMenu) .topline {grid-template-columns:auto minmax(0,1fr) auto}
-:is(#clockMenu,#storyMenu,#postMenu) h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
-:is(#clockMenu,#storyMenu,#postMenu) :is(.rail-logo,.tale-cover) {width:clamp(50px,8.5vh,80px)}
-:is(#clock-levels,#story-levels,#post-levels) button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
-:is(#clockMenu,#storyMenu,#postMenu) .activities {gap:clamp(11px,1.9vh,22px)}
-:is(#clockMenu,#storyMenu,#postMenu) .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .topline {grid-template-columns:auto minmax(0,1fr) auto}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:clamp(50px,8.5vh,80px)}
+:is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {gap:clamp(11px,1.9vh,22px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
  box-shadow:0 4px var(--shade);transition:transform .16s;min-height:clamp(58px,9.85vh,102px);-webkit-text-stroke:.025em}
-:is(#clockMenu,#storyMenu,#postMenu) .level svg:first-child {width:2.25em;height:2.25em}
-:is(#clockMenu,#storyMenu,#postMenu) .level .launch {color:var(--ink-tone);opacity:.85}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {width:2.25em;height:2.25em}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {color:var(--ink-tone);opacity:.85}
 #open-telltime {--ink-tone:#13507c;--wash:#d9f4ff;--rim:#83c9ec;--shade:#6ab5df}
 #open-settime {--ink-tone:#82430d;--wash:#fff0bd;--rim:#ffbf62;--shade:#e59835}
 #open-departure {--ink-tone:#0a6655;--wash:#cdf8e8;--rim:#72d7b4;--shade:#53ba9b}
 #clock-free {--ink-tone:#613e98;--wash:#ece0ff;--rim:#c5a6fa;--shade:#ad8adc}
-:is(#clockMenu,#storyMenu,#postMenu) .level:active {transform:translateY(3px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level:active {transform:translateY(3px)}
 @media(hover:hover){
- :is(#clockMenu,#storyMenu,#postMenu) .level:hover:not(:active) {transform:translateY(-3px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level:hover:not(:active) {transform:translateY(-3px)}
 }
 #clock {
  --sp:clamp(10px,1.5vh,18px);--pad:clamp(10px,2.25vmin,25px);
@@ -2172,35 +2172,35 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #album-pages button {flex:1;min-width:0;max-width:none;min-height:48px;padding:2px}
  #album-pages svg {display:block;width:clamp(32px,7vw,44px);height:36px}
  #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- :is(#clockMenu,#storyMenu,#postMenu) .level {padding:4px 3%;gap:3%}
- :is(#clockMenu,#storyMenu,#postMenu) .level .launch {width:1.16em;height:1.16em}
- :is(#clockMenu,#storyMenu,#postMenu) :is(.rail-logo,.tale-cover) {width:50px}
- :is(#clockMenu,#storyMenu,#postMenu) .level svg:first-child {width:2.08em;height:2.08em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {padding:4px 3%;gap:3%}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {width:1.16em;height:1.16em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:50px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {width:2.08em;height:2.08em}
 }
 @media(max-width:480px){
- :is(#clockMenu,#storyMenu,#postMenu) .level {font-size:clamp(17px,5vw,22px)}
- :is(#clockMenu,#storyMenu,#postMenu) h2 {font-size:clamp(20px,5.25vw,24px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {font-size:clamp(17px,5vw,22px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:clamp(20px,5.25vw,24px)}
  #clock {--pad:8px;--sp:11px;border-width:4px}
  #clock-answers button {width:32%;border-width:2px}
  #clock.platforms #clock-answers {padding:0 2px}
  #clock.platforms #clock-answers button {padding:.45em 0;gap:.5em}
- :is(#clock-levels,#story-levels,#post-levels) {gap:8px}
- :is(#clock-levels,#story-levels,#post-levels) button {font-size:clamp(15px,4.55vw,19px)}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels) {gap:8px}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {font-size:clamp(15px,4.55vw,19px)}
  #v-edit.at-station {gap:6px}
  #v-edit.at-station .action {padding:0 .45em;gap:.28em;font-size:clamp(16px,4.45vw,20px)}
 }
 @media(max-width:375px){
  #v-edit.at-station .action svg {display:none}
- :is(#clockMenu,#storyMenu,#postMenu) :is(.rail-logo,.tale-cover) {display:none}
- :is(#clockMenu,#storyMenu,#postMenu) .topline {grid-template-columns:48px 1fr}
- :is(#clockMenu,#storyMenu,#postMenu) h2 {justify-self:center}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {display:none}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .topline {grid-template-columns:48px 1fr}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {justify-self:center}
 }
 @media(min-height:521px) and (max-height:680px){
- #clock,:is(#clockMenu,#storyMenu,#postMenu) {--sp:8px;--pad:8px}
+ #clock,:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:8px;--pad:8px}
  #clock {--size:clamp(164px,min(65vw,calc(100svh - 367px)),273px)}
- :is(#clockMenu,#storyMenu,#postMenu) .activities {gap:11px}
- :is(#clockMenu,#storyMenu,#postMenu) .level {font-size:18px;min-height:52px}
- :is(#clockMenu,#storyMenu,#postMenu) .level svg:first-child {height:1.85em;width:1.85em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {gap:11px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {font-size:18px;min-height:52px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {height:1.85em;width:1.85em}
  #clock-title {font-size:clamp(20px,3.8vh,25px)}
  #clock-controls {gap:10px}
  #clock-live {font-size:21px}
@@ -2215,15 +2215,15 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #workshops #counting .activities {gap:8px 10px}
  #counting #open-train {justify-content:flex-start;gap:7px;padding:3px 25px 3px 4px}
  #counting #open-train svg:first-child,#counting #open-clock svg:first-child {width:1.7em;height:1.7em}
- :is(#clockMenu,#storyMenu,#postMenu) {--sp:10px;--pad:7px;max-width:765px}
- :is(#clockMenu,#storyMenu,#postMenu) :is(.rail-logo,.tale-cover) {width:48px}
- :is(#clockMenu,#storyMenu,#postMenu) h2 {font-size:24px}
- :is(#clock-levels,#story-levels,#post-levels) button {min-height:46px;padding:0;font-size:18px}
- :is(#clockMenu,#storyMenu,#postMenu) .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- :is(#clockMenu,#storyMenu,#postMenu) .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:10px;--pad:7px;max-width:765px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:48px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:24px}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {min-height:46px;padding:0;font-size:18px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
   padding:4px 2px 6px;font-size:clamp(15px,2.32vw,20px);min-height:clamp(75px,24.5vh,105px)}
- :is(#clockMenu,#storyMenu,#postMenu) .level svg:first-child {height:2.21em;width:2.21em}
- :is(#clockMenu,#storyMenu,#postMenu) .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {height:2.21em;width:2.21em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
  #clock {--sp:7px;--pad:7px;--size:clamp(128px,calc(100svh - 192px),318px);padding-bottom:12px;
   max-width:872px;grid-template-columns:minmax(0,1.6fr) minmax(191px,1fr);column-gap:13px}
  #clock .topline {grid-area:1/1}
@@ -2245,8 +2245,8 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #clock.platforms #clock-answers svg {width:min(100%,calc(var(--size) * .69))}
 }
 @media(orientation:landscape) and (max-height:386px){
- :is(#clockMenu,#storyMenu,#postMenu),#clock {--pad:5px;--sp:4px;padding-bottom:10px}
- :is(#clockMenu,#storyMenu,#postMenu) .activities {margin-top:5px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu),#clock {--pad:5px;--sp:4px;padding-bottom:10px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {margin-top:5px}
  #clock {column-gap:10px}
  #clock .topline {gap:3px}
  #clock .progress svg {width:clamp(19px,4.4vw,24px)}
@@ -2793,6 +2793,281 @@ body:is([data-page="post"],[data-page="postFree"]) #garden * {animation-play-sta
   border-block:1px solid #7691aa
  }
  .post-reverse>div+div:before {bottom:32mm}
+}
+
+
+/* Deux portes sous les quatre grands ateliers du jardin. */
+#choose .more-routes {display:grid;grid-template-columns:1.16fr 1fr;width:min(89%,1120px);gap:clamp(15px,2.1vw,36px)}
+#choose #open-mosaic {
+ --accent:#584096;--light:#cec1ff;--paper:#faf4ff;--deep:#aa8bdc
+}
+#choose .more-routes :is(#open-stories,#open-mosaic) {
+ flex-direction:row;align-items:center;justify-content:center;gap:clamp(6px,1vw,16px);
+ width:100%;padding:4px 2%;min-height:56px;border-radius:clamp(22px,4.6vh,44px)
+}
+#choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(18px,min(2.56vw,4.2vh),35px);letter-spacing:-.02em}
+#choose .more-routes :is(#open-stories,#open-mosaic)>svg:first-child {width:clamp(47px,min(8.7vw,10vh),100px)}
+#choose .more-routes .route .launch {width:clamp(22px,3vw,39px)}
+#choose #open-mosaic .launch {color:#8060ca}
+@media(min-height:521px) and (max-width:900px),(orientation:portrait){
+ #choose .more-routes {width:min(100%,75vh,720px);gap:clamp(12px,3vw,24px);grid-template-columns:repeat(2,minmax(0,1fr))}
+ #choose .more-routes :is(#open-stories,#open-mosaic) {flex-direction:column;gap:3px;padding:7px 2px 9px;border-radius:clamp(22px,6vw,43px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(17px,min(5.3vw,3.8vh),35px);line-height:1.04;white-space:normal;text-wrap:balance}
+ #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:min(80%,11vh)}
+ #choose .more-routes .launch {display:none}
+ #choose .routes .route>svg {width:min(78%,17vh)}
+ #choose .routes .route {padding:min(1.25vh,14px) 2px}
+ #choose {gap:clamp(15px,2.45vh,27px)}
+}
+@media(min-height:521px) and (max-height:700px) {
+ #choose .routes .route>svg {width:min(73%,15.5vh)}
+ #choose .routes .route {padding:5px 2px}
+ #choose .guide {width:min(23vw,12vh)}
+ #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:10vh}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #choose .more-routes {width:min(92%,860px);gap:15px}
+ #choose .more-routes :is(#open-stories,#open-mosaic) {min-height:49px;gap:6px;border-width:4px;padding:2px 3px;border-radius:23px}
+ #choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(15px,min(3.1vw,5.5vh),24px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:clamp(36px,11vh,52px)}
+ #choose .more-routes .route .launch {display:none}
+}
+/* Huit onglets, avec légende quand il reste assez de place. */
+#album-mosaic[aria-pressed=true] {border-color:#d1abee;background:#7846ac;color:#fff}
+.mos-stamp {--tile:#f4eeff;--edge-color:#c8a9f3;--shadow-color:#b998e8;--stamp-ink:#643c93}
+#stamp-grid:has(#stamp-mirror:not([hidden])) #album-gift {--tile:#ffefce;--edge-color:#f8bc65;--stamp-ink:#843f16}
+#v-mos-open svg {width:1.4em;height:1.4em}
+@media(min-width:851px) {
+ #album-pages button {padding:.16em .31em;font-size:clamp(13px,1.6vw,15px)}
+ #album-pages {gap:5px}
+}
+@media(max-width:405px) and (orientation:portrait) {
+ #album-pages {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #album-pages button {min-height:40px;padding:0}
+ #album-pages svg {height:31px;width:32px}
+}
+@media(orientation:landscape) and (max-height:386px) and (min-width:516px) {
+ #album-pages #album-main {grid-column:auto}
+}
+.mos-board {--accent:#5d398d;background:linear-gradient(154deg,#fff 51%,#f6f1ff);box-shadow:0 6px #b49bde,0 13px #48389222,0 16px 38px #04446f29}
+#mosaicMenu {background:linear-gradient(154deg,#fff 51%,#f6f1ff)}
+#mosaicMenu #mos-menu-title {font-size:clamp(20px,min(4.65vw,4.05vh),34px);text-wrap:balance}
+#mos-levels button[aria-pressed=true] {border-color:#ae8edc;box-shadow:0 4px #9471c7;background:#f1e9ff;color:#583887}
+#mos-levels button[aria-pressed=true]:after {background-color:#7650b6}
+#open-tilecopy {--ink-tone:#135a8d;--wash:#dcf4ff;--rim:#87cafa;--shade:#69b1e4}
+#open-mirror {--ink-tone:#9b3357;--wash:#ffe3ed;--rim:#ff9eba;--shade:#e980a0}
+#open-series {--ink-tone:#80500f;--wash:#ffefbc;--rim:#ffc863;--shade:#e6a136}
+#mos-free {--ink-tone:#0d6752;--wash:#cefaea;--rim:#78d5ba;--shade:#4fb89a}
+body[data-page="mosaic"] #garden * {animation-play-state:paused}
+#mosaic,#mosaicArt {
+ --pad:clamp(9px,1.9vmin,22px);--sp:clamp(10px,1.5vh,19px);--key:clamp(49px,6.8vh,64px);
+ --draw:clamp(248px,calc(64vh - 110px),505px);--brush:clamp(48px,min(7.5vh,7.7vw),68px);
+ width:min(100%,940px);align-items:center
+}
+#mosaic[data-kind="free"] {width:min(100%,825px)}
+#mosaic-title,#mosaicArt .topline h2,#mos-free-title {color:var(--accent);font-size:clamp(22px,min(5.5vw,4vh),37px);line-height:1.06}
+#mosaic .topline {position:relative}
+#mosaic #mos-art {justify-self:end}
+#mos-stage,#mos-palette,#mos-actions,#mos-extras,#mosaic-done,#mos-pages {
+ display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,19px)
+}
+#mos-stage {gap:clamp(14px,3vw,38px);padding:4px 0 6px}
+#mos-grid,#mos-model {
+ --grid-stroke:#d0def0;display:grid;grid-template-columns:repeat(var(--mos-n),minmax(0,1fr));grid-template-rows:repeat(var(--mos-n),minmax(0,1fr));
+ width:min(97%,var(--draw));aspect-ratio:1;min-width:0;position:relative;
+ border-radius:14px;box-shadow:0 0 0 4px #fff,0 0 0 7px var(--rim,#9daadf),0 6px 0 7px #cbd6f0,0 10px 18px #504b8828;
+ background:white;container-type:inline-size;user-select:none;-webkit-user-select:none
+}
+#mos-grid {touch-action:none;-webkit-touch-callout:none;--rim:#9081da}
+#mos-model {--rim:#6cbde5}
+#mosaic[data-kind="tilecopy"]:not(.solved) :is(#mos-grid,#mos-model) {width:min(46%,var(--draw))}
+#mosaic[data-kind="free"] #mos-grid {width:min(96%,clamp(246px,calc(64vh - 131px),475px))}
+#mosaic.solved #mos-model {display:none}
+#mos-grid button,#mos-model span {
+ display:grid;place-items:center;min-width:0;min-height:0;
+ background:var(--ink-tile);border:1px solid var(--grid-stroke);line-height:1;
+ color:transparent;font-size:14px;font-size:calc(44cqw / var(--mos-n));font-family:Arial,sans-serif
+}
+:is(#mos-grid,#mos-model)>:first-child {border-top-left-radius:13px}
+:is(#mos-grid,#mos-model)>:last-child {border-bottom-right-radius:13px}
+:is(#mos-grid,#mos-model)>.top-end {border-top-right-radius:13px}
+:is(#mos-grid,#mos-model)>.bottom-start {border-bottom-left-radius:13px}
+#mos-grid button.painted,#mos-model span.painted {
+ border-color:#fff8;box-shadow:inset 0 3px 0 #ffffff35,inset 0 -3px 0 #20364c18;color:#fff9
+}
+#mos-grid button[data-hue="2"],#mos-model span[data-hue="2"] {color:#91541180}
+#mos-grid button:focus-visible {outline:3px solid #142b52;outline-offset:-3px;border-radius:6px}
+#mos-grid.has-axis:after {content:"";position:absolute;left:50%;transform:translateX(-50%);top:-9px;bottom:-9px;width:4px;pointer-events:none;
+ background:repeating-linear-gradient(#502f82 0 9px,#faf6ff 9px 15px);border:1px solid white;border-radius:4px}
+#mos-grid .mos-hint,#mos-chain .mos-hint {outline:4px dashed #9a4009;outline-offset:-4px;box-shadow:inset 0 0 0 7px #ffcf61;z-index:1}
+#mos-model .mos-pair,#mos-grid .mos-pair,#mos-chain .mos-pair {outline:4px solid #00763c;outline-offset:-4px;box-shadow:inset 0 0 0 6px white}
+#mosaic.solved #mos-grid {--rim:#50c7a6;animation:mos-finish .4s ease both}
+#mosaic.solved #mos-grid button {color:transparent;border-color:transparent;box-shadow:none}
+#mosaic.solved #mos-grid.has-axis:after {display:none}
+@keyframes mos-finish {from{transform:scale(.9) rotate(-2.5deg)}to{transform:none}}
+#mosaic.solved #mosaic-title {color:#007354}
+#mosaic-message {font-size:clamp(17px,min(4vw,2.75vh),24px);margin-top:4px;text-wrap:balance}
+#mos-tools {display:grid;gap:calc(var(--sp) + 2px)}
+#mos-palette {gap:clamp(8px,1.32vw,15px);padding:4px 0}
+#mos-palette button {
+ width:var(--brush);height:var(--brush);display:grid;place-items:center;background:var(--ink-tile,#fff);border-radius:50%;
+ border:3px solid #fff;box-shadow:0 0 0 2px #c7d7e8,0 4px 0 2px #b9c9de,inset 0 3px #ffffff42,inset 0 -5px #14395721;
+ font:700 calc(.43 * var(--brush))/1 Arial,sans-serif;color:white;transition:transform .16s
+}
+#mos-palette button[data-hue="2"] {color:#80500f}
+#mos-palette button[aria-pressed=true] {box-shadow:0 0 0 4px #273958,0 6px 0 3px #c8d6ed,inset 0 -4px #18284624;transform:translateY(-3px)}
+#mos-palette button.mos-pair {outline:3px dashed #00763c;outline-offset:4px}
+#mos-palette button svg {width:78%;height:auto}
+#mos-extras .mos-key {
+ background:white;box-shadow:0 3px #cdbce6;border-radius:16px;border:2px solid #e6daf7;padding:2px .7em;
+ min-height:46px;color:#523878;font-size:clamp(16px,2.3vh,21px);display:flex;align-items:center;justify-content:center;gap:.32em
+}
+#mos-extras .mos-key svg {width:1.65em;height:1.65em}
+#mos-extras .mos-key[aria-pressed=true] {background:#7050a6;color:white;border-color:#694799;box-shadow:0 3px #54358a}
+#mosaic .action {font-size:clamp(18px,min(4.25vw,3.35vh),28px);padding:0 .78em}
+#mosaic .action:disabled,#mos-extras button:disabled,#mos-pages button:disabled {opacity:.55;box-shadow:none}
+#mos-save {background:#ffe5ec;color:#ab2459;box-shadow:0 5px #ed91ac}
+#mos-save[aria-pressed=true] {background:#bb3064;color:white;box-shadow:0 5px #8f1b49}
+#mosaic #mos-repaint svg {width:1.45em;height:1.45em}
+#mos-chain {display:grid;grid-template-columns:repeat(var(--mos-count),minmax(0,1fr));width:100%;align-items:center;gap:clamp(4px,.75vw,10px);position:relative;isolation:isolate;
+ background:#f7f2ff;border-radius:26px;padding:clamp(12px,3.2vh,35px) 2%;margin:1vh 0}
+#mos-chain:before {content:"";position:absolute;left:4%;right:4%;height:6px;background:#d3bee8;top:calc(50% - 3px);z-index:-1}
+#mos-chain button {position:relative;aspect-ratio:1;width:100%;border-radius:18%;max-width:116px;justify-self:center}
+#mos-chain svg,#mosaic[data-kind="series"] #mos-palette svg {width:100%;height:auto}
+#mos-chain .mos-place {background:white;border:2px solid #bca3e8;box-shadow:0 4px #b199d7}
+#mos-chain .vacant {color:#8063a6;background:#efe6ff;border-style:dashed;font-size:clamp(19px,4.6vw,44px);box-shadow:none}
+#mos-chain .waiting {color:#a65500;background:#fff2ba;border-color:#e59027}
+#mosaic[data-kind="series"] #mos-palette button {width:clamp(68px,min(14vh,18vw),109px);height:auto;aspect-ratio:1;border-radius:22%;padding:.22em}
+#trophy .mos-answer {display:flex;justify-content:center}
+#trophy .mos-answer svg {width:min(45%,55px)}
+#mosaicArt {width:min(100%,735px)}
+.mos-logo {width:clamp(47px,7vh,72px)}
+#mos-shelf {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2.2vw,24px);width:min(100%,56vh);justify-self:center}
+#mos-shelf button {position:relative;background:white;border-radius:17px;border:4px solid #ecdcff;padding:5%;box-shadow:0 4px #c4ace1;transition:transform .17s}
+#mos-shelf button.on-wall {border-color:#45cea5;box-shadow:0 4px #248c70}
+#mos-shelf button svg {width:100%;height:auto}
+#mos-empty {font-size:clamp(18px,4.3vw,24px);padding:3vh 0}
+@media(hover:hover) {
+ #mos-shelf button:hover,#mos-extras button:enabled:hover {transform:translateY(-2px)}
+ #mos-grid button:enabled:hover {outline:3px solid #38377b;outline-offset:-3px}
+ #mos-palette button:hover {filter:brightness(1.08)}
+}
+#mos-palette button:active,#mos-extras button:enabled:active,#mos-chain .mos-place:enabled:active {transform:translateY(3px) scale(.96)}
+
+/* Le modèle et les couleurs passent au-dessus du dessin sur téléphone.
+   Le geste de coloriage n'intercepte les déplacements que dans la grille. */
+@media(min-height:521px) {
+ #mosaic {--draw:clamp(222px,calc(65vh - 151px),493px)}
+ #mosaic[data-kind="free"] #mos-grid {width:min(95%,clamp(225px,calc(65vh - 177px),471px))}
+}
+@media(min-height:521px) and (max-width:680px) {
+ #mosaic {--brush:clamp(44px,11vw,57px);--sp:clamp(9px,1.52vh,14px);--pad:clamp(8px,2.4vw,16px)}
+ #mosaic[data-kind="tilecopy"]:not(.solved) {grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp) 6px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) :is(#mos-tools,#mos-stage) {display:contents}
+ #mosaic[data-kind="tilecopy"]:not(.solved) :is(.topline,#mosaic-title,#mosaic-message,#mos-actions) {grid-column:1/-1}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-model {grid-area:3/1;justify-self:center;width:min(87%,15vh,171px);margin:7px 0 10px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-palette {grid-area:3/2;display:grid;grid-template-columns:repeat(2,max-content);gap:13px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-grid {grid-area:4/1/5/3;width:min(94%,clamp(202px,calc(67vh - 213px),399px));justify-self:center;margin:9px auto}
+ #mosaic[data-kind="free"] #mos-palette {display:flex;flex-wrap:wrap;width:100%;max-width:calc(5 * var(--brush) + 52px);gap:11px 12px;justify-self:center}
+ #mosaic[data-kind="free"] #mos-grid {width:min(94%,clamp(222px,calc(70vh - 237px),422px))}
+ #mosaic[data-kind="free"] #mos-tools {gap:12px}
+ #mos-free-title {font-size:clamp(20px,5.51vw,27px)}
+ #mos-extras {gap:6px}
+ #mos-extras .mos-key {font-size:clamp(14px,3.8vw,18px);flex:1;padding:2px;gap:3px;white-space:nowrap}
+ #mos-extras .mos-key svg {width:1.55em;height:1.55em}
+ #mos-chain {grid-template-columns:repeat(var(--mos-row),minmax(0,1fr));gap:14px 5px;padding:13px 2%}
+ #mos-chain:before {display:none}
+ #mos-chain button {max-width:80px}
+ #mos-shelf {grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,42vh)}
+ #mos-palette {gap:11px}
+ #mosaic .action {padding:0 .55em;font-size:clamp(16px,4.35vw,22px)}
+}
+@media(min-height:521px) and (max-height:700px) {
+ #mosaic,#mosaicArt {--pad:7px;--sp:8px;--key:46px;--brush:44px;border-width:3px}
+ #mosaic-title,#mos-free-title {font-size:20px}
+ #mosaic-message {font-size:16px}
+ #mosaic .action {min-height:44px}
+ #mos-extras .mos-key {min-height:43px}
+ #mosaic[data-kind="free"] #mos-palette {gap:9px}
+ #mosaic[data-kind="free"] #mos-tools {gap:8px}
+ #mos-shelf {width:min(100%,36vh)}
+}
+@media(min-height:521px) and (max-height:630px) and (max-width:680px) {
+ #mosaic[data-kind="free"] #mosaic-message,#mosaic[data-kind="tilecopy"]:not(.solved) #mosaic-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-model {margin:2px 0}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-palette {gap:10px;padding-block:0}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-grid {margin:6px auto}
+}
+@media(max-width:359px) {
+ #mos-extras .mos-key {font-size:13px}
+ #mos-extras #mos-clear svg {display:none}
+ #mos-palette {gap:9px}
+ #mosaic-done .action {font-size:15px;padding-inline:.46em}
+ #mosaic .progress {gap:1px}
+ #mosaic .progress svg {width:21px}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #mosaic,#mosaicArt {--pad:7px;--sp:8px;--key:44px;--brush:clamp(41px,min(6.7vw,12vh),53px);border-width:3px}
+ #mosaic {grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:13px;--draw:clamp(167px,calc(100svh - 137px),336px)}
+ #mosaic .topline {grid-area:1/2;grid-template-columns:44px minmax(0,1fr) 44px;gap:4px}
+ #mosaic .topline button {min-height:44px;height:44px;width:44px;padding:0}
+ #mosaic .progress {gap:2px}
+ #mosaic .progress svg {width:clamp(21px,4.05vw,34px)}
+ #mosaic-title,#mos-free-title {font-size:clamp(17px,3.2vw,24px)}
+ #mosaic-title {grid-area:2/2}
+ #mosaic-message {grid-area:3/2;font-size:clamp(15px,2.6vw,19px);margin:0}
+ #mos-tools,#mosaic-done {grid-area:4/2;gap:9px}
+ #mos-stage {grid-area:1/1/5/2}
+ #mos-palette {padding:2px 0;gap:10px}
+ #mosaic .action {min-height:44px;height:44px;padding-inline:.58em;font-size:clamp(15px,2.55vw,20px)}
+ #mos-extras {gap:6px}
+ #mos-extras .mos-key {min-height:41px;padding:0 .3em;font-size:clamp(14px,2.3vw,17px)}
+ #mosaic[data-kind="free"] #mos-grid {width:min(95%,var(--draw))}
+ #mosaic[data-kind="free"] #mosaic-message {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mosaic[data-kind="free"] #mos-tools {grid-area:2/2/5/3}
+ #mosaic[data-kind="free"] #mos-palette {display:flex;flex-wrap:wrap;width:min(100%,calc(5 * var(--brush) + 44px));justify-self:center;gap:10px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) :is(#mos-tools,#mos-stage) {display:contents}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-grid {grid-area:1/1/6/2;width:min(94%,var(--draw));place-self:center}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mosaic-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-model {grid-area:2/2;justify-self:start;margin:5px 0 8px 3%;width:min(46%,calc(100svh - 244px));min-width:85px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-palette {grid-area:2/2;margin-left:auto;margin-right:4%;display:grid;grid-template-columns:repeat(2,max-content);gap:12px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mos-actions {grid-area:4/2}
+ #mos-chain {grid-template-columns:repeat(var(--mos-row),minmax(0,1fr));gap:11px 4px;padding-block:10px}
+ #mos-chain:before {display:none}
+ #mos-chain button {max-width:22vh}
+ #mosaic[data-kind="series"] #mos-palette button {width:clamp(53px,15vh,81px)}
+ #mos-shelf {grid-template-columns:repeat(3,minmax(0,1fr));width:clamp(145px,calc(135vh - 318px),388px);gap:8px}
+ #mosaicArt .topline button,#mosaicArt .topline svg.mos-logo,#mos-pages .tool {width:43px;height:43px}
+ #mosaicArt .topline h2 {font-size:21px}
+}
+@media(orientation:landscape) and (max-height:375px) {
+ #mosaic {--sp:5px;--pad:5px;--brush:40px}
+ #mosaic[data-kind="free"] #mos-tools {gap:7px}
+ #mosaic[data-kind="free"] #mos-palette {padding:0;gap:8px}
+ #mos-extras .mos-key svg {display:none}
+ #mos-extras .mos-key {min-height:34px}
+ #mosaic[data-kind="tilecopy"]:not(.solved) #mosaic-message {grid-area:5/2}
+ #mosaic .action {min-height:40px;height:40px}
+}
+
+#mos-sources {margin:4px 0 8px}
+#mos-sources button {font-size:clamp(16px,min(4.5vw,2.6vh),23px);min-height:44px}
+@media(min-height:521px) and (max-width:680px) {
+ #mos-shelf {width:min(100%,clamp(166px,calc(61vh - 222px),362px))}
+}
+@media(orientation:landscape) and (max-height:520px) {
+ #mosaicArt {grid-template-columns:1fr 1fr;width:min(100%,830px)}
+ #mos-shelf {grid-area:1/2/4/3;width:min(98%,calc(142vh - 181px))}
+ #mos-empty {grid-area:1/2/4/3}
+ #mos-sources,#mos-pages {grid-column:1}
+}
+@media(orientation:landscape) and (max-height:386px) {
+ #mos-sources button {font-size:15px}
+}
+@media(min-width:851px) and (max-width:950px){
+ #album-pages button {padding:2px;flex:1}
+ #album-pages button span {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ #album-pages svg {width:39px;height:34px}
 }
 
 
@@ -5916,6 +6191,276 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <path d="M28 86C35 89 47 89 46 97C44 106 26 101 28 86ZM81 90C77 90 61 91 62 98C64 108 83 102 81 90Z" fill="#fdf9ff" stroke="#9268a3" stroke-width="2.8"/>
 </g>
 
+<!-- Mosaïques. Deux motifs en faïence, puis les ailes en miroir. -->
+<g id="mosaic-copy" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="mosico-porcelain" x2=".28" y2="1">
+   <stop stop-color="#f8ffff"/><stop offset="1" stop-color="#b9e6ff"/>
+  </linearGradient>
+  <linearGradient id="mosico-heart" x2=".25" y2="1">
+   <stop stop-color="#ff9e74"/><stop offset=".34" stop-color="#ff5068"/><stop offset="1" stop-color="#da176a"/>
+  </linearGradient>
+  <linearGradient id="mosico-frame" x2=".2" y2="1">
+   <stop stop-color="#61eeff"/><stop offset="1" stop-color="#298adb"/>
+  </linearGradient>
+  <linearGradient id="mosico-turn" x2=".24" y2="1">
+   <stop stop-color="#a3f16e"/><stop offset="1" stop-color="#26d397"/>
+  </linearGradient>
+  <g id="mosico-board">
+   <rect x="0" y="3" width="64" height="64" rx="9" stroke="#1b4c85" stroke-width="3" fill="#287bc6"/>
+   <rect width="64" height="64" rx="9" fill="url(#mosico-frame)" stroke="#1b4c85" stroke-width="3"/>
+   <rect x="6" y="6" width="52" height="52" rx="4" fill="url(#mosico-porcelain)" stroke="#2474ab" stroke-width="1.8"/>
+   <path d="M17 7H27V17H37V7H47V17H57V37H47V47H37V57H27V47H17V37H7V17H17Z" fill="url(#mosico-heart)" stroke="#ce2760" stroke-width="1.7"/>
+   <path d="M7 25V17H17V7H27V17H37V7H47V17H57V21Q32 17 7 28Z" fill="#fff" opacity=".18"/>
+   <path d="M17 7V57M27 7V57M37 7V57M47 7V57M7 17H57M7 27H57M7 37H57M7 47H57" stroke="white" stroke-width="1.6" fill="none"/>
+   <path d="M10 24V20H14M20 13V10H24M3 16V10Q3 3 10 3H21" fill="none" stroke="#fff" stroke-width="2.1" opacity=".86"/>
+  </g>
+ </defs>
+ <use href="#mosico-board" transform="translate(7 8) rotate(-7 32 32) scale(.96)"/>
+ <path d="M54 50H100V77H47V58Q47 50 54 50Z" fill="#16407c" opacity=".23"/>
+ <use href="#mosico-board" transform="translate(50 47) rotate(6 32 32) scale(.96)"/>
+ <path d="M74 10Q98 7 105 27L113 24L107 43L89 33L96 30Q92 17 74 17Z" fill="url(#mosico-turn)" stroke="#148261" stroke-width="3"/>
+ <path d="M79 13Q94 13 99 23" stroke="#d8ffbb" stroke-width="2.4" fill="none"/>
+ <path d="M27 80Q29 92 39 94Q29 96 27 109Q25 96 15 94Q25 92 27 80Z" fill="#ffeb4a" stroke="#f49722" stroke-width="2.6"/>
+ <circle cx="10" cy="85" r="3" fill="#ffbd2b"/><circle cx="39" cy="109" r="2" fill="#ff9750"/>
+</g>
+<g id="mosaic-reflect" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="mosico-mango" x2=".45" y2="1">
+   <stop stop-color="#fff199"/><stop offset=".41" stop-color="#ffb632"/><stop offset="1" stop-color="#ff5464"/>
+  </linearGradient>
+  <linearGradient id="mosico-ocean" x2=".22" y2="1">
+   <stop stop-color="#92ffdf"/><stop offset=".55" stop-color="#1cd5ee"/><stop offset="1" stop-color="#5074ec"/>
+  </linearGradient>
+  <linearGradient id="mosico-fur" x2=".34" y2="1">
+   <stop stop-color="#9562df"/><stop offset="1" stop-color="#543490"/>
+  </linearGradient>
+  <g id="mosico-wing">
+   <path d="M56 59L26 58Q18 61 14 74L19 91Q26 102 39 98L50 90L57 73Z" fill="url(#mosico-ocean)" stroke="#472977" stroke-width="3.7"/>
+   <path d="M53 62L34 91L22 87L20 74L45 62Z" fill="#3778e9" stroke="#3353af" stroke-width="2.3"/>
+   <path d="M24 76L47 67L32 86Z" fill="#fffbd0"/>
+   <path d="M14 74L22 76M19 91L26 85M39 98L34 90L50 90L47 72" fill="none" stroke="#36509a" stroke-width="2.1"/>
+   <path d="M56 53L40 31Q31 22 17 21Q8 21 5 31L7 48Q9 55 18 61L34 69L56 65Z" fill="url(#mosico-mango)" stroke="#472977" stroke-width="3.7"/>
+   <path d="M8 48L19 42L24 23M18 61L27 52L35 68M40 32L35 42" stroke="#ad3965" stroke-width="2.3" fill="none"/>
+   <path d="M48 54L29 32L15 34L14 44L25 56L42 61Z" fill="#fa5281" stroke="#a92a64" stroke-width="2.7"/>
+   <path d="M19 39L28 37L41 54L26 50Z" fill="#fff167"/>
+   <path d="M29 36L40 54L27 50Z" fill="#fffbc9"/>
+   <path d="M10 32Q12 25 19 26M10 37L10.5 39M23 92Q28 96 33 94" stroke="#fff" stroke-width="3.3" opacity=".87" fill="none"/>
+   <circle cx="17" cy="53.5" r="2.7" fill="#fffbe0"/>
+   <path d="M57 43Q54 24 43 16" stroke="#422577" stroke-width="3.3" fill="none"/>
+   <circle cx="42" cy="15" r="4.3" fill="#ff69ad" stroke="#622a81" stroke-width="2.2"/>
+  </g>
+ </defs>
+ <use href="#mosico-wing"/><use href="#mosico-wing" transform="translate(120 0) scale(-1 1)"/>
+ <path d="M60 4V36M60 93V117" stroke="#32549c" stroke-dasharray="4.5 5" stroke-width="3.2"/>
+ <path d="M60 50Q50 49 51 71Q53 91 60 93Q67 91 69 71Q70 49 60 50Z" fill="url(#mosico-fur)" stroke="#38205e" stroke-width="3.2"/>
+ <path d="M60 65V91" stroke="#ffeaff" stroke-width="2.8" stroke-dasharray="4 5"/>
+ <circle cx="60" cy="49" r="14" fill="#8453ca" stroke="#422571" stroke-width="3.2"/>
+ <path d="M50 46Q60 39 70 46Q73 56 60 60Q47 56 50 46Z" fill="#fff0d4"/>
+ <path d="M55 48V50M65 48V50M57.5 54Q60 57 62.5 54" stroke="#392558" stroke-width="2.9" fill="none"/>
+ <path d="M51 53H53M67 53H69" stroke="#ff8f90" stroke-width="2.6"/>
+</g>
+<!-- Suite de perles, une place libre au centre inférieur du collier. -->
+<g id="mosaic-series" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="mosico-rose" x2=".28" y2="1">
+   <stop stop-color="#ffadbf"/><stop offset=".45" stop-color="#ff607a"/><stop offset="1" stop-color="#df2890"/>
+  </linearGradient>
+  <linearGradient id="mosico-honey" x2=".24" y2="1">
+   <stop stop-color="#fff68a"/><stop offset=".55" stop-color="#ffd237"/><stop offset="1" stop-color="#ff9220"/>
+  </linearGradient>
+  <radialGradient id="mosico-gem" cx=".28" cy=".2" r=".8">
+   <stop stop-color="#afffff"/><stop offset=".53" stop-color="#3ccafa"/><stop offset="1" stop-color="#247ddd"/>
+  </radialGradient>
+  <g id="mosico-square">
+   <rect x="-12" y="-12" width="24" height="24" rx="5" fill="url(#mosico-rose)" stroke="#92245e" stroke-width="3"/>
+   <path d="M-8-3V-6Q-8-8-6-8H2" stroke="#fff1fd" stroke-width="3.2" fill="none"/>
+   <path d="M8 5V6Q8 8 6 8H0" stroke="#a21866" opacity=".5" stroke-width="2.1" fill="none"/>
+  </g>
+  <g id="mosico-triangle">
+   <path d="M-3-12Q0-17 3-12L13 7Q15 11 10 11H-10Q-15 11-13 7Z" stroke="#af4d1f" stroke-width="3" fill="url(#mosico-honey)"/>
+   <path d="M-6 3L-1-6" stroke="#fffbd8" stroke-width="3.1"/>
+   <path d="M-2 7H8" stroke="#ee7e24" stroke-width="2"/>
+  </g>
+  <g id="mosico-bead">
+   <circle r="12.4" fill="url(#mosico-gem)" stroke="#1b5494" stroke-width="3"/>
+   <path d="M-8-3Q-6-9 0-8" stroke="#fff" stroke-width="3.3" fill="none"/>
+   <circle cx="7" cy="5" r="1.7" fill="#c6faff"/>
+  </g>
+ </defs>
+ <circle cx="60" cy="60" r="44" stroke="#674684" stroke-width="5" fill="none"/>
+ <use href="#mosico-square" x="31.7" y="93.7"/><use href="#mosico-triangle" x="16.7" y="67.63"/>
+ <use href="#mosico-bead" x="21.89" y="38"/><use href="#mosico-square" x="44.95" y="18.65"/>
+ <use href="#mosico-triangle" x="75.05" y="18.65"/><use href="#mosico-bead" x="98.11" y="38"/>
+ <use href="#mosico-square" x="103.33" y="67.63"/><use href="#mosico-triangle" x="88.28" y="93.7"/>
+ <circle r="13.4" cx="60" cy="104" fill="#fcf5ff" stroke="#6646a1" stroke-width="3.2" stroke-dasharray="4.3 5.05"/>
+ <path d="M55.5 100C56 94 67 95 64 101Q63 102.5 61 103Q59.8 104 60 105" stroke="#59369b" stroke-width="3.8" fill="none"/>
+ <circle cx="60" cy="110.4" r="2.1" fill="#59369b"/>
+ <path d="M56 39Q60 31 64 39L70 49L81 51Q89 52 83 58L75 66L76 77Q77 84 70 81L60 76L50 81Q43 84 44 77L45 66L37 58Q31 52 39 51L50 49Z" fill="url(#mosico-honey)" stroke="#d97518" stroke-width="3"/>
+ <path d="M43 55L52 53L59 42" stroke="#fffbd0" stroke-width="3.1" fill="none"/>
+ <path d="M51 58V61M69 58V61" stroke="#64343a" stroke-width="4.7"/>
+ <path d="M56 65Q60 71 64 65" stroke="#783936" stroke-width="3" fill="none"/>
+ <path d="M48 65H51M69 65H72" stroke="#fc8367" stroke-width="4.1"/>
+</g>
+<!-- La palette de l'atelier a un vrai trou pour le pouce. -->
+<g id="mosaic-paint" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="mosico-maple" x2=".39" y2="1">
+   <stop stop-color="#fff2b5"/><stop offset=".59" stop-color="#ffda83"/><stop offset="1" stop-color="#efa35b"/>
+  </linearGradient>
+  <linearGradient id="mosico-enamel" x2="1" y2=".1">
+   <stop stop-color="#12acb5"/><stop offset=".34" stop-color="#58fae7"/><stop offset=".65" stop-color="#13c9cc"/><stop offset="1" stop-color="#1572a3"/>
+  </linearGradient>
+  <linearGradient id="mosico-metal" x2="1" y2="0">
+   <stop stop-color="#6995bb"/><stop offset=".35" stop-color="#dfffff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#75afd7"/>
+  </linearGradient>
+  <linearGradient id="mosico-bristle" x2=".82" y2=".37">
+   <stop stop-color="#8f4426"/><stop offset=".53" stop-color="#d78537"/><stop offset="1" stop-color="#7c342d"/>
+  </linearGradient>
+  <linearGradient id="mosico-ink" x2=".1" y2="1">
+   <stop stop-color="#ff8781"/><stop offset=".4" stop-color="#ff4665"/><stop offset="1" stop-color="#d62c81"/>
+  </linearGradient>
+  <g id="mosico-dab">
+   <ellipse rx="11" ry="9" transform="translate(0 2)" fill="#af5632" opacity=".36"/>
+   <path d="M-11 0Q-10-9 0-10Q11-9 11 0C11 12-11 12-11 0Z" stroke-width="2.5"/>
+   <path d="M-6-1Q-5-5 0-5" fill="none" stroke="#fff" stroke-width="3.1" opacity=".88"/>
+   <ellipse cx="6" cy="3" rx="1.5" ry="1.1" fill="#fff" stroke="none" opacity=".6"/>
+  </g>
+ </defs>
+ <path d="M45 104C20 103 4 86 5 61C7 30 33 12 60 12C90 11 108 31 107 52C107 75 93 86 78 85C62 85 64 105 45 104Z M25 78C22 89 41 96 44 84C47 73 28 68 25 78Z" fill="#d77d43" fill-rule="evenodd" stroke="#733f36" stroke-width="3.7"/>
+ <path d="M45 99C20 98 4 81 5 57C7 30 33 10 60 10C90 9 108 29 107 50C107 72 93 80 78 80C62 80 64 100 45 99Z M24 75C20 88 42 95 45 82C48 70 28 64 24 75Z" fill="url(#mosico-maple)" fill-rule="evenodd" stroke="#8c4d2d" stroke-width="2.8"/>
+ <path d="M10 58Q12 33 36 21M42 18L47 16M24 85Q31 94 41 91" stroke="#fff4c9" stroke-width="3.3" fill="none"/>
+ <path d="M48 83Q56 67 73 69M40 60Q55 47 70 56" stroke="#e69341" stroke-width="2.6" fill="none" opacity=".68"/>
+ <use href="#mosico-dab" fill="#9460f5" stroke="#6133b1" transform="translate(23 53) rotate(-63)"/>
+ <use href="#mosico-dab" fill="#ff4161" stroke="#b12547" transform="translate(38 32) rotate(-28)"/>
+ <use href="#mosico-dab" fill="#ffcc0e" stroke="#e88609" transform="translate(62 26) rotate(7)"/>
+ <use href="#mosico-dab" fill="#55d75b" stroke="#188853" transform="translate(85 37) rotate(31)"/>
+ <use href="#mosico-dab" fill="#3ec4ff" stroke="#1e6abb" transform="translate(93 60) rotate(-32)"/>
+ <g transform="translate(75 73) rotate(30)">
+  <path d="M-7 0C-10-17-7-40-4-70Q-3-77 0-77Q4-77 5-70C8-38 10-19 7 0Z" fill="url(#mosico-enamel)" stroke="#16496e" stroke-width="3.2"/>
+  <path d="M-2-65L-3-40M-3-34V-23" stroke="#dbfffb" stroke-width="3" fill="none"/>
+  <path d="M-8 9Q-14 15-12 25C-10 34-13 39-17 41C2 45 21 29 9 9Z" fill="url(#mosico-bristle)" stroke="#532f41" stroke-width="3.2"/>
+  <path d="M-5 13Q-8 19-6 27M1 14Q3 23 0 29" stroke="#ffe0a6" stroke-width="2.8" fill="none"/>
+  <path d="M-12 24Q-7 20-3 25Q0 28 5 24Q9 21 13 24C12 38-5 46-17 41Q-10 35-12 24Z" fill="url(#mosico-ink)" stroke="#92245e" stroke-width="2.7"/>
+  <path d="M-7 27Q-5 32-8 36" stroke="#ffd0df" stroke-width="2.6" fill="none"/>
+  <path d="M-8-5H8L10 11Q0 14-10 11Z" fill="url(#mosico-metal)" stroke="#1f416d" stroke-width="3.2"/>
+  <path d="M-8 1H8" stroke="#4279a6" stroke-width="2"/>
+ </g>
+ <path d="M103 80Q104 90 114 92Q104 94 103 104Q101 94 92 92Q101 90 103 80Z" fill="#ffec49" stroke="#f59a21" stroke-width="2.7"/>
+ <circle cx="89" cy="105" r="3" fill="#ffab23"/>
+</g>
+
+<!-- L’atelier du village. Le dessin dans le cadre se remplace en coordonnées 100 × 100. -->
+<g id="v-atelier" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="moshouse-front" x2=".15" y2="1">
+   <stop stop-color="#f8a333"/><stop offset=".38" stop-color="#fff5a8"/><stop offset="1" stop-color="#ffc465"/>
+  </linearGradient>
+  <linearGradient id="moshouse-door" x2=".1" y2="1">
+   <stop stop-color="#6cfff4"/><stop offset=".5" stop-color="#14ccce"/><stop offset="1" stop-color="#0876a7"/>
+  </linearGradient>
+  <linearGradient id="moshouse-glass" x2=".25" y2="1">
+   <stop stop-color="#fff9c9"/><stop offset="1" stop-color="#ffac46"/>
+  </linearGradient>
+  <linearGradient id="moshouse-trim" x2="0" y2="1">
+   <stop stop-color="#fff48d"/><stop offset=".52" stop-color="#ffa638"/><stop offset="1" stop-color="#eb7225"/>
+  </linearGradient>
+  <linearGradient id="moshouse-cup" x2=".95" y2=".23">
+   <stop stop-color="#fff0bc"/><stop offset=".2" stop-color="#ff9d67"/><stop offset=".55" stop-color="#ff5d64"/><stop offset="1" stop-color="#cb2858"/>
+  </linearGradient>
+  <linearGradient id="moshouse-tiles" x2="0" y2="1">
+   <stop stop-color="white" stop-opacity=".45"/><stop offset=".38" stop-color="white" stop-opacity="0"/>
+   <stop offset=".72" stop-color="#360335" stop-opacity="0"/><stop offset="1" stop-color="#360335" stop-opacity=".23"/>
+  </linearGradient>
+  <linearGradient id="moshouse-foliage" x2=".2" y2="1">
+   <stop stop-color="#dffe59"/><stop offset=".58" stop-color="#54cc60"/><stop offset="1" stop-color="#119577"/>
+  </linearGradient>
+  <g id="moshouse-tile">
+   <path d="M-7 0H7L8 10Q8 16 0 16T-8 10Z" fill="currentColor" stroke="#5b3767" stroke-width="1.85"/>
+   <path d="M-6 1H6L7 10Q7 15 0 15T-7 10Z" fill="url(#moshouse-tiles)"/>
+   <path d="M-4 9L-4 10Q-4 12-1.6 12.3" stroke="#fff" opacity=".58" stroke-width="1.9" fill="none"/>
+  </g>
+  <g id="moshouse-row">
+   <use href="#moshouse-tile" transform="translate(-41 0) skewX(-26)" color="#ff486b"/>
+   <use href="#moshouse-tile" transform="translate(-27.4 0) skewX(-18)" color="#ff9032"/>
+   <use href="#moshouse-tile" transform="translate(-13.7 0) skewX(-9)" color="#ffdf24"/>
+   <use href="#moshouse-tile" color="#69da62"/>
+   <use href="#moshouse-tile" transform="translate(13.7 0) skewX(9)" color="#18d4dd"/>
+   <use href="#moshouse-tile" transform="translate(27.4 0) skewX(18)" color="#50a1fa"/>
+   <use href="#moshouse-tile" transform="translate(41 0) skewX(26)" color="#b779fb"/>
+  </g>
+ </defs>
+ <ellipse cx="60" cy="111" rx="54" ry="5.6" fill="#006449" opacity=".23"/>
+ <!-- Façade et encadrement du tableau -->
+ <rect x="11" y="41" width="93" height="66" rx="5" fill="url(#moshouse-front)" stroke="#773637" stroke-width="3"/>
+ <path d="M13 44H102V55H13Z" fill="#ed922c"/>
+ <path d="M13 92H102V104H13Z" fill="#f5884a"/>
+ <path d="M14 56V76M101 56V72" stroke="#fffadf" stroke-width="2.2"/>
+ <rect x="8" y="101" width="99" height="8" rx="3" fill="#d38055" stroke="#773637" stroke-width="2.5"/>
+ <path d="M12 103.5H101" stroke="#ffe8ac" stroke-width="2.5"/>
+ <rect x="47" y="55" width="47" height="46" rx="5" fill="#d3712b"/>
+ <rect x="46" y="51" width="48" height="48" rx="4" fill="url(#moshouse-trim)" stroke="#80402e" stroke-width="2.5"/>
+ <path d="M48 54H90M48 57V93" fill="none" stroke="#fffaac" stroke-width="2"/>
+ <rect x="50" y="55" width="40" height="40" rx="1.5" fill="#fffdf3" stroke="#a75422" stroke-width="1.9"/>
+ <g id="moshouse-panel" transform="translate(51 56) scale(.38)">
+  <path fill="#fffdf3" d="M0 0H100V100H0Z"/>
+  <path fill="#ff6086" d="M20 20H40V30H60V20H80V30H90V50H80V60H70V70H60V80H40V70H30V60H20V50H10V30H20Z"/>
+  <path fill="#d81956" d="M80 30H90V50H80V60H70V70H60V80H40V70H50V60H60V50H70V40H80Z"/>
+  <path fill="#ffdfd2" d="M20 30H30V40H20Z"/>
+ </g>
+ <!-- Petite porte vitrée -->
+ <path d="M16 103V70A14 14 0 0 1 44 70V103Z" fill="#fffbd7" stroke="#95412d" stroke-width="2.4"/>
+ <path d="M19 103V70A11 11 0 0 1 41 70V103Z" fill="url(#moshouse-door)" stroke="#224868" stroke-width="2.2"/>
+ <path d="M22 76V70A8 8 0 0 1 38 70V76Z" fill="url(#moshouse-glass)" stroke="#166480" stroke-width="1.9"/>
+ <path d="M24.6 69Q25 65 29 65" fill="none" stroke="#fff" stroke-width="2"/>
+ <path d="M30 62V76M22 71H38" stroke="#166480" stroke-width="1.8"/>
+ <path d="M22 81V97H38" fill="none" stroke="#5ce4e2" stroke-width="2"/>
+ <circle cx="36" cy="85" r="2.9" fill="#ffda47" stroke="#752d45" stroke-width="1.5"/>
+ <path d="M14 103H45L49 111H10Z" fill="#edaf71" stroke="#773637" stroke-width="2.5"/>
+ <path d="M15 105.5H43" stroke="#fff2b6" stroke-width="2.8"/>
+ <!-- Toit en écailles émaillées -->
+ <path d="M5 41L20 16Q22 12 27 12H89Q94 12 96 16L111 41V46Q111 50 106 50H10Q5 50 5 46Z" fill="#6c3864" stroke="#593455" stroke-width="2.6"/>
+ <path d="M8 47H108" stroke="#ca6363" stroke-width="2.5"/>
+ <g transform="translate(58 0)">
+  <use href="#moshouse-row" transform="translate(0 32) scale(.98 .89)"/>
+  <use href="#moshouse-row" transform="translate(0 22) scale(.862 .87)"/>
+  <use href="#moshouse-row" transform="translate(0 13) scale(.748 .85)"/>
+ </g>
+ <rect x="20" y="10" width="76" height="7.5" rx="3.75" fill="url(#moshouse-cup)" stroke="#723052" stroke-width="2.6"/>
+ <path d="M24 12.7H91" stroke="#ffcb8f" stroke-width="2.3"/>
+ <!-- Palette faîtière -->
+ <g transform="translate(58 18) rotate(-17)">
+  <path d="M-3-15C8-15 19-9 19 1Q19 11 9 11Q4 11 3 6C1 2-4 3-4 7Q-4 14-10 13C-25 10-22-15-3-15Z" fill="#fff0ba" stroke="#68334e" stroke-width="2.5"/>
+  <path d="M-16 2Q-17-10 0-12" fill="none" stroke="white" stroke-width="2.2"/>
+  <circle cx="-11" cy="3" r="3.7" fill="#ff4661"/>
+  <circle cx="-7" cy="-6" r="3.7" fill="#f78d1b"/>
+  <circle cx="3" cy="-8" r="3.7" fill="#20c185"/>
+  <circle cx="11" cy="-1" r="3.7" fill="#3486ee"/>
+ </g>
+ <!-- Buisson fleuri et pot à pinceaux -->
+ <path d="M3 103Q1 97 6 94Q3 87 10 87Q14 79 19 87Q25 88 22 96Q28 100 25 106Q22 111 12 111Q4 111 3 103Z" fill="url(#moshouse-foliage)" stroke="#1b764f" stroke-width="2.3"/>
+ <path d="M7 95Q7 90 12 91L14 88" fill="none" stroke="#e5ff83" stroke-width="2.4"/>
+ <path d="M10 100H18M14 96V104" stroke="#fffaf5" stroke-width="3.8"/>
+ <circle cx="14" cy="100" r="2.5" fill="#ff8f2f"/>
+ <g transform="translate(106 95) rotate(-15)">
+  <rect x="-2.5" y="-26" width="5" height="30" rx="2.5" fill="#ffac49" stroke="#73374a" stroke-width="1.8"/>
+  <path d="M-3-22C-9-29-3-31 1-37Q8-28 3-22Z" fill="#ff536d" stroke="#7b2b4a" stroke-width="2"/>
+  <path d="M-3-27L0-31" fill="none" stroke="#ffdccc" stroke-width="2"/>
+  <path d="M-4-23H4L3-16H-3Z" fill="#d4f7ff" stroke="#434069" stroke-width="1.8"/>
+ </g>
+ <g transform="translate(101 98) rotate(19)">
+  <rect x="-2.5" y="-23" width="5" height="29" rx="2.5" fill="#b08bff" stroke="#503762" stroke-width="1.9"/>
+  <path d="M-4-18L-5-31Q0-34 5-31L4-18Z" fill="#148be6" stroke="#253f76" stroke-width="2"/>
+  <path d="M-2-29V-24" stroke="#8ef9ff" stroke-width="2.2"/>
+  <path d="M-5-22H5L3-15H-3Z" fill="#d4f7ff" stroke="#434069" stroke-width="1.8"/>
+ </g>
+ <path d="M91 91H115L112 108Q111 112 103 112T94 108Z" fill="url(#moshouse-cup)" stroke="#79364d" stroke-width="2.5"/>
+ <rect x="91" y="87" width="26" height="7" rx="3.5" fill="url(#moshouse-trim)" stroke="#79364d" stroke-width="2.3"/>
+ <path d="M94 90H103" stroke="#fffac2" stroke-width="2"/>
+ <path d="M96 98L97 105" stroke="#ffe4ad" stroke-width="2.3"/>
+ <path d="M104 98L106 101L109 102L106 104L104 107L102 104L99 102L102 101Z" fill="#fff8b4"/>
+</g>
+
 <g id="post-heart">
  <path d="M18 32C15 30 2 21 2 12C2 2 14 1 18 9C22 1 34 2 34 12C34 21 21 30 18 32Z" fill="currentColor"/>
  <path d="M7 12Q8 7 12 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -7249,11 +7794,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
        <span>Le marché</span>
      </button>
    </div>
+   <div class="more-routes">
    <button id="open-stories" type="button" class="route">
      <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg>
      <span>Les histoires de Plume</span>
      <svg aria-hidden="true" class="launch" viewBox="0 0 36 36"><use href="#read-play"/></svg>
    </button>
+   <button id="open-mosaic" type="button" class="route">
+     <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#mosaic-paint"/></svg>
+     <span>Les mosaïques</span>
+     <svg aria-hidden="true" class="launch" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+   </button>
+   </div>
  </section>
  <div id="workshops" hidden>
    <section id="writing" class="blue" aria-labelledby="write-title" hidden>
@@ -7431,6 +7983,103 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
  <!-- Histoires mathématiques. Chaque ligne peut se réécouter seule. -->
  <!-- La poste. Les deux modes de lecture partagent le même sélecteur. -->
+ <!-- Dessiner une mosaïque, observer un axe et reproduire un rythme. -->
+ <section id="mosaicMenu" class="board mos-board" aria-labelledby="mos-menu-title" hidden>
+   <div class="topline">
+     <button id="mos-menu-back" type="button" class="tool round" aria-label="Retour au choix des jeux"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button>
+     <h2 tabindex="-1" id="mos-menu-title">Les mosaïques de Plume</h2>
+     <svg aria-hidden="true" class="tale-cover" viewBox="0 0 120 120"><use href="#mosaic-paint"/></svg>
+   </div>
+   <div class="switches" id="mos-levels" role="group" aria-label="Difficulté des mosaïques">
+    <button id="mos-level-1" type="button" aria-pressed="true">Je débute</button>
+    <button id="mos-level-2" type="button" aria-pressed="false">Je progresse</button>
+   </div>
+   <div class="activities">
+     <button class="level" type="button" id="open-tilecopy">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-copy"/></svg>
+         Je recopie
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-mirror">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-reflect"/></svg>
+         Le miroir
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="open-series">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-series"/></svg>
+         La suite des formes
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+     <button class="level" type="button" id="mos-free">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-paint"/></svg>
+         Mon dessin
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
+   </div>
+ </section>
+ <section id="mosaic" class="board exercise mos-board" aria-labelledby="mosaic-title" hidden>
+   <div class="topline">
+     <button id="mos-back" type="button" class="tool round" aria-label="Retour aux mosaïques"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button>
+     <div id="mosaic-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg><svg viewBox="0 0 50 51" aria-hidden="true"><use href="#star-art"/></svg></div>
+     <span aria-hidden="true" id="mos-free-title" hidden>Mon dessin</span>
+     <button id="help-mosaic" type="button" class="assist" aria-label="Un indice pour cette mosaïque">
+       <svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round">
+        <path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/>
+        <path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/>
+       </svg><span>Aide</span>
+     </button>
+     <button type="button" id="mos-art" class="tool round" aria-label="Voir mes dessins" title="Mes dessins" hidden>
+       <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <rect x="3" y="7" width="22" height="21" rx="3"/><path d="M8 3H26Q29 3 29 6V23M4 23L11 16L16 21L19 18L25 24"/><circle cx="18" cy="13" r="2" fill="#ffb72b"/>
+       </svg>
+     </button>
+   </div>
+   <h2 id="mosaic-title" tabindex="-1">Je recopie</h2>
+   <div id="mos-stage">
+     <div id="mos-model" role="img"></div>
+     <div id="mos-grid" role="group" aria-label="Mon quadrillage"></div>
+     <div id="mos-chain" role="group" aria-label="La suite à compléter" hidden></div>
+   </div>
+   <p role="status" id="mosaic-message" class="feedback"></p>
+   <div id="mos-tools">
+     <div id="mos-palette" role="group" aria-label="Choisis une couleur"></div>
+     <div id="mos-extras" hidden>
+       <button id="mos-double" class="mos-key" type="button" aria-pressed="false" aria-label="Peindre en miroir">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-reflect"/></svg>Miroir
+       </button>
+       <button id="mos-clear" class="mos-key" type="button"><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" fill="none"><path d="M7 9L9 28H23L25 9M4 7H28M12 7V3H20V7M13 12V23M19 12V23"/></svg>Effacer</button>
+       <button id="mos-frame" type="button" class="mos-key" aria-pressed="false"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#v-atelier"/></svg><span id="mos-frame-label">Exposer</span></button>
+     </div>
+     <div id="mos-actions">
+       <button id="mos-undo" type="button" class="action soft"><svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L4 13L11 21M4 13H18Q29 13 27 26"/></svg>Annuler</button>
+       <button id="mos-check" type="button" class="action go"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16L13 25 28 7"/></svg>Valider</button>
+       <button id="mos-save" type="button" class="action" aria-pressed="false" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#post-heart"/></svg><span id="mos-save-label">Garder</span></button>
+     </div>
+   </div>
+   <div id="mosaic-done" class="finish" hidden>
+    <button type="button" id="mos-repaint" class="action soft"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-paint"/></svg><span>Garder</span></button>
+    <button class="action go" type="button" id="mosaic-next"><span id="mosaic-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+ <section id="mosaicArt" class="board mos-board" aria-labelledby="mos-art-title" hidden>
+   <div class="topline">
+    <button id="mos-art-back" type="button" class="tool round" aria-label="Retour à mon dessin"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button>
+    <h2 id="mos-art-title" tabindex="-1">Ma galerie</h2>
+    <svg aria-hidden="true" class="mos-logo" viewBox="0 0 120 120"><use href="#v-atelier"/></svg>
+   </div>
+   <div class="switches" id="mos-sources" role="group" aria-label="Dessins ou modèles">
+     <button id="mos-source-saved" type="button" aria-pressed="true">Mes dessins</button>
+     <button id="mos-source-patterns" type="button" aria-pressed="false">Modèles</button>
+   </div>
+   <div id="mos-shelf"></div>
+   <p id="mos-empty" hidden>Touche le cœur pour garder un dessin.</p>
+   <div id="mos-pages">
+     <button class="tool round" type="button" id="mos-prev" aria-label="Page précédente"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button>
+     <span id="mos-page" role="status"></span>
+     <button class="tool round" type="button" id="mos-forward" aria-label="Page suivante"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+   </div>
+ </section>
+
  <section id="postMenu" class="board mail-board" aria-labelledby="post-menu-title" hidden>
    <div class="topline">
      <button id="post-menu-back" type="button" class="tool round" aria-label="Retour à la lecture"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button>
@@ -7895,6 +8544,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="album-clock" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#rail-clock"/></svg><span>Heure</span></button>
      <button id="album-stories" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg><span>Histoires</span></button>
      <button id="album-post" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#post-envelope"/></svg><span>Poste</span></button>
+     <button id="album-mosaic" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#mosaic-paint"/></svg><span>Mosaïques</span></button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
    <div id="stamp-grid">
@@ -7923,6 +8573,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp post-stamp" id="stamp-gap" hidden></button>
      <button type="button" class="stamp post-stamp" id="stamp-order" hidden></button>
      <button type="button" class="stamp post-stamp" id="stamp-deliver" hidden></button>
+     <button type="button" class="stamp mos-stamp" id="stamp-tilecopy" hidden></button>
+     <button type="button" class="stamp mos-stamp" id="stamp-mirror" hidden></button>
+     <button type="button" class="stamp mos-stamp" id="stamp-series" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -8512,6 +9165,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="v-station-clock" class="action go" type="button" aria-label="Jouer avec l’horloge de la gare" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#rail-clock"/></svg>Heure</button>
     <button id="v-tree-stories" class="action go" type="button" aria-label="Les histoires de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-book"/></svg>Histoires</button>
     <button id="v-post-open" class="action go" type="button" aria-label="Jouer à la poste de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#post-envelope"/></svg>Poste</button>
+    <button id="v-mos-open" class="action go" type="button" aria-label="Ouvrir les mosaïques de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-paint"/></svg>Atelier</button>
     <button id="v-store" class="action soft" type="button" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#vh-chest"/></svg>Ranger</button>
     <button id="v-confirm" class="action go" type="button" hidden>Poser</button>
    </div>
@@ -8552,12 +9206,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
-    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi jouer au marché ou écouter les histoires de Plume !' },
+    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Il y a aussi le marché, les histoires et les mosaïques !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
     counting: { title:'counting-title',say:'Choisis ton activité. On peut compter, calculer, prendre le train ou lire l’heure !' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
     reading: { title:'reading-title',say:'Lis un mot, assemble des syllabes, lis une phrase ou viens à la poste de Plume !' },
+    mosaicMenu:{title:'mos-menu-title',say:'Les mosaïques de Plume ! Choisis ton jeu ou dessine avec les couleurs.'},
+    mosaic:{title:'mosaic-title',say:''},
+    mosaicArt:{title:'mos-art-title',say:''},
     postMenu: {title:'post-menu-title',say:'Bienvenue à la poste de Plume ! Choisis ton jeu ou crée ta carte postale.'},
     post: {title:'post-title',say:''},
     postFree: {title:'post-free-title',say:''},
@@ -8596,7 +9253,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift'],
     pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
     station:['Gare',0,'gift'],carousel:['Manège',0,'gift'],treehouse:['Cabane',0,'gift'],
-    postoffice:['La poste',0,'gift']
+    postoffice:['La poste',0,'gift'],atelier:['Atelier',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -8774,7 +9431,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     missing:['Qui manque ?','Qui manque ?','snail','l’escargot'],
     gap:['Mot caché','Le mot caché','stamp','le timbre'],
     order:['La phrase','La phrase en ordre','envelope','l’enveloppe'],
-    deliver:['Le bon colis','Le bon colis','parcel','le colis']
+    deliver:['Le bon colis','Le bon colis','parcel','le colis'],
+    tilecopy:['La copie','Je recopie le modèle','copy','la mosaïque'],
+    mirror:['Le miroir','Le miroir','reflect','le papillon'],
+    series:['La suite','La suite des formes','series','le collier']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
@@ -8784,7 +9444,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const clockKeys=['telltime','settime','departure'];
   const storyKeys=['join','leave','missing'];
   const postKeys=['gap','order','deliver'];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k)&&!storyKeys.includes(k)&&!postKeys.includes(k));
+  const mosaicKeys=['tilecopy','mirror','series'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k)&&!storyKeys.includes(k)&&!postKeys.includes(k)&&!mosaicKeys.includes(k));
   // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
   // conserve ses images et les objectifs en cours, même au premier lancement.
   const albums={
@@ -8797,7 +9458,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     train:{keys:trainKeys,art:'rail-',gift:'station',what:'une gare',mine:'ma gare',label:'Gare gagnée !',title:'Ta gare'},
     clock:{keys:clockKeys,art:'time-',gift:'carousel',what:'un manège',mine:'mon manège',label:'Manège gagné !',title:'Ton manège'},
     stories:{keys:storyKeys,art:'tale-',gift:'treehouse',what:'une cabane',mine:'ma cabane',label:'Cabane gagnée !',title:'Ta cabane'},
-    post:{keys:postKeys,art:'post-',gift:'postoffice',what:'un bureau de poste',mine:'mon bureau de poste',label:'Poste gagnée !',title:'Ton bureau de poste'}
+    post:{keys:postKeys,art:'post-',gift:'postoffice',what:'un bureau de poste',mine:'mon bureau de poste',label:'Poste gagnée !',title:'Ton bureau de poste'},
+    mosaic:{keys:mosaicKeys,art:'mosaic-',gift:'atelier',what:'un atelier',mine:'mon atelier',label:'Atelier gagné !',title:'Ton atelier'}
   };
   const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
   const groupFor=k=>albums[pageFor(k)].keys;
@@ -8890,6 +9552,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='mosaic')return mosaic.review(q);
     if(kind==='post')return post.review(q);
     if(kind==='story')return tales.review(q);
     if(kind==='clock')return clock.review(q);
@@ -8985,11 +9648,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return {draft,saved};
   }
 
+  // Les œuvres sont des chaînes de 64 chiffres. Le zéro est la gomme.
+  // Une sauvegarde antérieure démarre avec un quadrillage vide.
+  const blankMosaic='0'.repeat(64);
+  function loadMosaics(raw){
+    const valid=s=>typeof s==='string' && /^[0-8]{64}$/.test(s);
+    const saved=Array.isArray(raw?.saved)?[...new Set(raw.saved.filter(s=>valid(s)&&s!==blankMosaic))]:[];
+    const frame=saved.includes(raw?.frame)?raw.frame:'';
+    return {level:raw?.level===2?2:1, draft:valid(raw?.draft)?raw.draft:blankMosaic, saved,frame};
+  }
+
   let temporary=false;
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -9002,10 +9675,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if([1,2].includes(data.clockLevel))defaults.clockLevel=data.clockLevel;
       if([10,20].includes(data.storyLimit))defaults.storyLimit=data.storyLimit;
       defaults.mail=readMail(data.mail);
+      defaults.mosaics=loadMosaics(data.mosaics);
       // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
       // déjà remportés si le coffre était incomplet, sans toucher au solde.
       const {slots,box}=defaults.village;
-      for(const {gift,keys} of [albums.train,albums.clock,albums.stories,albums.post]){
+      for(const {gift,keys} of [albums.train,albums.clock,albums.stories,albums.post,albums.mosaic]){
         const index=slots.indexOf(gift);
         if(index!==-1){
           delete box[gift];
@@ -9101,7 +9775,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -13204,6 +13878,559 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   const post=createPost();
 
+  // Chaque ligne se lit de gauche à droite. Le point est une case blanche.
+  // Les scènes de profil enrichissent la copie. Le miroir ne retient que
+  // les motifs identiques des deux côtés de son axe central.
+  const mosaicPatterns={
+    4:[
+      ['un cœur',      ['1..1','1111','1111','.11.']],
+      ['une croix',    ['.33.','3333','3333','.33.']],
+      ['une bouée',    ['.11.','2..2','2..2','.11.']],
+      ['un nœud papillon',['4..4','4224','4224','4..4']],
+      ['une maison',   ['.11.','1111','2..2','2..2']],
+      ['un arbre',     ['.33.','3333','.33.','.22.']],
+      ['une échelle',  ['4..4','4444','4..4','4444']],
+      ['la lettre X',  ['1..1','.11.','.11.','1..1']],
+      ['un cadeau',    ['1..1','2112','1111','2112']],
+      ['un robot',     ['.44.','4224','4444','4..4']],
+      ['un panier',    ['.22.','2..2','2222','.22.']],
+      ['un bouclier',  ['4444','4224','4224','.44.']],
+      ['un champignon',['.11.','1221','1111','.22.']],
+      ['un bateau',    ['.4..','.44.','1111','.11.']],
+      ['une pomme',    ['..3.','1111','1111','.11.']],
+      ['un drapeau',   ['4111','4111','4...','4...']]
+    ],
+    6:[
+      ['un sapin',     ['..33..','.3333.','..33..','.3333.','333333','..22..']],
+      ['une tulipe',   ['1.11.1','111111','.1111.','..33..','3.33.3','.3333.']],
+      ['une glace',    ['..55..','.5555.','111111','222222','.2222.','..22..']],
+      ['un chat',      ['6....6','66..66','666666','626626','66..66','.6666.']],
+      ['un diamant',   ['.4444.','454454','444444','544445','.5445.','..55..']],
+      ['une couronne', ['..22..','2.22.2','222222','252252','222222','.2222.']],
+      ['une fusée',    ['..44..','.4444.','.4224.','.4444.','44..44','..11..']],
+      ['un champignon',['..11..','.1111.','1.11.1','111111','..22..','..22..']],
+      ['un papillon',  ['44..44','426624','446644','.2662.','446644','4....4']],
+      ['un flocon',    ['4.44.4','.4444.','44..44','44..44','.4444.','4.44.4']],
+      ['un robot',     ['..22..','.4444.','464464','444444','.4444.','.4..4.']],
+      ['un gâteau',    ['..11..','..22..','555555','222222','555555','222222']],
+      ['une grenouille',['.3..3.','363363','333333','366663','.3333.','3....3']],
+      ['un voilier',   ['..6...','.46...','4461..','..6...','666666','.6666.']],
+      ['une note de musique',['.55555','.5...5','.5...5','.5..55','55..55','55....']],
+      ['un parapluie', ['..44..','.4444.','444444','...6..','.6.6..','.666..']]
+    ],
+    8:[
+      ['une étoile',   ['...22...','...22...','..2222..','22222222','.222222.','..2222..','.22..22.','.2....2.']],
+      ['un cœur',      ['.11..11.','18811881','18.88881','18888881','18888881','.188881.','..1881..','...11...']],
+      ['un arc-en-ciel',['...11...','..1221..','.123321.','12344321','234..432','34....43','4......4','4......4']],
+      ['une fleur',    ['...88...','.888888.','88822888','.882288.','..8888..','...33...','.3.33.3.','..3333..']],
+      ['un renard',    ['7......7','77....77','767..767','77777777','77677677','.77..77.','..7..7..','...66...']],
+      ['un manchot',   ['..6666..','.666666.','.6.66.6.','.667766.','66....66','66....66','.666666.','.77..77.']],
+      ['une coccinelle',['..6..6..','...66...','..6666..','.116611.','16166161','11166111','.166661.','..1111..']],
+      ['une montgolfière',['..4444..','.412214.','44122144','44122144','.412214.','..4..4..','...77...','...77...']],
+      ['une maison',   ['...11...','..1111..','.111111.','11111111','.222222.','.242242.','.227722.','.227722.']],
+      ['un papillon',  ['..6..6..','55.66.55','58566585','55866855','.556655.','.446644.','48466484','44....44']],
+      ['un crabe',     ['1......1','11....11','11.66.11','.111111.','..1111..','11.11.11','..1..1..','.1....1.']],
+      ['une fraise',   ['...33...','.333333.','.131131.','11111111','12122121','.111111.','..1221..','...11...']],
+      ['un château',   ['.1....1.','111..111','444..444','46444464','44444444','44466444','444..444','444..444']],
+      ['une lune',     ['...2222.','..222...','.222....','.22.....','.22.....','.222....','..222...','...2222.']],
+      ['un poisson',   ['...44...','..444...','.44444.4','44644444','44444444','.44444.4','..444...','...44...']],
+      ['un crayon',    ['.....11.','....6111','...27611','..27776.','.27776..','.2776...','.226....','6.......']]
+    ]
+  };
+
+  // L'atelier des mosaïques. Un même état sert à la grille tactile, aux
+  // descriptions vocales, au modèle, au bilan et au tableau du village.
+  function createMosaics(){
+    const book=state.preferences.mosaics;
+    const game=id('mosaic'),grid=id('mos-grid'),model=id('mos-model'),chain=id('mos-chain');
+    const tip=id('mosaic-message'),palette=id('mos-palette'),help=id('help-mosaic');
+    const panel=id('moshouse-panel'),defaultArt=panel.innerHTML;
+    const hues=['#ffffff','#ef5365','#ffca32','#2ab983','#3294e7','#9962db','#284468','#fa8338','#f589c5'];
+    const colorNames=['blanc','rouge','jaune','vert','bleu','violet','bleu nuit','orange','rose'];
+    const symbols=['','●','✦','▲','■','◆','✚','♥︎','★'];
+    const shapes=[
+      ['le disque rouge',1,'M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88'],
+      ['le carré bleu',4,'M17 9H83Q91 9 91 17V83Q91 91 83 91H17Q9 91 9 83V17Q9 9 17 9Z'],
+      ['le triangle jaune',2,'M44 11Q50 1 56 11L95 82Q99 91 88 91H12Q1 91 5 82Z'],
+      ['le losange vert',3,'M46 7Q50 2 54 7L94 45Q99 50 94 55L54 93Q50 98 46 93L6 55Q1 50 6 45Z'],
+      ['le cœur violet',5,'M50 91C33 78 5 61 5 34C5 6 37 2 50 22C63 2 95 6 95 34C95 61 67 78 50 91Z']
+    ];
+    const area=()=>state.page==='mosaic';
+    const editable=()=>area()&&(state.phase==='playing'||state.phase==='explore');
+    const announce=text=>{spoken=text;narrator.read(text);};
+    const setPressed=(b,on)=>b.setAttribute('aria-pressed',String(!!on));
+    const gameNames={tilecopy:'Je recopie',mirror:'Le miroir',series:'La suite des formes',free:'Mon dessin'};
+    const prompts={
+      tilecopy:rotation(['Regarde le modèle. Choisis une couleur et touche les mêmes cases.',
+        'À toi de refaire le dessin. Tu peux aussi glisser le doigt sur les cases.',
+        'Copie les couleurs du modèle, puis valide ton dessin.']),
+      mirror:rotation(['Complète la moitié droite, comme dans un miroir.',
+        'Regarde le trait au milieu. Colorie les cases à la même distance de l’autre côté.',
+        'Regarde à gauche. Dessine le reflet à droite, puis valide.']),
+      series:rotation(['Regarde les formes qui se répètent. Continue la suite.',
+        'Quel est le motif ? Choisis les formes qui viennent après.',
+        'Trouve le rythme des formes, puis complète le collier.'])
+    };
+    const prepareHint={tilecopy:'Recopie le modèle.',mirror:'Complète à droite.',series:'Continue la suite.',free:'Choisis une couleur et dessine !'};
+    let q=null,ink=1,cells=[],pins=[],values=[],keys=[],history=[],drag=null,dual=false,albumIndex=0;
+    let marked=-1,templates=false,draftHistory=[];
+    function center(data,size){
+      const art=Array(64).fill(0),d=(8-size)/2;
+      data.forEach((v,i)=>art[(Math.floor(i/size)+d)*8+d+i%size]=v);
+      return art.join('');
+    }
+    const models=Object.values(mosaicPatterns).flatMap(rows=>rows.map(([name,lines])=>({
+      name,art:center(Array.from(lines.join(''),c=>c==='.'?0:Number(c)),lines.length)
+    })));
+    const free=()=>q.type==='free';
+    const beads=()=>q.type==='series';
+    const opposite=i=>i+q.size-1-2*(i%q.size);
+    const fixed=i=>q.type==='mirror'&&i%q.size<q.size/2;
+    const range=n=>Array.from({length:n},(_,i)=>i);
+    function levels(){
+      for(const n of [1,2])setPressed(id('mos-level-'+n),book.level===n);
+    }
+    function round(type,random=Math.random,level=book.level){
+      const pick=a=>shuffle(a,random);
+      if(type==='series'){
+        // Toujours montrer deux périodes complètes, puis seulement demander
+        // la suite. Les trois propositions contiennent les réponses attendues.
+        const rhythms=level===1?['01','001','011','010','012']:['012','0012','0112','0121','0102','0120','001','011'];
+        return pick(rhythms).slice(0,5).map((r,i)=>{
+          const choices=pick(range(shapes.length)).slice(0,3);
+          const unit=Array.from(r,c=>choices[Number(c)]);
+          const holes=level===1?1:2;
+          const size=unit.length*2+holes+(level===1&&i>1?1:0);
+          const target=range(size).map(j=>unit[j%unit.length]);
+          return {type,target,choices:pick(choices),holes,size,period:unit.length};
+        });
+      }
+      const size=(type==='mirror'?6:4)+(level===2?2:0);
+      const pool=mosaicPatterns[size].filter(([,rows])=>type!=='mirror'||rows.every(row=>row===Array.from(row).reverse().join('')));
+      const drawn=pick(pool).slice(0,5);
+      return drawn.map(([name,rows])=>{
+        const target=Array.from(rows.join(''),c=>c==='.'?0:Number(c));
+        const paint=range(size*size).filter(i=>target[i]&&(type!=='mirror'||i%size>=size/2));
+        // Les petits artistes voient quelques repères au premier niveau.
+        const seeds=level===1?pick(paint).slice(0,Math.floor(paint.length/3)):[];
+        return {type,size,name,target,seeds};
+      }).sort((a,b)=>a.target.filter(Boolean).length-b.target.filter(Boolean).length);
+    }
+    function miniature(data,size){
+      const step=100/size;
+      return '<rect width="100" height="100" fill="#fffdf8"/>'+Array.from(data,(c,i)=>c>0?
+        '<rect x="'+(step*(i%size))+'" y="'+(step*Math.floor(i/size))+'" width="'+step+'" height="'+step+'" fill="'+hues[c]+'"/>':'').join('');
+    }
+    function screenArt(data,size=8){
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">'+miniature(data,size)+'</svg>';
+    }
+    function mountArtwork(){
+      panel.innerHTML=book.frame?miniature(book.frame,8):defaultArt;
+    }
+    function shapeSvg(index){
+      const [,color,path]=shapes[index],y=index===2?58:45;
+      const edge=['#b42a4b','#1564b4','#d37b11','#068054','#7242b2'][index];
+      return '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+path+'" fill="'+edge+'" transform="translate(0 3)"/>'+
+        '<path d="'+path+'" fill="'+hues[color]+'" stroke="'+edge+'" stroke-width="4"/>'+
+        '<path d="'+path+'" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3" transform="translate(6 6) scale(.88)"/>'+
+        '<g transform="translate(50 '+y+')" fill="#233955" stroke="#233955" stroke-linecap="round" stroke-width="4">'+
+        '<path d="M-13 0v5M13 0v5M-6 10Q0 18 6 10" fill="none"/><circle cx="-19" cy="8" r="3" fill="#ffb5a1" stroke="none"/><circle cx="19" cy="8" r="3" fill="#ffb5a1" stroke="none"/></g></svg>';
+    }
+    function describe(s){
+      return s.map(n=>shapes[n][0]).join(', ');
+    }
+    function review(item){
+      if(item.type==='series'){
+        const last=item.target.slice(-item.holes);
+        return ['<span class="mos-answer">'+last.map(shapeSvg).join('')+'</span>',describe(last),describe(item.target)+'.'];
+      }
+      return [screenArt(item.target,item.size),item.name,'Tu as dessiné '+item.name+'.'];
+    }
+    function coordinates(i){
+      return 'ligne '+(Math.floor(i/q.size)+1)+', colonne '+(i%q.size+1);
+    }
+    function tint(el,c){
+      el.style.setProperty('--ink-tile',hues[c]);
+      el.classList.toggle('painted',!!c);
+      el.dataset.hue=String(c);
+      el.textContent=symbols[c];
+    }
+    function drawCell(i){
+      const el=cells[i];
+      tint(el,values[i]);
+      el.setAttribute('aria-label',(fixed(i)?'Modèle, ':'')+coordinates(i)+', '+colorNames[values[i]]);
+    }
+    function createGrid(){
+      const n=q.size;
+      game.style.setProperty('--mos-n',String(n));
+      grid.setAttribute('aria-label',q.type==='mirror'?'Modèle à gauche. Dessine son reflet à droite.':'Mon dessin, '+n+' lignes et '+n+' colonnes.');
+      grid.replaceChildren();model.replaceChildren();
+      pins=[];cells=[];
+      if(q.type==='tilecopy'){
+        model.setAttribute('aria-label','Modèle, '+q.name+'. '+q.target.map((c,i)=>c?coordinates(i)+', '+colorNames[c]+'.':'').filter(Boolean).join(' '));
+        q.target.forEach(c=>{
+          const el=document.createElement('span');tint(el,c);pins.push(el);model.append(el);
+        });
+      }
+      values.forEach((v,i)=>{
+        const el=document.createElement('button');
+        el.type='button';el.id='mos-cell-'+i;el.dataset.cell=String(i);
+        el.disabled=fixed(i);
+        el.addEventListener('click',e=>{
+          // Le clic clavier ou d’une aide technique n’a pas de pointerdown.
+          if(e.detail&&window.PointerEvent)return;
+          if(!editable()||beads()||drag||fixed(i)||el!==cells[i])return;
+          const before=values.slice();stroke(i);commit(before);
+        });
+        cells.push(el);grid.append(el);drawCell(i);
+      });
+      for(const tiles of [pins,cells])if(tiles.length){
+        tiles[n-1].classList.add('top-end');
+        tiles[n*(n-1)].classList.add('bottom-start');
+      }
+    }
+    function unmark(){
+      if(marked>=0){
+        cells[marked]?.classList.remove('mos-hint');
+        pins[marked]?.classList.remove('mos-pair');
+        if(q.type==='mirror')cells[opposite(marked)]?.classList.remove('mos-pair');
+        if(beads())cells[marked-q.period]?.classList.remove('mos-pair');
+        marked=-1;
+      }
+      keys.forEach(b=>b.classList.remove('mos-pair'));
+      help.classList.remove('suggest');
+    }
+    function brush(c,read=true){
+      ink=c;
+      for(const b of keys)setPressed(b,Number(b.dataset.value)===c);
+      if(read) narrator.read(c?colorNames[c]+'.':'La gomme.');
+    }
+    function options(){
+      palette.replaceChildren();keys=[];
+      const colors=free()?range(8).map(i=>i+1):beads()?q.choices:
+        [...new Set(q.target.filter(Boolean))].sort((a,b)=>a-b);
+      if(!beads())colors.push(0);
+      for(const c of colors){
+        const b=document.createElement('button');
+        b.id='mos-pick-'+c;b.type='button';b.dataset.value=String(c);
+        const label=beads()?shapes[c][0]:c?colorNames[c]:'Gomme';
+        b.setAttribute('aria-label',label);b.setAttribute('title',label);
+        if(beads()){
+          b.innerHTML=shapeSvg(c);
+        }else if(c){
+          tint(b,c);
+        }else{
+          b.innerHTML='<svg viewBox="0 0 50 50" aria-hidden="true" stroke="#26496c" stroke-width="3" stroke-linejoin="round"><path d="M6 30L29 6Q32 3 35 6L46 17Q48 20 44 24L24 44H16L6 35Q4 33 6 30Z" fill="#ffa1ba"/><path d="M6 30L17 19L33 35L24 44H16L6 35Q4 33 6 30Z" fill="#fff"/><path d="M20 44H46"/></svg>';
+        }
+        b.addEventListener('click',()=>{
+          if(!editable()||drag||!keys.includes(b))return;
+          if(beads())addBead(c);else brush(c);
+        });
+        keys.push(b);palette.append(b);
+      }
+      palette.setAttribute('aria-label',beads()?'Formes à placer':'Couleurs et gomme');
+      if(!beads())brush(free()&&ink?ink:colors[0],false);
+    }
+    function updateButtons(){
+      id('mos-undo').disabled=!history.length;
+      id('mos-check').disabled=beads()&&values.includes(-1);
+      if(free())artControls();
+    }
+    function commit(before){
+      if(before.every((v,i)=>v===values[i]))return;
+      history.push(before);
+      if(history.length>80)history.shift();
+      if(free()){book.draft=values.join('');savePreferences();}
+      unmark();updateButtons();
+      tip.textContent=free()&&temporary?'Dessin gardé pour cette partie.':
+        beads()&&!values.includes(-1)?'Tu peux valider.':prepareHint[q.type];
+    }
+    function stroke(i){
+      if(fixed(i))return;
+      const paint=j=>{if(values[j]!==ink){values[j]=ink;drawCell(j);}};
+      paint(i);
+      if(free()&&dual)paint(opposite(i));
+    }
+    // Un trait est une seule action. Interpoler les points pour que les
+    // mouvements rapides du stylet ne laissent pas de trous dans une ligne.
+    function move(e){
+      if(!drag||drag.pointer!==e.pointerId)return;
+      const r=grid.getBoundingClientRect(),n=q.size;
+      const x=Math.floor(n*(e.clientX-r.left)/r.width),y=Math.floor(n*(e.clientY-r.top)/r.height);
+      if(!Number.isFinite(x+y)||x<0||x>=n||y<0||y>=n){drag.previous=null;return;}
+      if(drag.previous!==null){
+        const x0=drag.previous%n,y0=Math.floor(drag.previous/n);
+        const steps=Math.max(Math.abs(x-x0),Math.abs(y-y0));
+        for(let k=1;k<steps;k++){
+          stroke(Math.round(y0+(y-y0)*k/steps)*n+Math.round(x0+(x-x0)*k/steps));
+        }
+      }
+      stroke(y*n+x);
+      drag.previous=y*n+x;
+    }
+    function finishStroke(e){
+      if(!drag||(e&&e.pointerId!==drag.pointer))return;
+      const saved=drag;
+      drag=null;
+      commit(saved.before);
+      if(grid.hasPointerCapture?.(saved.pointer))grid.releasePointerCapture(saved.pointer);
+    }
+    grid.addEventListener('pointerdown',e=>{
+      if(!editable()||beads()||drag||e.isPrimary===false||e.button!==0)return;
+      const i=Number(e.target.dataset.cell);
+      if(!Number.isInteger(i)||fixed(i))return;
+      e.preventDefault();
+      drag={pointer:e.pointerId,previous:i,before:values.slice()};
+      try{grid.setPointerCapture?.(e.pointerId);}catch{}
+      stroke(i);
+    });
+    grid.addEventListener('pointermove',move);
+    for(const ev of ['pointerup','pointercancel','lostpointercapture'])grid.addEventListener(ev,finishStroke);
+    window.addEventListener('pointerup',finishStroke);
+    window.addEventListener('pointercancel',finishStroke);
+    window.addEventListener('blur',()=>finishStroke());
+    window.addEventListener('pagehide',()=>finishStroke());
+    function updateBeads(){
+      const gap=values.indexOf(-1);
+      values.forEach((v,i)=>{
+        const el=cells[i];
+        el.innerHTML=v===-1?'?':shapeSvg(v);
+        el.classList.toggle('waiting',i===gap);
+        el.classList.toggle('vacant',v===-1);
+        const lock=i<q.size-q.holes;
+        el.disabled=lock||v===-1;
+        el.setAttribute('aria-label','Place '+(i+1)+'. '+(v===-1?'À compléter':(lock?'':'Enlever ')+shapes[v][0]));
+      });
+    }
+    function createBeads(){
+      chain.replaceChildren();cells=[];
+      game.style.setProperty('--mos-count',q.size);
+      game.style.setProperty('--mos-row',Math.ceil(q.size/2));
+      for(const i of range(q.size)){
+        const b=document.createElement('button');
+        b.id='mos-bead-'+i;b.type='button';
+        if(i>=q.size-q.holes)b.className='mos-place';
+        b.addEventListener('click',()=>{
+          if(!editable()||!beads()||b!==cells[i]||b.disabled)return;
+          const before=values.slice();values[i]=-1;updateBeads();commit(before);
+        });
+        cells.push(b);chain.append(b);
+      }
+      updateBeads();
+    }
+    function addBead(c){
+      const i=values.indexOf(-1);
+      if(i<0){tip.textContent='Touche une perle pour la changer.';return;}
+      const before=values.slice();
+      values[i]=c;updateBeads();commit(before);narrator.read(shapes[c][0]+'.');
+    }
+    function undo(){
+      if(!editable()||drag||!history.length)return;
+      unmark();values=history.pop();
+      if(beads())updateBeads();
+      else values.forEach((c,i)=>drawCell(i));
+      if(free()){book.draft=values.join('');savePreferences();}
+      tip.textContent='Dernier geste annulé.';
+      updateButtons();
+    }
+    function firstError(){
+      // D'abord les cases à corriger, puis les oublis, dans l'ordre de lecture.
+      const wrong=values.findIndex((v,i)=>v!==(beads()?-1:0)&&q.target[i]!==v);
+      return wrong<0?values.findIndex((v,i)=>q.target[i]!==v):wrong;
+    }
+    function guide(detail){
+      if(!area()||state.phase!=='playing'||drag)return;
+      const i=firstError();
+      if(i<0){
+        if(!detail)win();
+        else {tip.textContent='Tu peux valider !';announce('Tout est prêt. Appuie sur Valider !');}
+        return;
+      }
+      unmark();
+      marked=i;
+      cells[i].classList.add('mos-hint');
+      const value=q.target[i];
+      if(!detail){
+        state.attempts++;
+        if(state.attempts===1){
+          const msg=beads()?'Vérifie la perle entourée.':'Regarde la case entourée.';
+          tip.textContent=msg;
+          help.classList.add('suggest');
+          announce(msg+(beads()?' Touche-la pour changer de forme.':' Tu peux demander un indice.'));
+          return;
+        }
+      }
+      if(beads()){
+        cells[i-q.period].classList.add('mos-pair');
+        const filled=values[i]!==-1;
+        tip.textContent=filled?'Retire la perle entourée.':'Regarde la perle en vert.';
+        const phrase=filled?'Touche la perle entourée pour la retirer. ':'';
+        announce(phrase+'Écoute le motif. '+describe(q.target.slice(0,q.period))+'. À cette place, il faut '+shapes[value][0]+'.');
+      }else{
+        const source=q.type==='mirror'?cells[opposite(i)]:pins[i];
+        source.classList.add('mos-pair');
+        keys.find(b=>Number(b.dataset.value)===value)?.classList.add('mos-pair');
+        tip.textContent=value?'Ici, du '+colorNames[value]+'.':'Utilise la gomme.';
+        announce((value?'Mets du '+colorNames[value]:'Utilise la gomme')+' sur la case entourée, '+coordinates(i)+'.');
+      }
+    }
+    function init(item){
+      q=item;history=free()?draftHistory:[];pins=[];cells=[];marked=-1;
+      game.dataset.kind=q.type;game.classList.remove('solved');
+      const studio=free();
+      game.classList.toggle('large-tiles',q.size<=4);
+      id('mosaic-title').textContent=gameNames[q.type];
+      id('mosaic-title').classList.toggle('sr',studio);
+      id('mosaic-stars').hidden=help.hidden=id('mos-check').hidden=studio;
+      id('mos-free-title').hidden=id('mos-art').hidden=id('mos-extras').hidden=id('mos-save').hidden=!studio;
+      id('mos-tools').hidden=false;
+      id('mosaic-done').hidden=true;
+      id('mos-repaint').hidden=beads();
+      help.disabled=false;help.classList.remove('suggest');
+      tip.classList.remove('positive');
+      model.hidden=q.type!=='tilecopy';grid.hidden=beads();chain.hidden=!beads();
+      grid.classList.toggle('has-axis',q.type==='mirror'||(studio&&dual));
+      if(studio){
+        values=Array.from(book.draft,Number);
+        setPressed(id('mos-double'),dual);
+      }else if(beads()){
+        values=q.target.map((v,i)=>i<q.size-q.holes?v:-1);
+      }else{
+        values=q.target.map((v,i)=>fixed(i)||q.seeds.includes(i)?v:0);
+      }
+      if(beads())createBeads();else createGrid();
+      tip.textContent=studio&&temporary?'Dessin gardé pour cette partie.':prepareHint[q.type];
+      options();updateButtons();
+      if(studio)return 'Choisis une couleur. Dessine avec ton doigt, et touche le cœur pour garder ton dessin.';
+      return prompts[q.type]();
+    }
+    function complete(item){
+      unmark();game.classList.add('solved');
+      id('mos-tools').hidden=true;help.disabled=true;
+      for(const el of cells)el.disabled=true;
+      id('mos-repaint').disabled=false;
+      id('mos-repaint').lastElementChild.textContent='Garder';
+      id('mosaic-title').textContent=beads()?'Jolie suite !':item.name.charAt(0).toUpperCase()+item.name.slice(1)+' !';
+      return beads()?'Le motif se répète. '+describe(q.target.slice(0,q.period))+'.':'Tu as dessiné '+item.name+' !';
+    }
+    // Les œuvres et le brouillon sont indépendants. Exposer un dessin
+    // accroche une copie sur la façade de l’atelier, même avant sa pose.
+    function artControls(){
+      const empty=book.draft===blankMosaic,kept=book.saved.includes(book.draft),shown=book.frame===book.draft;
+      const save=id('mos-save'),frame=id('mos-frame');
+      save.disabled=frame.disabled=id('mos-clear').disabled=empty;
+      setPressed(save,kept);setPressed(frame,shown);
+      id('mos-save-label').textContent=kept?'Gardé':'Garder';
+      save.setAttribute('aria-label',kept?'Retirer ce dessin de mes favoris':'Garder mon dessin');
+      id('mos-frame-label').textContent=shown?'Exposé':'Exposer';
+      frame.setAttribute('aria-label',shown?'Décrocher de l’atelier':'Exposer sur l’atelier');
+      id('mos-art').setAttribute('aria-label','Galerie et modèles. '+book.saved.length+' en mémoire.');
+    }
+    function keptText(text){
+      const saved=savePreferences();
+      if(free())artControls();
+      tip.textContent=saved?text:'Pour cette partie seulement.';
+      return saved;
+    }
+    function keepArt(){
+      if(!editable()||drag||!free()||book.draft===blankMosaic)return;
+      const i=book.saved.indexOf(book.draft);
+      if(i<0){book.saved.unshift(book.draft);albumIndex=0;}
+      else {
+        book.saved.splice(i,1);
+        if(book.frame===book.draft){book.frame='';mountArtwork();}
+      }
+      keptText(i<0?'Dessin gardé !':'Retiré de mes dessins.');
+      announce(tip.textContent);
+    }
+    function keepWin(){
+      if(!area()||state.phase!=='won'||beads())return;
+      const data=center(values,q.size);
+      if(!book.saved.includes(data))book.saved.unshift(data);
+      albumIndex=0;
+      id('mos-repaint').disabled=true;id('mos-repaint').lastElementChild.textContent='Gardé';
+      const text=savePreferences()?'Retrouve ce dessin dans ton atelier !':'Dessin gardé pour cette partie.';
+      notice(text);narrator.read(text);
+    }
+    function exhibit(){
+      if(!editable()||!free()||drag||book.draft===blankMosaic)return;
+      const off=book.draft===book.frame;
+      if(!off&&!book.saved.includes(book.draft))book.saved.unshift(book.draft);
+      book.frame=off?'':book.draft;
+      mountArtwork();
+      const {slots,box}=state.preferences.village;
+      const ready=slots.includes('atelier')||box.atelier;
+      const saved=keptText(off?'Dessin décroché.':ready?'Sur ton atelier !':'Sur ton futur atelier !');
+      announce(saved?(off?'Le cœur est revenu sur la façade.':ready?'Ton dessin décore ton atelier !':'Ton dessin est prêt. Gagne les trois images des mosaïques pour obtenir ton atelier.'):'Pour cette partie seulement.');
+    }
+    function studio(){
+      state.phase='explore';
+      return init({type:'free',size:8});
+    }
+    function gallery(){
+      const items=templates?models:book.saved.map((art,i)=>({name:'le dessin '+(i+1),art}));
+      const shelf=id('mos-shelf'),size=6,pages=Math.max(1,Math.ceil(items.length/size));
+      setPressed(id('mos-source-saved'),!templates);
+      setPressed(id('mos-source-patterns'),templates);
+      albumIndex=Math.min(Math.max(0,albumIndex),pages-1);
+      shelf.replaceChildren();
+      items.slice(albumIndex*size,albumIndex*size+size).forEach(({name,art},i)=>{
+        const b=document.createElement('button');
+        b.id='mos-art-'+i;b.type='button';
+        b.innerHTML=screenArt(art);b.classList.toggle('on-wall',art===book.frame);
+        b.setAttribute('aria-label','Ouvrir '+name+(art===book.frame?', sur la façade.':'.'));
+        b.addEventListener('click',()=>{
+          if(state.page!=='mosaicArt')return;
+          if(art!==book.draft){
+            draftHistory.push(Array.from(book.draft,Number));
+            if(draftHistory.length>80)draftHistory.shift();
+          }
+          book.draft=art;savePreferences();show('mosaic');
+          if(templates)announce('Voici '+name+'. Tu peux changer les couleurs.');
+        });
+        shelf.append(b);
+      });
+      id('mos-empty').hidden=!!items.length;
+      id('mos-pages').hidden=pages===1;
+      id('mos-page').textContent=(albumIndex+1)+' / '+pages;
+      id('mos-prev').disabled=albumIndex===0;id('mos-forward').disabled=albumIndex===pages-1;
+      if(templates)return 'Choisis un modèle à décorer.';
+      return book.saved.length?'Touche un dessin pour le retrouver.':'Dans ton atelier, touche le cœur pour garder un dessin.';
+    }
+    id('mos-art').addEventListener('click',()=>{
+      templates=!book.saved.length;albumIndex=0;show('mosaicArt');
+    });
+    for(const src of ['saved','patterns'])id('mos-source-'+src).addEventListener('click',()=>{
+      templates=src==='patterns';albumIndex=0;announce(gallery());
+    });
+    id('mos-art-back').addEventListener('click',()=>show('mosaic'));
+    for(const [dir,delta] of [['prev',-1],['forward',1]])id('mos-'+dir).addEventListener('click',()=>{
+      albumIndex+=delta;gallery();announce('Page '+(albumIndex+1)+'.');
+    });
+    id('mos-save').addEventListener('click',keepArt);
+    id('mos-frame').addEventListener('click',exhibit);
+    id('mos-repaint').addEventListener('click',keepWin);
+    id('mos-clear').addEventListener('click',()=>{
+      if(!editable()||!free()||drag)return;
+      const before=values.slice();values.fill(0);values.forEach((c,i)=>drawCell(i));commit(before);
+      tip.textContent='Annuler pour retrouver ton dessin.';
+    });
+    id('mos-double').addEventListener('click',()=>{
+      if(!editable()||!free()||drag)return;
+      dual=!dual;setPressed(id('mos-double'),dual);
+      grid.classList.toggle('has-axis',dual);
+      tip.textContent=dual?'Dessine des deux côtés !':'Dessin libre.';
+      announce(dual?'Miroir ! Chaque nouveau trait apparaît des deux côtés.':'Tu peux dessiner librement.');
+    });
+    id('mos-undo').addEventListener('click',undo);
+    id('mos-check').addEventListener('click',()=>guide(false));
+    help.addEventListener('click',()=>guide(true));
+    mountArtwork();
+    return {levels,round,prepare:init,complete,review,studio,gallery,leave:()=>finishStroke()};
+  }
+  const mosaic=createMosaics();
+
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -13305,8 +14532,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('v-tree-stories').hidden=!cabin;
       const office=moving&&edit.key==='postoffice';
       id('v-post-open').hidden=!office;
-      id('v-choice').hidden=station||cabin||office;
-      id('v-edit').classList.toggle('at-station',station||cabin||office);
+      const atelier=moving&&edit.key==='atelier';
+      id('v-mos-open').hidden=!atelier;
+      id('v-choice').hidden=station||cabin||office||atelier;
+      id('v-edit').classList.toggle('at-station',station||cabin||office||atelier);
       id('v-confirm').hidden=!preview;
       id('v-confirm').disabled=!preview || edit.target===null;
       if(edit){
@@ -13343,6 +14572,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(!edit)return;
       const text=edit.type==='move'?
         (edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':
+         edit.key==='atelier'?'Déplace l’atelier ou dessine une mosaïque.':
          edit.key==='postoffice'?'Déplace la poste ou crée une carte.':
          edit.key==='treehouse'?'Déplace la cabane ou écoute une histoire.':'Touche une autre place.'):
         edit.target===null?'Choisis une place.':'Appuie sur Poser.';
@@ -13749,6 +14979,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
     if(state.page==='village')village.leave();
+    if(state.page==='mosaic')mosaic.leave();
     if(state.page==='post'||state.page==='postFree')post.unmark();
     if(state.page==='story')tales.unmark();
     if(state.page==='clock')clock.leave();
@@ -13765,6 +14996,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
     if(next==='letters'||next==='wordPicker')showNotebook();
+    if(next==='mosaicMenu')mosaic.levels();
     if(next==='postMenu')post.levels();
     if(next==='storyMenu')tales.levels();
     if(next==='clockMenu')clock.levels();
@@ -13777,13 +15009,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader','market','train','story','post'].includes(next) || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market','train','story','post'].includes(next) || (next==='mosaic' && session?.kind==='mosaic') || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
-      if(next==='postFree')spoken=post.studio();
+      if(next==='mosaic')spoken=mosaic.studio();
+      else if(next==='mosaicArt')spoken=mosaic.gallery();
+      else if(next==='postFree')spoken=post.studio();
       else if(next==='postBook')spoken=post.library();
       else if(next==='clock')spoken=clock.explore();
       else spoken=next==='summary'?renderSummary():next==='album'?renderAlbum():screens[next].say;
@@ -13798,6 +15032,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='mosaic' ? mosaic.round(activity)
       : kind==='post' ? post.round(activity)
       : kind==='story' ? tales.round(activity)
       : kind==='clock' ? clock.round(activity)
@@ -13821,7 +15056,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='post'){
+    if(session.kind==='mosaic'){
+      spoken=mosaic.prepare(q);
+    } else if(session.kind==='post'){
       spoken=post.prepare(q);
     } else if(session.kind==='story'){
       spoken=tales.prepare(q);
@@ -13901,7 +15138,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='post'){
+    if(session.kind==='mosaic'){
+      spoken=cheer+' '+mosaic.complete(q);
+    } else if(session.kind==='post'){
       spoken=cheer+' '+post.complete(q);
     } else if(session.kind==='story'){
       spoken=cheer+' '+tales.complete(q);
@@ -14031,6 +15270,27 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     state.preferences.readLevel=level;
     reader.levels();savePreferences();
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
+    narrator.read(spoken);
+  });
+  let mosaicOrigin='choose';
+  function rememberMosaicOrigin(origin){
+    mosaicOrigin=origin;
+    id('mos-menu-back').setAttribute('aria-label','Retour '+({album:'au carnet',village:'au village',choose:'au choix des jeux'})[origin]);
+  }
+  click('open-mosaic',()=>{rememberMosaicOrigin('choose');show('mosaicMenu');});
+  click('v-mos-open',()=>{rememberMosaicOrigin('village');show('mosaicMenu');});
+  click('mos-menu-back',()=>show(mosaicOrigin));
+  click('mos-back',()=>show('mosaicMenu'));
+  click('mos-free',()=>show('mosaic'));
+  for(const stamp of mosaicKeys)click('open-'+stamp,()=>{
+    if(state.page==='album')rememberMosaicOrigin('album');
+    startRound('mosaic',stamp);
+  });
+  click('mosaic-next',()=>advance('mosaic'));
+  for(const n of [1,2])click('mos-level-'+n,()=>{
+    state.preferences.mosaics.level=n;
+    mosaic.levels();savePreferences();
+    spoken=n===1?'Je débute. Choisis une activité.':'Je progresse. À toi de choisir !';
     narrator.read(spoken);
   });
   let postOrigin='reading';
@@ -14207,6 +15467,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('pagehide',narrator.stop);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) {
+      if(state.page==='mosaic')mosaic.leave();
       narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();clock.leave();
       if(state.page==='market')market.stop();
       if(state.page==='count' && state.phase==='playing')countingGame.pause();
@@ -14220,6 +15481,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      mosaic:'mosaicMenu',mosaicMenu:mosaicOrigin,mosaicArt:'mosaic',
       post:'postMenu',postMenu:postOrigin,postFree:'postMenu',postBook:'postFree',
       story:'storyMenu',storyMenu:storyOrigin,
       clock:'clockMenu',clockMenu:clockOrigin,
