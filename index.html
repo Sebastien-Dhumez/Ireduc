@@ -3447,6 +3447,7 @@ body[data-page="mosaic"] #garden * {animation-play-state:paused}
 #pt-kit .pt-key svg,#pt-picks .pt-key svg {width:90%;height:90%}
 #paths .action {height:var(--key);font-size:clamp(17px,min(2.6vw,2.95vh),26px);padding:.26em .68em;gap:.24em}
 #paths .action svg {width:1.24em;height:1.24em}
+#paths .go .launch {color:#065842;filter:drop-shadow(0 1px 0 #ffffff66)}
 #paths .action:disabled {opacity:.6}
 #paths #pt-replay {border-radius:99px;width:var(--key);padding:0}
 .pt-key.pt-no,.pt-cell.pt-no {background:#ffddbe;border-color:#ef995b;box-shadow:0 4px #dd8656}
@@ -9104,14 +9105,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <svg aria-hidden="true" viewBox="0 0 120 120" class="tale-cover"><use href="#trail-guide"/></svg>
   </div>
   <div class="switches" id="pt-levels" role="group" aria-label="Difficulté des chemins">
-   <button id="pt-level-1" type="button" class="" aria-pressed="true">Je débute</button>
-   <button id="pt-level-2" type="button" class="" aria-pressed="false">Je progresse</button>
+   <button id="pt-level-1" type="button" aria-pressed="true">Je débute</button>
+   <button id="pt-level-2" type="button" aria-pressed="false">Je progresse</button>
   </div>
   <div class="activities">
-   <button id="open-follow" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Je suis les flèches<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
-   <button id="open-arrival" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-track"/></svg>Où arrive Plume ?<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
-   <button id="open-program" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-code"/></svg>Je code le chemin<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
-   <button id="pt-create" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-home"/></svg>Ma carte<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="open-follow" type="button" class="level"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Je suis les flèches<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="open-arrival" type="button" class="level"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-track"/></svg>Où arrive Plume ?<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="open-program" type="button" class="level"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-code"/></svg>Je code le chemin<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="pt-create" type="button" class="level"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-home"/></svg>Ma carte<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
   </div>
  </section>
  <section id="paths" class="board exercise" aria-labelledby="paths-title" hidden>
@@ -9145,7 +9146,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="pt-pick-2" type="button" class="pt-key" aria-label="Tomate"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#crop-tomato"/></svg></button>
     </div>
     <div id="pt-build" class="pt-actions" hidden>
-     <button id="pt-undo" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Retirer</button>
+     <button id="pt-undo" type="button" class="action soft"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Retirer</button>
      <button id="pt-go" type="button" class="action go" aria-label="Faire avancer Plume"><svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg>Vas-y !</button>
     </div>
     <div id="pt-kit" role="group" aria-label="Choisis ce que tu veux poser" hidden>
@@ -9157,17 +9158,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="pt-tool-5" type="button" class="pt-key" aria-label="Gomme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-erase"/></svg></button>
     </div>
     <div id="pt-edit" class="pt-actions" hidden>
-     <button id="pt-cancel" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Annuler</button>
-     <button id="pt-test" type="button" class="action go" ><svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg>Jouer</button>
+     <button id="pt-cancel" type="button" class="action soft"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Annuler</button>
+     <button id="pt-test" type="button" class="action go"><svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg>Jouer</button>
     </div>
     <div id="pt-custom" class="pt-actions" hidden>
-     <button id="pt-modify" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Modifier</button>
-     <button id="pt-reset" type="button" class="action go" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Rejouer</button>
+     <button id="pt-modify" type="button" class="action soft"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Modifier</button>
+     <button id="pt-reset" type="button" class="action go"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Rejouer</button>
     </div>
     <p class="feedback" id="paths-message" role="status"></p>
     <div id="paths-done" class="pt-actions" hidden>
      <button id="pt-replay" type="button" class="action soft" aria-label="Revoir le trajet"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg></button>
-     <button id="paths-next" type="button" class="action go" ><span id="paths-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+     <button id="paths-next" type="button" class="action go"><span id="paths-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
     </div>
     <span id="pt-volatile" hidden>Carte gardée pour cette partie seulement.</span>
    </div>
@@ -15918,8 +15919,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     function sequence(done=0){
       const recorded=mode==='program';
       const list=recorded?steps:q.route;
-      const n=recorded&&!finished?q.route.length+2:list.length;
-      el('sequence').style.setProperty('--length',String(n));
+      // Montrer d'abord le nombre minimal de pas. Les cases supplémentaires
+      // apparaissent si l'enfant choisit de passer par un autre chemin.
+      const n=recorded&&!finished?Math.max(q.route.length,list.length):list.length;
       el('sequence').innerHTML=Array.from({length:n},(_,i)=>{
         const d=list[i];
         const cls=i===wrong?'bad':i<done?'passed':!finished&&i===(recorded&&!running?list.length:done)?'current':'';
@@ -15954,7 +15956,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('paths-message').classList.remove('positive');
       title(task[mode][0]);drawGrid();clearHint();layout();
       if(q.route)sequence();
-      const visual={follow:'Une case à la fois.',arrival:'Choisis la récolte.',program:'Prépare les flèches.',edit:'Touche une case.',free:'Évite les obstacles.'};
+      const visual={follow:'Une case à la fois.',arrival:'Choisis la récolte.',program:'Choisis tes flèches.',edit:'Touche une case.',free:'Évite les obstacles.'};
       id('paths-message').textContent=visual[mode];
       return task[mode][1]+(mode==='arrival'||mode==='follow'?' '+aloud(q.route)+'.':'');
     }
@@ -16024,7 +16026,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         message('Essaie ton chemin !','Appuie sur Vas-y, ou retire la dernière flèche.');return;
       }
       steps.push(d);updateProgram();
-      message('Prêt ? Appuie sur Vas-y !',directions[d]+'.');
+      const left=q.route.length-steps.length;
+      const hint=left>0?'Encore '+left+(left===1?' flèche.':' flèches.'):'Essaie avec « Vas-y » !';
+      message(hint,directions[d]+'.'+(left===0?' Tu peux essayer ton chemin.':''));
     }
     function updateProgram(){
       wrong=-1;clearHint();move([q.start],true);sequence();
