@@ -1,6 +1,7 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.15 • Les mosaïques de Plume
+  Ireduc • Version 0.16 • Le potager de Plume
+  Chaque réponse réussie donne une goutte. Cultiver, récolter et composer des paniers de 2 à 10 aliments.
   Six ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
   Trois défis de géométrie et de logique, et un atelier de dessin. Les huit pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
@@ -3114,6 +3115,225 @@ body[data-page="mosaic"] #garden * {animation-play-state:paused}
  #mosaic[data-kind="free"] #mos-palette {--brush:41px;padding:1px 0}
 }
 
+
+/* Le panneau du potager reste au-dessus de la première rangée du village. */
+#v-patch {position:absolute;z-index:3;right:4%;bottom:58%;border-radius:34%;display:grid;justify-items:center;
+ font-size:clamp(17px,2.7vh,27px);color:#75411d;-webkit-text-stroke:.025em;min-height:48px}
+#v-patch svg {width:clamp(58px,min(12vw,calc(var(--field-height)*.17)),142px);height:auto;filter:drop-shadow(0 3px 1px #69461236)}
+#v-patch span {margin-top:-.6em;position:relative;padding:.12em .65em .16em;border-radius:99px;background:#fff2b0;
+ box-shadow:0 3px #be6d28,0 5px 5px #8f500638;border:3px solid white;transition:transform .15s}
+#v-patch:active span {transform:translateY(3px)}
+#v-world.v-tall #v-patch {right:1.6%;bottom:62%;font-size:clamp(15px,3.8vw,22px)}
+#v-world.v-tall #v-patch svg {width:min(19vw,calc(var(--field-height)*.14))}
+#v-world.v-arrange #v-patch {display:none}
+#summary-patch {color:#116098;background:#defbff;border-color:#94deee}
+#summary-patch span {display:flex;align-items:center;font-size:1.2em;line-height:1}
+#summary-patch span svg {width:1.45em;height:1.65em}
+@media (max-width:620px) and (min-height:521px),(max-width:620px) and (orientation:portrait){
+ #summary .links-end button {flex-direction:column;min-width:0;font-size:clamp(14px,3.75vw,18px)}
+ #summary .links-end {gap:5px}
+ #summary-patch span {height:clamp(39px,11vw,54px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #v-patch {bottom:58%;display:flex;align-items:center;right:1.5%;font-size:15px}
+ #v-patch span {margin:0 0 0 -7px;padding:.25em .6em;border-width:2px}
+ #v-patch svg {width:46px}
+ #summary-patch span {font-size:1em}
+}
+.veg {--accent:#106b56;--unit-gap:clamp(8px,1.4vmin,16px);--fruit-size:clamp(54px,8.5vh,86px);
+ --veg-type:clamp(18px,2.8vh,26px);--key:clamp(52px,7.8vh,73px);color:#185346}
+.veg button {touch-action:manipulation}
+.veg .action {font-size:clamp(18px,3.1vh,28px);padding:.25em .72em;gap:.24em}
+.veg .action svg {width:1.65em;height:1.65em}
+.veg-spot svg {width:clamp(48px,7.4vh,74px);height:auto}
+.veg-hint {font-size:var(--veg-type);color:#136080;line-height:1.18;align-self:center;min-height:1.18em;
+ -webkit-text-stroke:.018em;text-wrap:balance}
+.veg-local {font-size:15px;color:#834416}
+#patch {width:min(100%,max(720px,116vh),1040px)}
+#patch-prizes,.veg-friend,.veg-want,.veg-want>span,.veg-picks button,#patch-water,#patch-level,
+#delivery-row,.veg-links,.veg-win,#patch-sent {display:flex;align-items:center;justify-content:center}
+#patch-prizes {border:2px solid #ffc852;background:#fff1b1;box-shadow:0 3px #e6aa45;
+ min-height:48px;padding:0 .6em 0 .24em;gap:.3em;border-radius:99px;color:#80441c;font-size:var(--veg-type)}
+#patch-prizes svg {width:2.1em;height:2.1em}
+.patch-layout {display:grid;grid-template-columns:minmax(0,2.6fr) minmax(192px,1fr);gap:var(--sp);align-items:stretch}
+#patch-field {width:100%;min-width:0;position:relative;isolation:isolate;border-radius:clamp(16px,3vmin,32px);overflow:hidden;
+ box-shadow:0 4px #75bc52;background:#aee86f;aspect-ratio:1200/675;min-height:190px}
+#patch-field>svg {position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+#patch-beds {position:absolute;inset:14% 4% 4%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#patch-beds button {position:relative;min-width:0;min-height:0;border-radius:35%;transition:transform .2s}
+#patch-beds button:focus-visible {outline-offset:-4px}
+#patch-beds svg {width:100%;height:100%;overflow:visible}
+.veg-plant {transform-box:fill-box;transform-origin:50% 95%}
+.veg-ripe .veg-plant {animation:veg-sway 4.5s ease-in-out infinite alternate}
+.veg-ripe:nth-child(even) .veg-plant {animation-delay:-2.3s}
+.veg-change .veg-plant {animation:veg-grow .52s cubic-bezier(.29,.83,.3,1.45)}
+.veg-rain {opacity:0;animation:veg-rain .48s ease-in both}
+.veg-pop {opacity:0;position:absolute;top:28%;left:50%;border:2px solid #fff;background:#087f53;
+ border-radius:99px;color:white;font-size:var(--veg-type);padding:.08em .4em;animation:veg-pick .94s both;pointer-events:none}
+@keyframes veg-sway {from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@keyframes veg-grow {from{transform:scale(.5)}}
+@keyframes veg-rain {from{opacity:0;translate:8px -20px}24%{opacity:1}to{opacity:0;translate:-13px 88px}}
+@keyframes veg-pick {0%{opacity:0;transform:translate(-50%,35%)}22%{opacity:1}to{opacity:0;transform:translate(-50%,-125%)}}
+#patch-controls {display:grid;grid-template-columns:minmax(0,1.68fr) minmax(146px,1fr);gap:var(--unit-gap)}
+.veg-picks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--unit-gap)}
+.veg-picks button,#patch-water {font-size:clamp(22px,3.8vh,34px);height:var(--fruit-size);border-radius:clamp(15px,2.4vmin,24px);
+ border:2px solid #b1e2bc;background:#efffe7;box-shadow:0 4px #8dcc91;gap:.12em;transition:transform .16s;-webkit-text-stroke:.024em}
+.veg-picks button svg {width:min(56%,var(--key));height:88%}
+.veg-picks button span {max-width:56%}
+.veg-picks button[aria-pressed=true] {border-color:#128060;background:#bcf5ca;box-shadow:inset 0 0 0 1px #128060,0 4px #147354;position:relative}
+.veg-picks button[aria-pressed=true]:after,.veg-want .veg-check:after {content:"✓";position:absolute;right:-5px;top:-7px;
+ font-size:16px;line-height:22px;width:22px;border-radius:50%;border:2px solid white;background:#067652;color:white;font-family:Arial,sans-serif}
+#patch-water {background:linear-gradient(#e5faff,#b5eeff);border-color:#75cef0;color:#145785;box-shadow:0 4px #4ba8cd;
+ padding:1px .24em;font-size:clamp(16px,2.55vh,23px);gap:.18em}
+#patch-water>svg {height:86%;width:26%}
+#patch-level {border-radius:99px;background:#fff;padding:.14em .27em .14em .1em;gap:.07em;color:#10457e}
+#patch-level svg {width:1.18em;height:1.36em}
+#patch-ticket {grid-column:2;grid-row:1/3;border-radius:clamp(20px,3.8vmin,32px);padding:var(--unit-gap);
+ border:3px solid #f6d996;box-shadow:0 4px #eab46c;background:linear-gradient(168deg,#fff9e4,#ffedba);
+ display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:10px}
+.veg-friend {flex-direction:column;color:#804522;font-size:var(--veg-type);-webkit-text-stroke:.018em}
+.veg-friend svg {width:clamp(90px,18vh,194px);height:clamp(78px,14vh,149px);filter:drop-shadow(0 4px 1px #79431524)}
+.veg-want {gap:.29em;color:#844418;font-size:clamp(22px,3.9vh,36px);-webkit-text-stroke:.03em}
+.veg-want>span {position:relative;gap:.08em;padding:.12em .16em .12em .29em;min-width:2.18em;background:white;border-radius:.58em;box-shadow:0 3px #ebc384}
+.veg-want .veg-check {background:#ddffd7;box-shadow:0 3px #79c771}
+.veg-want svg {width:1.36em;height:1.44em}
+#patch-orders {width:95%;margin-bottom:5px}
+.veg-go svg {animation:veg-invite 2s infinite}
+@keyframes veg-invite {0%,30%,100%{transform:rotate(0)}9%{transform:rotate(-14deg)}18%{transform:rotate(11deg)}}
+@media (hover:hover) {
+ #patch-beds button:hover {transform:scale(1.055)}
+ #patch-prizes:hover,.veg-picks button:hover,#patch-water:hover,#delivery-crate button:enabled:hover {transform:translateY(-3px)}
+}
+#patch-prizes:active,.veg-picks button:active,#patch-water:active,#patch-beds button:active,#delivery-crate button:enabled:active {transform:scale(.96)}
+
+/* Le panier reprend le repère visuel de la boîte de dix. */
+#delivery {width:min(100%,max(555px,85vh),756px)}
+#delivery-game,#delivery-done {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp)}
+#delivery-row {gap:clamp(16px,4vw,36px);background:#fff3cb;border-radius:22px;border:2px solid #ffdc8a;padding:6px}
+#delivery-row .veg-friend {flex-direction:row;gap:6px}
+#delivery-row .veg-friend svg {width:clamp(62px,11vh,116px);height:clamp(52px,9vh,86px)}
+#delivery-crate {width:min(100%,max(340px,69vh));justify-self:center;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:clamp(4px,.9vmin,9px);background:repeating-linear-gradient(3deg,#efb565 0 7%,#f6c477 8% 15%);
+ border:3px solid #bf7135;border-radius:clamp(15px,3vmin,26px);padding:clamp(5px,1.3vmin,13px);
+ box-shadow:inset 0 3px #ffe4a0,0 5px #9f592f}
+#delivery-crate button {position:relative;display:grid;place-items:center;aspect-ratio:1.04;min-height:44px;
+ background:#fff3d3;border-radius:24%;box-shadow:inset 0 3px #be733e69;transition:transform .16s}
+#delivery-crate button:disabled {background:#9e4f253b}
+#delivery-crate button svg {position:absolute;width:87%;height:87%;animation:veg-grow .2s ease-out}
+#delivery-crate button span {position:absolute;bottom:2px;right:2px;border-radius:99px;background:#165889;
+ color:white;font-size:clamp(16px,2.7vh,24px);width:1.42em;line-height:1.42em;border:2px solid white}
+#delivery-picks,#delivery-answers {width:min(100%,max(340px,69vh));justify-self:center}
+#delivery-picks .veg-short {color:#576972;box-shadow:0 4px #b9d1d1;background:#eff5f5;border-color:#cfe2e2}
+#delivery-answers button {background:#e2f5ff;border-color:#8ecff7;color:#19558d;box-shadow:0 4px #69acde;
+ font-size:clamp(30px,min(7.5vw,5.4vh),48px)}
+#delivery-answers .veg-retry {color:#925016;border-color:#ffbc57;box-shadow:0 4px #e4a446;background:#fff2c2}
+#delivery-grow,#patch-box {justify-self:center;margin-top:3px}
+#delivery-picture svg {width:100%;height:clamp(105px,26vh,250px);animation:veg-grow .52s cubic-bezier(.15,.83,.3,1.55)}
+#delivery-thanks {margin:0;color:#156247;font-size:clamp(24px,4.2vh,38px);outline:none}
+.veg-links,.veg-win,#patch-sent {gap:var(--sp)}
+.veg-win,#patch-sent {font-size:clamp(21px,3.8vh,34px);color:#175489}
+.veg-win svg,#patch-sent svg {width:1.72em;height:1.72em}
+.veg-win svg:first-child {margin-right:.65em}
+#patch-rewards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--unit-gap)}
+#patch-rewards>div {display:grid;justify-items:center;align-content:center;gap:8px;
+ padding:var(--sp) 2px;background:#fff3cf;border-radius:20px;color:#844418;border:2px solid #ffdf97;font-size:clamp(15px,3vw,24px)}
+#patch-rewards .veg-got {color:#0a6649;background:#d8ffe3;border-color:#75ddb2}
+#patch-rewards svg {width:94%;height:min(19vh,23vw,166px)}
+#patch-rewards span:last-child {font-size:.9em;background:white;border-radius:99px;padding:.18em .36em}
+#patch-seeds button {font-size:clamp(19px,3.1vh,28px)}
+#patch-water>svg {min-width:0}
+@media(min-width:701px) and (max-width:880px){
+ .veg {--fruit-size:70px;--veg-type:20px}
+ .veg-want {font-size:26px}
+ #patch .veg-friend svg {width:118px;height:99px}
+ #patch .action {font-size:22px}
+ #patch-water {font-size:17px}
+}
+@media(max-width:700px) and (min-height:521px),(max-width:700px) and (orientation:portrait){
+ .veg {--pad:clamp(8px,2.4vw,16px);--sp:clamp(10px,2vh,16px);--fruit-size:clamp(54px,15vw,76px);--key:54px;
+  --veg-type:clamp(17px,4.4vw,22px);--unit-gap:clamp(5px,1.6vw,11px);border-width:3px}
+ .veg .topline h2 {font-size:clamp(23px,6.6vw,33px)}
+ #patch .topline {grid-template-columns:auto 1fr auto}
+ #patch-prizes {font-size:clamp(15px,4vw,18px);padding-inline:.2em .43em}
+ #patch-prizes svg {width:1.88em;height:1.88em}
+ .patch-layout {grid-template-columns:minmax(0,1fr)}
+ #patch-ticket {grid-row:auto;grid-column:auto;flex-direction:row;gap:5px;padding:8px 4px;border-radius:19px}
+ #patch .veg-friend svg,#delivery-row .veg-friend svg {width:clamp(60px,17vw,92px);height:clamp(48px,14vw,75px)}
+ .veg-friend {font-size:clamp(14px,3.8vw,20px)}
+ .veg-want {font-size:clamp(18px,5.6vw,28px)}
+ #patch-orders {font-size:clamp(16px,4.7vw,23px);width:auto;padding-inline:.46em}
+ #patch-controls {grid-template-columns:minmax(0,1fr) clamp(93px,29vw,154px)}
+ .veg .veg-picks button,#patch-seeds button {font-size:clamp(18px,5.2vw,24px);gap:0}
+ #patch-water {flex-wrap:wrap;gap:0 .2em;padding:1px 3px;font-size:16px;align-content:center}
+ #patch-water-label {width:100%;order:1}
+ #patch-water>svg {height:54%;width:40%}
+ #patch-level {padding-block:0}
+ #patch-field {aspect-ratio:1.64;min-height:169px}
+ #delivery-row {gap:10px}
+ #delivery-row .veg-friend {flex-direction:column;gap:0}
+ #delivery-crate {padding:5px;border-width:2px}
+ .veg-links .action {font-size:clamp(17px,4.7vw,22px);padding-inline:.56em}
+}
+@media(max-width:370px){
+ #patch-orders svg,.veg-links .action svg {display:none}
+ #patch-rewards>div {font-size:14px}
+ .veg .topline {gap:3px}
+ #patch-seeds button {flex-direction:column;line-height:1}
+ #patch-seeds button svg {height:56%;width:76%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .veg {--pad:7px;--sp:8px;--fruit-size:48px;--veg-type:16px;--key:48px;--unit-gap:6px;border-width:3px}
+ .veg .topline h2 {font-size:24px}
+ .veg-spot svg {width:46px}
+ #patch {width:min(100%,max(540px,146vh))}
+ #patch .patch-layout {grid-template-columns:minmax(0,1fr) minmax(136px,29%);gap:9px}
+ #patch-field {min-height:125px;aspect-ratio:auto;height:clamp(125px,39vh,210px)}
+ #patch-ticket {padding:3px;gap:4px;border-radius:16px}
+ #patch .veg-friend svg {width:86px;height:58px}
+ .veg-want {font-size:20px}
+ #patch-orders {font-size:17px;height:46px}
+ #patch-controls {grid-template-columns:1fr 132px}
+ #patch-water {font-size:15px}
+ #patch-seeds button {font-size:18px}
+ #delivery {width:min(100%,720px)}
+ #delivery-game {grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);align-items:center;gap:10px 12px}
+ #delivery-row {grid-column:2;grid-row:1;gap:8px;padding:2px}
+ #delivery-row .veg-friend {flex-direction:column;gap:0;font-size:14px}
+ #delivery-row .veg-friend svg {width:52px;height:40px}
+ #delivery-tip {grid-column:2;grid-row:2}
+ #delivery-crate {grid-row:1/5;grid-column:1;padding:5px;align-self:center}
+ #delivery-crate button {min-height:42px}
+ #delivery-picks,#delivery-answers,#delivery-grow {grid-column:2}
+ #delivery-picture svg {height:70px}
+ #delivery-done {grid-template-columns:100px 1fr;align-items:center}
+ #delivery-picture {grid-row:1/3}
+ .veg-links {grid-column:1/-1}
+ #patchGifts {grid-template-columns:1fr 1fr}
+ #patchGifts .topline,#patch-rewards {grid-column:1/-1}
+ #patch-rewards svg {height:16vh}
+ #patch-rewards>div {gap:2px;font-size:17px;padding:3px}
+}
+@media(max-height:520px) and (max-width:540px) and (orientation:landscape){
+ #patch-water>svg,#patch-orders svg {display:none}
+ #patch-controls {grid-template-columns:1fr 99px}
+ #delivery-game {grid-template-columns:minmax(0,1fr)}
+ #delivery-game>* {grid-column:1;grid-row:auto}
+}
+/* Garder la réserve lisible après de nombreuses parties. */
+.veg-many {font-size:.72em}
+.veg-picks button span.veg-many {letter-spacing:-.03em}
+@media(min-width:371px) and (max-width:510px) and (orientation:portrait){
+ #patch-seeds button:has(.veg-many) {flex-direction:column;line-height:1}
+ #patch-seeds button:has(.veg-many) svg {height:59%;width:70%}
+}
+@media(max-width:370px){
+ #patch-seeds button span {max-width:100%}
+}
+@media(min-width:701px) and (max-height:680px) and (min-height:521px){
+ #patch {--pad:10px;--sp:10px;--fruit-size:54px}
+ #patch-field {height:min(40vh,272px);aspect-ratio:auto}
+ #patch .veg-friend svg {height:72px}
+}
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
 @keyframes spin {to{transform:rotate(360deg)}}
@@ -6505,6 +6725,450 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <path d="M104 98L106 101L109 102L106 104L104 107L102 104L99 102L102 101Z" fill="#fff8b4"/>
 </g>
 
+<g id="patch-valley" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="land16-s" x2="0" y2="1"><stop stop-color="#7edaff"/><stop offset="1" stop-color="#ffffe5"/></linearGradient>
+  <radialGradient id="land16-g" r=".7"><stop stop-color="#dff88a"/><stop offset=".6" stop-color="#baed72"/><stop offset="1" stop-color="#75ce65"/></radialGradient>
+  <linearGradient id="land16-t" x2=".3" y2="1"><stop stop-color="#bcf34c"/><stop offset=".52" stop-color="#64ca51"/><stop offset="1" stop-color="#21a877"/></linearGradient>
+  <path id="land16-c" d="M0 0q1-18 25-16c0-33 54-41 64-7q33-13 40 14Q153-11 156 0" fill="#fffdf7"/>
+  <g id="land16-h" stroke="#ad5850" stroke-width="3">
+   <path fill="#ffe59e" d="M-26 0V-32L0-56L26-32V0Z"/>
+   <path fill="#6fdaf5" d="M-19-9V-23H-6V-9Z"/>
+   <path fill="#ca7846" d="M3 0V-16a8 8 0 0 1 16 0V0"/>
+   <path fill="currentColor" d="M-34-31L-8-58Q0-64 8-58L34-31Q36-24 28-26L0-48L-28-26Q-36-24-34-31Z"/>
+   <path d="M-25-37L-4-55" stroke="#ffdaa4"/>
+  </g>
+  <g id="land16-tree">
+   <path d="M-12 0Q-2-26-12-68H10Q3-29 12 0" fill="#b56036"/>
+   <path d="M-5-7V-34L-19-50" fill="none" stroke="#ffa353" stroke-width="5"/>
+   <path d="M-38-78C-41-136 42-144 42-83C89-52 37-3-3-38C-51-17-79-61-38-78Z" fill="url(#land16-t)"/>
+   <path fill="none" stroke="#e1ff80" stroke-width="6" d="M-27-91Q-25-105-9-112M-42-66l-3 5M6-111h3"/>
+   <g fill="#ff715f"><circle cx="-24" cy="-55" r="8"/><circle cx="23" cy="-83" r="8"/><circle cx="16" cy="-51" r="5"/></g>
+  </g>
+  <g id="land16-f">
+   <path stroke="#b57b4a" stroke-width="12" d="M0-20H150M0-4H150"/>
+   <path stroke="#ffedb9" stroke-width="9" d="M0-22H150M0-6H150"/>
+   <g id="land16-plank">
+    <path d="M-9 4V-29L0-38L9-29V4Z" fill="#ffdda0" stroke="#c98853" stroke-width="3"/>
+    <path d="M-5-2V-28L0-33L5-28" fill="none" stroke="#fff9d8" stroke-width="4"/>
+    <circle cy="-20" r="2" fill="#c98853"/>
+   </g>
+   <use href="#land16-plank" x="50"/><use href="#land16-plank" x="100"/><use href="#land16-plank" x="150"/>
+  </g>
+  <path id="land16-b" d="M0 0Q-37-4-31-31Q-3-27 0 0Q0-56 24-58Q33-32 0 0Q29-34 47-24Q37 3 0 0" fill="url(#land16-t)"/>
+  <g id="land16-fl">
+   <path fill="currentColor" d="M-6-8C-16-30 16-30 6-8C23-24 32 7 9 3C30 17 2 32 0 9C-2 32-30 17-9 3C-32 7-23-24-6-8"/>
+   <circle r="8" fill="#ffa52a"/><circle r="6" cy="-2" fill="#ffe34b"/>
+  </g>
+  <g id="land16-bunch">
+   <ellipse rx="39" ry="9" fill="#3ba860" opacity=".36"/>
+   <use href="#land16-b"/>
+   <use href="#land16-fl" x="-14" y="-25" color="#fffced"/>
+   <use href="#land16-fl" transform="translate(21 -13) scale(.71)" color="#ff91b6"/>
+  </g>
+  <g id="land16-pair">
+   <path d="M-1 0Q-16-16-25-8M0 0Q21-30 24-19" fill="none" stroke="#29895f" stroke-width="4"/>
+   <use href="#land16-fl" transform="translate(-22 -15) scale(.5)" color="#fffced"/>
+   <use href="#land16-fl" transform="translate(21 -24) scale(.42)" color="#ff9faa"/>
+   <use href="#land16-tuft" transform="scale(.68)"/>
+  </g>
+  <g id="land16-pine">
+   <path d="M-4 0V-18H4V0" fill="#6ba784"/>
+   <path d="M-19-9L-6-31H-14L0-56L14-31H6L19-9" fill="#43ae8d"/>
+   <path d="M-19-9L-6-31H-14L0-56V-9" fill="#62c888"/>
+  </g>
+  <path id="land16-tuft" d="M-18 0Q-19-9-25-11Q-14-12-7-6Q-9-17 1-19Q6-15 4-5Q9-12 19-9L14 0Z" fill="#6aba46"/>
+ </defs>
+ <path d="M0 0H1200V140H0Z" fill="url(#land16-s)"/>
+ <g transform="translate(936 47)" fill="#ffdd4d">
+  <circle r="46" fill="#fffbad" opacity=".47"/><circle r="34" stroke="#fffab7" stroke-width="4"/>
+  <path d="M-23-6Q-20-19-8-23" stroke="#fff7ab" stroke-width="6" fill="none"/>
+ </g>
+ <use href="#land16-c" x="104" y="46"/><use href="#land16-c" x="982" y="58"/>
+ <use href="#land16-c" transform="translate(388 41) scale(.67)"/>
+ <use href="#land16-c" transform="translate(746 32) scale(.57)"/>
+ <path d="M570 30q12-1 16 9q5-10 15-9M618 17q8-1 11 6q6-7 12-6" fill="none" stroke="#4d9dc3" stroke-width="4"/>
+ <path d="M0 71Q104 95 241 58T479 77Q530 102 687 62T935 67Q964 98 1200 42V140H0Z" fill="#99dfc4"/>
+ <path d="M0 59Q124 30 302 86T550 82Q653 43 758 80T1007 87T1200 71V141H0Z" fill="#57c3a1"/>
+ <use href="#land16-pine" x="669" y="106"/>
+ <use href="#land16-pine" transform="translate(696 102) scale(.68)"/>
+ <use href="#land16-pine" transform="translate(401 113) scale(.8)"/>
+ <use href="#land16-pine" x="424" y="110"/>
+ <path d="M0 105Q139 80 350 110T772 97Q906 60 1200 90V146H0Z" fill="#8bd34e"/>
+ <use href="#land16-h" transform="translate(785 108) scale(.71)" color="#ffba52"/>
+ <use href="#land16-h" transform="translate(831 104) scale(.9)" color="#ff715f"/>
+ <use href="#land16-h" transform="translate(302 107) scale(.81)" color="#ff715f"/>
+ <path d="M0 101Q130 113 235 105T499 107T838 100Q980 92 1200 110V660H0Z" fill="url(#land16-g)"/>
+ <use href="#land16-tree" transform="translate(341 110) scale(.55)"/>
+ <use href="#land16-tree" transform="translate(872 108) scale(.53)"/>
+ <use href="#land16-tree" transform="translate(1110 125) scale(.85)"/>
+ <use href="#land16-tree" transform="translate(107 124) scale(.71)"/>
+ <use href="#land16-f" transform="translate(27 134) rotate(-1)"/>
+ <use href="#land16-f" transform="translate(177 131) rotate(-1)"/>
+ <use href="#land16-f" transform="translate(876 121) rotate(2)"/>
+ <use href="#land16-f" transform="translate(1026 126) rotate(2)"/>
+ <use href="#land16-pair" x="205" y="137"/>
+ <use href="#land16-pair" x="313" y="139"/>
+ <use href="#land16-pair" x="882" y="132"/>
+ <use href="#land16-pair" x="1067" y="141"/>
+ <use href="#land16-tree" x="31" y="143"/>
+ <use href="#land16-tree" x="1181" y="141"/>
+ <use href="#land16-bunch" x="26" y="167"/>
+ <use href="#land16-bunch" transform="translate(1170 178) scale(-1 1)"/>
+ <g fill="#fff59a" opacity=".53">
+  <ellipse cx="995" cy="158" rx="86" ry="7"/><ellipse cx="389" cy="179" rx="57" ry="6"/>
+  <ellipse cx="216" cy="426" rx="82" ry="8"/><ellipse cx="1067" cy="382" rx="72" ry="8"/>
+  <ellipse cx="721" cy="613" rx="86" ry="7"/>
+ </g>
+ <g opacity=".57">
+  <use href="#land16-tuft" x="155" y="156"/><use href="#land16-tuft" x="574" y="151"/>
+  <use href="#land16-tuft" x="1088" y="173"/><use href="#land16-tuft" x="63" y="326"/>
+  <use href="#land16-tuft" x="453" y="411"/><use href="#land16-tuft" x="761" y="349"/>
+  <use href="#land16-tuft" x="1137" y="516"/><use href="#land16-tuft" x="380" y="602"/>
+ </g>
+ <use href="#land16-bunch" transform="translate(23 404) scale(.86)"/>
+ <use href="#land16-bunch" x="1165" y="317"/>
+ <use href="#land16-fl" transform="translate(38 237) scale(.47)" color="#fff"/>
+ <use href="#land16-fl" x="1172" y="445" color="#ffacbe"/>
+ <use href="#land16-pair" transform="translate(26 597) rotate(14)"/>
+ <use href="#land16-pair" transform="translate(1170 588) rotate(-23)"/>
+ <use href="#land16-pair" transform="translate(31 353) rotate(-11)"/>
+ <path d="M-4 290q33-5 38 14q-27 4-38-14M1200 223q-29 8-29 38q21-2 29-20" fill="#56c550"/>
+ <path d="M-4 649Q70 604 195 660H-4M1201 649Q1122 611 1005 660H1201" fill="#61c553"/>
+ <use href="#land16-b" transform="translate(0 558) scale(1.35)"/>
+ <use href="#land16-b" transform="translate(1200 585) scale(-1.3 1.3)"/>
+ <use href="#land16-bunch" transform="translate(17 659) scale(1.4)"/>
+ <use href="#land16-bunch" transform="translate(1172 652) scale(-1.26 1.26)"/>
+</g>
+<g id="patch-earth" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="land16-loam" x2="0" y2="1"><stop stop-color="#8f4e34"/><stop offset=".53" stop-color="#ba6b3b"/><stop offset="1" stop-color="#e59456"/></linearGradient>
+ </defs>
+ <ellipse cx="120" cy="98" rx="114" ry="19" fill="#5a932c" opacity=".42"/>
+ <path d="M11 96L26 33Q27 13 44 14H196Q212 13 214 33L229 96Q231 111 214 111H26Q9 111 11 96Z" fill="#cb7843" stroke="#86402d" stroke-width="4"/>
+ <path d="M15 82L29 25Q31 13 43 13H197Q209 13 211 25L225 82Q229 97 214 97H26Q11 97 15 82Z" fill="#ffcb76" stroke="#9e4b2d" stroke-width="4"/>
+ <path d="M23 79L35 30Q37 21 47 21H193Q203 21 205 30L217 79Q220 88 209 88H31Q20 88 23 79Z" fill="url(#land16-loam)" stroke="#914426" stroke-width="3"/>
+ <path d="M33 36C47 17 70 34 94 27Q119 22 150 28Q195 24 207 37Q206 22 195 22H46Q36 22 33 36Z" fill="#61301e" opacity=".36"/>
+ <path d="M28 80Q42 91 70 86T110 86Q149 80 153 85Q189 81 206 84" stroke="#ffb365" stroke-width="3" fill="none" opacity=".6"/>
+ <path d="M24 64L33 27Q34 18 42 17H173M181 17h8M209 38l9 36" stroke="#fff1bc" stroke-width="2.5" fill="none"/>
+ <path d="M35 104h33m16 0h8m52 0h47" stroke="#f59d5a" stroke-width="3"/>
+ <path d="M37 73l25-3m-14-27 12-2m111-7h14m-11 31 25 3M85 81h19" stroke="#7d4027" opacity=".58" stroke-width="4"/>
+ <path d="M40 57h2m17 23h3m12-51h6m111 18h2m-5 30h2m-29-24h1" stroke="#f9b979" stroke-width="5"/>
+ <g fill="#844323" stroke="#f8a65a" stroke-width="1.5"><circle cx="23" cy="104" r="3.6"/><circle cx="217" cy="104" r="3.6"/></g>
+ <path d="M65 56h6m-15 5h1m17-18h4m96 6h2m19 8h4m-48 21h5m5-4h3m-75-8h2" stroke="#8d4429" stroke-width="3"/>
+ <path d="M40 77h8m104-40h3m-30 39h4m-42-34h5" stroke="#fbc276" stroke-width="3"/>
+ <use href="#land16-tuft" transform="translate(17 98) scale(.67)"/>
+ <use href="#land16-tuft" transform="translate(226 88) scale(.58)"/>
+</g>
+
+<g id="patch-can" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="ut16-blue" x2=".28" y2="1"><stop stop-color="#abffff"/><stop offset=".48" stop-color="#24daee"/><stop offset="1" stop-color="#2373d8"/></linearGradient>
+  <linearGradient id="ut16-lime" x2=".25" y2="1"><stop stop-color="#eaff69"/><stop offset=".45" stop-color="#9be639"/><stop offset="1" stop-color="#20ab58"/></linearGradient>
+  <linearGradient id="ut16-wood" x2="0" y2="1"><stop stop-color="#ffdf81"/><stop offset="1" stop-color="#e6863a"/></linearGradient>
+  <g id="ut16-bloom" stroke="none"><path d="M-5-7C-5-15 5-15 5-7C13-10 16 0 9 2C16 9 7 15 1 9C-5 16-14 10-9 2C-16 0-13-10-5-7Z" fill="#db4472"/><path d="M-3-7C-2-12 3-12 3-6V-4C13-10 13 1 6 1C13 8 6 13 0 6C-5 13-13 9-6 1C-14 0-10-9-3-4Z" fill="#fffdf3"/><circle r="4.3" fill="#ffb01b"/><circle cx="-1" cy="-1" r="1.6" fill="#ffea93"/></g>
+  <g id="ut16-leaf" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0Q-42 9-46-34Q-3-39 0 0Z" fill="url(#ut16-lime)" stroke="#187752" stroke-width="4"/><path d="M-1 0Q-10-12-30-22" fill="none" stroke="#288a4f" stroke-width="3"/><path d="M-38-28Q-24-29-16-23" stroke="#eeffc4" stroke-width="4" fill="none"/></g>
+ </defs>
+ <g fill="none" stroke="#25457b" stroke-width="14">
+  <path id="ut16-handle" d="M49 48C31 0 99-2 86 47C120 17 122 82 90 84"/>
+  <use href="#ut16-handle" stroke="#34dbe3" stroke-width="7"/>
+ </g>
+ <g stroke="#25457b" stroke-width="4">
+  <path d="M49 70L27 45L21 50L46 95Z" fill="url(#ut16-blue)"/>
+  <path d="M43 40Q66 29 92 40L96 96Q96 108 69 108T41 96Z" fill="url(#ut16-blue)"/>
+  <ellipse cx="67.5" cy="41" rx="26" ry="7" fill="#276eae" stroke-width="6"/>
+  <ellipse cx="67.5" cy="41" rx="26" ry="7" fill="none" stroke="#86fbff" stroke-width="3"/>
+  <path d="M12 43L23 35Q40 50 21 55Z" fill="#ffbe30"/>
+  <path d="M15 49L9 42L23 30L29 37Z" fill="#ffeb73"/>
+ </g>
+ <path d="M50 54L49 74M50 25Q54 13 66 12M100 40L104 40" fill="none" stroke="white" opacity=".8" stroke-width="3.5"/>
+ <path d="M46 96Q67 105 91 96" fill="none" stroke="#6bfeff" stroke-width="4"/>
+ <use href="#ut16-bloom" transform="translate(69 74) scale(1.55)"/>
+ <path d="M9 55L6 62M16 65L14 76M25 71L25 79" stroke="#1879ce" stroke-width="6"/>
+ <path d="M9 55L6 60M16 65L14 74M25 71V77" stroke="#6cedff" stroke-width="3"/>
+</g>
+<g id="patch-basket" stroke-linejoin="round" stroke-linecap="round">
+ <g fill="none">
+  <path d="M23 67C12-9 108-9 97 67" stroke="#824125" stroke-width="17"/>
+  <path d="M23 67C12-9 108-9 97 67" stroke="#f4a347" stroke-width="10"/>
+  <path d="M20 53Q22 14 56 13M69 14Q80 16 87 24" stroke="#ffed95" stroke-width="4"/>
+ </g>
+ <g stroke="#84422b" stroke-width="4">
+  <path d="M9 62L18 99Q20 106 26 107Q60 115 94 107Q100 106 102 99L111 62Z" fill="url(#ut16-wood)"/>
+  <path d="M14 78Q60 86 106 78M17 93Q60 102 103 93" fill="none" stroke="#b65c30"/>
+  <path d="M24 64L32 106M41 65L44 109M60 66V110M79 65L76 109M96 64L88 106" stroke="#ad5928" stroke-width="3"/>
+  <path d="M26 76L27 80M60 79V85M94 76L93 80M43 93L44 99M77 93L76 99" stroke="#e89735" stroke-width="11"/>
+  <path d="M26 75L27 80M60 78V85M94 75L93 80M43 92L44 99M77 92L76 99" stroke="#ffe494" stroke-width="7"/>
+  <path d="M6 57Q59 51 114 57V67Q60 74 6 67Z" fill="#ffc05a"/>
+  <path d="M12 60Q60 56 108 60" fill="none" stroke="#fff1a7" stroke-width="3"/>
+ </g>
+ <use href="#ut16-bloom" transform="translate(94 64)"/>
+</g>
+<g id="patch-sprout">
+ <path d="M60 109Q56 93 62 77" fill="none" stroke="#187752" stroke-width="9" stroke-linecap="round"/>
+ <path d="M60 109Q56 93 62 77" fill="none" stroke="#9be639" stroke-width="3" stroke-linecap="round"/>
+ <use href="#ut16-leaf" transform="translate(59 93) scale(.8)"/>
+ <use href="#ut16-leaf" transform="translate(59 84) scale(-.87 .87) rotate(9)"/>
+</g>
+<g id="patch-young" stroke-linecap="round">
+ <path d="M60 109Q62 75 55 42M59 85Q80 69 86 47" fill="none" stroke="#187752" stroke-width="10"/>
+ <path d="M60 107Q62 75 55 42M59 85Q80 69 86 47" fill="none" stroke="#82cd3c" stroke-width="3"/>
+ <use href="#ut16-leaf" transform="translate(56 69) scale(.8)"/>
+ <use href="#ut16-leaf" transform="translate(58 65) scale(-.58 .65) rotate(19)"/>
+ <use href="#ut16-leaf" transform="translate(59 99) rotate(-8)"/>
+ <use href="#ut16-leaf" transform="translate(62 99) scale(-1 1)"/>
+ <g fill="#ffe74f" stroke="#b66a24" stroke-width="3"><circle cx="55" cy="35" r="7"/><circle cx="87" cy="47" r="8"/></g>
+ <path d="M53 33h1M85 44h2" stroke="white" stroke-width="4"/>
+</g>
+<g id="patch-drop">
+ <path d="M56 8Q60 3 64 8C77 30 103 47 103 73A43 41 0 1 1 17 73C17 47 43 30 56 8Z" fill="url(#ut16-blue)" stroke="#1b5699" stroke-width="5"/>
+ <path d="M31 59Q35 48 46 37M30 70V71" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/>
+ <path d="M37 99Q63 115 87 94Q63 103 37 99" fill="#86eeff"/>
+ <g fill="#233e69"><ellipse cx="44" cy="70" rx="6" ry="8"/><ellipse cx="76" cy="70" rx="6" ry="8"/></g>
+ <g fill="white"><circle cx="42" cy="67" r="2.4"/><circle cx="74" cy="67" r="2.4"/></g>
+ <path d="M53 81Q60 91 67 81" fill="none" stroke="#233e69" stroke-width="4.5" stroke-linecap="round"/>
+ <g fill="#ffa1b4"><ellipse cx="36" cy="82" rx="7" ry="4"/><ellipse cx="84" cy="82" rx="7" ry="4"/></g>
+</g>
+<g id="patch-sign" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke="#80402c" stroke-width="4">
+  <path d="M49 72V111H71V72" fill="#c3783e"/>
+  <rect x="7" y="12" width="106" height="75" rx="9" fill="url(#ut16-wood)"/>
+  <path d="M9 48H111" stroke="#bc6933" stroke-width="3"/>
+  <path d="M15 18H103" stroke="#ffeda4"/>
+  <path d="M18 29H22M98 68H102"/>
+  <path d="M14 72H28M92 42H103M17 36H42M72 79H95M56 94V108" stroke="#b65e29" stroke-width="2.6"/>
+  <path d="M68 39Q56 7 69 9Q75 8 75 23Q87 3 93 15Q98 21 85 29Q106 24 99 37Q95 45 68 39Z" fill="url(#ut16-lime)" stroke="#1c7842"/>
+  <path d="M29 70Q48 24 66 29Q80 32 80 46Q79 63 34 75Q26 77 29 70Z" fill="#ff8b18" stroke="#9d3e1b"/>
+  <path d="M45 68Q60 57 74 40Q81 55 45 68" fill="#ec501c" stroke="none"/>
+  <path d="M70 18L71 22M84 21L87 18M90 34L95 33" stroke="#ebffbc" stroke-width="3"/>
+  <path d="M42 57Q55 34 64 36" stroke="#ffdc70" fill="none" stroke-width="5"/>
+  <path d="M51 39L57 45M65 61L60 55M35 59L40 63" stroke="#c53d1d" stroke-width="3"/>
+  <path d="M18 112Q19 102 35 103L32 91Q45 94 49 103L58 100L60 107L73 97L74 104Q92 94 100 111Z" stroke="#237940" fill="url(#ut16-lime)" stroke-width="3"/>
+ </g>
+ <use href="#ut16-bloom" transform="translate(34 98) scale(.82)"/>
+ <use href="#ut16-bloom" transform="translate(85 97) scale(1.1)"/>
+</g>
+
+<g id="crop-carrot" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="crop16-green" x2=".28" y2="1">
+   <stop stop-color="#cdff61"/><stop offset=".54" stop-color="#67d52e"/><stop offset="1" stop-color="#14a45b"/>
+  </linearGradient>
+  <linearGradient id="crop16-gold" x2="1" y2=".18">
+   <stop stop-color="#ff9733"/><stop offset=".22" stop-color="#ffcb46"/><stop offset=".56" stop-color="#ff8924"/><stop offset="1" stop-color="#ea4523"/>
+  </linearGradient>
+  <g id="crop16-frond" stroke="#14824a" stroke-width="3.6" fill="url(#crop16-green)">
+   <path d="M-3 0L-4-10C-15-13-15-25-10-25C-16-35-6-38-4-37C-2-45 8-44 9-35Q16-33 10-24C18-20 11-11 5-10L4 0Z"/>
+   <path d="M0-8Q3-23 0-28M1-17L6-23M1-22L-4-27" fill="none" stroke="#e5ff78" stroke-width="2.6"/>
+  </g>
+ </defs>
+ <g transform="translate(-5 4) rotate(39 58 61)">
+  <use href="#crop16-frond" transform="translate(57 36) rotate(-39) scale(.91)"/>
+  <use href="#crop16-frond" transform="translate(61 37) rotate(45) scale(.9)"/>
+  <use href="#crop16-frond" transform="translate(59 39)"/>
+  <path d="M56 29C13 26 37 81 49 108C56 124 63 126 71 106C78 89 106 26 56 29Z" fill="url(#crop16-gold)" stroke="#b74019" stroke-width="4.3"/>
+  <path d="M42 47Q60 46 65 51Q56 49 42 51M63 64Q72 58 80 61L78 65Q70 63 63 64M46 81Q59 79 65 85L47 85M57 99L71 96L69 100Z" fill="#d84e13"/>
+  <path d="M41 59Q33 41 52 38M43 69L44 72" fill="none" stroke="#fff4b8" stroke-width="6.3"/>
+  <path d="M71 39Q84 47 75 69" fill="none" stroke="#ffb238" stroke-width="3.6"/>
+ </g>
+</g>
+<g id="crop-berry" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <radialGradient id="crop16-blush" cx=".35" cy=".29" r=".75">
+   <stop stop-color="#ff997e"/><stop offset=".48" stop-color="#ff3d61"/><stop offset=".86" stop-color="#e9184d"/><stop offset="1" stop-color="#b82758"/>
+  </radialGradient>
+  <g id="crop16-pip">
+   <ellipse rx="4.5" ry="6" fill="#cb1748"/>
+   <path d="M-3-3C-3-8 4-8 3-3Q0 9-3-3" fill="#fff49e"/>
+  </g>
+ </defs>
+ <path d="M57 35Q32 17 16 42C4 65 39 114 60 114C82 114 117 64 104 42Q89 18 65 35Z" fill="url(#crop16-blush)" stroke="#ad2043" stroke-width="4.3"/>
+ <path d="M27 58Q23 50 31 44M31 68L32 69" stroke="#ffe0bf" stroke-width="6.7" fill="none"/>
+ <use href="#crop16-pip" transform="translate(44 50) rotate(-14)"/>
+ <use href="#crop16-pip" x="76" y="49"/>
+ <use href="#crop16-pip" transform="translate(93 51) rotate(14)"/>
+ <use href="#crop16-pip" x="60" y="62"/>
+ <use href="#crop16-pip" transform="translate(83 69) rotate(18)"/>
+ <use href="#crop16-pip" transform="translate(42 72) rotate(-15)"/>
+ <use href="#crop16-pip" x="54" y="84"/>
+ <use href="#crop16-pip" transform="translate(72 86) rotate(9)"/>
+ <use href="#crop16-pip" transform="translate(61 99) scale(.82)"/>
+ <path d="M60 26Q36 11 27 21L44 30Q31 32 25 43Q42 47 53 37Q50 46 60 52Q68 46 66 36Q82 46 95 43Q91 32 77 30Q89 28 93 18Q77 16 66 24Q68 13 76 9Q73 0 64 6Q57 11 60 26Z" fill="url(#crop16-green)" stroke="#137d42" stroke-width="3.8"/>
+ <path d="M39 37L52 32M60 34L60 43M73 33L84 38" stroke="#c7fc69" stroke-width="3.3" fill="none"/>
+</g>
+<g id="crop-tomato" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <radialGradient id="crop16-red" cx=".34" cy=".28" r=".76">
+   <stop stop-color="#ffbf5d"/><stop offset=".47" stop-color="#ff6540"/><stop offset=".81" stop-color="#fd3421"/><stop offset="1" stop-color="#bb2240"/>
+  </radialGradient>
+ </defs>
+ <path d="M60 32C32 19 8 40 8 68C8 93 26 114 58 112C89 117 111 94 111 67C111 42 90 18 60 32Z" fill="url(#crop16-red)" stroke="#ad2935" stroke-width="4.4"/>
+ <path d="M75 48Q103 63 81 100Q108 73 90 50ZM45 46Q20 78 46 101Q28 78 53 51" fill="#cb2038" opacity=".39"/>
+ <path d="M23 63Q24 53 36 49M24 74L25 76" stroke="#fff6c4" stroke-width="8" fill="none"/>
+ <path d="M98 76Q94 92 77 100" stroke="#ff8051" stroke-width="4.4" fill="none"/>
+ <path d="M55 27L34 16L43 28Q24 28 20 41L49 37L39 55Q54 51 60 39Q68 53 85 52L71 36Q88 42 100 38Q96 29 78 27L86 16L66 25Q65 15 57 7Q48 3 48 13Q56 19 55 27Z" fill="url(#crop16-green)" stroke="#187a42" stroke-width="3.8"/>
+ <path d="M37 33L56 31M67 31L80 31M65 36L74 44" fill="none" stroke="#c4fc5e" stroke-width="3.2"/>
+</g>
+<g id="grow-carrot" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#crop16-frond" transform="translate(37 42) rotate(-17) scale(.94)"/>
+ <use href="#crop16-frond" transform="translate(76 49) rotate(14) scale(.92)"/>
+ <use href="#crop-carrot" transform="translate(35 66) rotate(-49) scale(.74) translate(-53 -65)"/>
+ <use href="#crop-carrot" transform="translate(83 70) rotate(-26) scale(.7) translate(-53 -65)"/>
+</g>
+<g id="grow-berry" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <g id="crop16-leaf">
+   <path d="M0 0Q-24-9-17-26L-13-25Q-14-37-4-40L-3-37L3-45Q13-42 14-30L18-31Q23-10 0 0Z" fill="url(#crop16-green)" stroke="#18804a" stroke-width="3"/>
+   <path d="M0-3Q-3-20 3-33M0-12L-9-22M0-18L9-25" stroke="#198551" stroke-width="2.6" fill="none"/>
+   <path d="M-11-29L-8-33" stroke="#edffb2" stroke-width="4"/>
+  </g>
+  <g id="crop16-flower" fill="#fff" stroke="#fff3ca" stroke-width="1">
+   <circle cy="-6" r="5"/><circle cx="-6" cy="-2" r="5"/><circle cx="6" cy="-2" r="5"/><circle cx="4" cy="5" r="5"/><circle cx="-4" cy="5" r="5"/>
+   <circle r="4.8" fill="#ffb51e"/>
+  </g>
+ </defs>
+ <path d="M60 109Q64 56 54 25M61 79Q49 26 32 53M61 62Q78 20 89 53" fill="none" stroke="#17854d" stroke-width="7"/>
+ <use href="#crop16-leaf" transform="translate(59 60) rotate(-54) scale(1.13)"/>
+ <use href="#crop16-leaf" transform="translate(57 54) rotate(57) scale(1.23)"/>
+ <use href="#crop16-leaf" transform="translate(57 50) rotate(3)"/>
+ <use href="#crop16-leaf" transform="translate(60 107) rotate(-48) scale(.9)"/>
+ <use href="#crop16-leaf" transform="translate(61 107) rotate(50) scale(.85)"/>
+ <use href="#crop16-flower" x="31" y="26"/>
+ <use href="#crop16-flower" transform="translate(91 28) scale(.83)"/>
+ <use href="#crop-berry" transform="translate(32 67) rotate(14) scale(.54) translate(-60 -60)"/>
+ <use href="#crop-berry" transform="translate(87 77) rotate(-12) scale(.56) translate(-60 -60)"/>
+</g>
+<g id="grow-tomato" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M59 106L65 14" stroke="#914828" stroke-width="9"/>
+ <path d="M58 106L64 15" stroke="#ffbb65" stroke-width="4"/>
+ <path d="M62 109Q51 75 66 61Q72 55 58 28M62 57Q41 18 30 55M66 51Q91 24 83 63" fill="none" stroke="#0a854b" stroke-width="6"/>
+ <use href="#crop16-leaf" transform="translate(61 29) rotate(-72) scale(.8)"/>
+ <use href="#crop16-leaf" transform="translate(62 32) rotate(35) scale(.75)"/>
+ <use href="#crop16-leaf" transform="translate(38 42) rotate(-94) scale(.77)"/>
+ <use href="#crop16-leaf" transform="translate(79 45) rotate(76) scale(.84)"/>
+ <use href="#crop16-leaf" transform="translate(59 108) rotate(-48) scale(.7)"/>
+ <use href="#crop16-leaf" transform="translate(62 108) rotate(44) scale(.63)"/>
+ <path d="M56 31L59 21L63 30L72 30L64 36L67 45L58 40L50 44L53 36L45 30Z" fill="#ffef3d" stroke="#ce8112" stroke-width="1.7"/>
+ <circle cx="59" cy="33" r="3" fill="#ff9d16"/>
+ <use href="#crop-tomato" transform="translate(31 66) rotate(10) scale(.49) translate(-60 -60)"/>
+ <use href="#crop-tomato" transform="translate(87 79) rotate(-14) scale(.53) translate(-60 -60)"/>
+</g>
+
+<g id="v-windflower" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="gh16-pot" x2="1" y2=".08"><stop stop-color="#2780df"/><stop offset=".31" stop-color="#76eaff"/><stop offset=".79" stop-color="#22a9fa"/><stop offset="1" stop-color="#3952bd"/></linearGradient>
+  <linearGradient id="gh16-leaf" x2=".28" y2="1"><stop stop-color="#e6ff76"/><stop offset=".5" stop-color="#82df48"/><stop offset="1" stop-color="#13a872"/></linearGradient>
+  <linearGradient id="gh16-sun" x2=".5" y2="1"><stop stop-color="#fff993"/><stop offset=".48" stop-color="#ffe31a"/><stop offset="1" stop-color="#ff8624"/></linearGradient>
+  <radialGradient id="gh16-face" cx=".35" cy=".26" r=".8"><stop stop-color="#ffffbe"/><stop offset=".62" stop-color="#ffbe47"/><stop offset="1" stop-color="#ff873f"/></radialGradient>
+  <g id="gh16-petal">
+   <path d="M-5-17Q-17-31 0-40Q17-31 5-17Z" stroke="#ad511c" stroke-width="2.4" fill="url(#gh16-sun)"/>
+   <path d="M-4-29Q-4-32 0-35" fill="none" stroke="#fffacc" stroke-width="2.6"/>
+  </g>
+  <g id="gh16-quarter"><use href="#gh16-petal"/><use href="#gh16-petal" transform="rotate(30)"/><use href="#gh16-petal" transform="rotate(60)"/></g>
+  <g id="gh16-leafy">
+   <path d="M0 0Q-25 8-33-17Q-4-22 0 0Z" fill="url(#gh16-leaf)" stroke="#087955" stroke-width="2.7"/>
+   <path d="M2 2L-19-9" stroke="#259550" stroke-width="2.8"/>
+   <path d="M-25-14L-17-13" stroke="#e6ffb1" stroke-width="2.5"/>
+  </g>
+ </defs>
+ <ellipse cx="60" cy="111" rx="35" ry="6" fill="#006449" opacity=".23"/>
+ <path d="M62 88Q67 70 58 47" fill="none" stroke="#08775d" stroke-width="10"/>
+ <path d="M61 87Q66 70 57 47" fill="none" stroke="#8de747" stroke-width="5"/>
+ <use href="#gh16-leafy" transform="translate(53 81) rotate(-8) scale(1.34)"/>
+ <use href="#gh16-leafy" transform="translate(68 80) scale(-1.3 1.3) rotate(-1)"/>
+ <g transform="translate(59 42) rotate(-6)">
+  <use href="#gh16-quarter"/><use href="#gh16-quarter" transform="rotate(90)"/><use href="#gh16-quarter" transform="rotate(180)"/><use href="#gh16-quarter" transform="rotate(270)"/>
+  <circle r="23" cy="1" fill="#d86c16"/>
+  <circle r="22.5" stroke="#823c2a" stroke-width="2.7" fill="url(#gh16-face)"/>
+  <path d="M-16-9Q-12-17-3-18" fill="none" stroke="#ffffdb" stroke-width="3.3"/>
+  <ellipse cx="-9.5" cy="-2" rx="3.8" ry="5" fill="#47243a"/><ellipse cx="9.5" cy="-2" rx="3.8" ry="5" fill="#47243a"/>
+  <circle cx="-10.5" cy="-3.5" r="1.5" fill="#fff"/><circle cx="8.5" cy="-3.5" r="1.5" fill="#fff"/>
+  <path d="M-12 6H-15M12 6H15" stroke="#ff6d57" stroke-width="5"/>
+  <path d="M-6 6Q0 16 6 6" fill="none" stroke="#6b2b38" stroke-width="3.2"/>
+ </g>
+ <path d="M34 88H86L81 108Q80 113 73 113H47Q40 113 39 108Z" fill="url(#gh16-pot)" stroke="#263b83" stroke-width="3"/>
+ <path d="M37 92H83L82 97H38" fill="#2770cf"/>
+ <rect x="29" y="81" width="62" height="13" rx="5" stroke="#263b83" stroke-width="3" fill="url(#gh16-pot)"/>
+ <path d="M34 85H54M59 85H64M43 99L45 106" stroke="#e2ffff" stroke-width="3"/>
+ <path d="M60 109C57 106 48 101 54 98Q57 96 60 100Q63 96 66 98C72 101 63 106 60 109Z" fill="#fffadf"/>
+</g>
+<g id="v-gardener" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="gh16-straw" x2=".4" y2="1"><stop stop-color="#ffffbf"/><stop offset=".54" stop-color="#ffdb6c"/><stop offset="1" stop-color="#e18c2d"/></linearGradient>
+  <g id="gh16-daisy">
+   <path d="M0-4V4M-4 0H4M-3-3L3 3M3-3L-3 3" stroke="#9e3259" stroke-width="7.5"/>
+   <path d="M0-4V4M-4 0H4M-3-3L3 3M3-3L-3 3" stroke="#ff7397" stroke-width="5"/>
+   <circle r="3" fill="#ffef65"/>
+  </g>
+ </defs>
+ <ellipse cx="60" cy="112" rx="46" ry="5.6" fill="#006449" opacity=".23"/>
+ <use href="#tale-hedgehog" transform="translate(9 17) scale(.85)"/>
+ <g transform="rotate(-11 52 34)" stroke="#863933" stroke-width="2.8">
+  <path d="M7 39Q10 30 55 30Q96 29 101 38Q104 49 52 48Q3 47 7 39" fill="url(#gh16-straw)"/>
+  <path d="M26 35Q27 8 41 6Q52 4 66 6Q81 7 83 35Q57 42 26 35" fill="url(#gh16-straw)"/>
+  <path d="M35 17Q39 9 52 10M57 10H60M15 38L21 36" fill="none" stroke="#ffffd5" stroke-width="3.8"/>
+  <path d="M34 23L37 19M43 22L46 18M52 22L55 18M61 22L64 18M70 21L72 18M26 40L28 42M34 41L36 43M43 42L45 44M52 42L54 44M61 42L63 44M70 41L72 43M79 40L81 42" stroke="#cb7424" stroke-width="2"/>
+  <path d="M26 25Q55 30 82 24L84 34Q57 41 25 35Z" fill="#0acaac" stroke="#076778" stroke-width="2.1"/>
+  <path d="M31 28L44 30" stroke="#a1fff1" stroke-width="2.1"/>
+  <path d="M78 32Q84 16 96 18Q94 29 78 32" fill="#8add45" stroke="#187950" stroke-width="2.2"/>
+  <use href="#gh16-daisy" transform="translate(76 29) scale(1.35)" stroke="none"/>
+ </g>
+</g>
+<g id="v-greenhouse" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="gh16-glaze" x2=".25" y2="1"><stop stop-color="#e5ffff"/><stop offset=".3" stop-color="#59ffe9"/><stop offset=".71" stop-color="#2ab9e2"/><stop offset="1" stop-color="#126e9e"/></linearGradient>
+  <linearGradient id="gh16-pane" x2=".25" y2="1"><stop stop-color="#4fa5ca"/><stop offset=".29" stop-color="#a8fff0"/><stop offset="1" stop-color="#31d4b8"/></linearGradient>
+  <g id="gh16-fern" stroke="#0a8067" stroke-width="2.3">
+   <path d="M0 0Q-3-16 1-28" fill="none"/>
+   <path d="M1-25Q-8-35 2-43Q12-35 1-25M0-18Q-12-17-11-31Q1-29 0-18M0-15Q0-26 13-27Q11-13 0-15M0-6Q-12-4-13-16Q-2-17 0-6M0-2Q1-14 12-13Q11-1 0-2" fill="url(#gh16-leaf)"/>
+  </g>
+ </defs>
+ <ellipse cx="60" cy="111" rx="58" ry="6" fill="#006449" opacity=".23"/>
+ <g stroke="#225376" stroke-width="3">
+  <rect x="12" y="44" width="96" height="59" rx="5" fill="url(#gh16-pane)"/>
+  <path d="M10 48Q10 16 59 10Q110 16 110 48Z" fill="url(#gh16-glaze)"/>
+ </g>
+ <use href="#gh16-fern" transform="translate(29 97) scale(.96)"/>
+ <use href="#gh16-fern" transform="translate(92 96) scale(-.95 .9)"/>
+ <use href="#gh16-daisy" transform="translate(34 65) scale(.75)"/>
+ <use href="#gh16-daisy" transform="translate(86 79) scale(.7)"/>
+ <path d="M14 79L28 53H39L16 94H14M88 96L107 64V78L96 96M78 59L81 53H93L78 80" fill="#fff" opacity=".35"/>
+ <path d="M18 45Q20 29 34 24M34 44Q36 25 50 18M72 22Q82 30 83 42M18 56V64M103 57V60" stroke="white" opacity=".92" stroke-width="3.7" fill="none"/>
+ <path d="M29 47Q28 23 58 11M91 48Q91 22 62 11M60 12V47M13 74H108" fill="none" stroke="#14638a" stroke-width="3"/>
+ <path d="M29 46Q28 24 56 12M92 46Q91 24 64 12M59 12V46M15 75H106" fill="none" stroke="#fffabc" stroke-width="1.8"/>
+ <g fill="url(#gh16-straw)" stroke="#833e31" stroke-width="2.8">
+  <rect x="10" y="48" width="6" height="55" rx="2"/>
+  <rect x="104" y="48" width="6" height="55" rx="2"/>
+  <rect x="5" y="44" width="110" height="9" rx="3.7"/>
+  <circle cx="60" cy="8" r="5"/>
+  <rect x="7" y="95" width="106" height="11" rx="3"/>
+  <path d="M39 102V61Q39 40 60 40Q81 40 81 61V102Z"/>
+ </g>
+ <path d="M11 47H32M89 47H108" stroke="#fffacd" stroke-width="2.6"/>
+ <path d="M46 102V62A14 14 0 0 1 74 62V102Z" stroke="#743b38" stroke-width="2.5" fill="url(#gh16-glaze)"/>
+ <path d="M50 68L62 51Q68 52 69 55L50 81M52 90L71 62V70L59 90" fill="white" opacity=".65"/>
+ <path d="M60 49V86M47 64H73M47 85H73" stroke="#096c7e" stroke-width="2.7"/>
+ <path d="M49 89H71V99H49" fill="#007f98"/>
+ <circle cx="69" cy="77" r="3.2" fill="#ffd74a" stroke="#894329" stroke-width="2"/>
+ <rect x="35" y="102" width="50" height="8" rx="3" fill="#fdba87" stroke="#7f4232" stroke-width="2.7"/>
+ <path d="M41 105H80" stroke="#fff5c2" stroke-width="2"/>
+ <g transform="translate(60 40)">
+  <circle r="12" fill="#ffce47" stroke="#873630" stroke-width="2.5"/>
+  <circle r="9" fill="#fffae5"/>
+  <path d="M-3 6Q-7-6 6-7Q8 5-3 6" stroke="#157354" stroke-width="1.8" fill="#65d642"/>
+ </g>
+ <path d="M16 97Q1 97 2 82Q14 81 16 93Q16 79 31 80Q31 95 16 97M99 100Q78 96 85 81Q99 82 99 100Q100 78 114 83Q117 97 99 100" fill="url(#gh16-leaf)" stroke="#02744b" stroke-width="2.2"/>
+ <g stroke="#843133" stroke-width="2.4">
+  <path d="M5 97H29L26 111H9Z" fill="#ff8758"/>
+  <rect x="3" y="91" width="28" height="8" rx="3" fill="#ffbf77"/>
+ </g>
+ <path d="M9 94H17M12 102L13 106" stroke="#ffe8b7" stroke-width="2.7"/>
+ <use href="#gh16-daisy" transform="translate(15 83) scale(1.23)"/>
+ <path d="M86 109C81 104 83 94 93 95Q96 84 106 91Q115 89 114 99Q123 110 107 112H94Q89 112 86 109" stroke="#177057" stroke-width="2.5" fill="url(#gh16-leaf)"/>
+ <use href="#gh16-daisy" transform="translate(103 99) scale(1.05)"/>
+ <circle cx="93" cy="104" r="2.9" fill="#ffff77"/>
+</g>
+
 <g id="post-heart">
  <path d="M18 32C15 30 2 21 2 12C2 2 14 1 18 9C22 1 34 2 34 12C34 21 21 30 18 32Z" fill="currentColor"/>
  <path d="M7 12Q8 7 12 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -8639,6 +9303,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    </div>
    <div class="links-end">
     <button id="summary-album" type="button"><span id="award-picture"></span><span id="award-text">Mon carnet</span></button>
+    <button id="summary-patch" type="button" aria-label="Cinq gouttes gagnées. Aller au potager"><span>+5<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-drop"/></svg></span>Potager</button>
     <button id="summary-village" type="button"><svg aria-hidden="true" viewBox="0 0 308 218"><use href="#vh-town"/></svg><span id="summary-village-name">Village</span></button>
    </div>
    <div class="end-actions">
@@ -8983,6 +9648,70 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="finish" id="box-done" hidden><button type="button" id="box-next" class="action go"><span id="box-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button></div>
  </section>
 
+ <!-- Potager et paniers. Chaque bouton est utilisable aussi au clavier. -->
+ <section id="patch" class="board veg" aria-labelledby="patch-title" hidden>
+  <div class="topline">
+   <button id="patch-back" type="button" class="tool round" aria-label="Retour au village"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+   <h2 tabindex="-1" id="patch-title">Le potager</h2>
+   <button id="patch-prizes" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#vh-chest"/></svg><span id="patch-progress"></span></button>
+  </div>
+  <div class="patch-layout">
+   <div id="patch-field" role="group" aria-label="Mes six parcelles">
+    <svg aria-hidden="true" viewBox="0 0 1200 660" preserveAspectRatio="none"><use href="#patch-valley"/></svg>
+    <div id="patch-beds"><button id="patch-bed-0" type="button"></button><button id="patch-bed-1" type="button"></button><button id="patch-bed-2" type="button"></button><button id="patch-bed-3" type="button"></button><button id="patch-bed-4" type="button"></button><button id="patch-bed-5" type="button"></button></div>
+   </div>
+   <div id="patch-controls">
+    <div class="veg-picks" id="patch-seeds" role="group" aria-label="Choisir quoi planter. Les nombres indiquent les récoltes en réserve."><button id="patch-seed-0" type="button"></button><button id="patch-seed-1" type="button"></button><button id="patch-seed-2" type="button"></button></div>
+    <button id="patch-water" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-can"/></svg><span id="patch-water-label">Arroser</span><span id="patch-level"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-drop"/></svg><span id="patch-units"></span></span></button>
+   </div>
+   <div id="patch-ticket">
+    <div class="veg-friend" id="patch-friend"></div>
+    <div class="veg-want" id="patch-want"></div>
+    <button id="patch-orders" type="button" class="action go"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-basket"/></svg>Panier</button>
+   </div>
+  </div>
+  <div class="veg-hint" id="patch-tip" role="status"></div>
+  <span class="veg-local" id="patch-local" hidden>Potager gardé pour cette partie seulement.</span>
+ </section>
+ <section id="delivery" class="board veg" aria-labelledby="delivery-title" hidden>
+  <div class="topline">
+   <button id="delivery-back" type="button" class="tool round" aria-label="Retour au potager"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+   <h2 tabindex="-1" id="delivery-title">Mon panier</h2>
+   <div class="veg-spot"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-basket"/></svg></div>
+  </div>
+  <div id="delivery-game">
+   <div id="delivery-row">
+    <div class="veg-friend" id="delivery-friend"></div>
+    <div class="veg-want" id="delivery-want"></div>
+   </div>
+   <div id="delivery-crate" role="group" aria-label="Mon panier. Touche un aliment pour le retirer."><button id="delivery-slot-0" type="button"></button><button id="delivery-slot-1" type="button"></button><button id="delivery-slot-2" type="button"></button><button id="delivery-slot-3" type="button"></button><button id="delivery-slot-4" type="button"></button><button id="delivery-slot-5" type="button"></button><button id="delivery-slot-6" type="button"></button><button id="delivery-slot-7" type="button"></button><button id="delivery-slot-8" type="button"></button><button id="delivery-slot-9" type="button"></button></div>
+   <div class="veg-hint" id="delivery-tip" role="status"></div>
+   <div id="delivery-picks" class="veg-picks" role="group" aria-label="Ajouter au panier"><button id="delivery-add-0" type="button"></button><button id="delivery-add-1" type="button"></button><button id="delivery-add-2" type="button"></button></div>
+   <div id="delivery-answers" class="veg-picks" role="group" aria-label="Combien en tout ?" hidden><button id="delivery-answer-0" type="button"></button><button id="delivery-answer-1" type="button"></button><button id="delivery-answer-2" type="button"></button></div>
+   <button id="delivery-grow" class="action soft" type="button" hidden><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-sign"/></svg>Au potager</button>
+  </div>
+  <div id="delivery-done" hidden>
+   <div id="delivery-picture"></div>
+   <h3 id="delivery-thanks" tabindex="-1"></h3>
+   <div class="veg-win" aria-label="Une étoile et une goutte gagnées">+1 <svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg> +1 <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-drop"/></svg></div>
+   <div class="veg-links">
+    <button id="delivery-return" class="action soft" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-sign"/></svg>Potager</button>
+    <button id="delivery-next" class="action go" type="button"></button>
+   </div>
+  </div>
+  <span class="veg-local" id="delivery-local" hidden>Panier gardé pour cette partie seulement.</span>
+ </section>
+ <section id="patchGifts" class="board veg" aria-labelledby="patchGifts-title" hidden>
+  <div class="topline">
+   <button id="patchGifts-back" type="button" class="tool round" aria-label="Retour au potager"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+   <h2 tabindex="-1" id="patchGifts-title">Mes cadeaux</h2>
+   <div class="veg-spot"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#vh-chest"/></svg></div>
+  </div>
+  <div id="patch-sent"></div>
+  <div id="patch-rewards"></div>
+  <button id="patch-box" class="action go" type="button"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#vh-chest"/></svg>Mon coffre</button>
+ </section>
+
  <!-- Le village partage le même porte-étoiles avec les exercices. -->
  <section id="village" aria-labelledby="village-title" hidden>
   <div id="v-world">
@@ -9161,6 +9890,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <path d="M0-5Q-1-20-10-23M0-7Q4-20 11-23" stroke="#624e75" stroke-linecap="round" fill="none" stroke-width="3"/><ellipse rx="5" ry="14" fill="#624e75"/>
  </g></svg>
    <h2 tabindex="-1" id="village-title">Mon village</h2>
+   <button id="v-patch" type="button" aria-label="Le potager de Plume"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-sign"/></svg><span>Potager</span></button>
    <button id="v-plume" type="button" aria-label="Nourrir Plume">
     <span id="v-hearts" class="v-hearts"><svg aria-hidden="true" viewBox="0 0 50 50"><use href="#vh-heart"/></svg><svg aria-hidden="true" viewBox="0 0 50 50"><use href="#vh-heart"/></svg><svg aria-hidden="true" viewBox="0 0 50 50"><use href="#vh-heart"/></svg></span>
     <svg viewBox="0 0 400 365" aria-hidden="true">
@@ -9210,6 +9940,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="v-tree-stories" class="action go" type="button" aria-label="Les histoires de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#tale-book"/></svg>Histoires</button>
     <button id="v-post-open" class="action go" type="button" aria-label="Jouer à la poste de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#post-envelope"/></svg>Poste</button>
     <button id="v-mos-open" class="action go" type="button" aria-label="Ouvrir les mosaïques de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-paint"/></svg>Atelier</button>
+    <button class="action go" type="button" id="v-grow" hidden><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-sign"/></svg>Potager</button>
     <button id="v-store" class="action soft" type="button" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#vh-chest"/></svg>Ranger</button>
     <button id="v-confirm" class="action go" type="button" hidden>Poser</button>
    </div>
@@ -9247,8 +9978,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Les phrases destinées à l’oral sont indépendantes des libellés visuels.
   const screens = {
+    patch:{title:'patch-title',say:''},
+    delivery:{title:'delivery-title',say:''},
+    patchGifts:{title:'patchGifts-title',say:''},
     album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
-    village: { title:'village-title',say:'Bienvenue dans mon village ! Touche une image en bas, ou déplace les objets du jardin.' },
+    village: { title:'village-title',say:'Bienvenue dans mon village ! Touche le potager pour faire pousser des fraises, ou choisis une image en bas.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
     choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Il y a aussi le marché, les histoires et les mosaïques !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
@@ -9297,7 +10031,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     balloons:['Ballons',0,'gift'],rainbow:['Arc-en-ciel',0,'gift'],library:['Boîte à livres',0,'gift'],market:['Étal du marché',0,'gift'],
     pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
     station:['Gare',0,'gift'],carousel:['Manège',0,'gift'],treehouse:['Cabane',0,'gift'],
-    postoffice:['La poste',0,'gift'],atelier:['Atelier',0,'gift']
+    postoffice:['La poste',0,'gift'],atelier:['Atelier',0,'gift'],
+    windflower:['Tournesol',0,'gift'],gardener:['Hérisson',0,'gift'],greenhouse:['Serre',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -9646,7 +10381,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id('review-line').textContent='Touche une étoile pour revoir.';
     const reward=prize?giftAudio(prize):
       session.newSticker?'Tu gagnes une image pour ton carnet. Voici '+stampName+' !':'Touche une étoile pour revoir ta réponse.';
-    return roundOver()+' '+reward;
+    return roundOver()+' Tu gagnes aussi cinq gouttes pour le potager. '+reward;
   }
 
   // Catalogue commun aux problèmes et à l'atelier. Une carte ne contient
@@ -9702,11 +10437,48 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return {level:raw?.level===2?2:1, draft:valid(raw?.draft)?raw.draft:blankMosaic, saved,frame};
   }
 
+  // Le potager progresse au rythme des réponses, sans horloge ni perte de récolte.
+  const patchCrops=['carrot','berry','tomato'];
+  const patchPrizes=[['windflower',1],['gardener',3],['greenhouse',5]];
+  const patchFriends=[['plume','Plume'],['v-rabbit','Lapin'],['v-fox','Renard'],['read-panda','Panda'],['tale-hedgehog','Hérisson']];
+  function patchRequest(sent){
+    // L'indice est le seul état d'une demande. Revenir au panier conserve son contenu.
+    const first=[[0,2,0],[2,0,1],[0,2,2],[3,2,0],[2,0,4]];
+    if(sent<first.length)return {friend:sent,need:first[sent].slice()};
+    const i=sent-first.length,need=[0,0,0];
+    const total=[5,7,6,8,4,9,10,6,7,8][i%10];
+    const left=Math.max(1,total-5),right=Math.min(total-1,5);
+    const a=left+(Math.floor(i/3)+i)%(right-left+1);
+    need[i%3]=a;
+    need[(i+1+Math.floor(i/3)%2)%3]=total-a;
+    return {friend:i%patchFriends.length,need};
+  }
+  function loadPatch(data){
+    const fresh={water:2,beds:[{crop:1,stage:2},{crop:0,stage:2},{crop:2,stage:1},null,{crop:0,stage:0},null],stock:[0,0,0],packed:[],sent:0};
+    if(!data||typeof data!=='object')return fresh;
+    const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=999999999;
+    const small=n=>Number.isInteger(n)&&n>=0&&n<=2;
+    if(valid(data.sent))fresh.sent=data.sent;
+    if(valid(data.water))fresh.water=data.water;
+    if(Array.isArray(data.beds)&&data.beds.length===6){
+      fresh.beds=data.beds.map(b=>b&&small(b.crop)&&small(b.stage)?{crop:b.crop,stage:b.stage}:null);
+    }
+    const {need}=patchRequest(fresh.sent);
+    if(Array.isArray(data.stock))fresh.stock=fresh.stock.map((_,i)=>valid(data.stock[i])?data.stock[i]:0);
+    // Les produits du panier sont réservés dans le stock jusqu'à la bonne réponse.
+    if(Array.isArray(data.packed))for(const crop of data.packed.slice(0,10)){
+      if(small(crop)&&need[crop]>0&&fresh.stock[crop]>=1+fresh.packed.filter(n=>n===crop).length){
+        fresh.packed.push(crop);need[crop]--;
+      }
+    }
+    return fresh;
+  }
+
   let temporary=false;
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), patch:loadPatch(), countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -9720,15 +10492,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if([10,20].includes(data.storyLimit))defaults.storyLimit=data.storyLimit;
       defaults.mail=readMail(data.mail);
       defaults.mosaics=loadMosaics(data.mosaics);
+      defaults.patch=loadPatch(data.patch);
       // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
       // déjà remportés si le coffre était incomplet, sans toucher au solde.
       const {slots,box}=defaults.village;
-      for(const {gift,keys} of [albums.train,albums.clock,albums.stories,albums.post,albums.mosaic]){
+      const gardenGifts=patchPrizes.map(([gift,goal])=>({gift,won:defaults.patch.sent>=goal}));
+      for(const {gift,keys,won} of [albums.train,albums.clock,albums.stories,albums.post,albums.mosaic,...gardenGifts]){
         const index=slots.indexOf(gift);
         if(index!==-1){
           delete box[gift];
           for(let i=index+1;i<slots.length;i++)if(slots[i]===gift)slots[i]=null;
-        }else if(box[gift]||keys.every(k=>defaults.album[k]===5))box[gift]=1;
+        }else if(box[gift]||won||keys?.every(k=>defaults.album[k]===5))box[gift]=1;
       }
       if (Number.isSafeInteger(data.stars) && data.stars >= 0) defaults.stars = data.stars;
       if (typeof data.sound === 'boolean') defaults.sound = data.sound;
@@ -9819,7 +10593,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt','patch','delivery','patchGifts'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -14475,6 +15249,271 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const mosaic=createMosaics();
 
 
+  function createPatch(){
+    const prefs=state.preferences,p=prefs.patch;
+    const crops=['carotte','fraise','tomate'];
+    const pic=(name,box='120 120')=>'<svg aria-hidden="true" viewBox="0 0 '+box+'"><use href="#'+name+'"/></svg>';
+    const fruit=i=>pic('crop-'+patchCrops[i]);
+    const qty=(n,i)=>(n===1?'une':n)+' '+crops[i]+(n>1?'s':'');
+    const plus=n=>n>999?'999+':String(n);
+    const plural=n=>n+(n>1?' paniers':' panier');
+    const pickText=rotation(['Belle récolte !','Dans la réserve !','Bravo, tu as la main verte !','Miam !']);
+    const plantText=rotation(['C’est planté !','Une jolie pousse !','Une graine de plus !']);
+    const thanks=rotation(['Merci pour le panier !','Quel régal !','Bravo pour ta livraison !','Tout est là, merci !']);
+    let seed=1,answers=[],hint=false,finished=false,watering=false,waterTimer,answerTimer,unlockAnswer=false;
+    const request=()=>patchRequest(p.sent);
+    const count=i=>p.packed.filter(n=>n===i).length;
+    const short=()=>request().need.findIndex((n,i)=>n>p.stock[i]);
+    const ready=()=>request().need.every((n,i)=>count(i)===n);
+    const missing=()=>request().need.findIndex((n,i)=>n>count(i));
+    const needed=()=>request().need.map((n,i)=>n?qty(n,i):'').filter(Boolean).join(' et ');
+    const guest=()=>patchFriends[request().friend];
+    const label=(el,text)=>el.setAttribute('aria-label',text);
+    function on(page,k,fn){
+      id(k).addEventListener('click',()=>{if(state.page===page)fn();});
+    }
+    function save(){
+      savePreferences();
+      id(state.page+'-local').hidden=!temporary;
+    }
+    function say(text){
+      spoken=text;narrator.read(text);
+    }
+    function earn(){
+      prefs.stars++;
+      p.water=Math.min(999999999,p.water+1);
+    }
+    function ticket(page){
+      const [art,name]=guest();
+      id(page+'-friend').innerHTML=pic(art,art==='plume'?'400 274':'120 120')+'<span>'+name+'</span>';
+      const want=id(page+'-want');
+      const amounts=page==='patch'?p.stock:crops.map((_,i)=>count(i));
+      want.innerHTML=request().need.map((n,i)=>n?
+        '<span class="'+(amounts[i]>=n?'veg-check':'')+'">'+n+fruit(i)+'</span>':'').join('');
+      want.setAttribute('role','img');
+      label(want,name+' demande '+needed()+'.');
+    }
+    function picks(page){
+      crops.forEach((name,i)=>{
+        const n=p.stock[i]-count(i),field=page==='patch';
+        const el=id((field?'patch-seed-':'delivery-add-')+i);
+        el.innerHTML=fruit(i)+'<span class="'+(n>99?'veg-many':'')+'">'+plus(n)+'</span>';
+        if(field)el.setAttribute('aria-pressed',String(seed===i));
+        label(el,(field?'Planter des '+name+'s':'Ajouter une '+name)+'. En réserve, '+qty(n,i)+'.');
+        el.classList.toggle('veg-short',!field&&n===0);
+      });
+    }
+    // Une parcelle est un bouton stable, y compris au moment d'une récolte.
+    function drawBed(i,effect=''){
+      const b=p.beds[i],el=id('patch-bed-'+i);
+      const art=!b?'':b.stage===2?'grow-'+patchCrops[b.crop]:b.stage?'patch-young':'patch-sprout';
+      const plant=b?'<use class="veg-plant" href="#'+art+'" x="60" y="12"/>':'';
+      const tag=b&&b.stage<2?'<g transform="translate(158 88)"><circle cx="23" cy="23" r="23" fill="white"/><use href="#crop-'+patchCrops[b.crop]+'" transform="translate(2 2) scale(.35)"/></g>':'';
+      const empty=b?'':'<circle cx="120" cy="113" r="31" fill="#ffefc7"/><path d="M104 113h32m-16-16v32" stroke="#99603b" stroke-width="11" stroke-linecap="round"/>';
+      const rain=effect==='rain'?[75,118,160].map((x,j)=>'<use class="veg-rain" style="animation-delay:'+j*.07+'s" href="#patch-drop" transform="translate('+x+' 10) scale(.25)"/>').join(''):'';
+      el.innerHTML='<svg aria-hidden="true" viewBox="0 0 240 180"><use href="#patch-earth" y="60"/>'+plant+tag+empty+rain+'</svg>'+
+        (effect==='pick'?'<span class="veg-pop" aria-hidden="true">+2</span>':'');
+      el.className=(effect?'veg-change ':'')+(b?.stage===2?'veg-ripe':'');
+      const info=!b?'Planter des '+crops[seed]+'s':b.stage===2?'Récolter '+qty(2,b.crop):
+        crops[b.crop]+', encore '+(2-b.stage)+(b.stage?' arrosage':' arrosages');
+      label(el,'Parcelle '+(i+1)+'. '+info+'.');
+    }
+    function guide(){
+      const i=short();
+      if(i<0)return ['Panier à préparer !','Touche le panier de '+guest()[1]+' pour préparer sa commande.'];
+      if(p.beds.some(b=>b?.crop===i&&b.stage===2))return ['Cueille les '+crops[i]+'s !','Touche les '+crops[i]+'s bien mûres pour les récolter.'];
+      // Profiter de l'arrosage collectif quand plusieurs plants sont nécessaires.
+      if(p.beds.includes(null)){
+        const j=request().need.findIndex((n,k)=>p.stock[k]+2*p.beds.filter(b=>b?.crop===k).length<n);
+        if(j>=0)return ['Plante des '+crops[j]+'s !','Choisis les '+crops[j]+'s en bas, puis touche un plus pour les planter.'];
+      }
+      if(p.beds.every(b=>b?.stage===2))return ['Touche un plant mûr !','Récolte un plant pour faire de la place.'];
+      return p.water?['Arrose les pousses !','Touche l’arrosoir. Une seule goutte fait grandir toutes les pousses.']:
+        ['Joue pour gagner de l’eau !','Appuie sur Jouer. Chaque bonne réponse te donne une goutte.'];
+    }
+    function field(){
+      picks('patch');ticket('patch');
+      id('patch-units').textContent=plus(p.water);
+      id('patch-units').classList.toggle('veg-many',p.water>99);
+      id('patch-water-label').textContent=p.water?'Arroser':'Jouer';
+      label(id('patch-water'),p.water?'Arroser toutes les pousses. '+p.water+(p.water>1?' gouttes.':' goutte.'):'Jouer pour gagner de l’eau.');
+      const n=patchPrizes.filter(([,goal])=>p.sent>=goal).length;
+      id('patch-progress').textContent=n+'/3';
+      label(id('patch-prizes'),'Mes cadeaux du potager. '+n+' sur 3.');
+      label(id('patch-orders'),'Panier de '+guest()[1]+'. '+needed()+'.');
+      id('patch-orders').classList.toggle('veg-go',short()<0);
+      id('patch-local').hidden=!temporary;
+    }
+    function tip(visual,audio){
+      const [hint,help]=guide();
+      id('patch-tip').textContent=visual||hint;
+      say(audio||help);
+    }
+    function enter(){
+      seed=short()<0?1:short();
+      p.beds.forEach((_,i)=>drawBed(i));field();
+      const [hint,help]=guide();
+      id('patch-tip').textContent=hint;
+      return 'Au potager, '+guest()[1]+' veut '+needed()+'. '+help;
+    }
+    function bed(i){
+      const b=p.beds[i];
+      if(b&&b.stage<2){
+        if(!p.water){tip('Joue pour gagner de l’eau !','Chaque réponse réussie donne une goutte. Appuie sur Jouer.');return;}
+        tip('Encore '+(b.stage?'1 arrosage':'2 arrosages')+' !','Appuie sur l’arrosoir pour faire grandir tes plantes.');return;
+      }
+      if(b){
+        p.stock[b.crop]=Math.min(999999999,p.stock[b.crop]+2);p.beds[i]=null;
+      }else p.beds[i]={crop:seed,stage:0};
+      drawBed(i,b?'pick':'plant');save();field();
+      if(b)tip(guide()[0],pickText()+' '+qty(2,b.crop)+'. '+guide()[1]);
+      else tip('',plantText()+' '+guide()[1]);
+    }
+    function water(){
+      if(watering)return;
+      if(!p.water){show('choose');return;}
+      if(!p.beds.some(b=>b&&b.stage<2)){
+        if(p.beds.includes(null))tip('Plante une graine !','Touche un plus pour planter avant d’arroser.');
+        else tip();
+        return;
+      }
+      watering=true;p.water--;
+      p.beds.forEach((b,i)=>{if(b&&b.stage<2){b.stage++;drawBed(i,'rain');}});
+      save();field();tip('','Ça pousse ! '+guide()[1]);
+      waterTimer=setTimeout(()=>{watering=false;},540);
+    }
+    on('patch','patch-water',water);
+    p.beds.forEach((_,i)=>on('patch','patch-bed-'+i,()=>bed(i)));
+    crops.forEach((name,i)=>on('patch','patch-seed-'+i,()=>{
+      seed=i;picks('patch');p.beds.forEach((b,j)=>{if(!b)drawBed(j);});
+      if(p.beds.includes(null))tip('Touche un + pour planter !','Des '+name+'s ! Touche un plus pour les planter.');
+      else tip('Toutes les places sont prises.','Il n’y a plus de place. '+guide()[1]);
+    }));
+
+    // Les dix cases permettent de recompter sans déduire les produits deux fois.
+    function prompt(){
+      if(ready())return ['Combien en tout ?','Tout est prêt. Combien y a-t-il de fruits et de légumes en tout ?'];
+      const i=short();
+      if(i>=0){
+        const n=request().need[i]-p.stock[i];
+        return ['À cueillir · '+qty(n,i),'Il te manque '+qty(n,i)+'. Retourne au potager pour la récolte.'];
+      }
+      return ['Remplis le panier !',guest()[1]+' veut '+needed()+'. Touche les aliments pour les ajouter au panier.'];
+    }
+    function crate(){
+      const full=ready();
+      ticket('delivery');picks('delivery');
+      for(let j=0;j<10;j++){
+        const el=id('delivery-slot-'+j),i=p.packed[j];
+        el.disabled=i===undefined;
+        label(el,'Case '+(j+1)+(el.disabled?', vide':', retirer une '+crops[i]));
+        el.innerHTML=el.disabled?'':fruit(i)+(hint?'<span>'+(j+1)+'</span>':'');
+      }
+      id('delivery-picks').hidden=full;
+      id('delivery-answers').hidden=!full;
+      id('delivery-grow').hidden=short()<0;
+      id('delivery-local').hidden=!temporary;
+      id('delivery-tip').textContent=prompt()[0];
+      if(!full){answers=[];return;}
+      if(answers.length)return;
+      const n=p.packed.length;
+      const start=Math.min(8,Math.max(1,n-1));
+      answers=shuffle([start,start+1,start+2],Math.random);
+      answers.forEach((v,j)=>{
+        const el=id('delivery-answer-'+j);el.textContent=String(v);el.className='';
+      });
+      // Ne pas transformer le deuxième contact d'un double appui en réponse.
+      unlockAnswer=false;clearTimeout(answerTimer);
+      answerTimer=setTimeout(()=>{unlockAnswer=true;},280);
+    }
+    function order(){
+      finished=false;hint=false;answers=[];
+      id('delivery-game').hidden=false;id('delivery-done').hidden=true;
+      crate();
+      return prompt()[1];
+    }
+    function pack(i){
+      if(finished||ready())return;
+      const n=request().need[i];
+      if(count(i)>=n){
+        const j=missing();
+        id('delivery-tip').textContent='Encore '+qty(request().need[j]-count(j),j)+' !';
+        say((n?'Il y en a assez. ':'Regarde la demande. ')+'Il faut encore '+qty(request().need[j]-count(j),j)+'.');
+        return;
+      }
+      if(count(i)>=p.stock[i]){
+        id('delivery-tip').textContent='Cueille des '+crops[i]+'s !';
+        say('Il faut récolter des '+crops[i]+'s. Touche Au potager.');return;
+      }
+      p.packed.push(i);save();crate();
+      if(ready()){
+        id('delivery-answer-0').focus({preventScroll:true});say(prompt()[1]);
+      }else say(qty(count(i),i)+'. '+(short()<0?'':prompt()[1]));
+    }
+    function undo(j){
+      if(finished||j>=p.packed.length)return;
+      const [i]=p.packed.splice(j,1);hint=false;
+      save();crate();id('delivery-add-'+i).focus({preventScroll:true});
+      say('Une '+crops[i]+' de retour dans la réserve. '+prompt()[1]);
+    }
+    function answer(j){
+      if(finished||!unlockAnswer||!ready())return;
+      if(answers[j]!==p.packed.length){
+        hint=true;crate();
+        id('delivery-answer-'+j).classList.add('veg-retry');
+        id('delivery-tip').textContent='Recompte les cases remplies !';
+        say('Essaie encore. Compte les aliments du panier, un par un.');return;
+      }
+      finished=true;
+      const [art,name]=guest(),n=p.packed.length;
+      p.packed.forEach(i=>p.stock[i]--);p.packed=[];
+      p.sent=Math.min(999999999,p.sent+1);earn();
+      const gift=patchPrizes.find(([,goal])=>goal===p.sent)?.[0];
+      if(gift&&!prefs.village.slots.includes(gift))prefs.village.box[gift]=1;
+      save();renderHeader();celebrate();
+      id('delivery-game').hidden=true;id('delivery-done').hidden=false;
+      id('delivery-picture').innerHTML=gift?pic('v-'+gift):pic(art,art==='plume'?'400 274':'120 120');
+      const line=gift?collection[gift][0]+' dans le coffre !':name+' te remercie !';
+      id('delivery-thanks').textContent=line;
+      id('delivery-thanks').focus({preventScroll:true});
+      id('delivery-next').innerHTML=gift?pic('vh-chest')+'Coffre':pic('patch-basket')+'Suivant';
+      say('Oui, '+n+' en tout ! '+thanks()+' '+(gift?line:'Tu gagnes une étoile et une goutte.'));
+    }
+    function prizes(){
+      const next=patchPrizes.find(([,goal])=>p.sent<goal);
+      id('patch-sent').innerHTML=pic('patch-basket')+'<span>'+plural(p.sent)+(p.sent>1?' livrés':' livré')+'</span>';
+      id('patch-rewards').innerHTML=patchPrizes.map(([key,goal])=>{
+        const won=p.sent>=goal;
+        return '<div class="'+(won?'veg-got':'')+'">'+pic('v-'+key)+'<span>'+collection[key][0]+'</span><span>'+
+          (won?'✓ Gagné !':plural(goal))+'</span></div>';
+      }).join('');
+      return next?'Chaque panier livré compte. Pour gagner le prochain cadeau, prépare encore '+(next[1]-p.sent===1?'un panier':plural(next[1]-p.sent))+'.':
+        'Tu as gagné les trois cadeaux ! Chaque nouveau panier te rapporte une étoile et une goutte.';
+    }
+    function openBox(){show('village');id('v-box').click();}
+    on('patch','patch-orders',()=>show('delivery'));
+    on('patch','patch-prizes',()=>show('patchGifts'));
+    on('patch','patch-back',()=>show('village'));
+    on('patchGifts','patchGifts-back',()=>show('patch'));
+    on('patchGifts','patch-box',openBox);
+    crops.forEach((_,i)=>{
+      on('delivery','delivery-add-'+i,()=>pack(i));
+      on('delivery','delivery-answer-'+i,()=>answer(i));
+    });
+    for(let i=0;i<10;i++)on('delivery','delivery-slot-'+i,()=>undo(i));
+    for(const k of ['back','return','grow'])on('delivery','delivery-'+k,()=>show('patch'));
+    on('delivery','delivery-next',()=>{
+      if(!finished)return;
+      if(patchPrizes.some(([,goal])=>goal===p.sent))openBox();
+      else show('delivery');
+    });
+    function leave(){
+      clearTimeout(waterTimer);clearTimeout(answerTimer);watering=false;unlockAnswer=false;
+    }
+    return {enter,order,prizes,earn,leave};
+  }
+  const patch=createPatch();
+
   function createVillage(){
     const prefs=state.preferences, garden=prefs.village;
     const world=id('v-world'),overlay=id('v-overlay'),dock=id('v-dock');
@@ -14578,8 +15617,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('v-post-open').hidden=!office;
       const atelier=moving&&edit.key==='atelier';
       id('v-mos-open').hidden=!atelier;
-      id('v-choice').hidden=station||cabin||office||atelier;
-      id('v-edit').classList.toggle('at-station',station||cabin||office||atelier);
+      const greenhouse=moving&&edit.key==='greenhouse';
+      id('v-grow').hidden=!greenhouse;
+      id('v-choice').hidden=station||cabin||office||atelier||greenhouse;
+      id('v-edit').classList.toggle('at-station',station||cabin||office||atelier||greenhouse);
       id('v-confirm').hidden=!preview;
       id('v-confirm').disabled=!preview || edit.target===null;
       if(edit){
@@ -14616,6 +15657,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(!edit)return;
       const text=edit.type==='move'?
         (edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':
+         edit.key==='greenhouse'?'Déplace la serre ou ouvre le potager.':
          edit.key==='atelier'?'Déplace l’atelier ou dessine une mosaïque.':
          edit.key==='postoffice'?'Déplace la poste ou crée une carte.':
          edit.key==='treehouse'?'Déplace la cabane ou écoute une histoire.':'Touche une autre place.'):
@@ -15022,6 +16064,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
+    if(state.page==='patch'||state.page==='delivery')patch.leave();
     if(state.page==='village')village.leave();
     if(state.page==='mosaic')mosaic.leave();
     if(state.page==='post'||state.page==='postFree')post.unmark();
@@ -15059,7 +16102,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(next!=='summary')session=null;
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
-      if(next==='mosaic')spoken=mosaic.studio();
+      if(next==='patch')spoken=patch.enter();
+      else if(next==='delivery')spoken=patch.order();
+      else if(next==='patchGifts')spoken=patch.prizes();
+      else if(next==='mosaic')spoken=mosaic.studio();
       else if(next==='mosaicArt')spoken=mosaic.gallery();
       else if(next==='postFree')spoken=post.studio();
       else if(next==='postBook')spoken=post.library();
@@ -15171,7 +16217,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     // Le verrou précède le son, la mise à jour visuelle et le stockage.
     state.phase='won';
     session.earned++;
-    state.preferences.stars++;
+    patch.earn();
     const priorSticker=session.lastSticker, priorGift=session.prize;
     rememberWin();
     const albumGift=priorGift!==session.prize?session.prize:null;
@@ -15316,6 +16362,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     spoken=level===1?'Niveau un. Je débute.':'Niveau deux. Je progresse.';
     narrator.read(spoken);
   });
+  for(const key of ['v-patch','v-grow','summary-patch'])click(key,()=>show('patch'));
   let mosaicOrigin='choose';
   function rememberMosaicOrigin(origin){
     mosaicOrigin=origin;
@@ -15525,6 +16572,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
+      patch:'village',delivery:'patch',patchGifts:'patch',
       mosaic:'mosaicMenu',mosaicMenu:mosaicOrigin,mosaicArt:'mosaic',
       post:'postMenu',postMenu:postOrigin,postFree:'postMenu',postBook:'postFree',
       story:'storyMenu',storyMenu:storyOrigin,
