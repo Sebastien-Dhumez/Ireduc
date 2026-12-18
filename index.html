@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.16 • Le potager de Plume
+  Ireduc • Version 0.17 • Les chemins de Plume
+  Se repérer, lire et programmer un trajet. Atelier de création de cartes en jeu libre.
   Chaque réponse réussie donne une goutte. Cultiver, récolter et composer des paniers de 2 à 10 aliments.
   Six ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
-  Trois défis de géométrie et de logique, et un atelier de dessin. Les huit pages du carnet se complètent indépendamment. Les euros sont fictifs.
+  Trois défis de géométrie et de logique, et un atelier de dessin. Les neuf pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
   À vérifier sur appareils physiques : voix, ergonomie et précision du geste.
@@ -2095,23 +2096,23 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
 .time-pony {animation:time-ride 2.4s ease-in-out infinite alternate}
 .time-pony-alt {animation-delay:-2.4s}
 @keyframes time-ride {from{transform:translateY(-3px)}to{transform:translateY(3px)}}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .topline {grid-template-columns:auto minmax(0,1fr) auto}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:clamp(50px,8.5vh,80px)}
-:is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {gap:clamp(11px,1.9vh,22px)}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) {--sp:clamp(14px,2.65vh,26px);width:min(100%,615px);background:linear-gradient(154deg,#fff 52%,#f3edff)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .topline {grid-template-columns:auto minmax(0,1fr) auto}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) h2 {font-size:clamp(22px,min(5.35vw,4.35vh),37px);line-height:1.05}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) :is(.rail-logo,.tale-cover) {width:clamp(50px,8.5vh,80px)}
+:is(#clock-levels,#story-levels,#post-levels,#mos-levels,#pt-levels) button {font-size:clamp(16px,min(4.5vw,3vh),25px);min-height:clamp(50px,7.7vh,76px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .activities {gap:clamp(11px,1.9vh,22px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level {color:var(--ink-tone);background:linear-gradient(130deg,var(--wash),white 142%);border-color:var(--rim);
  box-shadow:0 4px var(--shade);transition:transform .16s;min-height:clamp(58px,9.85vh,102px);-webkit-text-stroke:.025em}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {width:2.25em;height:2.25em}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {color:var(--ink-tone);opacity:.85}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level svg:first-child {width:2.25em;height:2.25em}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level .launch {color:var(--ink-tone);opacity:.85}
 #open-telltime {--ink-tone:#13507c;--wash:#d9f4ff;--rim:#83c9ec;--shade:#6ab5df}
 #open-settime {--ink-tone:#82430d;--wash:#fff0bd;--rim:#ffbf62;--shade:#e59835}
 #open-departure {--ink-tone:#0a6655;--wash:#cdf8e8;--rim:#72d7b4;--shade:#53ba9b}
 #clock-free {--ink-tone:#613e98;--wash:#ece0ff;--rim:#c5a6fa;--shade:#ad8adc}
-:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level:active {transform:translateY(3px)}
+:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level:active {transform:translateY(3px)}
 @media(hover:hover){
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level:hover:not(:active) {transform:translateY(-3px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level:hover:not(:active) {transform:translateY(-3px)}
 }
 #clock {
  --sp:clamp(10px,1.5vh,18px);--pad:clamp(10px,2.25vmin,25px);
@@ -2173,35 +2174,35 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #album-pages button {flex:1;min-width:0;max-width:none;min-height:48px;padding:2px}
  #album-pages svg {display:block;width:clamp(32px,7vw,44px);height:36px}
  #album-pages button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {padding:4px 3%;gap:3%}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {width:1.16em;height:1.16em}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:50px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {width:2.08em;height:2.08em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level {padding:4px 3%;gap:3%}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level .launch {width:1.16em;height:1.16em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) :is(.rail-logo,.tale-cover) {width:50px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level svg:first-child {width:2.08em;height:2.08em}
 }
 @media(max-width:480px){
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {font-size:clamp(17px,5vw,22px)}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:clamp(20px,5.25vw,24px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level {font-size:clamp(17px,5vw,22px)}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) h2 {font-size:clamp(20px,5.25vw,24px)}
  #clock {--pad:8px;--sp:11px;border-width:4px}
  #clock-answers button {width:32%;border-width:2px}
  #clock.platforms #clock-answers {padding:0 2px}
  #clock.platforms #clock-answers button {padding:.45em 0;gap:.5em}
- :is(#clock-levels,#story-levels,#post-levels,#mos-levels) {gap:8px}
- :is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {font-size:clamp(15px,4.55vw,19px)}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels,#pt-levels) {gap:8px}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels,#pt-levels) button {font-size:clamp(15px,4.55vw,19px)}
  #v-edit.at-station {gap:6px}
  #v-edit.at-station .action {padding:0 .45em;gap:.28em;font-size:clamp(16px,4.45vw,20px)}
 }
 @media(max-width:375px){
  #v-edit.at-station .action svg {display:none}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {display:none}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .topline {grid-template-columns:48px 1fr}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {justify-self:center}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) :is(.rail-logo,.tale-cover) {display:none}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .topline {grid-template-columns:48px 1fr}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) h2 {justify-self:center}
 }
 @media(min-height:521px) and (max-height:680px){
- #clock,:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:8px;--pad:8px}
+ #clock,:is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) {--sp:8px;--pad:8px}
  #clock {--size:clamp(164px,min(65vw,calc(100svh - 367px)),273px)}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {gap:11px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {font-size:18px;min-height:52px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {height:1.85em;width:1.85em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .activities {gap:11px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level {font-size:18px;min-height:52px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level svg:first-child {height:1.85em;width:1.85em}
  #clock-title {font-size:clamp(20px,3.8vh,25px)}
  #clock-controls {gap:10px}
  #clock-live {font-size:21px}
@@ -2216,15 +2217,15 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #workshops #counting .activities {gap:8px 10px}
  #counting #open-train {justify-content:flex-start;gap:7px;padding:3px 25px 3px 4px}
  #counting #open-train svg:first-child,#counting #open-clock svg:first-child {width:1.7em;height:1.7em}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) {--sp:10px;--pad:7px;max-width:765px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) :is(.rail-logo,.tale-cover) {width:48px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) h2 {font-size:24px}
- :is(#clock-levels,#story-levels,#post-levels,#mos-levels) button {min-height:46px;padding:0;font-size:18px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) {--sp:10px;--pad:7px;max-width:765px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) :is(.rail-logo,.tale-cover) {width:48px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) h2 {font-size:24px}
+ :is(#clock-levels,#story-levels,#post-levels,#mos-levels,#pt-levels) button {min-height:46px;padding:0;font-size:18px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .activities {grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level {display:flex;flex-direction:column;justify-content:center;position:relative;gap:4px;line-height:1.05;
   padding:4px 2px 6px;font-size:clamp(15px,2.32vw,20px);min-height:clamp(75px,24.5vh,105px)}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level svg:first-child {height:2.21em;width:2.21em}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level svg:first-child {height:2.21em;width:2.21em}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .level .launch {position:absolute;right:5px;top:5px;width:15px;height:15px}
  #clock {--sp:7px;--pad:7px;--size:clamp(128px,calc(100svh - 192px),318px);padding-bottom:12px;
   max-width:872px;grid-template-columns:minmax(0,1.6fr) minmax(191px,1fr);column-gap:13px}
  #clock .topline {grid-area:1/1}
@@ -2246,8 +2247,8 @@ body[data-page="counting"] #back {margin-top:clamp(13px,2vh,20px)}
  #clock.platforms #clock-answers svg {width:min(100%,calc(var(--size) * .69))}
 }
 @media(orientation:landscape) and (max-height:386px){
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu),#clock {--pad:5px;--sp:4px;padding-bottom:10px}
- :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu) .activities {margin-top:5px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu),#clock {--pad:5px;--sp:4px;padding-bottom:10px}
+ :is(#clockMenu,#storyMenu,#postMenu,#mosaicMenu,#pathsMenu) .activities {margin-top:5px}
  #clock {column-gap:10px}
  #clock .topline {gap:3px}
  #clock .progress svg {width:clamp(19px,4.4vw,24px)}
@@ -2797,24 +2798,24 @@ body:is([data-page="post"],[data-page="postFree"]) #garden * {animation-play-sta
 }
 
 
-/* Deux portes sous les quatre grands ateliers du jardin. */
+/* Trois portes sous les quatre grands ateliers du jardin. */
 #choose .more-routes {display:grid;grid-template-columns:1.16fr 1fr;width:min(89%,1120px);gap:clamp(15px,2.1vw,36px)}
 #choose #open-mosaic {
  --accent:#584096;--light:#cec1ff;--paper:#faf4ff;--deep:#aa8bdc
 }
-#choose .more-routes :is(#open-stories,#open-mosaic) {
+#choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) {
  flex-direction:row;align-items:center;justify-content:center;gap:clamp(6px,1vw,16px);
  width:100%;padding:4px 2%;min-height:56px;border-radius:clamp(22px,4.6vh,44px)
 }
-#choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(18px,min(2.56vw,4.2vh),35px);letter-spacing:-.02em}
-#choose .more-routes :is(#open-stories,#open-mosaic)>svg:first-child {width:clamp(47px,min(8.7vw,10vh),100px)}
+#choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(18px,min(2.56vw,4.2vh),35px);letter-spacing:-.02em}
+#choose .more-routes :is(#open-stories,#open-mosaic,#open-paths)>svg:first-child {width:clamp(47px,min(8.7vw,10vh),100px)}
 #choose .more-routes .route .launch {width:clamp(22px,3vw,39px)}
 #choose #open-mosaic .launch {color:#8060ca}
 @media(min-height:521px) and (max-width:900px),(orientation:portrait){
  #choose .more-routes {width:min(100%,75vh,720px);gap:clamp(12px,3vw,24px);grid-template-columns:repeat(2,minmax(0,1fr))}
- #choose .more-routes :is(#open-stories,#open-mosaic) {flex-direction:column;gap:3px;padding:7px 2px 9px;border-radius:clamp(22px,6vw,43px)}
- #choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(17px,min(5.3vw,3.8vh),35px);line-height:1.04;white-space:normal;text-wrap:balance}
- #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:min(80%,11vh)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) {flex-direction:column;gap:3px;padding:7px 2px 9px;border-radius:clamp(22px,6vw,43px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(17px,min(5.3vw,3.8vh),35px);line-height:1.04;white-space:normal;text-wrap:balance}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) svg:first-child {width:min(80%,11vh)}
  #choose .more-routes .launch {display:none}
  #choose .routes .route>svg {width:min(78%,17vh)}
  #choose .routes .route {padding:min(1.25vh,14px) 2px}
@@ -2824,16 +2825,16 @@ body:is([data-page="post"],[data-page="postFree"]) #garden * {animation-play-sta
  #choose .routes .route>svg {width:min(73%,15.5vh)}
  #choose .routes .route {padding:5px 2px}
  #choose .guide {width:min(23vw,12vh)}
- #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:10vh}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) svg:first-child {width:10vh}
 }
 @media(orientation:landscape) and (max-height:520px) {
  #choose .more-routes {width:min(92%,860px);gap:15px}
- #choose .more-routes :is(#open-stories,#open-mosaic) {min-height:49px;gap:6px;border-width:4px;padding:2px 3px;border-radius:23px}
- #choose .more-routes :is(#open-stories,#open-mosaic) span {font-size:clamp(15px,min(3.1vw,5.5vh),24px)}
- #choose .more-routes :is(#open-stories,#open-mosaic) svg:first-child {width:clamp(36px,11vh,52px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) {min-height:49px;gap:6px;border-width:4px;padding:2px 3px;border-radius:23px}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(15px,min(3.1vw,5.5vh),24px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) svg:first-child {width:clamp(36px,11vh,52px)}
  #choose .more-routes .route .launch {display:none}
 }
-/* Huit onglets, avec légende quand il reste assez de place. */
+/* Neuf onglets, avec légende quand il reste assez de place. */
 #album-mosaic[aria-pressed=true] {border-color:#d1abee;background:#7846ac;color:#fff}
 .mos-stamp {--tile:#f4eeff;--edge-color:#c8a9f3;--shadow-color:#b998e8;--stamp-ink:#643c93}
 #stamp-grid:has(#stamp-mirror:not([hidden])) #album-gift {--tile:#ffefce;--edge-color:#f8bc65;--stamp-ink:#843f16}
@@ -3333,6 +3334,202 @@ body[data-page="mosaic"] #garden * {animation-play-state:paused}
  #patch {--pad:10px;--sp:10px;--fruit-size:54px}
  #patch-field {height:min(40vh,272px);aspect-ratio:auto}
  #patch .veg-friend svg {height:72px}
+}
+
+/* Les chemins de Plume */
+#choose #open-paths {--accent:#185c4a;--light:#98edc5;--paper:#efffeb;--deep:#65c494}
+#choose .more-routes {grid-template-columns:repeat(3,minmax(0,1fr))}
+#choose .more-routes .route {min-width:0}
+#choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(18px,min(2.15vw,3.8vh),29px)}
+#choose .more-routes :is(#open-stories,#open-mosaic,#open-paths)>svg:first-child {width:clamp(46px,min(6.7vw,10vh),86px)}
+#choose .more-routes .route .launch {width:clamp(18px,2.1vw,28px)}
+@media(min-height:521px) and (max-width:900px),(orientation:portrait){
+ #choose .more-routes {gap:clamp(6px,1.9vw,14px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) {border-width:4px;padding:6px 0 9px}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(15px,4.2vw,26px);max-width:98%}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths)>svg:first-child {width:min(65%,10vh)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #choose .more-routes {gap:8px}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths) span {font-size:clamp(14px,2.5vw,20px)}
+ #choose .more-routes :is(#open-stories,#open-mosaic,#open-paths)>svg:first-child {width:min(6.2vw,44px)}
+}
+#pathsMenu,#paths {--accent:#19614e;background:linear-gradient(152deg,#fff 48%,#edfff4);box-shadow:0 6px #72c4ac,0 13px #357d6e24,0 16px 38px #04446f29}
+#pathsMenu #pt-menu-title {font-size:clamp(21px,min(4.65vw,4.2vh),35px);text-wrap:balance}
+#pt-levels button[aria-pressed=true] {border-color:#51bb9e;color:#16604b;background:#dcfbed;box-shadow:0 4px #50ad94}
+#pt-levels button[aria-pressed=true]:after {background-color:#168167}
+#open-follow {--ink-tone:#135a8d;--wash:#dcf4ff;--rim:#87cafa;--shade:#69b1e4}
+#open-arrival {--ink-tone:#80500f;--wash:#ffefbc;--rim:#ffc863;--shade:#e6a136}
+#open-program {--ink-tone:#5b3e90;--wash:#eee5ff;--rim:#c5abfc;--shade:#a38bdf}
+#pt-create {--ink-tone:#0d6752;--wash:#cefaea;--rim:#78d5ba;--shade:#4fb89a}
+#album-paths[aria-pressed=true] {border-color:#91dcac;background:#187053;color:white}
+.pt-stamp {--tile:#e9fff0;--edge-color:#84d5a5;--shadow-color:#5bc595;--stamp-ink:#116447}
+#stamp-grid:has(#stamp-follow:not([hidden])) #album-gift {--tile:#fff3c8;--edge-color:#f6bf66;--stamp-ink:#894517}
+@media(min-width:951px){
+ #album {width:min(98%,1050px)}
+ #album-pages button {font-size:clamp(13px,1.32vw,15px);padding-inline:.25em}
+ #album-pages svg {width:1.55em}
+}
+@media(max-width:500px) and (orientation:portrait){
+ #album-pages {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+ #album-pages #album-main {grid-column:span 2}
+ #album-pages button {min-height:44px;padding:0}
+ #album-pages svg {width:35px;height:34px}
+}
+@media(orientation:landscape) and (max-height:386px){
+ #album-pages {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #album-pages #album-main {grid-column:auto}
+ #album-pages button {min-width:0}
+ #album-pages svg {width:26px}
+}
+
+/* Une case = un pas. Les obstacles, l'arrivée et les récoltes restent visibles
+   quand Plume vole. La taille des cellules est définie par le quadrillage. */
+#paths {
+ --pad:clamp(10px,2vmin,22px);--sp:clamp(9px,1.55vh,18px);
+ --size:clamp(299px,min(48vw,calc(77 * var(--unit) - 117px)),485px);
+ --pad-key:clamp(51px,min(8.7vh,8vw),75px);--space:clamp(8px,1.4vmin,15px);
+ --key:clamp(49px,7vh,62px);width:min(100%,calc(var(--size) * 1.94 + 50px))
+}
+#pt-area {display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);align-items:center;gap:clamp(10px,2.4vw,36px)}
+#pt-rim {width:100%;max-width:var(--size);justify-self:center;aspect-ratio:1;border-radius:8%;
+ padding:2%;isolation:isolate;background:linear-gradient(#83ce65,#57b981 85%);box-shadow:inset 0 3px #bde986,0 5px #308a71,0 10px 0 #236b4820}
+#pt-field {position:relative;width:100%;height:100%;--count:5}
+#pt-grid {width:100%;height:100%;display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));grid-template-rows:repeat(var(--count),minmax(0,1fr))}
+.pt-cell {position:relative;margin:3.3%;border-radius:24%;background:linear-gradient(143deg,#f3ffcb,#cbf294);
+ box-shadow:inset 0 3px #fff9,0 2px #34864c77;display:grid;place-items:center;transition:background .15s,transform .15s}
+.pt-cell:after {content:"";width:10%;height:10%;border-radius:50%;background:#7db74e63}
+.pt-cell:has(svg):after,.pt-start:after,.pt-here:after {display:none}
+.pt-cell svg {width:34%;position:absolute;left:8%;bottom:10%;height:36%}
+.pt-block {background:#9cd96b;box-shadow:inset 0 2px 3px #4c913934}
+:is(.pt-block,.pt-goal,.pt-food) svg {inset:2%;width:96%;height:96%;filter:drop-shadow(0 2px #36773224)}
+.pt-goal svg {inset:-8% -4% auto;width:108%;height:108%}
+.pt-start {background:#bcf5fc;box-shadow:inset 0 0 0 3px #4ebee4,0 2px #34864c77}
+.pt-goal,.pt-food {background:linear-gradient(#fff9c1,#ffe389);box-shadow:inset 0 0 0 3px #f7bd4c,0 2px #bc8e4a}
+.pt-food svg {inset:11%;width:78%;height:78%}
+#pt-line {position:absolute;width:100%;height:100%;inset:0;pointer-events:none;overflow:visible}
+#pt-stroke {stroke:#218c81;stroke-width:1.5;stroke-dasharray:1.3 2.4}
+#pt-bird {position:absolute;z-index:2;pointer-events:none;transform:translate(-50%,-52%);width:calc(100% / var(--count) * 1.12);
+ transition:top .22s ease-in-out,left .22s ease-in-out,transform .2s ease-out;filter:drop-shadow(0 3px 1px #23586947)}
+#pt-bird.pt-instant {transition:none}
+#pt-bird.pt-land {transform:translate(-84%,-37%) scale(.68)}
+#pt-bird svg {width:100%;height:auto;overflow:visible;animation:pt-fly 1.8s ease-in-out infinite alternate}
+@keyframes pt-fly {from{transform:translateY(-4%)}to{transform:translateY(3%)}}
+#pt-bird .wing-left,#pt-bird .wing-right {transform-origin:134px 133px;animation:wave 1.5s ease-in-out infinite}
+#pt-side {display:grid;gap:var(--space);grid-template-columns:minmax(0,1fr);justify-items:center;align-content:center;min-width:0}
+#paths-title,#pt-free-title {font-size:clamp(23px,min(3.43vw,4.2vh),38px);line-height:1.1;color:#136052;text-wrap:balance}
+#paths-message {color:#185988;font-size:clamp(17px,min(2.55vw,2.94vh),25px);text-wrap:balance}
+#paths-message.positive {color:#0a7754}
+#pt-volatile {font-size:14px;color:#865029}
+#pt-sequence,.pt-actions,#pt-picks {display:flex;align-items:center;justify-content:center;gap:var(--space)}
+#pt-sequence {width:100%;gap:clamp(3px,.5vw,7px);padding-block:3px}
+#pt-sequence span {flex:1;min-width:0;max-width:clamp(40px,6.6vh,60px);aspect-ratio:1;display:grid;place-items:center;
+ background:#e5f3ff;color:#185897;border-radius:28%;border:2px solid #a6d6f7;box-shadow:0 2px #85badf}
+#pt-sequence span:empty {border-style:dashed;background:#f4faff;box-shadow:none}
+#pt-sequence .passed {background:#d6fae2;color:#14865d;border-color:#76d899;box-shadow:0 2px #4bb68a}
+#pt-sequence .current {background:#ffe27d;color:#844c0a;box-shadow:0 3px #dc953b;border:2px solid #ffc244;transform:translateY(-3px)}
+#pt-sequence .bad {background:#ffd6b5;color:#95341b;border-color:#fd8957;box-shadow:0 2px #f97338}
+#pt-sequence svg {width:83%;height:83%}
+#pt-pad,#pt-kit {display:grid;grid-template-columns:repeat(3,var(--pad-key));gap:calc(var(--space)*.72);place-items:center}
+#pt-pad>svg {width:75%;height:75%;grid-column:2;grid-row:2}
+#pt-dir-0 {grid-area:1/2}
+#pt-dir-3 {grid-area:2/1}
+#pt-dir-1 {grid-area:2/3}
+#pt-dir-2 {grid-area:3/2}
+.pt-key {width:var(--pad-key);height:var(--pad-key);border-radius:30%;display:grid;place-items:center;
+ box-shadow:inset 0 3px #fff9,0 4px #4289ce;background:linear-gradient(155deg,#e1faff,#95daff);color:#144e91;
+ border:2px solid #70bdf5;transition:transform .15s}
+.pt-key svg {width:68%;height:68%}
+#pt-picks .pt-key,#pt-kit .pt-key {border-color:#8fddbb;background:linear-gradient(#f6fff1,#d5f8ee);box-shadow:inset 0 3px #fff8,0 4px #63bba3}
+#pt-picks .pt-key {width:clamp(66px,8.5vw,102px);height:clamp(66px,8.5vw,102px)}
+#pt-kit {--pad-key:clamp(58px,min(10.3vw,12vh),98px);gap:var(--space)}
+#pt-kit .pt-key[aria-pressed=true] {background:#ffefb4;border-color:#eeac3f;box-shadow:0 4px #dc8e2c}
+#pt-kit .pt-key svg,#pt-picks .pt-key svg {width:90%;height:90%}
+#paths .action {height:var(--key);font-size:clamp(17px,min(2.6vw,2.95vh),26px);padding:.26em .68em;gap:.24em}
+#paths .action svg {width:1.24em;height:1.24em}
+#paths .action:disabled {opacity:.6}
+#paths #pt-replay {border-radius:99px;width:var(--key);padding:0}
+.pt-key.pt-no,.pt-cell.pt-no {background:#ffddbe;border-color:#ef995b;box-shadow:0 4px #dd8656}
+#paths .pt-hint {background:#ffe57b;box-shadow:inset 0 0 0 3px #ffb620,0 4px #e6a237;color:#7e4805}
+#paths button:focus-visible {outline:3px solid #123964;outline-offset:2px}
+@media (hover:hover) {
+ #paths .pt-key:enabled:hover,#paths button.pt-cell:enabled:hover {transform:translateY(-2px);filter:brightness(1.05)}
+}
+#paths .pt-key:enabled:active,#paths button.pt-cell:enabled:active {transform:translateY(3px) scale(.96)}
+/* Petit écran. Les flèches restent entières et les quatre directions
+   ont chacune une cible d'au moins 48 pixels. */
+@media(max-width:680px) and (min-height:521px),(orientation:portrait){
+ #paths {--pad:clamp(7px,2.1vmin,14px);--sp:clamp(9px,1.4vh,14px);--key:clamp(48px,6.6vh,59px);
+  --space:clamp(8px,1.2vh,14px);--size:clamp(244px,calc(46 * var(--unit)),424px);
+  --pad-key:clamp(48px,min(14vw,6.6vh),65px);width:min(100%,555px);border-width:3px}
+ #paths .topline {grid-template-columns:48px minmax(0,1fr) 48px;gap:4px}
+ #help-paths {width:48px;height:48px;padding:0}
+ #help-paths span {display:none}
+ #pt-area {grid-template-columns:minmax(0,1fr);gap:clamp(14px,2.3vh,26px)}
+ #pt-rim {padding:1.55%}
+ #pt-side {--space:clamp(8px,1.2vh,15px)}
+ #pt-sequence {width:min(100%,390px);padding-block:1px}
+ #pt-sequence span {max-width:clamp(32px,5.1vh,52px)}
+ #paths-title,#pt-free-title {font-size:clamp(20px,min(6vw,3vh),32px)}
+ #paths-message {font-size:clamp(16px,min(4.6vw,2.6vh),23px);line-height:1.12}
+ #pt-picks .pt-key {width:clamp(55px,18vw,91px);height:clamp(55px,18vw,91px)}
+ #pt-kit {--pad-key:clamp(50px,min(17vw,8.2vh),84px)}
+ #paths .action {font-size:clamp(17px,4.6vw,23px)}
+ #paths .progress svg {width:clamp(23px,7vw,37px)}
+ #pt-kit {grid-template-columns:repeat(3,var(--pad-key))}
+}
+@media(min-height:521px) and (max-width:680px) and (max-height:859px),(orientation:portrait) and (max-height:859px),
+ (orientation:landscape) and (max-height:639px) {
+ #pt-pad {display:flex;justify-content:center;gap:clamp(6px,1.7vw,13px)}
+ #pt-pad>svg {display:none}
+ #pt-dir-3 {order:-1}
+ #pt-dir-1 {order:1}
+}
+@media(max-height:700px) and (orientation:portrait){
+ #paths {--size:clamp(230px,calc(42 * var(--unit)),294px)}
+ #paths[data-mode=program],#paths[data-mode=edit] {--size:clamp(228px,calc(100 * var(--unit) - 394px),294px)}
+ #paths #pt-kit {--pad-key:48px;gap:6px;grid-template-columns:repeat(6,48px)}
+ #paths #pt-side {--space:7px}
+}
+@media(max-width:370px) and (orientation:portrait){
+ #paths #pt-kit {grid-template-columns:repeat(3,48px)}
+ #paths .action {font-size:16px;padding:.2em .5em}
+ #paths .pt-actions {gap:6px}
+}
+@media(orientation:landscape) and (max-height:639px){
+ #paths {--size:clamp(190px,calc(100 * var(--unit) - 174px),360px);--key:48px;--pad:7px;--sp:7px;--space:8px;
+  --pad-key:clamp(48px,7vw,64px);width:min(100%,780px);border-width:3px;padding-bottom:13px}
+ #pt-area {grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:12px}
+ #pt-kit {--pad-key:clamp(48px,min(9.6vw,13.8vh),72px);gap:7px}
+ #pt-picks .pt-key {width:58px;height:58px}
+ #paths-title,#pt-free-title {font-size:21px}
+ #pt-sequence span {max-width:clamp(31px,8.5vh,42px)}
+ #paths-message {font-size:16px;line-height:1.08;min-height:1.1em}
+ #paths .action {font-size:17px;padding:.22em .55em}
+ #paths .pt-actions {gap:8px}
+}
+@media(orientation:landscape) and (max-height:420px) {
+ #paths {--size:clamp(186px,calc(100 * var(--unit) - 117px),288px);--pad-key:48px;--space:7px;
+  grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:6px 14px;max-width:726px}
+ #pt-area {display:contents}
+ #pt-rim {grid-column:1;grid-row:1/3;align-self:center}
+ #paths .topline {grid-column:2;grid-row:1;grid-template-columns:48px minmax(0,1fr) 48px;gap:4px}
+ #pt-side {grid-column:2;grid-row:2;align-self:center}
+ #paths .progress svg {width:clamp(18px,4.5vw,24px)}
+ #help-paths {width:48px;height:48px;padding:0}
+ #help-paths span {display:none}
+ #paths-title,#pt-free-title {font-size:18px}
+ #paths[data-mode=program] #paths-title,#paths[data-mode=edit] #paths-title {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #pt-kit {--pad-key:48px;gap:6px}
+ #paths .action {font-size:16px}
+}
+@media(max-width:540px) and (orientation:landscape){
+ #paths .action {font-size:15px;padding-inline:.35em}
+ #paths .action:not(#pt-replay) svg {display:none}
+ #pt-pad {gap:5px}
+ #pt-area {grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
+ #paths .progress svg {width:17px}
+ #paths .progress {gap:2px}
 }
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
@@ -7169,6 +7366,209 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <circle cx="93" cy="104" r="2.9" fill="#ffff77"/>
 </g>
 
+<g id="trail-guide" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="tr17-gold" x2=".1" y2="1"><stop stop-color="#fff896"/><stop offset=".54" stop-color="#ffc13d"/><stop offset="1" stop-color="#f0831e"/></linearGradient>
+  <linearGradient id="tr17-red" x2=".15" y2="1"><stop stop-color="#ff9952"/><stop offset=".56" stop-color="#ff5051"/><stop offset="1" stop-color="#de2843"/></linearGradient>
+  <linearGradient id="tr17-sky" x2=".1" y2="1"><stop stop-color="#88fff9"/><stop offset=".5" stop-color="#22cfea"/><stop offset="1" stop-color="#1283ce"/></linearGradient>
+  <linearGradient id="tr17-leaf" x2=".3" y2="1"><stop stop-color="#d8ff55"/><stop offset=".48" stop-color="#79e145"/><stop offset="1" stop-color="#04a276"/></linearGradient>
+  <g id="tr17-pine" stroke-width="3">
+   <path d="M0-8V1" stroke="#984a29" stroke-width="5"/>
+   <path d="M-12-5L-6-15H-9L0-32L9-15H6L12-5Z" fill="url(#tr17-leaf)" stroke="#147454"/>
+   <path d="M-3-18L0-24" stroke="#edffae"/>
+  </g>
+ </defs>
+ <g stroke-width="4">
+  <path d="M7 32L40 17L78 31L112 19L116 93L79 110L40 95L4 108Z" fill="#fff1bc" stroke="#8b452a"/>
+  <path d="M13 36L40 24L78 38L106 28L109 89L79 103L40 88L11 99Z" fill="#c6f479"/>
+  <path d="M40 24L78 38L79 103L40 88Z" fill="#8adf75"/>
+  <path d="M13 49Q30 66 40 56C65 32 52 71 76 79L108 65L109 79L76 93Q54 84 54 68Q24 81 12 63Z" fill="#46c8f2"/>
+  <path d="M18 98L38 91M83 104L103 95M47 24L69 33" stroke="#fffde8" stroke-width="2.8"/>
+  <path d="M48 33L50 37L53 33M13 70L15 73L18 69M95 87L96 90L100 87M61 43L63 47L66 44" fill="none" stroke="#42a64e" stroke-width="2.2"/>
+  <path d="M12 52Q28 68 39 61M80 81L104 71" fill="none" stroke="#bfffff" stroke-width="3"/>
+  <path d="M40 21V92M78 34L79 107" stroke="#825b22" opacity=".3" stroke-width="2.7"/>
+  <path d="M21 84C39 78 35 45 63 58Q84 71 88 47" stroke="#fff9cd" fill="none" stroke-width="9"/>
+  <path d="M21 84C39 78 35 45 63 58Q84 71 88 47" stroke="#bf2738" fill="none" stroke-width="5" stroke-dasharray="3 8"/>
+  <circle cx="21" cy="84" r="6" fill="white" stroke="#bd2131"/>
+  <path d="M88 48V8" stroke="#763c28" stroke-width="5"/>
+  <path d="M89 9L115 17L89 28Z" fill="url(#tr17-red)" stroke="#a01f35" stroke-width="3"/>
+ </g>
+ <use href="#tr17-pine" transform="translate(26 51)"/>
+ <use href="#tr17-pine" transform="translate(61 90) scale(.8)"/>
+ <use href="#tr17-pine" transform="translate(98 68) scale(.73)"/>
+</g>
+<g id="trail-track" stroke-linejoin="round" stroke-linecap="round">
+ <g stroke="#194d7c" stroke-width="4">
+  <circle cx="60" cy="16" r="11" fill="none" stroke="#9e5015" stroke-width="10"/>
+  <circle cx="60" cy="16" r="11" fill="none" stroke="url(#tr17-gold)" stroke-width="5"/>
+  <circle cx="60" cy="67" r="49" fill="#0c78c0"/>
+  <circle cx="60" cy="63" r="49" fill="url(#tr17-sky)"/>
+  <circle cx="60" cy="63" r="39" fill="#fffce1"/>
+  <path d="M60 32L66 48L89 34L75 57L91 63L75 69L85 87L66 78L60 94L54 78L34 88L45 69L29 63L45 57L34 38L54 48Z" fill="#fae5a5" stroke="none"/>
+  <path d="M20 53A41 41 0 0 1 54 22M76 24L81 26" stroke="#e5ffff" fill="none"/>
+  <path d="M60 26V32M23 63H29M60 94V100M91 63H97M34 37L37 40M83 86L86 89"/>
+  <g transform="translate(60 63) rotate(37)" stroke-width="3">
+   <path d="M0-36L13 0L0 36L-13 0Z" fill="url(#tr17-sky)"/>
+   <path d="M0-36L13 0H-13Z" fill="url(#tr17-red)" stroke="#992437"/>
+   <path d="M0-31L-10-2H0Z" fill="#ff9575" stroke="none"/>
+   <path d="M0 3H10L0 31Z" fill="#2173ce" stroke="none"/>
+  </g>
+  <circle cx="60" cy="63" r="8" fill="url(#tr17-gold)"/>
+ </g>
+ <path d="M27 81Q18 49 43 33Q59 25 73 32Q39 39 27 81" fill="white" opacity=".37"/>
+ <path d="M23 90Q26 94 30 97M96 91L98 88" fill="none" stroke="#9dfaff" stroke-width="3"/>
+ <circle cx="58" cy="60" r="2" fill="white"/>
+</g>
+<g id="trail-code" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="tr17-wood" x2=".2" y2="1"><stop stop-color="#ffdc82"/><stop offset=".53" stop-color="#eaa044"/><stop offset="1" stop-color="#c1682f"/></linearGradient>
+  <g id="tr17-petal"><path d="M-6-7C-6-16 6-16 6-7Q21-7 10 3C14 14 4 15 0 9Q-14 17-10 3Q-20-7-6-7Z" fill="#fff" stroke="#8d5130" stroke-width="2.5"/><circle r="5" fill="#ffba15"/></g>
+ </defs>
+ <g stroke="#803e23" stroke-width="4">
+  <rect x="49" y="6" width="21" height="101" rx="4" fill="url(#tr17-wood)"/>
+  <path d="M55 12V99" stroke="#ffd484" stroke-width="3"/>
+  <g transform="rotate(-6 58 34)">
+   <path d="M21 21H90V15L115 35L90 55V49H21Z" stroke="#144d82" fill="url(#tr17-sky)"/>
+   <path d="M41 35H93M84 26L94 35L84 44" fill="none" stroke="#fffdeb" stroke-width="7"/>
+   <path d="M27 26H61M67 26H73" stroke="#bfffff" stroke-width="2.7"/>
+   <path d="M29 44H49M54 44H60M92 46L106 35" stroke="#0778b3" stroke-width="2.5"/>
+   <circle cx="30" cy="35" r="3" stroke="none" fill="#224774"/>
+  </g>
+  <g transform="rotate(5 58 71)">
+   <path d="M101 57H31V51L5 71L31 91V85H101Z" stroke="#ab3535" fill="url(#tr17-red)"/>
+   <path d="M81 71H27M36 62L26 71L36 80" fill="none" stroke="#fffdeb" stroke-width="7"/>
+   <path d="M48 62H74M79 62H86M16 70L26 62" stroke="#ffcbc0" stroke-width="2.7"/>
+   <path d="M69 80H92M52 80H62" stroke="#c32742" stroke-width="2.5"/>
+   <circle cx="92" cy="71" r="3" stroke="none" fill="#9e2735"/>
+  </g>
+  <path d="M11 112Q10 94 32 100Q36 81 51 98L62 91L65 100Q91 76 91 101Q110 97 108 112Z" fill="url(#tr17-leaf)" stroke="#167853"/>
+ </g>
+ <use href="#tr17-petal" transform="translate(32 98) scale(.94)"/>
+ <use href="#tr17-petal" transform="translate(80 97) scale(.82)"/>
+</g>
+<g id="v-lookout" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="60" cy="111" rx="57" ry="6" fill="#12714d" opacity=".2"/>
+ <g stroke="#78391f" stroke-width="4">
+  <path d="M42 70L82 107M78 70L38 107" fill="none" stroke-width="11"/>
+  <path d="M42 70L82 107M78 70L38 107" stroke="#d67a35" stroke-width="5"/>
+  <path d="M34 66L25 109H37L46 66M74 66L83 109H95L86 66" fill="url(#tr17-wood)"/>
+  <path d="M47 109L52 72H68L73 109M51 83H69M50 94H70M49 105H71" fill="none" stroke-width="7"/>
+  <path d="M47 109L52 72M68 72L73 109M51 83H69M50 94H70M49 105H71" fill="none" stroke="#ffca68" stroke-width="3"/>
+  <path d="M28 34H92V66H28Z" fill="#b9f4f4"/>
+  <path d="M28 33H38V65H28ZM82 33H92V65H82Z" fill="url(#tr17-wood)"/>
+  <path d="M30 43H90" stroke="#66292b" opacity=".35"/>
+  <path d="M32 46V50" stroke="#fff5a8" stroke-width="2"/>
+  <path d="M60 7Q81 22 103 29Q111 31 107 37Q106 40 99 40H21Q6 39 13 30Q42 20 60 7Z" fill="url(#tr17-red)" stroke="#982435"/>
+  <path d="M32 29L48 21M21 33L24 32M60 15L54 30" stroke="#ffc384" stroke-width="4"/>
+  <path d="M17 36H76M74 24L77 30" stroke-width="2.7" stroke="#c72a37"/>
+  <path d="M61 23L64 30" stroke-width="2.5" stroke="#dc2a3e"/>
+  <circle cx="60" cy="8" r="5.6" fill="url(#tr17-gold)" stroke-width="3"/>
+  <rect x="19" y="56" width="82" height="17" rx="4" fill="url(#tr17-wood)"/>
+  <path d="M30 61V71M45 61V71M60 61V71M75 61V71M90 61V71" stroke-width="3"/>
+  <rect x="15" y="53" width="90" height="8" rx="4" fill="#ffdf81"/>
+  <path d="M21 56H63M88 56H99M35 64H40M65 64H69M80 64H84" stroke="#fff3a7" stroke-width="2.3"/>
+  <path d="M57 48V54" stroke="#1b446b" stroke-width="5"/>
+  <g transform="translate(68 45) rotate(-23)" stroke="#1b446b" stroke-width="3">
+   <rect x="-14" y="-4" width="23" height="10" rx="3" fill="url(#tr17-sky)"/>
+   <path d="M0-7L25-10V10L0 7Z" fill="url(#tr17-gold)"/>
+   <path d="M5-3L20-5" stroke="#fffcd0"/>
+   <ellipse cx="25" cy="0" rx="7.5" ry="12" fill="url(#tr17-sky)"/>
+   <path d="M24-6L23-2" stroke="white"/>
+  </g>
+  <path d="M109 19L111 24L116 26L111 28L109 33L107 28L102 26L107 24Z" fill="#fff97b" stroke="#f08c22" stroke-width="1.7"/>
+  <path d="M8 111Q0 96 14 95Q25 72 35 99Q43 101 40 111ZM78 111Q75 97 89 94Q104 77 106 97Q121 99 111 111Z" fill="url(#tr17-leaf)" stroke="#12724b" stroke-width="3"/>
+ </g>
+ <path d="M87 102L90 99M31 101L34 103M109 101L111 103" stroke="#cafa6f" stroke-width="2.6"/>
+ <use href="#tr17-petal" transform="translate(22 98) scale(.65)"/>
+ <use href="#tr17-petal" transform="translate(100 98) scale(.72)"/>
+</g>
+
+<g id="trail-pine" stroke-linejoin="round" stroke-linecap="round">
+ <defs>
+  <linearGradient id="fr17-leaf" x2=".28" y2="1"><stop stop-color="#f8ff79"/><stop offset=".5" stop-color="#81e432"/><stop offset="1" stop-color="#13b754"/></linearGradient>
+  <linearGradient id="fr17-needle" x2=".43" y2="1"><stop stop-color="#b9f43a"/><stop offset=".62" stop-color="#27c859"/><stop offset="1" stop-color="#008663"/></linearGradient>
+  <linearGradient id="fr17-gold" x2="0" y2="1"><stop stop-color="#fff5a6"/><stop offset="1" stop-color="#ffac46"/></linearGradient>
+  <linearGradient id="fr17-red" x2=".26" y2="1"><stop stop-color="#ffbc28"/><stop offset=".48" stop-color="#ff7226"/><stop offset="1" stop-color="#e62435"/></linearGradient>
+  <linearGradient id="fr17-blue" x2=".2" y2="1"><stop stop-color="#acffff"/><stop offset=".52" stop-color="#38ddfc"/><stop offset="1" stop-color="#2388e9"/></linearGradient>
+  <ellipse id="fr17-shade" cx="60" cy="106" rx="54" ry="9" fill="#146942" opacity=".28"/>
+  <g id="fr17-cap" stroke="#833323" stroke-width="3">
+   <path d="M-5-17Q-14 3 0 1Q14 3 5-17" fill="#fff3ba"/>
+   <path d="M-16-16C-13-36 11-36 16-16C19-7-19-7-16-16Z" fill="url(#fr17-red)"/>
+   <path d="M-9-19Q-8-23-4-24" stroke="white" fill="none" stroke-width="5"/><circle cx="6" cy="-18" r="3" stroke="none" fill="#fffbd9"/>
+  </g>
+  <g id="fr17-grass">
+   <path d="M-19 0Q-25-10-29-12Q-15-13-9-7Q-12-19-17-23Q-6-22 0-13Q5-28 15-29L9-9Q21-21 29-19Q22-12 17 0Z" fill="url(#fr17-leaf)" stroke="#247843" stroke-width="3"/>
+  </g>
+  <g id="fr17-daisy">
+   <path d="M-6-6C-7-18 7-18 6-6C17-11 20 4 9 5C16 14 2 19 0 9C-4 19-16 13-9 5C-21 3-17-12-6-6Z" fill="white" stroke="#b48b3a" stroke-width="2"/>
+   <circle r="5.6" fill="#ffb516"/><circle cx="-2" cy="-2" r="2" fill="#fff377"/>
+  </g>
+ </defs>
+ <use href="#fr17-shade"/>
+ <path d="M49 70L47 91L41 103Q58 109 78 102Q69 89 71 70Z" fill="#c36b33" stroke="#793b23" stroke-width="4"/>
+ <path d="M55 92L53 100" stroke="#ffb664" stroke-width="5"/>
+ <g stroke="#086947" stroke-width="4">
+  <path d="M38 43Q29 62 12 74Q4 89 36 83Q44 94 58 86Q75 96 85 85Q114 91 106 76Q91 62 81 44" fill="url(#fr17-needle)"/>
+  <path d="M43 25Q35 41 21 54Q14 67 39 61Q47 75 61 65Q74 76 81 61Q105 67 97 54Q84 43 77 25" fill="url(#fr17-needle)"/>
+  <path d="M53 9Q59-1 67 9Q75 23 85 32Q95 45 71 41Q61 54 48 41Q24 47 34 32Q45 24 53 9Z" fill="url(#fr17-leaf)"/>
+ </g>
+ <path d="M44 31L56 15M33 53L38 48M23 76L29 69" fill="none" stroke="#e6ff99" stroke-width="5"/>
+ <path d="M8 100L15 86L29 83L43 94L41 105H12Z" fill="#92adc4" stroke="#425577" stroke-width="3"/>
+ <path d="M15 94L18 89L28 87L32 91" fill="#e1faff" stroke="#e1faff" stroke-width="3"/>
+ <use href="#fr17-grass" transform="translate(94 105) scale(.7)"/>
+ <use href="#fr17-cap" transform="translate(80 107) rotate(10)"/>
+</g>
+<g id="trail-pond" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M28 42C65 32 109 41 105 60Q126 83 105 96C95 110 67 106 54 105C20 119-14 84 15 68Q7 52 28 42Z" fill="url(#fr17-blue)" stroke="#166f89" stroke-width="4"/>
+ <path d="M39 54Q78 33 99 58M12 82Q14 73 27 72M49 75H68M65 92Q77 97 88 93" fill="none" stroke="#d4ffff" stroke-width="5"/>
+ <path d="M27 60L17 31M37 58L43 16" stroke="#4e7126" stroke-width="4"/>
+ <path d="M19 36L15 20M41 24L44 10" stroke="#863919" stroke-width="10"/>
+ <path d="M17 33L14 22M40 19L42 11" stroke="#ffa72e" stroke-width="3"/>
+ <use href="#fr17-grass" transform="translate(32 61) scale(.9 1.17)"/>
+ <path d="M29 81C44 72 69 92 42 98C23 103 11 89 22 85L37 89ZM79 79C53 78 56 56 83 56C105 56 110 71 93 77L82 69Z" fill="url(#fr17-leaf)" stroke="#12784f" stroke-width="3"/>
+ <path d="M81 63Q60 64 62 45L74 50Q74 40 82 32Q90 39 90 50L102 45Q104 65 81 63Z" fill="#ff95c7" stroke="#ad346b" stroke-width="3"/>
+ <path d="M82 44L85 53L82 59L78 53Z" fill="#fff4d2"/>
+</g>
+<g id="trail-stump" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#fr17-shade"/>
+ <path d="M23 40Q29 76 10 92Q5 103 34 100L50 95Q57 111 80 105L86 98Q119 104 104 88Q90 74 94 40Z" stroke="#743825" stroke-width="4" fill="#ce6c30"/>
+ <path d="M39 53L33 86L19 96L43 91L48 60M57 55L65 92L76 98L68 58M82 52L83 81L96 93L88 71L89 49" fill="#fcaa4b"/>
+ <path d="M36 55Q36 75 30 81M52 62L50 85M72 71Q70 81 79 90M83 51L85 65" stroke="#934223" stroke-width="4" fill="none"/>
+ <use href="#fr17-grass" transform="translate(80 41) rotate(20)"/>
+ <ellipse cx="58" cy="40" rx="36" ry="19" fill="url(#fr17-gold)" stroke="#813e25" stroke-width="4"/>
+ <path d="M49 34Q61 30 70 35Q82 42 63 47C41 52 21 40 41 32M55 42Q63 43 61 39L57 38M79 55L74 49" stroke="#cb742e" stroke-width="3" fill="none"/>
+ <use href="#fr17-cap" transform="translate(23 104) rotate(-17)"/>
+ <use href="#fr17-cap" transform="translate(38 108) rotate(12) scale(.7)"/>
+ <use href="#fr17-grass" transform="translate(92 105) scale(.8)"/>
+</g>
+<g id="trail-home" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#fr17-shade"/>
+ <path d="M60 34V7" stroke="#75311a" stroke-width="5"/>
+ <path d="M61 5Q74 13 95 6L90 16L96 23Q78 31 61 23Z" fill="#fc2949" stroke="#a01a3e" stroke-width="3"/>
+ <path d="M67 13L69 19M74 14L76 20" stroke="#fff9cd" stroke-width="4"/>
+ <path d="M20 58L60 28L100 58V104H20Z" fill="url(#fr17-gold)" stroke="#823715" stroke-width="4"/>
+ <path d="M23 77H98M23 91H96" stroke="#d68236" stroke-width="3"/>
+ <path d="M6 57L53 25Q60 20 67 25L114 57Q115 73 99 71L60 42L20 71Q4 73 6 57Z" fill="url(#fr17-red)" stroke="#9e3115" stroke-width="4"/>
+ <path d="M14 58L55 30" stroke="#ffeb80" stroke-width="5"/>
+ <path d="M42 105V79A18 18 0 0 1 78 79V105Z" fill="url(#fr17-blue)" stroke="#154886" stroke-width="4"/>
+ <path d="M50 95V79Q50 71 58 69" stroke="#d0ffff" stroke-width="4" fill="none"/>
+ <circle cx="67" cy="86" r="4.5" stroke="#703923" fill="#ffe82e" stroke-width="2.5"/>
+ <rect x="36" y="103" width="48" height="8" rx="4" fill="#ffca69" stroke="#964721" stroke-width="3"/>
+ <use href="#fr17-grass" transform="translate(21 105) scale(.65)"/>
+ <use href="#fr17-grass" transform="translate(98 105) scale(.62)"/>
+ <use href="#fr17-daisy" transform="translate(99 88) scale(.74)"/>
+</g>
+<g id="trail-bloom" stroke-linejoin="round">
+ <ellipse cx="60" cy="79" rx="39" ry="6" fill="#65a947" opacity=".38"/>
+ <use href="#fr17-grass" transform="translate(63 78) scale(1.24 1.12)"/>
+ <use href="#fr17-daisy" transform="translate(46 51) rotate(-16)"/>
+ <use href="#fr17-daisy" transform="translate(80 64) rotate(20) scale(.74)"/>
+</g>
+
+<g id="trail-arrow" fill="currentColor"><path d="M25 5a4 4 0 0 0-6 0L4 20a4 4 0 0 0 6 6l7-7v18a5 5 0 0 0 10 0V19l7 7a4 4 0 0 0 6-6Z"/></g>
+<g id="trail-undo" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-8 7 8 7M5 12h15c11 0 11 15 0 15h-7"/></g>
+<g id="trail-erase" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke="#803956"><path d="M17 76l50-53q6-7 14-1l23 20q8 6 0 14l-38 42H40L17 88q-6-4 0-12" fill="#fa92ac"/><path d="M17 76l25-27 39 33-15 16H37L17 88Q10 83 17 76" fill="#fff1d2"/><path d="M40 99h66M54 50l18-20" stroke="#763c57"/><path d="M76 29l13 11" stroke="#ffdada"/></g>
+
 <g id="post-heart">
  <path d="M18 32C15 30 2 21 2 12C2 2 14 1 18 9C22 1 34 2 34 12C34 21 21 30 18 32Z" fill="currentColor"/>
  <path d="M7 12Q8 7 12 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -8505,7 +8905,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    <div class="more-routes">
    <button id="open-stories" type="button" class="route">
      <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg>
-     <span>Les histoires de Plume</span>
+     <span>Les histoires</span>
+     <svg aria-hidden="true" class="launch" viewBox="0 0 36 36"><use href="#read-play"/></svg>
+   </button>
+   <button id="open-paths" type="button" class="route">
+     <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>
+     <span>Les chemins</span>
      <svg aria-hidden="true" class="launch" viewBox="0 0 36 36"><use href="#read-play"/></svg>
    </button>
    <button id="open-mosaic" type="button" class="route">
@@ -8691,6 +9096,84 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
  <!-- Histoires mathématiques. Chaque ligne peut se réécouter seule. -->
  <!-- La poste. Les deux modes de lecture partagent le même sélecteur. -->
+ <!-- Repérage et déplacements sur un quadrillage -->
+ <section id="pathsMenu" class="board" aria-labelledby="pt-menu-title" hidden>
+  <div class="topline">
+   <button id="pt-menu-back" type="button" class="tool round" aria-label="Retour au choix des jeux"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+   <h2 tabindex="-1" id="pt-menu-title">Les chemins de Plume</h2>
+   <svg aria-hidden="true" viewBox="0 0 120 120" class="tale-cover"><use href="#trail-guide"/></svg>
+  </div>
+  <div class="switches" id="pt-levels" role="group" aria-label="Difficulté des chemins">
+   <button id="pt-level-1" type="button" class="" aria-pressed="true">Je débute</button>
+   <button id="pt-level-2" type="button" class="" aria-pressed="false">Je progresse</button>
+  </div>
+  <div class="activities">
+   <button id="open-follow" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Je suis les flèches<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="open-arrival" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-track"/></svg>Où arrive Plume ?<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="open-program" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-code"/></svg>Je code le chemin<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+   <button id="pt-create" type="button" class="level" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-home"/></svg>Ma carte<svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg></button>
+  </div>
+ </section>
+ <section id="paths" class="board exercise" aria-labelledby="paths-title" hidden>
+  <div class="topline">
+   <button id="pt-back" type="button" class="tool round" aria-label="Retour aux chemins"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art"/></svg></button>
+   <div id="paths-stars" class="progress" role="img" aria-label="0 étoile sur 5"><svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg><svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg><svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg><svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg><svg aria-hidden="true" viewBox="0 0 50 51"><use href="#star-art"/></svg></div>
+   <span id="pt-free-title" hidden>Ma carte</span>
+   <button id="help-paths" type="button" class="assist" aria-label="Un indice pour le chemin"><svg viewBox="0 0 36 36" aria-hidden="true" stroke="currentColor" stroke-width="2.7" fill="none" stroke-linecap="round"><path d="M13 25C13 20 7 19 7 12A11 11 0 1 1 29 12C29 19 23 20 23 25Z" fill="#ffdb58"/><path d="M18 25V17L14 13M18 17L22 13M14 29H22M16 33H20"/></svg><span>Aide</span></button>
+  </div>
+  <div id="pt-area">
+   <div id="pt-rim">
+    <div id="pt-field">
+     <div id="pt-grid" role="group" aria-label="La forêt de Plume"></div>
+     <svg aria-hidden="true" id="pt-line" viewBox="0 0 100 100"><polyline id="pt-stroke" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <div id="pt-bird" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 400 274"><use href="#plume"/></svg></div>
+    </div>
+   </div>
+   <div id="pt-side">
+    <h2 id="paths-title" tabindex="-1"></h2>
+    <div id="pt-sequence" role="img"></div>
+    <div id="pt-pad" role="group" aria-label="Directions">
+     <button id="pt-dir-0" type="button" class="pt-key" aria-label="Haut"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#trail-arrow" transform="rotate(0 22 22)"/></svg></button>
+     <button id="pt-dir-1" type="button" class="pt-key" aria-label="Droite"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#trail-arrow" transform="rotate(90 22 22)"/></svg></button>
+     <button id="pt-dir-2" type="button" class="pt-key" aria-label="Bas"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#trail-arrow" transform="rotate(180 22 22)"/></svg></button>
+     <button id="pt-dir-3" type="button" class="pt-key" aria-label="Gauche"><svg viewBox="0 0 44 44" aria-hidden="true"><use href="#trail-arrow" transform="rotate(270 22 22)"/></svg></button>
+     <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-track"/></svg>
+    </div>
+    <div id="pt-picks" role="group" aria-label="Quelle récolte trouve Plume ?" hidden>
+     <button id="pt-pick-0" type="button" class="pt-key" aria-label="Carotte"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#crop-carrot"/></svg></button>
+     <button id="pt-pick-1" type="button" class="pt-key" aria-label="Fraise"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#crop-berry"/></svg></button>
+     <button id="pt-pick-2" type="button" class="pt-key" aria-label="Tomate"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#crop-tomato"/></svg></button>
+    </div>
+    <div id="pt-build" class="pt-actions" hidden>
+     <button id="pt-undo" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Retirer</button>
+     <button id="pt-go" type="button" class="action go" aria-label="Faire avancer Plume"><svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg>Vas-y !</button>
+    </div>
+    <div id="pt-kit" role="group" aria-label="Choisis ce que tu veux poser" hidden>
+     <button id="pt-tool-0" type="button" class="pt-key" aria-label="Déplacer Plume" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 400 274"><use href="#plume"/></svg></button>
+     <button id="pt-tool-1" type="button" class="pt-key" aria-label="Déplacer la cabane" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-home"/></svg></button>
+     <button id="pt-tool-2" type="button" class="pt-key" aria-label="Sapin" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-pine"/></svg></button>
+     <button id="pt-tool-3" type="button" class="pt-key" aria-label="Mare" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-pond"/></svg></button>
+     <button id="pt-tool-4" type="button" class="pt-key" aria-label="Souche" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-stump"/></svg></button>
+     <button id="pt-tool-5" type="button" class="pt-key" aria-label="Gomme" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-erase"/></svg></button>
+    </div>
+    <div id="pt-edit" class="pt-actions" hidden>
+     <button id="pt-cancel" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Annuler</button>
+     <button id="pt-test" type="button" class="action go" ><svg aria-hidden="true" viewBox="0 0 36 36" class="launch"><use href="#read-play"/></svg>Jouer</button>
+    </div>
+    <div id="pt-custom" class="pt-actions" hidden>
+     <button id="pt-modify" type="button" class="action soft" ><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Modifier</button>
+     <button id="pt-reset" type="button" class="action go" ><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg>Rejouer</button>
+    </div>
+    <p class="feedback" id="paths-message" role="status"></p>
+    <div id="paths-done" class="pt-actions" hidden>
+     <button id="pt-replay" type="button" class="action soft" aria-label="Revoir le trajet"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#trail-undo"/></svg></button>
+     <button id="paths-next" type="button" class="action go" ><span id="paths-next-text">Suivant</span><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#arrow-art" transform="translate(32 0) scale(-1 1)"/></svg></button>
+    </div>
+    <span id="pt-volatile" hidden>Carte gardée pour cette partie seulement.</span>
+   </div>
+  </div>
+ </section>
+
  <!-- Dessiner une mosaïque, observer un axe et reproduire un rythme. -->
  <section id="mosaicMenu" class="board mos-board" aria-labelledby="mos-menu-title" hidden>
    <div class="topline">
@@ -9252,6 +9735,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button id="album-clock" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#rail-clock"/></svg><span>Heure</span></button>
      <button id="album-stories" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#tale-book"/></svg><span>Histoires</span></button>
      <button id="album-post" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#post-envelope"/></svg><span>Poste</span></button>
+     <button id="album-paths" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg><span>Chemins</span></button>
      <button id="album-mosaic" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#mosaic-paint"/></svg><span>Mosaïques</span></button>
    </div>
    <p class="album-tip" id="album-tip">5 étoiles par image</p>
@@ -9284,6 +9768,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
      <button type="button" class="stamp mos-stamp" id="stamp-tilecopy" hidden></button>
      <button type="button" class="stamp mos-stamp" id="stamp-mirror" hidden></button>
      <button type="button" class="stamp mos-stamp" id="stamp-series" hidden></button>
+     <button type="button" class="stamp pt-stamp" id="stamp-follow" hidden></button>
+     <button type="button" class="stamp pt-stamp" id="stamp-arrival" hidden></button>
+     <button type="button" class="stamp pt-stamp" id="stamp-program" hidden></button>
      <button type="button" id="album-gift" class="stamp" disabled>
        <svg class="sticker" aria-hidden="true" viewBox="0 0 120 120"><use id="gift-picture" href="#v-rainbow"/></svg>
        <span class="stamp-name" id="gift-name">Arc-en-ciel</span>
@@ -9941,6 +10428,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <button id="v-post-open" class="action go" type="button" aria-label="Jouer à la poste de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#post-envelope"/></svg>Poste</button>
     <button id="v-mos-open" class="action go" type="button" aria-label="Ouvrir les mosaïques de Plume" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mosaic-paint"/></svg>Atelier</button>
     <button class="action go" type="button" id="v-grow" hidden><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#patch-sign"/></svg>Potager</button>
+    <button class="action go" type="button" id="v-paths" hidden><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#trail-guide"/></svg>Chemins</button>
     <button id="v-store" class="action soft" type="button" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#vh-chest"/></svg>Ranger</button>
     <button id="v-confirm" class="action go" type="button" hidden>Poser</button>
    </div>
@@ -9978,13 +10466,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Les phrases destinées à l’oral sont indépendantes des libellés visuels.
   const screens = {
+    pathsMenu:{title:'pt-menu-title',say:'Les chemins de Plume ! Suis les flèches, devine où j’arrive ou prépare mon chemin. Tu peux aussi dessiner ta carte.'},
+    paths:{title:'paths-title',say:''},
     patch:{title:'patch-title',say:''},
     delivery:{title:'delivery-title',say:''},
     patchGifts:{title:'patchGifts-title',say:''},
     album: { title:'album-title',say:'Mon carnet. Touche un dessin pour jouer.' },
     village: { title:'village-title',say:'Bienvenue dans mon village ! Touche le potager pour faire pousser des fraises, ou choisis une image en bas.' },
     welcome: { title: 'name', say: 'Bienvenue dans Ireduc ! Appuie sur Jouer.' },
-    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Il y a aussi le marché, les histoires et les mosaïques !' },
+    choose: { title: 'choice-title', say: 'Tu veux lire, écrire ou compter ? Tu peux aussi aller au marché, écouter une histoire, explorer les chemins ou faire une mosaïque !' },
     writing: { title:'write-title',say:'Tu peux suivre les points, recopier une lettre, ou écrire des petits mots.' },
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
     counting: { title:'counting-title',say:'Choisis ton activité. On peut compter, calculer, prendre le train ou lire l’heure !' },
@@ -10032,7 +10522,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     pencils:['Pot de crayons',0,'gift'],quill:['Plume dorée',0,'gift'],school:['École',0,'gift'],
     station:['Gare',0,'gift'],carousel:['Manège',0,'gift'],treehouse:['Cabane',0,'gift'],
     postoffice:['La poste',0,'gift'],atelier:['Atelier',0,'gift'],
-    windflower:['Tournesol',0,'gift'],gardener:['Hérisson',0,'gift'],greenhouse:['Serre',0,'gift']
+    windflower:['Tournesol',0,'gift'],gardener:['Hérisson',0,'gift'],greenhouse:['Serre',0,'gift'],lookout:['Observatoire',0,'gift']
   };
   const villageSize=20;
   const itemKey=k=>typeof k==='string' && Object.prototype.hasOwnProperty.call(collection,k);
@@ -10213,7 +10703,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     deliver:['Le bon colis','Le bon colis','parcel','le colis'],
     tilecopy:['La copie','Je recopie le modèle','copy','la mosaïque'],
     mirror:['Le miroir','Le miroir','reflect','le papillon'],
-    series:['La suite','La suite des formes','series','le collier']
+    series:['La suite','La suite des formes','series','le collier'],
+    follow:['Les flèches','Je suis les flèches','guide','la carte'],
+    arrival:['L’arrivée','Où arrive Plume ?','track','la boussole'],
+    program:['Je code','Je code le chemin','code','le panneau']
   };
   const stampKeys=Object.keys(stampInfo);
   const readKeys=['readword','syllables','sentence'];
@@ -10224,7 +10717,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const storyKeys=['join','leave','missing'];
   const postKeys=['gap','order','deliver'];
   const mosaicKeys=['tilecopy','mirror','series'];
-  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k)&&!storyKeys.includes(k)&&!postKeys.includes(k)&&!mosaicKeys.includes(k));
+  const pathKeys=['follow','arrival','program'];
+  const classicKeys=stampKeys.filter(k=>!readKeys.includes(k)&&!marketKeys.includes(k)&&!trainKeys.includes(k)&&!clockKeys.includes(k)&&!storyKeys.includes(k)&&!postKeys.includes(k)&&!mosaicKeys.includes(k)&&!pathKeys.includes(k));
   // Chaque page a son propre cadeau. Une sauvegarde de la version 0.8
   // conserve ses images et les objectifs en cours, même au premier lancement.
   const albums={
@@ -10238,6 +10732,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     clock:{keys:clockKeys,art:'time-',gift:'carousel',what:'un manège',mine:'mon manège',label:'Manège gagné !',title:'Ton manège'},
     stories:{keys:storyKeys,art:'tale-',gift:'treehouse',what:'une cabane',mine:'ma cabane',label:'Cabane gagnée !',title:'Ta cabane'},
     post:{keys:postKeys,art:'post-',gift:'postoffice',what:'un bureau de poste',mine:'mon bureau de poste',label:'Poste gagnée !',title:'Ton bureau de poste'},
+    paths:{keys:pathKeys,art:'trail-',gift:'lookout',what:'un observatoire',mine:'mon observatoire',label:'Observatoire gagné !',title:'Ton observatoire'},
     mosaic:{keys:mosaicKeys,art:'mosaic-',gift:'atelier',what:'un atelier',mine:'mon atelier',label:'Atelier gagné !',title:'Ton atelier'}
   };
   const pageFor=k=>Object.keys(albums).find(p=>albums[p].keys.includes(k));
@@ -10331,6 +10826,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       const n=q.answer/10;
       return [String(q.answer),q.line.join(' · '),q.line.map(v=>decades[v/10]).join(', ')+'. Le nombre à trouver était '+decades[n]+'.'];
     }
+    if(kind==='paths')return paths.review(q);
     if(kind==='mosaic')return mosaic.review(q);
     if(kind==='post')return post.review(q);
     if(kind==='story')return tales.review(q);
@@ -10474,11 +10970,82 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     return fresh;
   }
 
+  // Déplacement sur les cases. 0 haut, 1 droite, 2 bas, 3 gauche.
+  // Une carte libre peut être inachevée. On ne la remplace pas au chargement.
+  function readTrail(raw){
+    const map=raw?.map;
+    const valid=i=>Number.isInteger(i)&&i>=0&&i<25;
+    const ok=valid(map?.start)&&valid(map.goal)&&map.start!==map.goal&&
+      Array.isArray(map.walls)&&map.walls.length===25&&map.walls.every(n=>[0,1,2,3].includes(n))&&
+      !map.walls[map.start]&&!map.walls[map.goal];
+    const draft=ok?{start:map.start,goal:map.goal,walls:map.walls.slice()}:
+      {start:20,goal:4,walls:[1,0,0,0,0, 0,0,2,1,0, 3,0,0,0,0, 0,0,1,0,2, 0,0,0,0,0]};
+    return {level:raw?.level===2?2:1,map:draft};
+  }
+  function trailStep(q,i,d){
+    const n=q.n,x=i%n,y=Math.floor(i/n);
+    const j=[y>0?i-n:-1,x<n-1?i+1:-1,y<n-1?i+n:-1,x>0?i-1:-1][d];
+    return j>=0&&!q.walls[j]?j:-1;
+  }
+  // Le parcours en largeur garantit un chemin minimal, même après un détour.
+  function trailSearch(q,start=q.start,dirs=[0,1,2,3]){
+    const queue=[start],routes=Array(q.n*q.n).fill(null);
+    routes[start]=[];
+    for(let k=0;k<queue.length;k++){
+      const i=queue[k];
+      for(const d of dirs){
+        const j=trailStep(q,i,d);
+        if(j<0||routes[j])continue;
+        routes[j]=routes[i].concat(d);queue.push(j);
+      }
+    }
+    return routes;
+  }
+  function trailRound(type,level,random=Math.random){
+    const n=level===1?4:5,all=Array.from({length:n*n},(_,i)=>i);
+    const draw=a=>a[Math.floor(random()*a.length)];
+    const lengths=level===1?[2,3,3,4,4]:[4,5,5,6,6];
+    const used=new Set();
+    return lengths.map((length,index)=>{
+      let q,routes;
+      // Sur la dernière tentative, un plateau sans obstacle garantit toujours
+      // une paire de cases à la distance attendue, même à tirage constant.
+      for(let attempt=0;attempt<=5;attempt++){
+        const walls=all.map(()=>0);
+        const count=attempt===5?0:level===1?index+1:6+index;
+        shuffle(all,random).slice(0,count).forEach((i,k)=>{walls[i]=1+(index+k)%3;});
+        const dirs=shuffle([0,1,2,3],random);
+        for(const start of shuffle(all,random)){
+          if(walls[start])continue;
+          routes=trailSearch({n,walls},start,dirs);
+          if(type==='arrival'&&routes.filter(Boolean).length<length+3)continue;
+          const goals=all.filter(j=>routes[j]?.length===length &&
+            !used.has(start+'-'+j) && (index===0||new Set(routes[j]).size>=2));
+          if(!goals.length)continue;
+          const goal=draw(goals);
+          used.add(start+'-'+goal);
+          q={type,n,start,goal,walls,route:routes[goal]};break;
+        }
+        if(q)break;
+      }
+      if(type==='arrival'){
+        // Trois récoltes, dont une seule à l'arrivée. Aucun leurre sur le trajet.
+        const taken=new Set([q.start]);
+        let pos=q.start;
+        for(const d of q.route){pos=trailStep(q,pos,d);taken.add(pos);}
+        const others=shuffle(all.filter(i=>!taken.has(i)&&routes[i]),random);
+        others.sort((a,b)=>Math.abs((routes[a]?.length??99)-length)-Math.abs((routes[b]?.length??99)-length));
+        q.picks=shuffle([q.goal,others[0],others[1]],random);
+      }
+      return q;
+    });
+  }
+
   let temporary=false;
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), patch:loadPatch(), countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), patch:loadPatch(), trails:readTrail(), countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -10493,11 +11060,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       defaults.mail=readMail(data.mail);
       defaults.mosaics=loadMosaics(data.mosaics);
       defaults.patch=loadPatch(data.patch);
+      defaults.trails=readTrail(data.trails);
       // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
       // déjà remportés si le coffre était incomplet, sans toucher au solde.
       const {slots,box}=defaults.village;
       const gardenGifts=patchPrizes.map(([gift,goal])=>({gift,won:defaults.patch.sent>=goal}));
-      for(const {gift,keys,won} of [albums.train,albums.clock,albums.stories,albums.post,albums.mosaic,...gardenGifts]){
+      for(const {gift,keys,won} of [albums.train,albums.clock,albums.stories,albums.post,albums.mosaic,albums.paths,...gardenGifts]){
         const index=slots.indexOf(gift);
         if(index!==-1){
           delete box[gift];
@@ -10593,7 +11161,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt','patch','delivery','patchGifts'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt','patch','delivery','patchGifts','pathsMenu','paths'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -15249,6 +15817,368 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const mosaic=createMosaics();
 
 
+  // Les chemins de Plume. L'affichage, les indices et la validation partagent
+  // les mêmes règles. Le mode libre n'a ni session notée ni récompense.
+  function createPaths(){
+    const book=state.preferences.trails;
+    const el=k=>id('pt-'+k),on=(k,f)=>el(k).addEventListener('click',f);
+    const field=el('field'),grid=el('grid'),bird=el('bird'),help=id('help-paths');
+    const directions=['en haut','à droite','en bas','à gauche'];
+    const marks=['↑','→','↓','←'];
+    const food=['la carotte','la fraise','la tomate'];
+    const tools=['Plume','la cabane','un sapin','une mare','une souche','la gomme'];
+    const art=['','trail-pine','trail-pond','trail-stump'];
+    const label=(node,text)=>node.setAttribute('aria-label',text);
+    const icon=key=>'<svg aria-hidden="true" viewBox="0 0 120 120"><use href="#'+key+'"/></svg>';
+    const aloud=seq=>seq.map(d=>directions[d]).join(', puis ');
+    const title=text=>{id('paths-title').textContent=text;};
+    const task={
+      follow:['Suis les flèches','Suis les flèches en touchant les cases ou les boutons.'],
+      arrival:['Où arrive Plume ?','Suis les flèches dans ta tête. Touche ce que Plume va trouver.'],
+      program:['Code le chemin','Choisis les flèches pour arriver à la cabane. Puis appuie sur Vas-y.'],
+      edit:['Crée ton chemin','Choisis un dessin et touche une case. Relie Plume à la cabane, puis touche Jouer.'],
+      free:['À la cabane !','Guide Plume jusqu’à la cabane. Touche une case voisine ou une flèche.']
+    };
+    const again=rotation(['Regarde bien','Essaie encore','Prends ton temps','On réessaie']);
+    let q,mode,steps=[],cells=[],history=[],brush=2,walk=[],timer=0,running=false,wrong=-1,finished=false;
+    const active=()=>state.page==='paths'&&!running&&!finished;
+    const direct=()=>mode==='follow'||mode==='free';
+    const point=i=>[(i%q.n+.5)*100/q.n,(Math.floor(i/q.n)+.5)*100/q.n];
+    function message(text,audio=text){
+      id('paths-message').textContent=text;
+      if(audio){spoken=audio;narrator.read(audio);}else spoken=task[mode][1];
+    }
+    function levels(){
+      for(const level of [1,2])el('level-'+level).setAttribute('aria-pressed',String(level===book.level));
+    }
+    function sync(){
+      savePreferences();
+      el('volatile').hidden=!temporary;
+    }
+    for(const level of [1,2])on('level-'+level,()=>{
+      if(state.page!=='pathsMenu')return;
+      book.level=level;levels();savePreferences();
+      spoken=level===1?'Quatre lignes de quatre cases. Choisis un jeu.':'Cinq lignes de cinq cases. Choisis ton défi.';
+      narrator.read(spoken);
+    });
+
+    // La trajectoire et le personnage s'adaptent à chaque rotation de l'écran.
+    function move(line,instant=false){
+      walk=line;
+      const i=line[line.length-1],xy=point(i);
+      bird.classList.toggle('pt-instant',instant);
+      bird.style.left=xy[0]+'%';bird.style.top=xy[1]+'%';
+      bird.classList.toggle('pt-land',i===q.goal);
+      el('stroke').setAttribute('points',line.map(k=>point(k).join(',')).join(' '));
+      for(const node of cells)node.classList.remove('pt-here');
+      cells[i].classList.add('pt-here');
+      if(direct()){
+        const options=[0,1,2,3].map(d=>trailStep(q,i,d));
+        cells.forEach((cell,j)=>{
+          if(!q.walls[j])cell.disabled=finished||running||i===q.goal||!options.includes(j);
+        });
+      }
+    }
+    function clearHint(){
+      el('undo').classList.remove('pt-hint');el('go').classList.remove('pt-hint');
+      for(const node of cells)node.classList.remove('pt-hint','pt-no');
+      for(let d=0;d<4;d++)el('dir-'+d).classList.remove('pt-hint','pt-no');
+      for(let j=0;j<3;j++)el('pick-'+j).classList.remove('pt-no');
+      help.classList.remove('suggest');
+    }
+    function drawGrid(){
+      field.style.setProperty('--count',String(q.n));
+      grid.replaceChildren();
+      cells=q.walls.map((wall,i)=>{
+        const k=q.picks?.indexOf(i)??-1,goal=i===q.goal&&!q.picks;
+        const clickable=mode==='edit'||k>=0||(direct()&&!wall);
+        const node=document.createElement(clickable?'button':'div');
+        node.id='pt-cell-'+i;
+        const key=wall?art[wall]:goal?'trail-home':k>=0?'crop-'+patchCrops[k]:'';
+        const info=i===q.start?'Départ de Plume':wall?tools[wall+1]:goal?'La cabane':k>=0?food[k]:'Case libre';
+        node.className='pt-cell'+(i===q.start?' pt-start':'')+(goal?' pt-goal':'')+(wall?' pt-block':'')+(k>=0?' pt-food':'');
+        if(key)node.innerHTML=icon(key);
+        else if(i!==q.start&&(i*7+q.start)%4===1)node.innerHTML=icon('trail-bloom');
+        label(node,info+', ligne '+(1+Math.floor(i/q.n))+', colonne '+(1+i%q.n));
+        if(clickable){
+          node.type='button';
+          node.addEventListener('click',()=>{
+            if(mode==='edit')paint(i);
+            else if(k>=0)choose(k);
+            else if(direct()){
+              const d=[0,1,2,3].find(d=>trailStep(q,walk[walk.length-1],d)===i);
+              if(d!==undefined)direction(d);
+            }
+          });
+        }else node.setAttribute('role','img');
+        grid.append(node);return node;
+      });
+      move([q.start],true);
+    }
+    function sequence(done=0){
+      const recorded=mode==='program';
+      const list=recorded?steps:q.route;
+      const n=recorded&&!finished?q.route.length+2:list.length;
+      el('sequence').style.setProperty('--length',String(n));
+      el('sequence').innerHTML=Array.from({length:n},(_,i)=>{
+        const d=list[i];
+        const cls=i===wrong?'bad':i<done?'passed':!finished&&i===(recorded&&!running?list.length:done)?'current':'';
+        return '<span class="'+cls+'">'+(d===undefined?'':arrow(d))+'</span>';
+      }).join('');
+      label(el('sequence'),list.length?'Chemin. '+aloud(list)+'.':'Ajoute tes flèches.');
+      el('undo').disabled=el('go').disabled=running||!steps.length;
+    }
+    function arrow(d){
+      return '<svg viewBox="0 0 44 44" aria-hidden="true"><use href="#trail-arrow" transform="rotate('+d*90+' 22 22)"/></svg>';
+    }
+    function layout(){
+      const editing=mode==='edit',free=mode==='free',studio=editing||free;
+      id('paths').dataset.mode=mode;
+      id('paths-stars').hidden=studio;el('free-title').hidden=!studio;
+      el('pad').hidden=finished||editing||mode==='arrival';
+      el('picks').hidden=finished||mode!=='arrival';
+      el('build').hidden=finished||mode!=='program';
+      el('sequence').hidden=studio;el('kit').hidden=el('edit').hidden=!editing;
+      el('custom').hidden=!free;el('reset').hidden=!finished;
+      el('volatile').hidden=!temporary||!studio;
+      el('cancel').disabled=!history.length;
+      help.disabled=finished||running;
+      for(let k=0;k<6;k++)el('tool-'+k).setAttribute('aria-pressed',String(brush===k));
+      for(let k=0;k<4;k++)el('dir-'+k).disabled=running;
+      for(let k=0;k<3;k++)el('pick-'+k).disabled=running;
+      if(mode==='arrival')for(const i of q.picks)cells[i].disabled=finished||running;
+    }
+    function prepare(map){
+      stop();q=map;mode=q.type;steps=[];wrong=-1;finished=false;
+      id('paths-done').hidden=true;
+      id('paths-message').classList.remove('positive');
+      title(task[mode][0]);drawGrid();clearHint();layout();
+      if(q.route)sequence();
+      const visual={follow:'Une case à la fois.',arrival:'Choisis la récolte.',program:'Prépare les flèches.',edit:'Touche une case.',free:'Évite les obstacles.'};
+      id('paths-message').textContent=visual[mode];
+      return task[mode][1]+(mode==='arrival'||mode==='follow'?' '+aloud(q.route)+'.':'');
+    }
+    function reject(text,audio=text){
+      if(state.phase==='playing')state.attempts++;
+      message(text,again()+' ! '+audio);
+      if(state.attempts>=2)help.classList.add('suggest');
+    }
+    function stop(){
+      clearTimeout(timer);running=false;
+    }
+    // Une flèche invalide arrête le trajet sur la dernière case libre.
+    function simulate(list){
+      const line=[q.start];
+      for(const d of list){
+        const j=trailStep(q,line[line.length-1],d);
+        if(j<0)break;
+        line.push(j);
+      }
+      return line;
+    }
+    function animate(list,after){
+      stop();clearHint();running=true;wrong=-1;layout();
+      const line=simulate(list),end=line.length-1;
+      let i=0;
+      move([q.start],true);sequence();
+      function tick(){
+        if(!running||state.page!=='paths')return;
+        if(i<end){
+          i++;move(line.slice(0,i+1));sequence(i);
+          timer=setTimeout(tick,state.preferences.slow?575:360);
+        }else{
+          running=false;layout();after(end,line[end]);
+        }
+      }
+      if(lowMotion.matches){
+        i=end;move(line,true);sequence(i);tick();
+      }else timer=setTimeout(tick,250);
+    }
+    function instruction(d){
+      const pos=walk[walk.length-1],next=trailStep(q,pos,d);
+      if(mode==='follow'&&d!==q.route[steps.length]){
+        el('dir-'+d).classList.add('pt-no');
+        reject('Suis la flèche jaune.','Regarde la flèche sur fond jaune.');return;
+      }
+      if(next<0){
+        el('dir-'+d).classList.add('pt-no');
+        reject('Passage bloqué.','Ici, Plume ne peut pas passer.');return;
+      }
+      if(mode==='follow')steps.push(d);
+      const previous=walk.indexOf(next);
+      move(previous<0?walk.concat(next):walk.slice(0,previous+1));
+      if(mode==='follow')sequence(steps.length);
+      if(next===q.goal){
+        if(mode==='follow'){win();return;}
+        finished=true;layout();id('paths-message').classList.add('positive');
+        message('À la maison !','Bien joué ! Plume a trouvé la cabane sur ta carte.');celebrate();return;
+      }
+      if(mode==='follow')message(steps.length+' / '+q.route.length,steps.length===1?'Bien ! Continue.':directions[d]+'.');
+      else message('Continue !',directions[d]+'.');
+    }
+    function direction(d){
+      if(!active()||!['follow','program','free'].includes(mode))return;
+      clearHint();
+      if(mode!=='program'){instruction(d);return;}
+      if(steps.length>=q.route.length+2){
+        message('Essaie ton chemin !','Appuie sur Vas-y, ou retire la dernière flèche.');return;
+      }
+      steps.push(d);updateProgram();
+      message('Prêt ? Appuie sur Vas-y !',directions[d]+'.');
+    }
+    function updateProgram(){
+      wrong=-1;clearHint();move([q.start],true);sequence();
+    }
+    function undo(){
+      if(!active()||mode!=='program'||!steps.length)return;
+      steps.pop();updateProgram();message('Flèche retirée.');
+    }
+    function run(){
+      if(!active()||mode!=='program'||!steps.length)return;
+      message('En route !');
+      animate(steps,(done,end)=>{
+        if(done===steps.length&&end===q.goal){win();return;}
+        if(done<steps.length){
+          wrong=done;sequence(done);
+          reject('Chemin bloqué.','La flèche orange mène à un obstacle ou au bord. Retire des flèches pour changer le chemin.');
+        }else{
+          sequence(done);
+          reject('Pas encore à la cabane.',steps.length<q.route.length+2?'Ajoute une flèche ou modifie le chemin.':'Retire des flèches pour changer le chemin.');
+        }
+      });
+    }
+    function choose(k){
+      if(!active()||mode!=='arrival')return;
+      clearHint();
+      if(q.picks[k]!==q.goal){
+        move([q.start],true);sequence();
+        el('pick-'+k).classList.add('pt-no');cells[q.picks[k]].classList.add('pt-no');
+        reject('Repars de Plume.','Repars de Plume et lis les flèches dans l’ordre.');return;
+      }
+      message('En route !');
+      animate(q.route,()=>win());
+    }
+
+    function hint(){
+      if(!active())return;
+      clearHint();
+      if(mode==='edit'){
+        const road=trailSearch(q)[q.goal];
+        if(!road){message('Libère un passage.','Prends la gomme et retire un obstacle pour ouvrir un passage.');return;}
+        el('stroke').setAttribute('points',simulate(road).map(i=>point(i).join(',')).join(' '));
+        message('Un chemin possible !','Voici un chemin possible. Touche Jouer pour essayer.');return;
+      }
+      if(mode==='arrival'){
+        const prefix=q.route.slice(0,-1);
+        message('Observe le chemin.',aloud(prefix)+'.');
+        animate(prefix,()=>{
+          const d=q.route[prefix.length];
+          message('Encore une case !','Encore une case '+directions[d]+'. Que trouve Plume ?');
+        });return;
+      }
+      let pos=walk[walk.length-1],d;
+      if(mode==='program'){
+        const line=simulate(steps),done=line.length-1;
+        move(line,true);pos=line[done];
+        const rest=trailSearch(q,pos)[q.goal];
+        if(done<steps.length||done+rest.length>q.route.length+2){
+          wrong=done<steps.length?done:steps.length-1;sequence(done);
+          el('undo').classList.add('pt-hint');
+          message('Retire une flèche.','Il faut changer le chemin. Touche Retirer.');return;
+        }
+        wrong=-1;sequence(done);
+        if(!rest.length){
+          el('go').classList.add('pt-hint');message('Appuie sur Vas-y !');return;
+        }
+        d=rest[0];
+      }else d=mode==='follow'?q.route[steps.length]:trailSearch(q,pos)[q.goal][0];
+      el('dir-'+d).classList.add('pt-hint');
+      cells[trailStep(q,pos,d)].classList.add('pt-hint');
+      message('Une case '+directions[d]+'.');
+    }
+    function complete(map){
+      finished=true;clearHint();layout();
+      map.result=mode==='arrival'?map.route.slice():steps.slice();
+      sequence(map.result.length);
+      return mode==='arrival'?'Plume a trouvé '+food[map.picks.indexOf(map.goal)]+' !':
+        'Plume a rejoint la cabane en '+map.result.length+' pas !';
+    }
+    function review(map){
+      const list=map.result||map.route,txt=list.map(d=>marks[d]).join(' ');
+      const where=map.picks?'Plume trouve '+food[map.picks.indexOf(map.goal)]+'.':'Plume atteint la cabane.';
+      return [icon(map.picks?'crop-'+patchCrops[map.picks.indexOf(map.goal)]:'trail-home')+'<b>'+list.length+' pas</b>',txt,aloud(list)+'. '+where];
+    }
+    // Atelier en duo. Une seule carte modifiable, conservée localement.
+    function custom(type){
+      state.phase='studio';state.attempts=0;
+      const text=prepare({type,n:5,...book.map});
+      if(type==='edit'&&!trailSearch(q)[q.goal]){
+        id('paths-message').textContent='Il manque un passage.';
+        return 'Le chemin est bloqué. Utilise la gomme pour libérer un passage.';
+      }
+      return text;
+    }
+    function studio(){
+      history=[];brush=2;return custom('edit');
+    }
+    function switchMode(type){
+      removeConfetti();
+      spoken=custom(type);id('paths-title').focus({preventScroll:true});narrator.read(spoken);
+    }
+    function change(next,index){
+      book.map=next;sync();
+      Object.assign(q,next);drawGrid();layout();
+      if(index!==undefined)cells[index].focus({preventScroll:true});
+      const ok=!!trailSearch(q)[q.goal];
+      message(ok?'À toi de jouer !':'Passage bloqué.',ok?'': 'La cabane est bloquée. Efface un obstacle avec la gomme.');
+    }
+    function paint(i){
+      if(!active()||mode!=='edit')return;
+      const next={start:q.start,goal:q.goal,walls:q.walls.slice()};
+      if(brush<2){
+        if(i===(brush===0?q.goal:q.start)){message('Choisis une autre case.');return;}
+        if(i===(brush===0?q.start:q.goal))return;
+        next[brush===0?'start':'goal']=i;next.walls[i]=0;
+      }else{
+        if(i===q.start||i===q.goal){message('Garde cette case libre.');return;}
+        const wall=brush===5?0:brush-1;
+        if(next.walls[i]===wall)return;
+        next.walls[i]=wall;
+      }
+      history.push(book.map);if(history.length>35)history.shift();change(next,i);
+    }
+    for(let i=0;i<6;i++)on('tool-'+i,()=>{
+      if(!active()||mode!=='edit')return;
+      brush=i;layout();
+      const action=i<2?'Déplace '+tools[i]:i===5?'Efface un obstacle':'Pose '+tools[i];
+      message(action+'.');
+    });
+    on('cancel',()=>{if(active()&&mode==='edit'&&history.length)change(history.pop());});
+    on('test',()=>{
+      if(!active()||mode!=='edit')return;
+      if(!trailSearch(q)[q.goal]){hint();return;}
+      switchMode('free');
+    });
+    on('modify',()=>{if(state.page==='paths'&&mode==='free')switchMode('edit');});
+    on('reset',()=>{if(state.page==='paths'&&mode==='free')switchMode('free');});
+    on('replay',()=>{
+      if(state.page!=='paths'||!finished||running||!q.result)return;
+      narrator.read(aloud(q.result)+'.');
+      animate(q.result,()=>sequence(q.result.length));
+    });
+    on('go',run);on('undo',undo);help.addEventListener('click',hint);
+    for(let d=0;d<4;d++)on('dir-'+d,()=>direction(d));
+    for(let k=0;k<3;k++)on('pick-'+k,()=>choose(k));
+    document.addEventListener('keydown',e=>{
+      if(!active()||e.altKey||e.ctrlKey||e.metaKey)return;
+      const d=['ArrowUp','ArrowRight','ArrowDown','ArrowLeft'].indexOf(e.key);
+      if(d!==-1&&['follow','program','free'].includes(mode)){e.preventDefault();if(!e.repeat)direction(d);}
+      if(e.key==='Backspace'&&mode==='program'){e.preventDefault();if(!e.repeat)undo();}
+    });
+    return {levels,round:type=>trailRound(type,book.level),prepare,complete,review,studio,stop};
+  }
+  const paths=createPaths();
+
   function createPatch(){
     const prefs=state.preferences,p=prefs.patch;
     const crops=['carotte','fraise','tomate'];
@@ -15619,8 +16549,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('v-mos-open').hidden=!atelier;
       const greenhouse=moving&&edit.key==='greenhouse';
       id('v-grow').hidden=!greenhouse;
-      id('v-choice').hidden=station||cabin||office||atelier||greenhouse;
-      id('v-edit').classList.toggle('at-station',station||cabin||office||atelier||greenhouse);
+      const lookout=moving&&edit.key==='lookout';
+      id('v-paths').hidden=!lookout;
+      const shortcut=station||cabin||office||atelier||greenhouse||lookout;
+      id('v-choice').hidden=shortcut;
+      id('v-edit').classList.toggle('at-station',shortcut);
       id('v-confirm').hidden=!preview;
       id('v-confirm').disabled=!preview || edit.target===null;
       if(edit){
@@ -15657,6 +16590,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(!edit)return;
       const text=edit.type==='move'?
         (edit.key==='station'?'Déplace la gare ou joue avec l’horloge.':
+         edit.key==='lookout'?'Déplace l’observatoire ou explore les chemins.':
          edit.key==='greenhouse'?'Déplace la serre ou ouvre le potager.':
          edit.key==='atelier'?'Déplace l’atelier ou dessine une mosaïque.':
          edit.key==='postoffice'?'Déplace la poste ou crée une carte.':
@@ -16064,6 +16998,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
+    if(state.page==='paths')paths.stop();
     if(state.page==='patch'||state.page==='delivery')patch.leave();
     if(state.page==='village')village.leave();
     if(state.page==='mosaic')mosaic.leave();
@@ -16083,6 +17018,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     document.body.dataset.page=next;
     id('workshops').hidden=next!=='writing' && next!=='counting' && next!=='reading';
     if(next==='letters'||next==='wordPicker')showNotebook();
+    if(next==='pathsMenu')paths.levels();
     if(next==='mosaicMenu')mosaic.levels();
     if(next==='postMenu')post.levels();
     if(next==='storyMenu')tales.levels();
@@ -16096,7 +17032,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (next==='summary')celebrate();
     renderHeader();
     mascot.update();
-    if (['math','tracing','box','count','reader','market','train','story','post'].includes(next) || (next==='mosaic' && session?.kind==='mosaic') || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
+    if (['math','tracing','box','count','reader','market','train','story','post'].includes(next) || (next==='paths' && session?.kind==='paths') || (next==='mosaic' && session?.kind==='mosaic') || (next==='clock' && session?.kind==='clock') || (next==='tens' && session?.kind==='tens')) {
       prepareQuestion();
     } else {
       if(next!=='summary')session=null;
@@ -16105,6 +17041,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(next==='patch')spoken=patch.enter();
       else if(next==='delivery')spoken=patch.order();
       else if(next==='patchGifts')spoken=patch.prizes();
+      else if(next==='paths')spoken=paths.studio();
       else if(next==='mosaic')spoken=mosaic.studio();
       else if(next==='mosaicArt')spoken=mosaic.gallery();
       else if(next==='postFree')spoken=post.studio();
@@ -16122,6 +17059,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const prefs=state.preferences;
     const questions= kind==='math'
       ? buildRound(prefs.operation,prefs.mathLimit,lastCalculation)
+      : kind==='paths' ? paths.round(activity)
       : kind==='mosaic' ? mosaic.round(activity)
       : kind==='post' ? post.round(activity)
       : kind==='story' ? tales.round(activity)
@@ -16146,7 +17084,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id(prefix+'-done').hidden=true;
     id(prefix+'-message').classList.remove('positive');
     paintProgress(prefix);
-    if(session.kind==='mosaic'){
+    if(session.kind==='paths'){
+      spoken=paths.prepare(q);
+    } else if(session.kind==='mosaic'){
       spoken=mosaic.prepare(q);
     } else if(session.kind==='post'){
       spoken=post.prepare(q);
@@ -16228,7 +17168,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const q=state.challenge;
     const math=session.kind==='math',prefix=session.kind==='tracing'?'trace':session.kind;
     const cheer=state.attempts ? afterRetry() : cheers();
-    if(session.kind==='mosaic'){
+    if(session.kind==='paths'){
+      spoken=cheer+' '+paths.complete(q);
+    } else if(session.kind==='mosaic'){
       spoken=cheer+' '+mosaic.complete(q);
     } else if(session.kind==='post'){
       spoken=cheer+' '+post.complete(q);
@@ -16363,6 +17305,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     narrator.read(spoken);
   });
   for(const key of ['v-patch','v-grow','summary-patch'])click(key,()=>show('patch'));
+  let pathOrigin='choose';
+  function pathFrom(origin){
+    pathOrigin=origin;
+    id('pt-menu-back').setAttribute('aria-label','Retour '+({album:'au carnet',village:'au village',choose:'au choix des jeux'})[origin]);
+  }
+  click('open-paths',()=>{pathFrom('choose');show('pathsMenu');});
+  click('v-paths',()=>{pathFrom('village');show('pathsMenu');});
+  click('pt-menu-back',()=>show(pathOrigin));
+  click('pt-back',()=>show('pathsMenu'));
+  click('pt-create',()=>show('paths'));
+  for(const stamp of pathKeys)click('open-'+stamp,()=>{
+    if(state.page==='album')pathFrom('album');
+    startRound('paths',stamp);
+  });
+  click('paths-next',()=>advance('paths'));
   let mosaicOrigin='choose';
   function rememberMosaicOrigin(origin){
     mosaicOrigin=origin;
@@ -16573,6 +17530,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
       patch:'village',delivery:'patch',patchGifts:'patch',
+      paths:'pathsMenu',pathsMenu:pathOrigin,
       mosaic:'mosaicMenu',mosaicMenu:mosaicOrigin,mosaicArt:'mosaic',
       post:'postMenu',postMenu:postOrigin,postFree:'postMenu',postBook:'postFree',
       story:'storyMenu',storyMenu:storyOrigin,
