@@ -1,9 +1,10 @@
 <!doctype html>
 <!--
-  Ireduc • Version 0.17 • Les chemins de Plume
+  Ireduc • Version 0.18 • Les fiches de fluence
+  Quatre fiches de la période 2, trois étapes et un suivi local des lectures.
   Se repérer, lire et programmer un trajet. Atelier de création de cartes en jeu libre.
   Chaque réponse réussie donne une goutte. Cultiver, récolter et composer des paniers de 2 à 10 aliments.
-  Six ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
+  Sept ateliers de lecture, trois d’écriture, dix de mathématiques et trois au marché. Trois familles de problèmes illustrés.
   Trois défis de géométrie et de logique, et un atelier de dessin. Les neuf pages du carnet se complètent indépendamment. Les euros sont fictifs.
   Le solde des versions antérieures et le village partagent une sauvegarde locale.
   Les rangements et déplacements sont gratuits. Les achats ont un aperçu.
@@ -3531,6 +3532,209 @@ body[data-page="mosaic"] #garden * {animation-play-state:paused}
  #pt-area {grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}
  #paths .progress svg {width:17px}
  #paths .progress {gap:2px}
+}
+
+/* Fluence du CP. Les couleurs accompagnent l’ordre des trois étapes. */
+#workshops #open-fluency:enabled {--light:#b8f5eb;--paper:#effffc;--deep:#6ed1b7;--accent:#106967}
+body[data-page="fluRead"] #garden * {animation-play-state:paused}
+.fl-board {--accent:#215788;--sp:clamp(12px,1.9vh,22px);--key:clamp(48px,6.65vh,64px);
+ --teal:#007668;background:linear-gradient(164deg,#fff 40%,#edfaff);width:min(100%,760px);
+ padding-bottom:calc(var(--pad) + 10px);font-size:clamp(17px,2.4vh,23px)}
+.fl-board .topline {grid-template-columns:1fr minmax(0,auto) 1fr}
+.fl-board .topline h2 {font-size:clamp(23px,min(5.4vw,4.4vh),40px);line-height:1.04}
+.fl-board h2 small,.fl-stages small,.fl-result small {display:block;color:#546a89;font-size:clamp(14px,2vh,18px);line-height:1.28}
+.fl-board h2 small {color:var(--teal);margin:0 0 .1em}
+.fl-art {width:clamp(57px,9vh,88px)}
+.fl-board .action {font-size:clamp(18px,2.7vh,25px);padding:.35em 1em}
+.fl-board .switches {gap:clamp(9px,1.6vw,15px)}
+.fl-board .switches button {border-radius:18px;padding:.3em .1em;font-size:clamp(15px,2.4vh,22px)}
+.fl-board .switches button[aria-pressed=true] {border-color:#19ac99;color:#086558;box-shadow:0 4px #128879;background:#e1faf0}
+.fl-board .switches button[aria-pressed=true]:after {background-color:#098878}
+.fl-sheets,.fl-stages {display:grid;gap:clamp(8px,1.6vw,14px)}
+.fl-sheets {grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:4px}
+.fl-sheets button {position:relative;display:grid;justify-items:center;align-content:center;
+ border:3px solid #d5e5f4;background:linear-gradient(white,#f0f7ff);border-radius:22px;box-shadow:0 4px #c5ddec;
+ min-height:94px;padding:2px 0 9px;color:#245781;transition:transform .15s}
+.fl-sheets button[aria-pressed=true] {border-color:#329af0;background:linear-gradient(#e1faff,#ccedff);
+ box-shadow:0 4px #1976c1;color:#154e8e}
+.fl-sheets button[aria-pressed=true]:before {content:"✓";position:absolute;top:-6px;right:-5px;
+ border:3px solid white;color:white;background:#167fc4;border-radius:100%;width:1.1em;line-height:1.1em}
+.fl-sheets svg {height:clamp(52px,8.6vh,84px);width:100%;transition:transform .25s}
+.fl-sheets button[aria-pressed=true] svg {transform:translateY(-3%) rotate(-6deg)}
+.fl-dots {display:flex;gap:4px;margin-top:6px}
+.fl-dots i {width:10px;height:10px;background:white;border-radius:50%;border:1.5px solid #97bfdb}
+.fl-dots .fl-ok {background:#ffc333;border-color:#e39113;box-shadow:inset 0 2px #fff3a7}
+.fl-stages {margin:3px 0 4px;gap:clamp(10px,1.65vh,17px)}
+.fl-stages button {--tone:#245ba6;--edge-color:#87b8ef;--tint:#e1f0ff;display:flex;align-items:center;text-align:left;
+ background:linear-gradient(106deg,var(--tint) 25%,#fff);color:var(--tone);border:2px solid var(--edge-color);
+ border-radius:20px;box-shadow:0 4px var(--edge-color);gap:clamp(10px,2vw,20px);padding:5px 3%;
+ min-height:clamp(60px,8.8vh,82px);font-size:clamp(20px,3.35vh,30px);transition:transform .15s}
+#fl-stage-2 {--tone:#6c42a9;--edge-color:#b59bec;--tint:#f0e8ff}
+#fl-stage-3 {--tone:#9d4b16;--edge-color:#f8b364;--tint:#ffefd6}
+.fl-stages b {display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:white;box-shadow:0 2px var(--edge-color)}
+.fl-stages svg {width:1.25em;height:1.25em}
+.fl-last {margin-left:auto;font-size:.72em;font-variant-numeric:tabular-nums}
+.fl-links {display:flex;justify-content:center;align-items:center;gap:clamp(10px,2vw,18px)}
+#fl-progress {padding-left:.5em}
+#fl-progress svg {width:2em;height:2em}
+.fl-paper {color:#265579;background:white;box-shadow:0 3px #c0daec;border:2px solid #daeefa}
+@media (hover:hover) and (pointer:fine) {
+ .fl-sheets button:hover,.fl-stages button:hover {transform:translateY(-3px)}
+ .fl-word:enabled:hover {box-shadow:inset 0 0 0 2px #42aa99}
+}
+.fl-stages button:active,.fl-sheets button:active {transform:translateY(3px)}
+
+/* Le chronomètre reste à portée de doigt, y compris au bas du texte. */
+#fluRead {width:min(100%,1000px);--sp:clamp(10px,1.6vh,17px)}
+#fl-controls {display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.6vw,18px);
+ position:sticky;top:max(3px,env(safe-area-inset-top,0px));z-index:2;
+ background:#e9f6ff;padding:7px 10px 11px;border-radius:24px;box-shadow:0 2px 0 #c5e1f5}
+#fl-clock {color:#1a4777;min-height:44px;font-size:clamp(23px,3.8vh,35px);font-variant-numeric:tabular-nums;
+ min-width:4.7em;line-height:1.1}
+#fl-clock:enabled {text-decoration:underline dotted #82b4d2;text-underline-offset:.18em}
+#fl-blind {font-size:.77em}
+#fl-hint {font-size:clamp(16px,2.35vh,22px);color:#34587b;outline:none}
+#fl-list {--stripe:#eff7ff;--paper-line:#c8dfef;background:#fff;border-radius:18px;border:2px solid var(--paper-line);
+ overflow:hidden;color:#162f52;line-height:1.3}
+.fl-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));font-size:clamp(20px,min(3.35vw,4.6vh),35px)}
+.fl-grid .fl-word {min-height:clamp(52px,8vh,84px);border:1px solid var(--paper-line);letter-spacing:.012em}
+.fl-grid .fl-word:nth-child(10n+6),.fl-grid .fl-word:nth-child(10n+7),.fl-grid .fl-word:nth-child(10n+8),
+.fl-grid .fl-word:nth-child(10n+9),.fl-grid .fl-word:nth-child(10n+10),.fl-phrases>div:nth-child(even) {background:var(--stripe)}
+.fl-phrases {font-size:clamp(22px,min(3.6vw,4.4vh),34px);text-align:left}
+.fl-phrases>div {display:grid;grid-template-columns:minmax(0,1fr) 1.45em;align-items:center;gap:5px;padding:.25em .32em .25em .54em}
+.fl-phrases>div+div {border-top:1px solid var(--paper-line)}
+.fl-phrases small {color:#51718f;font-size:.61em;text-align:center;background:#fff;border-radius:9px;padding:.18em 0;
+ border:1px solid var(--paper-line)}
+.fl-phrases .fl-word {border-radius:7px;line-height:1.65;vertical-align:baseline;padding:0 .051em}
+.fl-joined {white-space:nowrap;display:inline-flex}
+.fl-joined .fl-word {padding:0}
+.fl-word:enabled {color:#10436f;touch-action:manipulation}
+#fl-list .fl-word[aria-pressed=true] {background:#ffe486;color:#513507;box-shadow:inset 0 -4px #f4ae29}
+.fl-word.fl-muted {color:#718195}
+#fl-list .fl-word:focus-visible {outline-offset:-3px;outline-width:3px}
+#fl-rest {padding:2vh 0 1vh;color:#426498}
+#fl-rest svg {width:min(46%,160px);margin:auto}
+#fl-correct {display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;align-items:center}
+#fl-correct>div {display:flex;align-items:center;justify-content:space-between;background:#eff7ff;
+ font-size:clamp(16px,2.2vh,20px);border-radius:16px;gap:9px}
+#fl-correct button {border-radius:15px;min-width:45px;height:45px;font-size:26px;
+ color:#155f96;background:#d9eeff;border:2px solid #b9dbf2}
+#fl-correct .fl-presets {gap:6px;background:none}
+#fl-correct .fl-presets button {padding:0 10px;font-size:16px;background:white}
+#fl-correct .fl-presets button[aria-pressed=true] {color:var(--teal);background:#d7f8ed;border-color:#76d6bc}
+#fl-stop:disabled,#fl-save:disabled,#fl-correct button:disabled {opacity:.53;box-shadow:none}
+.fl-reset {justify-self:center;min-height:44px;color:#2b5982;text-decoration:underline;text-underline-offset:3px;font-size:18px}
+
+/* Historique de cette étape. Les valeurs sont aussi indiquées dans le tableau. */
+#fl-report {border:2px solid #cae7f4;padding:clamp(10px,1.9vh,18px);border-radius:24px;
+ background:linear-gradient(130deg,#f3fbff,#e1f7ff)}
+.fl-result {display:flex;justify-content:center;align-items:center;text-align:left;gap:clamp(10px,2vw,24px)}
+.fl-result svg {width:clamp(72px,12vh,120px)}
+.fl-result strong {display:block;color:var(--teal);font-size:clamp(30px,5vh,48px)}
+.fl-result strong span {font-size:clamp(17px,2.6vh,23px)}
+.fl-result p,#fl-trend p,.fl-award {font-size:clamp(16px,2.16vh,20px)}
+.fl-award {background:#fff0b6;color:#80520d;border-radius:20px;padding:7px;margin-bottom:8px}
+.fl-chart {display:flex;align-items:end;justify-content:center;gap:2%;margin:12px auto 5px}
+.fl-chart>div {flex:1;max-width:64px;min-width:0;font-size:clamp(14px,2vh,17px)}
+.fl-chart i {display:block;margin:3px auto 0;background:linear-gradient(#65beff,#388ed2);width:80%;
+ min-height:2px;border-radius:8px 8px 2px 2px}
+.fl-chart>div:last-child i {background:linear-gradient(#41d2a3,#078974)}
+.fl-chart small {display:block;color:#4f6880;font-size:.87em}
+#fl-history {overflow:auto;max-height:clamp(155px,26vh,345px);border-radius:16px;border:2px solid #d5e8f7}
+.fl-board table {width:100%;border-spacing:0;font-variant-numeric:tabular-nums;font-size:clamp(15px,2vh,18px)}
+#fl-history caption {color:#355a7e;padding:.4em 0}
+#fl-history th,#fl-history td {padding:.52em .2em}
+#fl-history thead th {position:sticky;top:0;background:#dfefff}
+#fl-history tbody th {font-weight:inherit}
+#fl-history tr:nth-child(even) {background:#edf7ff}
+#fl-history tbody tr:first-child {color:#08634e;background:#e2faf1}
+#fl-storage {color:#456284;font-size:15px}
+#fl-storage.fl-warning {color:#8e471b}
+#fl-printable {display:none}
+@media (max-width:655px){
+ .fl-board {--pad:10px;border-width:4px;--sp:14px}
+ .fl-board .topline {grid-template-columns:48px minmax(0,1fr) 48px;gap:5px}
+ .fl-board .topline h2 {font-size:clamp(20px,5.6vw,32px)}
+ .fl-art {width:clamp(48px,10vw,62px)}
+ .fl-board .switches button {font-size:clamp(15px,4vw,20px)}
+ .fl-sheets button {border-radius:16px;font-size:clamp(15px,4.2vw,20px);border-width:2px}
+ .fl-sheets svg {height:clamp(49px,14vw,72px)}
+ .fl-stages button {font-size:clamp(20px,5.9vw,28px);gap:8px}
+ .fl-stages small {font-size:15px}
+ .fl-board .action {padding:.3em .7em;font-size:clamp(17px,4.6vw,22px)}
+ .fl-board .fl-links {gap:10px}
+ #fl-controls {padding:5px 3px 9px;border-radius:19px}
+ #fl-clock {min-width:4.15em;font-size:clamp(20px,5.4vw,28px)}
+ #fl-controls .action {font-size:clamp(17px,4.7vw,22px);padding:.3em .6em}
+ .fl-grid {grid-template-columns:repeat(3,minmax(0,1fr));font-size:clamp(17px,5.3vw,30px)}
+ .fl-grid .fl-word {min-height:clamp(46px,6.52vh,66px)}
+ #fl-list.fl-grid .fl-word:not([aria-pressed=true]) {background:white}
+ #fl-list.fl-grid .fl-word:nth-child(6n+4):not([aria-pressed=true]),
+ #fl-list.fl-grid .fl-word:nth-child(6n+5):not([aria-pressed=true]),
+ #fl-list.fl-grid .fl-word:nth-child(6n):not([aria-pressed=true]) {background:var(--stripe)}
+ .fl-phrases {font-size:clamp(21px,5.8vw,28px)}
+ .fl-phrases>div {gap:2px;padding:.2em .16em .2em .3em}
+ #fl-correct {gap:7px}
+ #fl-correct>div {font-size:16px;flex:1 0 185px;gap:4px}
+ #fl-correct .fl-presets {justify-content:center}
+ .fl-result {text-align:center}
+ .fl-result svg {width:15vw}
+ .fl-result p {font-size:15px}
+ #fl-history table {font-size:clamp(13px,3.55vw,16px)}
+ #fl-history tbody th {max-width:6.2em}
+ #fl-history thead th:last-child {overflow-wrap:anywhere}
+ #fl-storage {font-size:13px}
+}
+@media (max-width:370px){
+ .fl-board {--pad:7px;--sp:12px}
+ .fl-sheets {gap:5px}
+ .fl-sheets button {font-size:14px}
+ .fl-board .action {font-size:16px;padding:.32em .6em}
+ .fl-board .switches button {font-size:14px}
+ #fl-controls {gap:5px}
+ #fl-controls .action {padding:.3em .42em;font-size:16px}
+ .fl-result svg {display:none}
+ .fl-grid .fl-word {letter-spacing:0}
+ #fl-history th,#fl-history td {padding:.45em .08em}
+}
+@media (max-height:700px){
+ .fl-board {--pad:10px;--sp:12px}
+ .fl-art {max-width:52px}
+ .fl-sheets button {min-height:76px;padding:0 0 5px}
+ .fl-sheets svg {height:43px}
+ .fl-stages button {min-height:54px;padding-block:4px}
+ .fl-stages small {font-size:14px}
+ .fl-dots {margin-top:3px}
+ .fl-grid .fl-word {min-height:46px}
+ #fl-controls {padding-block:3px 7px}
+}
+@media (max-height:520px) and (orientation:landscape) {
+ #workshops #reading .activities {display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #workshops #reading .level {padding:4px 1px;overflow-wrap:anywhere;font-size:clamp(13px,2.5vw,16px)}
+ #fluence {grid-template-columns:2fr 3fr;gap:14px}
+ #fluence .topline {grid-column:1/-1}
+ #fluence .fl-sheets {grid-template-columns:repeat(2,minmax(0,1fr));grid-column:1;grid-row:2/4}
+ #fluence .fl-links {grid-column:1/-1}
+ #fluence .fl-art,#fluRead .fl-art {width:46px}
+ #fluRead .fl-phrases {font-size:22px}
+ #fluRead .fl-grid {font-size:clamp(17px,3.3vw,22px);grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media print {
+ html:has(body[data-page="fluence"]) {background:white}
+ body[data-page="fluence"]>:not(main),body[data-page="fluence"] main>:not(#fluence),
+ body[data-page="fluence"] #fluence>:not(#fl-printable) {display:none!important}
+ body[data-page="fluence"],body[data-page="fluence"] main,body[data-page="fluence"] #fluence {
+  display:block!important;position:static;width:auto;min-height:0;height:auto;margin:0;padding:0;
+  border:0;background:white;box-shadow:none;animation:none;transform:none;color:#162739
+ }
+ #fl-printable {display:block;max-width:180mm;width:100%;margin:auto;break-inside:avoid;font:700 14pt/1.25 Ireduc,sans-serif}
+ #fl-printable h2 {font-size:17pt}
+ #fl-printable h3 {text-align:left;font-size:12pt;margin:4mm 0 1.5mm}
+ .fl-print-grid {display:grid;grid-template-columns:repeat(5,1fr);margin:0;border-left:.3mm solid;border-top:.3mm solid}
+ .fl-print-grid span {line-height:10mm;border-right:.3mm solid;border-bottom:.3mm solid}
+ #fl-printable p {text-align:left;border-bottom:.3mm solid;padding:2mm 0;display:flex;justify-content:space-between;font-size:13pt}
+ #fl-printable table {font-size:10pt;border-collapse:collapse}
+ #fl-printable td,#fl-printable th {height:8mm;border:.3mm solid}
 }
 
 /* Les mouvements ne véhiculent aucune consigne indispensable. */
@@ -7570,6 +7774,94 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <g id="trail-undo" fill="none" stroke="currentColor" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5l-8 7 8 7M5 12h15c11 0 11 15 0 15h-7"/></g>
 <g id="trail-erase" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" stroke="#803956"><path d="M17 76l50-53q6-7 14-1l23 20q8 6 0 14l-38 42H40L17 88q-6-4 0-12" fill="#fa92ac"/><path d="M17 76l25-27 39 33-15 16H37L17 88Q10 83 17 76" fill="#fff1d2"/><path d="M40 99h66M54 50l18-20" stroke="#763c57"/><path d="M76 29l13 11" stroke="#ffdada"/></g>
 
+<g id="fl-watch" stroke-linecap="round" stroke-linejoin="round">
+ <defs>
+  <linearGradient id="fn18-mauve" x2=".28" y2="1"><stop stop-color="#b2f6ff"/><stop offset=".46" stop-color="#68adff"/><stop offset=".8" stop-color="#8f79f9"/><stop offset="1" stop-color="#7152de"/></linearGradient>
+  <linearGradient id="fn18-sun" x2=".15" y2="1"><stop stop-color="#fff68a"/><stop offset=".54" stop-color="#ffcd3f"/><stop offset="1" stop-color="#ff8a17"/></linearGradient>
+  <linearGradient id="fn18-rose" x2=".15" y2="1"><stop stop-color="#ff9d98"/><stop offset=".48" stop-color="#ff6374"/><stop offset="1" stop-color="#de3463"/></linearGradient>
+  <linearGradient id="fn18-sky" x2=".08" y2="1"><stop stop-color="#8cf6ff"/><stop offset=".49" stop-color="#29d6e8"/><stop offset="1" stop-color="#259ce6"/></linearGradient>
+  <linearGradient id="fn18-grove" x2=".06" y2="1"><stop stop-color="#c1fb55"/><stop offset=".53" stop-color="#67e254"/><stop offset="1" stop-color="#0db78a"/></linearGradient>
+  <g id="fn18-eyes">
+   <path d="M-12-2v3M12-2v3" stroke="#29315b" stroke-width="5"/>
+   <path d="M-4 3q4 6 8 0" fill="none" stroke="#29315b" stroke-width="3"/>
+   <path d="M-18 4h3m30 0h3" stroke="#ff9b9b" stroke-width="4"/>
+  </g>
+ </defs>
+ <g stroke-width="4">
+  <path d="M8 70q24-5 52 5 28-10 52-5l4 36q-25-3-49 5-7 9-14 0-24-8-49-5z" fill="url(#fn18-sky)" stroke="#15598a"/>
+  <path d="M60 106q-14-10-49-7l2-35q26-4 47 7 21-11 47-7l2 35q-35-3-49 7z" fill="#fffdf0" stroke="#3b4780" stroke-width="3.2"/>
+  <path d="M60 103q-13-9-47-7l1-8q32-3 46 7 14-10 46-7l1 8q-34-2-47 7" fill="#ede5ff"/>
+  <path d="M60 81v22M18 90q14-1 24 2m60-2q-14-1-24 2" fill="none" stroke="#b899e7" stroke-width="3"/>
+  <path d="M55 20V10H65V20M34 30L23 19M86 30L97 19" fill="#aaa0f3" stroke="#3d3f83" stroke-width="8"/>
+  <path d="M18 23l10-10M92 13l10 10" stroke="#41357e" stroke-width="11"/>
+  <path d="M18 23l10-10M92 13l10 10" stroke="#9a88ff" stroke-width="5"/>
+  <rect x="47" y="4" width="26" height="11" rx="4" fill="url(#fn18-rose)" stroke="#892d61" stroke-width="3.5"/>
+  <circle cx="60" cy="54" r="37" fill="url(#fn18-mauve)" stroke="#3c4192"/>
+  <path d="M32 43q8-20 27-21" fill="none" stroke="#e5feff" stroke-width="3.3"/>
+  <circle cx="60" cy="54" r="28" fill="#fffefc" stroke="#4d55ad" stroke-width="3"/>
+  <path d="M60 29a25 25 0 0 1 24 21H60z" fill="#acf2fb"/>
+  <path d="M60 32v5M38 52h4m36 0h4" stroke="#7974c5" stroke-width="3.3"/>
+  <path d="M60 51V40" stroke="#39408a" stroke-width="5"/>
+  <path d="M60 51l14-11" stroke="#f8406d" stroke-width="5"/>
+  <circle cx="60" cy="51" r="4.3" fill="#fedb59" stroke="#a44337" stroke-width="2.3"/>
+ </g>
+ <use href="#fn18-eyes" transform="translate(60 63)"/>
+</g>
+<g id="fl-log" stroke-linecap="round" stroke-linejoin="round">
+ <g stroke-width="4">
+  <rect x="13" y="16" width="86" height="96" rx="11" fill="url(#fn18-mauve)" stroke="#3c418c"/>
+  <rect x="21" y="10" width="74" height="93" rx="8" fill="#daceff" stroke="#4c4292"/>
+  <rect x="21" y="8" width="74" height="90" rx="8" fill="#fffdf2" stroke="#4c4292" stroke-width="3"/>
+  <path d="M26 23h47m-47 17h42m-42 17h59m-59 17h59" stroke="#eee3ca" stroke-width="2"/>
+  <path d="M10 28h14M10 50h14M10 72h14M10 94h14" stroke="#4c3e80" stroke-width="10"/>
+  <path d="M10 27h14M10 49h14M10 71h14M10 93h14" stroke="#a4ebff" stroke-width="4"/>
+  <rect x="34" y="68" width="13" height="21" rx="4" fill="url(#fn18-rose)" stroke="#af2e53" stroke-width="3"/>
+  <rect x="53" y="56" width="13" height="33" rx="4" fill="url(#fn18-sky)" stroke="#225ca5" stroke-width="3"/>
+  <rect x="72" y="43" width="13" height="46" rx="4" fill="url(#fn18-grove)" stroke="#10815b" stroke-width="3"/>
+  <path d="M35 54l15-14 10 4 15-17" stroke="#7665d5" stroke-width="5" fill="none"/>
+  <path d="M89 5q2-4 5 0l6 12 13 3q5 1 2 5l-10 10 2 13q1 5-4 3l-12-6-12 6q-5 2-4-3l2-13-10-10q-3-4 2-5l13-3z" fill="url(#fn18-sun)" stroke="#b56019" stroke-width="3.4"/>
+  <path d="M75 24l10-2 6-10" fill="none" stroke="#fffeb9" stroke-width="3"/>
+ </g>
+ <use href="#fn18-eyes" transform="translate(91 30) scale(.66)"/>
+</g>
+<g id="fl-card" stroke-linejoin="round" stroke-linecap="round">
+ <rect x="13" y="10" width="72" height="95" rx="8" fill="url(#fn18-sky)" stroke="#15598a" stroke-width="4" transform="rotate(-8 49 57)"/>
+ <g transform="rotate(4 57 60)" stroke-width="4">
+  <path d="M28 13h43l20 19v69q0 9-9 9H28q-8 0-8-9V21q0-8 8-8z" fill="#fffdf4" stroke="#3c518a"/>
+  <path d="M71 13v13q0 7 7 7h13" fill="#c6e8ff" stroke="#3c518a" stroke-width="3"/>
+  <path d="M27 29v70" stroke="#ffb5a6" stroke-width="2.5"/>
+  <path d="M36 28h21" stroke="#ff6978" stroke-width="7"/>
+  <path d="M35 47q11-10 9-1t10-2q2 6 8 0t9 0" stroke="#5b69d6" fill="none" stroke-width="4.5"/>
+  <path d="M36 61h16m10 0h14" stroke="#30b6dc" stroke-width="5"/>
+  <path d="M36 76h9m8 0h12" stroke="#f9ae30" stroke-width="5"/>
+  <path d="M36 91h16" stroke="#5bca97" stroke-width="5"/>
+ </g>
+ <g transform="translate(100 32) rotate(28)" stroke-width="3.5" stroke="#903b32">
+  <path d="M-10 7V64L0 83 10 64V7Z" fill="#ffddab"/>
+  <path d="M-10 66l5-4 5 4 5-4 5 4V7h-20z" fill="url(#fn18-sun)"/>
+  <path d="M-5 20v38" stroke="#fff8b6"/>
+  <path d="M-4 75h8l-4 8z" fill="#403463" stroke-width="2"/>
+  <path d="M-10 12V1q0-6 10-6T10 1v11z" fill="url(#fn18-rose)"/>
+  <rect x="-11" y="9" width="22" height="9" rx="2" fill="#b4eafc" stroke="#36568b" stroke-width="3"/>
+ </g>
+</g>
+<g id="fl-flag" stroke-linejoin="round" stroke-linecap="round">
+ <path d="M5 104q8-28 37-29 26-1 37 15 24-5 36 14 2 6-6 6H11q-9 0-6-6z" fill="url(#fn18-grove)" stroke="#167950" stroke-width="4"/>
+ <path d="M14 99q8-14 20-16M57 83l5 3" fill="none" stroke="#efffa2" stroke-width="4"/>
+ <path d="M43 14l-7 74" stroke="#834529" stroke-width="10"/>
+ <path d="M43 14l-7 74" stroke="#ffbf3b" stroke-width="4"/>
+ <path d="M44 21C69-1 85 35 112 13L106 58C77 78 66 44 40 65Z" fill="#fffef7" stroke="#263b78" stroke-width="4"/>
+ <path d="M44 21Q52 14 62 15L60 30Q51 29 43 36ZM78 20Q87 23 95 21L93 36Q84 37 76 34ZM60 30L76 34 74 49 58 45ZM93 36Q103 35 110 28L108 43Q100 49 91 51ZM41 50Q49 44 58 45L56 60Q48 59 40 65ZM74 49Q84 52 91 51L89 65Q81 66 72 63Z" fill="#2f478a"/>
+ <path d="M44 21C69-1 85 35 112 13L106 58C77 78 66 44 40 65Z" fill="none" stroke="#24386e" stroke-width="3.4"/>
+ <circle cx="43" cy="13" r="8" fill="url(#fn18-rose)" stroke="#8e3056" stroke-width="3.5"/>
+ <circle cx="41" cy="10" r="2.7" fill="#fff2d5"/>
+ <path d="M81 99v-19M81 98q-15 1-19-9 16-2 19 9M82 97q9-10 19-8-5 11-19 8" stroke="#16834d" fill="#b7f44d" stroke-width="3.2"/>
+ <g transform="translate(80 77)">
+  <path d="M-6-7C-6-21 7-20 6-7 19-15 22 0 10 3 21 15 6 20 1 9-4 22-18 16-10 4-24 1-18-14-6-7Z" fill="#fff8ff" stroke="#b34b82" stroke-width="3"/>
+  <circle r="7" fill="url(#fn18-sun)" stroke="#cf6d1a" stroke-width="2.5"/>
+ </g>
+ <path d="M45 95l4 4 4-7" fill="none" stroke="#169d61" stroke-width="3"/>
+</g>
 <g id="post-heart">
  <path d="M18 32C15 30 2 21 2 12C2 2 14 1 18 9C22 1 34 2 34 12C34 21 21 30 18 32Z" fill="currentColor"/>
  <path d="M7 12Q8 7 12 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
@@ -8956,6 +9248,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
          <svg aria-hidden="true" viewBox="0 0 120 120"><use href="#read-hibou"/></svg>Je lis une phrase
          <svg class="launch" aria-hidden="true" viewBox="0 0 36 36"><use href="#read-play"/></svg>
        </button>
+       <button class="level" type="button" id="open-fluency">
+         <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-watch"/></svg>
+         Fiches de fluence
+         <svg viewBox="0 0 36 36" class="launch" aria-hidden="true"><use href="#read-play"/></svg>
+       </button>
        <button class="level" type="button" id="open-post">
          <svg viewBox="0 0 120 120" aria-hidden="true"><use href="#post-envelope"/></svg>
          La poste de Plume
@@ -9097,6 +9394,66 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  <!-- Deux tailles d’objets dans les wagons, une boîte dans chaque case. -->
  <!-- Histoires mathématiques. Chaque ligne peut se réécouter seule. -->
  <!-- La poste. Les deux modes de lecture partagent le même sélecteur. -->
+ <!-- La fluence. Période 2 du CP, trois lectures indépendantes par fiche. -->
+ <section id="fluence" class="board fl-board" aria-labelledby="fl-menu-title" hidden>
+  <div class="topline"><button type="button" id="fl-menu-back" class="tool round" aria-label="Retour à la lecture"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button><h2 tabindex="-1" id="fl-menu-title"><small>CP · Période 2</small>Fiches de fluence</h2><svg class="fl-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-watch"/></svg></div>
+  <div class="fl-sheets" role="group" aria-label="Choisir la fiche">
+   <button type="button" id="fl-sheet-1"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#v-rabbit"/></svg><span>Fiche 1</span><span class="fl-dots" id="fl-dots-1" aria-hidden="true"></span></button>
+   <button type="button" id="fl-sheet-2"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#v-fox"/></svg><span>Fiche 2</span><span class="fl-dots" id="fl-dots-2" aria-hidden="true"></span></button>
+   <button type="button" id="fl-sheet-3"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#v-chick"/></svg><span>Fiche 3</span><span class="fl-dots" id="fl-dots-3" aria-hidden="true"></span></button>
+   <button type="button" id="fl-sheet-4"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#v-cat"/></svg><span>Fiche 4</span><span class="fl-dots" id="fl-dots-4" aria-hidden="true"></span></button>
+  </div>
+  <div class="switches fl-mode" role="group" aria-label="Durée de lecture"><button type="button" id="fl-full">Chrono libre</button><button type="button" id="fl-minute">1 minute</button></div>
+  <div class="fl-stages" role="group" aria-label="Choisir une étape">
+   <button type="button" id="fl-stage-1"><b>1</b><span>Syllabes<small id="fl-size-1"></small></span><span class="fl-last" id="fl-last-1"></span><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#read-play"/></svg></button>
+   <button type="button" id="fl-stage-2"><b>2</b><span>Mots<small id="fl-size-2"></small></span><span class="fl-last" id="fl-last-2"></span><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#read-play"/></svg></button>
+   <button type="button" id="fl-stage-3"><b>3</b><span>Phrases<small id="fl-size-3"></small></span><span class="fl-last" id="fl-last-3"></span><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#read-play"/></svg></button>
+  </div>
+  <div class="fl-links">
+   <button type="button" id="fl-progress" class="action soft"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-log"/></svg>Mes progrès</button>
+   <button type="button" id="fl-print" class="action fl-paper"><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.6" stroke-linejoin="round"><path d="M7 11V4H25V11M7 23H3V11H29V23H25M7 18H25V29H7Z"/><circle cx="24" cy="14.5" r=".7"/></svg>Imprimer</button>
+  </div>
+  <div id="fl-printable" aria-hidden="true"></div>
+ </section>
+ <section id="fluRead" class="board fl-board" aria-labelledby="fl-read-title" hidden>
+  <div class="topline"><button type="button" id="fl-read-back" class="tool round" aria-label="Retour aux fiches"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button><h2 tabindex="-1" id="fl-read-title"></h2><svg class="fl-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-card"/></svg></div>
+  <div id="fl-controls">
+   <button type="button" id="fl-clock" aria-label="Masquer le temps"><span id="fl-time" role="timer" aria-live="off">00:00,0</span><span id="fl-blind" hidden>Chrono</span></button>
+   <button type="button" id="fl-start" class="action go"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></svg>Démarrer</button>
+   <button type="button" id="fl-pause" class="action soft" hidden>Pause</button>
+   <button type="button" id="fl-resume" class="action go" hidden>Reprendre</button>
+   <button type="button" id="fl-stop" class="action go" hidden>J’ai fini</button>
+   <button type="button" id="fl-save" class="action go" hidden>Enregistrer</button>
+  </div>
+  <p id="fl-hint" tabindex="-1" role="status"></p>
+  <div id="fl-correct" hidden>
+   <div role="group" aria-label="Nombre lu">
+    <button type="button" id="fl-less" aria-label="Retirer une case ou un mot lu">−</button><span id="fl-read" aria-live="polite"></span><button type="button" id="fl-more" aria-label="Ajouter une case ou un mot lu">+</button>
+   </div>
+   <div role="group" aria-label="Erreurs de lecture">
+    <button type="button" id="fl-minus" aria-label="Retirer une erreur">−</button><span id="fl-errors" aria-live="polite"></span><button type="button" id="fl-plus" aria-label="Ajouter une erreur">+</button>
+   </div>
+   <div class="fl-presets"><button type="button" id="fl-none">Rien lu</button><button type="button" id="fl-all">Tout lu</button></div>
+  </div>
+  <div id="fl-list"></div>
+  <div id="fl-rest" hidden><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-watch"/></svg>Petite pause</div>
+  <button type="button" id="fl-reset" class="fl-reset" hidden>Recommencer</button>
+ </section>
+ <section id="fluStats" class="board fl-board" aria-labelledby="fl-stats-title" hidden>
+  <div class="topline"><button type="button" id="fl-stats-back" class="tool round" aria-label="Retour aux fiches"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#arrow-art"/></svg></button><h2 tabindex="-1" id="fl-stats-title">Mes progrès</h2><svg class="fl-art" viewBox="0 0 120 120" aria-hidden="true"><use href="#fl-log"/></svg></div>
+  <div class="switches" role="group" aria-label="Étape"><button type="button" id="fl-stat-1">Syllabes</button><button type="button" id="fl-stat-2">Mots</button><button type="button" id="fl-stat-3">Phrases</button></div>
+  <div class="switches fl-mode" role="group" aria-label="Durée de lecture"><button type="button" id="fl-stat-full">Chrono libre</button><button type="button" id="fl-stat-minute">1 minute</button></div>
+  <div id="fl-report" aria-live="polite">
+   <div id="fl-recap"></div>
+   <div id="fl-trend"></div>
+  </div>
+  <div class="fl-links">
+   <button type="button" id="fl-retry" class="action soft">Relire</button>
+   <button type="button" id="fl-next" class="action go">Étape suivante</button>
+  </div>
+  <div id="fl-history"></div>
+  <p id="fl-storage"></p>
+ </section>
  <!-- Repérage et déplacements sur un quadrillage -->
  <section id="pathsMenu" class="board" aria-labelledby="pt-menu-title" hidden>
   <div class="topline">
@@ -10467,6 +10824,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   // Les phrases destinées à l’oral sont indépendantes des libellés visuels.
   const screens = {
+    fluence:{title:'fl-menu-title',say:''},
+    fluRead:{title:'fl-read-title',say:''},
+    fluStats:{title:'fl-stats-title',say:''},
     pathsMenu:{title:'pt-menu-title',say:'Les chemins de Plume ! Suis les flèches, devine où j’arrive ou prépare mon chemin. Tu peux aussi dessiner ta carte.'},
     paths:{title:'paths-title',say:''},
     patch:{title:'patch-title',say:''},
@@ -10480,7 +10840,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     wordPicker: { title:'word-title',say:'Choisis un mot. Touche un numéro pour changer de page.' },
     counting: { title:'counting-title',say:'Choisis ton activité. On peut compter, calculer, prendre le train ou lire l’heure !' },
     countSetup: { title:'count-setup-title',say:'Jusqu’à combien veux-tu compter ? Choisis un nombre, puis touche Jouer.' },
-    reading: { title:'reading-title',say:'Lis un mot, assemble des syllabes, lis une phrase ou viens à la poste de Plume !' },
+    reading: { title:'reading-title',say:'Lis un mot, des syllabes ou une phrase. Tu peux aussi choisir une fiche de fluence ou la poste de Plume !' },
     mosaicMenu:{title:'mos-menu-title',say:'Les mosaïques de Plume ! Choisis ton jeu ou dessine avec les couleurs.'},
     mosaic:{title:'mosaic-title',say:''},
     mosaicArt:{title:'mos-art-title',say:''},
@@ -11042,11 +11402,129 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     });
   }
 
+  // Fiches de la période 2. Ordre et repères des quatre supports papier.
+  const fluencySheets=[
+  {
+    "a":[
+      "mi","chu","ro","la","sé",
+      "mou","rou","lu","sou","me",
+      "chi","ouf","al","ré","se",
+      "réchou","soufa","séchi","famou","liro",
+      "mifou","fimaro","chomuri","safache","chamou",
+      "limour","méreli","ramichou","milou","souri"
+    ],
+    "b":[
+      "marche","mari","fourmi","fâché","riche",
+      "moche","fichu","fiche","louche","filé",
+      "souris","folie","roulé","filou","sofa"
+    ],
+    "c":[
+      "Où le sou a roulé ? Sous le four. Il est sale.",
+      "La souris a marché sur le mur.",
+      "Léa a souri à Malou. Il est sur le sofa.",
+      "Sacha a ramé, il a mal. Il est fâché.",
+      "Rémi a filé. Il est filou. Il est sous le lit de Léa."
+    ],
+    "counts":[11,18,28,37,50]
+  },
+  {
+    "a":[
+      "che","vu","lo","vou","fé",
+      "mu","rou","sé","su","me",
+      "va","ouf","vi","cha","ve",
+      "famuve","vatur","lévir","ovire","ravache",
+      "richave","fouva","limové","voumile","rivouma",
+      "sichole","soulimé","marichou","véfivou","vavore"
+    ],
+    "b":[
+      "cheval","vache","avalé","louve","fourmi",
+      "louche","moule","roulé","mouche","Valérie",
+      "filou","ville","volé","vélo","fourrure"
+    ],
+    "c":[
+      "Valérie a voulu un cheval. Il est vif.",
+      "Où va le cheval ? Au marché. Il marche vite.",
+      "Une olive est sur le mur. La vache l’a avalée.",
+      "Le loup est marié à la louve. Il est vif et riche.",
+      "La souris est arrivée sous le lit. Léa file vite."
+    ],
+    "counts":[8,17,28,40,50]
+  },
+  {
+    "a":[
+      "mè","chou","ré","il","sé",
+      "vou","rê","fu","sou","mè",
+      "chê","se","vê","ché","se",
+      "mèchi","louchi","rêma","filê","semou",
+      "rimêche","larife","mérivè","mamilè","faricho",
+      "churêle","meriché","chèchéle","remofi","famichu"
+    ],
+    "b":[
+      "fève","rêve","mère","mèche","soulève",
+      "forêt","élève","chèvre","même","chère",
+      "amère","sévère","lèvre","sève","rêverie"
+    ],
+    "c":[
+      "Il a le même cheval vif. Raoul est fâché.",
+      "Sa mère soulève le vélo. Il est élevé sur le mur.",
+      "Malo a avalé une olive. Il a mal. Il est fâché.",
+      "Ma chère Lilou rêve sur le lit. Sa mère arrive.",
+      "Mario affiche la fiche sur le mur. Il va à la ville."
+    ],
+    "counts":[9,20,31,41,53]
+  },
+  {
+    "a":[
+      "rê","chi","fou","nu","vou",
+      "nou","rou","na","ne","mê",
+      "fo","ra","chu","ni","me",
+      "chime","chamu","nofi","fanou","souna",
+      "sénoru","funore","nérife","fèriche","nèmune",
+      "soufine","narive","véfène","foulichè","sounè"
+    ],
+    "b":[
+      "Chine","narine","niche","menu","avenue",
+      "animal","nourrir","lune","nulle","numéro",
+      "fine","fané","venir","ananas","navire"
+    ],
+    "c":[
+      "Milo a nourri un animal. Il a tout avalé.",
+      "Noa a lu le menu. Il est assis sur l’avenue.",
+      "Rémi est ravi. Il est le numéro un.",
+      "Où est le chat ? Nino l’a vu. Il va venir sur le sofa.",
+      "La nuit arrive. Noémie a vu la lune."
+    ],
+    "counts":[9,20,28,42,50]
+  }
+];
+  // Comptages identiques aux repères cumulés en marge des fiches de l’enfant.
+  const fluencyTotal=(sheet,stage)=>[sheet.a.length,sheet.b.length,sheet.counts[4]][stage];
+  const fluencyLimit=100; // Par fiche, étape et durée. Le gain initial est conservé séparément.
+  function readFluency(raw){
+    const sheet=Number.isInteger(raw?.sheet)&&fluencySheets[raw.sheet]?raw.sheet:0;
+    const stage=[0,1,2].includes(raw?.stage)?raw.stage:0;
+    const awards=[];
+    const logs=Array.from({length:fluencySheets.length*3},(_,k)=>{
+      const total=fluencyTotal(fluencySheets[Math.floor(k/3)],k%3);
+      const old=raw?.logs?.[k], clean=[],counts=[0,0];
+      if(Array.isArray(old))for(const v of old.slice(-2*fluencyLimit).reverse()){
+        if(!v||typeof v.minute!=='boolean'||![v.date,v.ms,v.read,v.errors].every(Number.isSafeInteger)||
+          v.date<=0||v.date>8640000000000000||v.ms<1000||(v.minute&&v.ms>60000)||
+          v.read<1||v.read>total||v.errors<0||v.errors>v.read||counts[+v.minute]>=fluencyLimit)continue;
+        counts[+v.minute]++;
+        clean.push({date:v.date,minute:v.minute,ms:v.ms,read:v.read,errors:v.errors});
+      }
+      awards.push(raw?.awards?.[k]===true||clean.some(v=>v.read===total));
+      return clean.reverse();
+    });
+    return {sheet,stage,minute:raw?.minute===true,hide:raw?.hide===true,logs,awards};
+  }
+
   let temporary=false;
   // Le stockage peut être refusé en navigation privée ou lors d’une ouverture locale.
   function readPreferences() {
     const defaults = { handwriting:loadWriting(), writingPages:loadPages(), album:loadAlbum(), village:loadGarden(null), stars: 0, sound: true, voiceKey: '', slow: false,
-      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), patch:loadPatch(), trails:readTrail(), countLimit: 10, operation: 'plus', mathLimit: 10 };
+      writingLevel: 1, readLevel: 1, marketLimit: 10, trainLimit: 20, clockLevel: 1, storyLimit: 10, mail: readMail(), mosaics:loadMosaics(), patch:loadPatch(), trails:readTrail(), fluency:readFluency(), countLimit: 10, operation: 'plus', mathLimit: 10 };
     try {
       const data = JSON.parse(window.localStorage.getItem(storageKey));
       if (!data || typeof data !== 'object') return defaults;
@@ -11062,6 +11540,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       defaults.mosaics=loadMosaics(data.mosaics);
       defaults.patch=loadPatch(data.patch);
       defaults.trails=readTrail(data.trails);
+      defaults.fluency=readFluency(data.fluency);
       // Un seul exemplaire de chaque récompense. Restaurer les cadeaux
       // déjà remportés si le coffre était incomplet, sans toucher au solde.
       const {slots,box}=defaults.village;
@@ -11162,7 +11641,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       id('sound').classList.add('unavailable');
       if(dialog.hasAttribute('open')) {
         info.textContent='Aucune lecture possible. Essaie une autre voix ou installe une voix française sur cet appareil.';
-      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt','patch','delivery','patchGifts','pathsMenu','paths'].includes(state.page) &&
+      } else if(!['math','tracing','tens','count','box','village','reader','reading','market','marketMenu','train','trainMenu','clock','clockMenu','story','storyMenu','post','postMenu','postFree','postBook','mosaic','mosaicMenu','mosaicArt','patch','delivery','patchGifts','pathsMenu','paths','fluence','fluRead','fluStats'].includes(state.page) &&
           (state.page!=='welcome'||id('message').hidden))notice('Voix indisponible');
     }
     function read(text,preview=false) {
@@ -11309,7 +11788,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     id('open-album').hidden=!first;
     id('open-album').classList.toggle('filled',first && rewards.some(a=>state.preferences.village.box[a.gift]));
     id('voice-open').hidden = !first;
-    id('repeat').hidden = first;
+    id('repeat').hidden = first || fluency.playing();
     id('sound').setAttribute('aria-pressed', String(sound));
     id('sound').title = sound ? 'Couper la voix' : 'Activer la voix';
     id('repeat').title = sound ? 'Réécouter' : 'Activer la voix et réécouter';
@@ -15818,6 +16297,274 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const mosaic=createMosaics();
 
 
+  // Fluence : aucune capture audio. Le lecteur choisit son rythme, l’adulte
+  // indique le dernier mot lu et les erreurs avant d’enregistrer l’essai.
+  function createFluency(){
+    const book=state.preferences.fluency;
+    const el=k=>id('fl-'+k),on=(k,f)=>el(k).addEventListener('click',f);
+    const press=(k,v)=>el(k).setAttribute('aria-pressed',String(v));
+    const names=['Syllabes','Mots','Phrases'];
+    const sheet=()=>fluencySheets[book.sheet],index=(i=book.stage)=>book.sheet*3+i;
+    const total=(i=book.stage)=>fluencyTotal(sheet(),i);
+    const trials=(i=book.stage)=>book.logs[index(i)].filter(v=>v.minute===book.minute);
+    const speed=v=>Math.round((v.read-v.errors)*60000/v.ms);
+    const unit=()=>book.stage?'mots justes/min':'cases justes/min';
+    const mode=()=>book.minute?'1 minute':'Chrono libre';
+    const title=()=>'Fiche '+(book.sheet+1);
+    const pad=n=>String(n).padStart(2,'0');
+    function clock(ms){
+      const ticks=Math.round(ms/100);
+      return pad(Math.floor(ticks/600))+':'+pad(Math.floor(ticks/10)%60)+','+(ticks%10);
+    }
+    const speak=text=>{spoken=text;narrator.read(text);};
+    let timer=0,phase='off',startAt=0,elapsed=0,read=null,errors=0,award=false,scrollAtPause=0;
+    const playing=()=>state.page==='fluRead'&&phase==='running';
+
+    function chooseMode(prefix){
+      press(prefix+'minute',book.minute);press(prefix+'full',!book.minute);
+    }
+    function menu(){
+      chooseMode('');
+      fluencySheets.forEach((s,i)=>{
+        const done=book.awards.slice(i*3,i*3+3),n=done.filter(Boolean).length;
+        press('sheet-'+(i+1),book.sheet===i);
+        el('sheet-'+(i+1)).setAttribute('aria-label','Fiche '+(i+1)+', '+n+' sur 3');
+        el('dots-'+(i+1)).innerHTML=done.map(v=>v?'<i class="fl-ok"></i>':'<i></i>').join('');
+      });
+      names.forEach((name,i)=>{
+        const a=trials(i),v=a[a.length-1];
+        el('size-'+(i+1)).textContent=['30 cases','15 mots',total(2)+' mots'][i];
+        el('last-'+(i+1)).textContent=!v?'':v.read===total(i)?clock(v.ms):v.read+' / '+total(i);
+      });
+      el('print').hidden=typeof window.print!=='function';
+      makePrint();
+      return 'Fiches de fluence. '+title()+'. Choisis les syllabes, les mots ou les phrases. Tu peux aussi lire pendant une minute.';
+    }
+    function openStage(i){
+      book.stage=i;savePreferences();show('fluRead');
+    }
+    on('menu-back',()=>show('reading'));
+    on('progress',()=>{award=false;show('fluStats');});
+    fluencySheets.forEach((s,i)=>on('sheet-'+(i+1),()=>{
+      book.sheet=i;menu();savePreferences();speak(title()+'. Choisis une étape.');
+    }));
+    names.forEach((name,i)=>{
+      on('stage-'+(i+1),()=>openStage(i));
+      on('stat-'+(i+1),()=>{book.stage=i;refreshStats();});
+    });
+    for(const prefix of ['', 'stat-'])for(const m of ['full','minute'])on(prefix+m,()=>{
+      book.minute=m==='minute';
+      if(prefix){refreshStats();return;}
+      menu();savePreferences();speak(book.minute?'Une minute. Lis tranquillement, jusqu’au signal.':'Chrono libre. Prends le temps de bien lire.');
+    });
+
+    // Pour les repères des fiches 2 et 4, l’apostrophe sépare deux unités.
+    // Les deux fragments restent accolés à l’écran. Le « ? » suit son mot.
+    function drawList(){
+      let n=0;
+      const item=text=>'<button type="button" class="fl-word" id="fl-item-'+(++n)+'" disabled>'+text+'</button>';
+      const words=line=>line.replace(/ \?/g,'\u00a0?').split(' ').map(word=>{
+        const cut=word.indexOf('’')+1;
+        return cut?'<span class="fl-joined">'+item(word.slice(0,cut))+item(word.slice(cut))+'</span>':item(word);
+      }).join(' ');
+      const s=sheet(),list=el('list');
+      list.className=book.stage===2?'fl-phrases':'fl-grid';
+      list.innerHTML=book.stage===2?s.c.map((text,i)=>'<div><p>'+words(text)+'</p><small aria-label="'+
+        s.counts[i]+' mots">'+s.counts[i]+'</small></div>').join(''):(book.stage?s.b:s.a).map(item).join('');
+      for(let j=1;j<=n;j++)on('item-'+j,()=>{if(phase==='review')setRead(j);});
+    }
+    function paintTime(ms){
+      const countdown=book.minute&&phase!=='review';
+      const hidden=book.hide&&phase!=='review';
+      el('clock').disabled=phase==='review';
+      el('time').hidden=hidden;el('blind').hidden=!hidden;
+      el('time').textContent=clock(countdown?Math.ceil(Math.max(0,60000-ms)/100)*100:ms);
+      el('clock').setAttribute('aria-label',phase==='review'?'Durée de lecture '+clock(ms):
+        hidden?'Afficher le temps':(countdown?'Temps restant ':'Temps écoulé ')+el('time').textContent+'. Masquer le temps');
+    }
+    function layout(next,hint){
+      phase=next;
+      const run=playing(),review=next==='review',paused=next==='paused';
+      id('fluRead').dataset.phase=next;
+      el('start').hidden=next!=='ready';el('pause').hidden=el('stop').hidden=!run;
+      el('resume').hidden=el('rest').hidden=!paused;
+      el('correct').hidden=el('save').hidden=!review;
+      el('reset').hidden=!(paused||review);
+      el('list').hidden=paused;
+      el('hint').textContent=hint;
+      id('repeat').hidden=run;
+      paintTime(elapsed);
+    }
+    function prepare(){
+      leave();elapsed=0;read=null;errors=0;award=false;
+      el('read-title').innerHTML='<small>'+title()+' · Étape '+(book.stage+1)+' sur 3</small>'+names[book.stage];
+      drawList();
+      const intro=['Lis les syllabes et les mots inventés.','Lis les mots à voix haute.','Lis les phrases à voix haute.'][book.stage];
+      layout('ready',intro+' '+(book.minute?'Tu as une minute.':'Prends ton temps.'));
+      return intro+' Appuie sur Démarrer quand tu es prêt. '+(book.minute?'Lis jusqu’au signal. Si tu finis avant, touche J’ai fini.':'À la fin, touche J’ai fini.');
+    }
+    function leave(){
+      clearTimeout(timer);timer=0;phase='off';
+    }
+    function measured(){return elapsed+Math.max(0,performance.now()-startAt);}
+    function tick(){
+      if(!playing())return;
+      const ms=measured();
+      if(book.minute&&ms>=60000){finish(true);return;}
+      paintTime(ms);el('stop').disabled=ms<1000;
+      timer=setTimeout(tick,book.minute?Math.min(100,60000-ms):100);
+    }
+    function start(){
+      if(state.page!=='fluRead'||!['ready','paused'].includes(phase))return;
+      const resume=phase==='paused';
+      narrator.stop();clearNotice();spoken='';
+      layout('running',book.minute?'Lis jusqu’au signal ou touche « J’ai fini ».':'Lis à ton rythme, puis touche « J’ai fini ».');
+      if(resume)window.scrollTo(0,scrollAtPause);
+      startAt=performance.now();tick();
+    }
+    function pause(quiet=false){
+      if(!playing())return;
+      const ms=measured();
+      if(book.minute&&ms>=60000){finish(true,quiet);return;}
+      clearTimeout(timer);elapsed=ms;scrollAtPause=window.scrollY||0;
+      layout('paused','Touche « Reprendre » pour continuer.');
+      spoken='Petite pause. Touche Reprendre pour continuer.';
+      if(!quiet)narrator.read(spoken);
+    }
+    function finish(expired=false,quiet=false){
+      if(!playing())return;
+      const ms=measured();
+      if(ms<1000)return;
+      expired=expired||(book.minute&&ms>=60000);
+      clearTimeout(timer);elapsed=expired?60000:Math.round(ms);
+      const what=book.stage?'le dernier mot lu':'la dernière case lue';
+      layout('review',(expired?'Minute terminée ! ':'')+'Touche '+what+', puis indique les erreurs avec un adulte.');
+      setRead(expired?null:total());
+      spoken=(expired?'La minute est terminée. ':'Bravo pour ta lecture ! ')+'Avec un adulte, touche '+what+' et indique les erreurs. Puis appuie sur Enregistrer.';
+      if(!quiet)narrator.read(spoken);
+      window.scrollTo(0,0);
+      if(!quiet)el('hint').focus({preventScroll:true});
+    }
+    // Ne jamais déduire la quantité lue à l’échéance. Le curseur du dernier
+    // mot et les boutons +/− permettent un ajustement précis sur petit écran.
+    function setRead(n){
+      read=n===null?null:Math.max(0,Math.min(total(),n));
+      errors=Math.min(errors,read||0);
+      el('read').textContent=(read===null?'?':read)+' / '+total()+(book.stage?' mots':' cases');
+      el('errors').textContent=errors+(errors>1?' erreurs':' erreur');
+      el('less').disabled=!read;el('more').disabled=read===total();
+      el('minus').disabled=!errors;el('plus').disabled=errors>=(read||0);
+      el('save').disabled=!read;
+      press('none',read===0);press('all',read===total());
+      for(let j=1;j<=total();j++){
+        const w=el('item-'+j);
+        w.disabled=false;w.setAttribute('aria-pressed',String(j===read));
+        w.classList.toggle('fl-muted',read!==null&&j>read);
+      }
+    }
+    function save(){
+      if(state.page!=='fluRead'||phase!=='review'||!read)return;
+      phase='saved';
+      const k=index(),log=book.logs[k];
+      if(trials().length>=fluencyLimit)log.splice(log.findIndex(v=>v.minute===book.minute),1);
+      log.push({date:Date.now(),minute:book.minute,ms:elapsed,read,errors});
+      award=read===total()&&!book.awards[k];
+      if(award){book.awards[k]=true;patch.earn();}
+      savePreferences();show('fluStats');
+      if(award)celebrate();
+    }
+    function back(){
+      if(playing())pause();else show('fluence');
+    }
+    on('read-back',back);on('start',start);on('resume',start);
+    on('pause',()=>pause());on('stop',()=>finish());on('save',save);
+    on('reset',()=>show('fluRead'));
+    on('clock',()=>{
+      if(phase==='review')return;
+      book.hide=!book.hide;paintTime(playing()?measured():elapsed);savePreferences();
+    });
+    on('none',()=>setRead(0));on('all',()=>setRead(total()));
+    on('less',()=>setRead((read||0)-1));on('more',()=>setRead((read||0)+1));
+    on('minus',()=>{errors=Math.max(0,errors-1);setRead(read);});
+    on('plus',()=>{errors++;setRead(read);});
+    // On compare toujours les mêmes unités, sur le même support et avec
+    // la même durée choisie. Le temps est celui du lecteur, hors pauses.
+    function dateStamp(v){
+      const d=new Date(v.date);
+      return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+String(d.getFullYear()).slice(-2)+' · '+pad(d.getHours())+' h '+pad(d.getMinutes());
+    }
+    function trend(rows){
+      if(rows.length<2)return '';
+      const last=rows[rows.length-1],prev=rows[rows.length-2],diff=speed(last)-speed(prev);
+      const points=rows.slice(-8),peak=Math.max(1,...points.map(speed));
+      let delta=diff===0?'Même rythme que la dernière fois':(diff>0?'+':'−')+Math.abs(diff)+' '+unit()+' par rapport à la dernière fois';
+      const change=Math.round((last.ms-prev.ms)/100)/10;
+      if(last.read===total()&&prev.read===total()&&change!==0){
+        delta+=' · '+Math.abs(change).toLocaleString('fr-FR')+' s de '+(change<0?'moins':'plus');
+      }
+      return '<div class="fl-chart" role="img" aria-label="Lectures successives en '+unit()+' : '+points.map(speed).join(', ')+'">'+
+        points.map((v,i)=>'<div aria-hidden="true"><b>'+speed(v)+'</b><i style="height:'+Math.round(45*speed(v)/peak)+'px"></i><small>'+ 
+          (rows.length-points.length+i+1)+'</small></div>').join('')+'</div><p>'+delta+'</p>';
+    }
+    function history(rows){
+      return '<table><caption>Mes lectures · '+names[book.stage].toLowerCase()+'</caption>'+
+        '<thead><tr><th>Date</th><th>Temps</th><th>'+(book.stage?'Mots lus':'Cases lues')+'</th><th>Erreurs</th><th>Justes/min</th></tr></thead>'+
+        '<tbody>'+rows.slice().reverse().map(v=>'<tr><th scope="row">'+dateStamp(v)+'</th><td>'+clock(v.ms)+'</td><td>'+v.read+
+          '</td><td>'+v.errors+'</td><td>'+speed(v)+'</td></tr>').join('')+'</tbody></table>';
+    }
+    function stats(){
+      const rows=trials(),v=rows[rows.length-1],last=book.stage===2,end=last&&book.sheet===fluencySheets.length-1;
+      el('stats-title').innerHTML='<small>Période 2 · '+title()+'</small>Mes progrès';
+      names.forEach((s,i)=>press('stat-'+(i+1),book.stage===i));
+      chooseMode('stat-');
+      el('storage').textContent=temporary?'Sauvegarde indisponible. Garde cette page ouverte pour conserver tes essais.':
+        'Sur ce navigateur uniquement · '+fluencyLimit+' derniers essais par étape et par mode.';
+      el('storage').classList.toggle('fl-warning',temporary);
+      el('next').hidden=!v;
+      el('next').textContent=end?'Mes fiches':last?'Fiche suivante':'Étape suivante';
+      el('retry').textContent=v?'Relire':'Commencer';
+      el('history').hidden=!v;
+      el('history').innerHTML=v?history(rows):'';
+      const hello=title()+'. '+names[book.stage]+'. '+mode()+'. ';
+      const recap=el('recap');
+      el('trend').innerHTML=trend(rows);
+      if(!v){
+        recap.innerHTML='<p>Ta première lecture apparaîtra ici.</p>';
+        return hello+'Appuie sur Commencer pour ta première lecture.';
+      }
+      const note=award?'<p class="fl-award">Bravo ! Tu gagnes une étoile et une goutte.</p>':'';
+      const report=clock(v.ms)+' · '+v.read+' / '+total()+(book.stage?' mots':' cases')+' · '+v.errors+(v.errors>1?' erreurs':' erreur');
+      recap.innerHTML=note+'<div class="fl-result"><svg aria-hidden="true" viewBox="0 0 120 120"><use href="#fl-flag"/></svg>'+
+        '<div><small>Dernière lecture</small><strong>'+speed(v)+' <span>'+unit()+'</span></strong><p>'+report+'</p></div></div>';
+      return (award?'Bravo ! Tu gagnes une étoile et une goutte. ':'')+hello+'Tu peux relire cette étape pour voir tes progrès.';
+    }
+    function refreshStats(){
+      award=false;savePreferences();speak(stats());
+    }
+    on('stats-back',()=>show('fluence'));
+    on('retry',()=>openStage(book.stage));
+    on('next',()=>{
+      if(book.stage<2){openStage(book.stage+1);return;}
+      if(book.sheet===fluencySheets.length-1){show('fluence');return;}
+      book.sheet++;openStage(0);
+    });
+
+    // Impression sans commandes, résultats personnels ni décor. Une fiche par page.
+    function makePrint(){
+      const s=sheet();
+      const grid=a=>'<div class="fl-print-grid">'+a.map(v=>'<span>'+v+'</span>').join('')+'</div>';
+      const text=s.c.map((line,i)=>'<p>'+line.replace(/ \?/g,'&nbsp;?')+'<b>'+s.counts[i]+'</b></p>').join('');
+      el('printable').innerHTML='<h2>Ireduc · Fiche de fluence · Période 2 · N° '+(book.sheet+1)+'</h2>'+
+        '<h3>1 · Syllabes et mots inventés</h3>'+grid(s.a)+'<h3>2 · Mots</h3>'+grid(s.b)+'<h3>3 · Phrases</h3>'+text+
+        '<h3>Mes lectures</h3><table><thead><tr><th>Date</th><th>Étape</th><th>Temps</th><th>Cases ou mots lus</th><th>Erreurs</th></tr></thead>'+
+        '<tbody>'+'<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(3)+'</tbody></table>';
+    }
+    on('print',()=>{narrator.stop();window.print();});
+    return {menu,prepare,stats,playing,leave,back,pause};
+  }
+  const fluency=createFluency();
+
+
   // Les chemins de Plume. L'affichage, les indices et la validation partagent
   // les mêmes règles. Le mode libre n'a ni session notée ni récompense.
   function createPaths(){
@@ -16934,6 +17681,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     narrator.read(text);
   }
   function sayAgain() {
+    if(fluency.playing())return;
     clearNotice();
     if(state.page==='tens' && state.phase==='playing')pond.pause();
     if(state.page==='count' && state.phase==='playing')countingGame.pause();
@@ -17002,6 +17750,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   function show(next) {
     if (!Object.prototype.hasOwnProperty.call(screens,next))return;
+    if(state.page==='fluRead')fluency.leave();
     if(state.page==='paths')paths.stop();
     if(state.page==='patch'||state.page==='delivery')patch.leave();
     if(state.page==='village')village.leave();
@@ -17042,7 +17791,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if(next!=='summary')session=null;
       if(next==='tens')pond.explore();
       if(next==='village')village.enter();
-      if(next==='patch')spoken=patch.enter();
+      if(next==='fluence')spoken=fluency.menu();
+      else if(next==='fluRead')spoken=fluency.prepare();
+      else if(next==='fluStats')spoken=fluency.stats();
+      else if(next==='patch')spoken=patch.enter();
       else if(next==='delivery')spoken=patch.order();
       else if(next==='patchGifts')spoken=patch.prizes();
       else if(next==='paths')spoken=paths.studio();
@@ -17309,6 +18061,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     narrator.read(spoken);
   });
   for(const key of ['v-patch','v-grow','summary-patch'])click(key,()=>show('patch'));
+  click('open-fluency',()=>show('fluence'));
   let pathOrigin='choose';
   function pathFrom(origin){
     pathOrigin=origin;
@@ -17516,9 +18269,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     if(!state.preferences.sound)toggleVoice();
     else sayAgain();
   });
+  window.addEventListener('pagehide',()=>fluency.pause(true));
   window.addEventListener('pagehide',narrator.stop);
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden) {
+      fluency.pause(true);
       if(state.page==='mosaic')mosaic.leave();
       narrator.stop();clearNotice();removeConfetti();pond.pause();village.cancelDrag();clock.leave();
       if(state.page==='market')market.stop();
@@ -17529,11 +18284,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   });
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape'||event.repeat||state.page==='welcome')return;
+    if (state.page==='fluRead') {fluency.back();return;}
     if (state.page==='village') {village.back();return;}
     if (state.page==='tens') {tensBack();return;}
     if (state.page==='tracing') {returnToWriting();return;}
     const back={album:'welcome',choose:'welcome',math:'setup',letters:'writing',wordPicker:'writing',setup:'counting',
       patch:'village',delivery:'patch',patchGifts:'patch',
+      fluence:'reading',fluRead:'fluence',fluStats:'fluence',
       paths:'pathsMenu',pathsMenu:pathOrigin,
       mosaic:'mosaicMenu',mosaicMenu:mosaicOrigin,mosaicArt:'mosaic',
       post:'postMenu',postMenu:postOrigin,postFree:'postMenu',postBook:'postFree',
